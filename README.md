@@ -1,4 +1,4 @@
-# EngiKit
+# EngiGrid
 
 Free engineering and surveying calculators in Arabic and English. No login, plain HTML/CSS/JS, runs fully in the browser.
 
