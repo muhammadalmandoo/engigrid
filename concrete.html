@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngiKit</title><meta name="description" content="Free engineering and surveying calculators in Arabic and English. أدوات هندسية ومساحية مجانية.">
+<link rel="stylesheet" href="style.css"></head>
+<body data-title="c_title">
+<header><div class="bar"><a class="logo" href="index.html">Engi<b>Kit</b></a><nav><a href="index.html" data-i18n="nav_home"></a><a href="asphalt.html" data-i18n="nav_asphalt"></a><a href="concrete.html" class=on data-i18n="nav_concrete"></a><a href="survey.html" data-i18n="nav_survey"></a><a href="units.html" data-i18n="nav_units"></a><a href="about.html" data-i18n="nav_about"></a></nav><button class="lang" id="langBtn" type="button">العربية</button></div></header>
+<main>
+<h1 data-i18n="c_h1"></h1><p data-i18n="c_intro"></p>
+<div class="card"><label for="type" data-i18n="c_type"></label><select id="type"><option value="box" data-i18n="c_box"></option><option value="round" data-i18n="c_round"></option></select>
+<div class="row" id="boxf"><div><label for="a" data-i18n="c_a"></label><input id="a" type="number" inputmode="decimal" step="any" min="0" value="5"></div><div><label for="b" data-i18n="c_b"></label><input id="b" type="number" inputmode="decimal" step="any" min="0" value="4"></div><div><label for="c" data-i18n="c_c"></label><input id="c" type="number" inputmode="decimal" step="any" min="0" value="0.2"></div></div>
+<div class="row" id="roundf" hidden><div><label for="dia" data-i18n="c_dia"></label><input id="dia" type="number" inputmode="decimal" step="any" min="0" value="0.5"></div><div><label for="h" data-i18n="c_h"></label><input id="h" type="number" inputmode="decimal" step="any" min="0" value="3"></div></div>
+<div class="row"><div><label for="cnt" data-i18n="c_cnt"></label><input id="cnt" type="number" inputmode="decimal" step="1" min="1" value="1"></div><div><label for="waste" data-i18n="c_waste"></label><input id="waste" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div><p><button class="btn" id="go" type="button" data-i18n="calc"></button> <button class="btn sec" id="clr" type="button" data-i18n="reset"></button></p><div class="err" id="err" hidden></div><div class="res" id="res" hidden></div></div>
+<h2 data-i18n="formula"></h2><div class="formula" style="white-space:pre-line" data-i18n="c_f"></div><h2 data-i18n="assump"></h2><ul><li data-i18n="c_n1"></li><li data-i18n="c_n2"></li></ul>
+</main>
+<footer><div><a href="about.html" data-i18n="foot_about"></a><a href="contact.html" data-i18n="foot_contact"></a><a href="privacy.html" data-i18n="foot_privacy"></a><a href="terms.html" data-i18n="foot_terms"></a></div><div data-i18n="foot_copy"></div></footer>
+<script src="i18n.js"></script><script src="calc.js"></script><script src="ui.js"></script><script src="concrete.js"></script>
+</body></html>
