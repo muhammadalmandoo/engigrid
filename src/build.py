@@ -1,0 +1,156 @@
+import json, html, os, re
+SRC=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(SRC); os.chdir(ROOT)   # run from anywhere: reads src/, writes the site files to the repo root
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from strings_new import EN, AR
+NAME_A,NAME_B='Engi','Grid'   # site name = NAME_A + NAME_B (logo colors the second part). Change here to rename.
+NAME=NAME_A+NAME_B
+SITE='https://engigrid.pages.dev'   # change here if a custom domain is added later
+T=json.load(open(os.path.join(SRC,'strings0.json'),encoding='utf-8'))
+T['en'].update(EN); T['ar'].update(AR)
+for _l in T:
+    for _k in T[_l]: T[_l][_k]=T[_l][_k].replace('EngiKit',NAME)
+    T[_l]['site_name']=NAME
+assert set(T['en'])==set(T['ar']), set(T['en'])^set(T['ar'])
+def ex(l): return html.escape(l, quote=True)
+
+# ---- i18n.js ----
+RUNTIME = r'''
+var lang=document.documentElement.lang==='ar'?'ar':'en';
+function setMeta(sel,attr,val){var m=document.querySelector(sel);if(m&&val)m.setAttribute(attr,val)}
+function apply(){
+ var d=T[lang];document.documentElement.lang=lang;document.documentElement.dir=d.dir;
+ var els=document.querySelectorAll('[data-i18n]');
+ for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');if(d[k]!==undefined)els[i].textContent=d[k]}
+ var t=document.body.getAttribute('data-title');if(t&&d[t]){document.title=d[t];setMeta('meta[property="og:title"]','content',d[t])}
+ var ds=document.body.getAttribute('data-desc');if(ds&&d[ds]){setMeta('meta[name="description"]','content',d[ds]);setMeta('meta[property="og:description"]','content',d[ds])}
+ var b=document.getElementById('langBtn');if(b)b.textContent=d.langBtn;
+ document.dispatchEvent(new CustomEvent('ek-lang',{detail:lang}));
+}
+window.EKI={t:function(k){return T[lang][k]||k},lang:function(){return lang}};
+document.addEventListener('DOMContentLoaded',function(){apply()});
+})();
+'''
+js='(function(){\n\'use strict\';\nvar T='+json.dumps(T,ensure_ascii=False,indent=0)+';'+RUNTIME
+open('i18n.js','w',encoding='utf-8').write(js)
+
+# ---- pages ----
+L='en'
+def t(k): return T[L][k]
+def LP(p): return p if L=='en' else ('/ar/' if p=='/' else '/ar'+p)
+OTHER={'en':'ar','ar':'en'}
+NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/units','nav_units'),('/about','nav_about')]
+def fill(k, tag_attrs=''): return f'data-i18n="{k}"'
+def I(k):  # element attribute + prefilled text helper
+    return f'data-i18n="{k}"', ex(t(k))
+def el(tag,k,extra=''):
+    return f'<{tag}{(" "+extra) if extra else ""} data-i18n="{k}">{ex(t(k))}</{tag}>'
+
+def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
+    canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
+    other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
+    n=''.join(f'<a href="{LP(h)}"{" class=on" if h==path else ""} data-i18n="{k}">{ex(t(k))}</a>' for h,k in NAV)
+    scripts='<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
+    title=ex(t(titlekey)); desc=ex(t(desckey))
+    ns=f'<noscript><div class="note" data-i18n="noscript">{ex(t("noscript"))}</div></noscript>' if nojs_tool else ''
+    doc=f'''<!doctype html>
+<html lang="{L}" dir="{T[L]['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="x-default" href="{alt_en}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="{"ar_AR" if L=="ar" else "en_US"}"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fff">
+<link rel="stylesheet" href="/style.css"></head>
+<body data-title="{titlekey}" data-desc="{desckey}">
+<header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav>{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a></div></header>
+<main>
+{ns}{body}
+</main>
+<footer><div><a href="{LP("/about")}" data-i18n="foot_about">{ex(t("foot_about"))}</a><a href="{LP("/contact")}" data-i18n="foot_contact">{ex(t("foot_contact"))}</a><a href="{LP("/privacy")}" data-i18n="foot_privacy">{ex(t("foot_privacy"))}</a><a href="{LP("/terms")}" data-i18n="foot_terms">{ex(t("foot_terms"))}</a></div><div data-i18n="foot_copy">{ex(t("foot_copy"))}</div></footer>
+{scripts}
+</body></html>
+'''
+    fn='index.html' if path=='/' else path[1:]+'.html'
+    if L=='ar': os.makedirs('ar',exist_ok=True); fn='ar/'+fn
+    open(fn,'w',encoding='utf-8').write(doc)
+
+def notes(f,ns,exk):
+    li=''.join(el('li',x) for x in ns)
+    return (el('h2','about_h')+el('p',exk[0])+el('h2','formula')+f'<div class="formula" style="white-space:pre-line" data-i18n="{f}">{ex(t(f))}</div>'
+            +el('h2','assump')+f'<ul>{li}</ul>'+el('h2','ex_h')+el('p',exk[1]))
+
+def field(id,lab,val='',rules='',hint=''):
+    # rules is a string of data-* attributes. Text input so we can validate and show clear messages.
+    return (f'<div><label for="{id}" data-i18n="{lab}">{ex(t(lab))}</label>'
+            f'<input id="{id}" type="text" inputmode="decimal" autocomplete="off" value="{val}" {rules}>'
+            f'<div class="ferr" id="e_{id}" role="alert"></div></div>')
+POS='data-minx="0"'
+def sel(id,lab,opts):
+    o=''.join(f'<option value="{v}" data-i18n="{k}">{ex(t(k))}</option>' for v,k in opts)
+    return f'<div><label for="{id}" data-i18n="{lab}">{ex(t(lab))}</label><select id="{id}">{o}</select></div>'
+def btns(go='go',clr='clr'):
+    return f'<p><button class="btn" id="{go}" type="button" data-i18n="calc">{ex(t("calc"))}</button> <button class="btn sec" id="{clr}" type="button" data-i18n="reset">{ex(t("reset"))}</button></p>'
+def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
+
+for L in ('en','ar'):
+    # home
+    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/units','t_units','t_units_d')]
+    cards=''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{k}">{ex(t(k))}</h3><p data-i18n="{d}">{ex(t(d))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h,k,d in tools)
+    T['en']['t_survey_d']  # exists
+    page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
+    {el("h2","home_tools")}<div class="grid">{cards}</div>
+    {el("h2","home_h2")}{el("p","home_why")}
+    <div class="note"><strong data-i18n="home_note_h">{ex(t("home_note_h"))}</strong>: <span data-i18n="home_note">{ex(t("home_note"))}</span></div>''')
+
+    page('/asphalt','a_title','a_desc',f'''{el("h1","a_h1")}{el("p","a_intro")}
+    <div class="card"><div class="inputs"><div class="row">{field('len','a_len','1000',POS)}{field('wid','a_wid','7',POS)}{field('thk','a_thk','5',POS+' data-max="100"')}{field('den','a_den','2.35',POS+' data-max="5"')}{field('waste','a_waste','0','data-min="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
+    {notes('a_f',['a_n1','a_n2','a_n3','a_n4'],('a_about','a_ex'))}''','asphalt.js',True)
+
+    page('/concrete','c_title','c_desc',f'''{el("h1","c_h1")}{el("p","c_intro")}
+    <div class="card"><div class="inputs"><div><label for="type" data-i18n="c_type">{ex(t("c_type"))}</label><select id="type"><option value="box" data-i18n="c_box">{ex(t("c_box"))}</option><option value="round" data-i18n="c_round">{ex(t("c_round"))}</option></select></div>
+    <div class="row" id="boxf">{field('a','c_a','5',POS)}{field('b','c_b','4',POS)}{field('c','c_c','0.2',POS)}</div>
+    <div class="row" id="roundf" hidden>{field('dia','c_dia','0.5',POS)}{field('h','c_h','3',POS)}</div>
+    <div class="row">{field('cnt','c_cnt','1','data-min="1" data-int="1" data-max="1000000"')}{field('waste','c_waste','0','data-min="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
+    {notes('c_f',['c_n1','c_n2','c_n3'],('c_about','c_ex'))}''','concrete.js',True)
+
+    ANG=[('deg','u_deg'),('gon','u_gon'),('dms','u_dms')]
+    ANG4=ANG+[('rad','u_rad')]
+    page('/survey','s_title','s_desc',f'''{el("h1","s_h1")}{el("p","s_intro")}
+    <div class="tabs"><button class="btn" id="tl" type="button" data-i18n="s_line">{ex(t("s_line"))}</button><button class="btn sec" id="tf" type="button" data-i18n="s_fwd">{ex(t("s_fwd"))}</button><button class="btn sec" id="tp" type="button" data-i18n="s_poly">{ex(t("s_poly"))}</button><button class="btn sec" id="ta" type="button" data-i18n="s_ang">{ex(t("s_ang"))}</button></div>
+    <div class="card" id="pl"><div class="inputs"><div class="row">{field('e1','s_e1','1000')}{field('n1','s_n1','2000')}{field('e2','s_e2','1030')}{field('n2','s_n2','2040')}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
+    <div class="card" id="pf" hidden><div class="inputs"><div class="row">{field('fe','s_fe','1000')}{field('fn','s_fn','2000')}{field('faz','s_faz','90')}{sel('fazu','s_unit',ANG)}{field('fd','s_fd','50','data-min="0"')}</div>{btns('go3','clr3')}</div>{out('out3')}</div>
+    <div class="card" id="pp" hidden><div class="inputs"><label for="pts" data-i18n="s_pts">{ex(t("s_pts"))}</label><textarea id="pts" spellcheck="false">0,0
+    10,0
+    10,5
+    0,5</textarea><div class="ferr" id="e_pts" role="alert"></div><p><button class="btn" id="go2" type="button" data-i18n="calc">{ex(t("calc"))}</button></p></div>{out('out2')}</div>
+    <div class="card" id="pa" hidden><div class="inputs"><div class="row">{field('av','s_av','36.8699')}{sel('avu','s_unit',ANG4)}</div>{btns('go4','clr4')}</div>{out('out4')}</div>
+    {notes('s_f',['s_k1','s_k2','s_k3','s_k4'],('s_about','s_ex'))}''','survey.js',True)
+
+    page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
+    <div class="card"><div class="inputs"><label for="cat" data-i18n="u_cat">{ex(t("u_cat"))}</label><select id="cat"><option value="length" data-i18n="u_length">{ex(t("u_length"))}</option><option value="area" data-i18n="u_area">{ex(t("u_area"))}</option><option value="volume" data-i18n="u_volume">{ex(t("u_volume"))}</option><option value="mass" data-i18n="u_mass">{ex(t("u_mass"))}</option><option value="angle" data-i18n="u_angle">{ex(t("u_angle"))}</option></select>
+    <div class="row">{field('val','u_val','1')}<div><label for="from" data-i18n="u_from">{ex(t("u_from"))}</label><select id="from"></select></div><div><label for="to" data-i18n="u_to">{ex(t("u_to"))}</label><select id="to"></select></div></div>
+    <p><button class="btn sec" id="swap" type="button" data-i18n="u_swap">{ex(t("u_swap"))}</button></p></div>{out('out')}</div>
+    {notes('u_f',['u_n1','u_n2'],('u_about','u_ex'))}''','units.js',True)
+
+    page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
+    page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2'))
+    page('/privacy','pv_title','pv_desc',el('h1','pv_h1')+''.join(el('p',f'pv_p{i}') for i in range(1,5)))
+    page('/terms','tm_title','tm_desc',el('h1','tm_h1')+''.join(el('p',f'tm_p{i}') for i in range(1,5)))
+
+L='en'
+# ---- sitemap, robots, favicon ----
+paths=['/','/asphalt','/concrete','/survey','/units','/about','/contact','/privacy','/terms']
+def arp(p): return '/ar/' if p=='/' else '/ar'+p
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+for p in paths:
+    for u in (p, arp(p)):
+        sm+=f'<url><loc>{SITE}{u}</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{p}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp(p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p}"/></url>\n'
+sm+='</urlset>\n'
+open('sitemap.xml','w').write(sm)
+open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+open('favicon.svg','w').write(open(os.path.join(SRC,'engigrid_logo_variant_1_icon.svg')).read())
+print('built', len(T['en']),'keys')
