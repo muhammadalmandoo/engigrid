@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngiKit</title><meta name="description" content="Free engineering and surveying calculators in Arabic and English. أدوات هندسية ومساحية مجانية.">
+<link rel="stylesheet" href="style.css"></head>
+<body data-title="a_title">
+<header><div class="bar"><a class="logo" href="index.html">Engi<b>Kit</b></a><nav><a href="index.html" data-i18n="nav_home"></a><a href="asphalt.html" class=on data-i18n="nav_asphalt"></a><a href="concrete.html" data-i18n="nav_concrete"></a><a href="survey.html" data-i18n="nav_survey"></a><a href="units.html" data-i18n="nav_units"></a><a href="about.html" data-i18n="nav_about"></a></nav><button class="lang" id="langBtn" type="button">العربية</button></div></header>
+<main>
+<h1 data-i18n="a_h1"></h1><p data-i18n="a_intro"></p>
+<div class="card"><div class="row"><div><label for="len" data-i18n="a_len"></label><input id="len" type="number" inputmode="decimal" step="any" min="0" value="1000"></div><div><label for="wid" data-i18n="a_wid"></label><input id="wid" type="number" inputmode="decimal" step="any" min="0" value="7"></div><div><label for="thk" data-i18n="a_thk"></label><input id="thk" type="number" inputmode="decimal" step="any" min="0" value="5"></div><div><label for="den" data-i18n="a_den"></label><input id="den" type="number" inputmode="decimal" step="any" min="0" value="2.35"></div><div><label for="waste" data-i18n="a_waste"></label><input id="waste" type="number" inputmode="decimal" step="any" min="0" value="0"></div></div><p><button class="btn" id="go" type="button" data-i18n="calc"></button> <button class="btn sec" id="clr" type="button" data-i18n="reset"></button></p><div class="err" id="err" hidden></div><div class="res" id="res" hidden></div></div>
+<h2 data-i18n="formula"></h2><div class="formula" style="white-space:pre-line" data-i18n="a_f"></div><h2 data-i18n="assump"></h2><ul><li data-i18n="a_n1"></li><li data-i18n="a_n2"></li></ul>
+</main>
+<footer><div><a href="about.html" data-i18n="foot_about"></a><a href="contact.html" data-i18n="foot_contact"></a><a href="privacy.html" data-i18n="foot_privacy"></a><a href="terms.html" data-i18n="foot_terms"></a></div><div data-i18n="foot_copy"></div></footer>
+<script src="i18n.js"></script><script src="calc.js"></script><script src="ui.js"></script><script src="asphalt.js"></script>
+</body></html>
