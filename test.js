@@ -28,4 +28,80 @@ eq('1 yd3->m3', c.convert('volume', 1, 'yd³', 'm³'), 0.764554857984); eq('1 ga
 eq('1 t->kg', c.convert('mass', 1, 't', 'kg'), 1000); eq('1 lb->kg', c.convert('mass', 1, 'lb', 'kg'), 0.45359237);
 eq('1 ft3->L', c.convert('volume', 1, 'ft³', 'L'), 28.316846592); eq('12 in->ft', c.convert('length', 12, 'in', 'ft'), 1);
 eq('1 ft2 -> in2', c.convert('area', 1, 'ft²', 'in²'), 144); eq('roundtrip', c.convert('length', c.convert('length', 7.3, 'km', 'mi'), 'mi', 'km'), 7.3);
+
+// ===== Round 2: validation, angles, forward, polygon checks =====
+function is(name, cond) { if (!cond) fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name); }
+// num parsing
+eq('num 1,5', c.num('1,5'), 1.5); eq('num arabic digits', c.num('\u0663\u066B\u0665'), 3.5); eq('num 1e3', c.num('1e3'), 1000); eq('num spaces', c.num(' 12 '), 12);
+is('num 5abc nan', isNaN(c.num('5abc'))); is('num empty nan', isNaN(c.num(''))); is('num 1,000.5 nan', isNaN(c.num('1,000.5'))); is('num 1,2,3 nan', isNaN(c.num('1,2,3')));
+is('num Infinity nan-like', !isFinite(c.num('Infinity'))); is('num NaN text', isNaN(c.num('NaN'))); is('num dash only', isNaN(c.num('-')));
+// check codes
+is('check empty', c.check('', {}) === 'empty'); is('check nan', c.check('abc', {}) === 'nan'); is('check neg', c.check('-1', {min:0}) === 'neg');
+is('check zero', c.check('0', {minExcl:0}) === 'zero'); is('check int', c.check('2.5', {integer:true}) === 'int'); is('check big', c.check('1e12', {}) === 'big');
+is('check range', c.check('150', {min:0, max:100}) === 'range'); is('check ok', c.check('7.5', {minExcl:0}) === null); is('check zero ok for min0', c.check('0', {min:0}) === null);
+is('check signed ok', c.check('-250.5', {}) === null); is('check Infinity', c.check('Infinity', {}) === 'nan');
+// concrete count must be whole
+is('concrete fractional count null', c.concrete('box', {a:1,b:1,c:1}, 1.5, 0) === null);
+is('concrete zero dim null', c.concrete('round', {dia:0,h:3}, 1, 0) === null);
+is('concrete negative waste null', c.concrete('box', {a:1,b:1,c:1}, 1, -5) === null);
+// extra concrete references: footing 1.2x1.2x0.4 = 0.576 x 8 = 4.608 ; column d=0.4 h=3.2 -> pi*0.04*3.2 = 0.40212385965949
+k = c.concrete('box', {a:1.2,b:1.2,c:0.4}, 8, 0); eq('footings', k.total, 4.608);
+k = c.concrete('round', {dia:0.4,h:3.2}, 1, 0); eq('round col 2', k.total, 0.40212385965949, 1e-9);
+// extra asphalt: 250 x 3.65 x 6 cm x 2.4 = 131.4 t ; 913 m3? area 912.5 *0.06 = 54.75 m3 *2.4 = 131.4
+a = c.asphalt(250, 3.65, 6, 2.4, 0); eq('asphalt 2 area', a.area, 912.5); eq('asphalt 2 vol', a.volume, 54.75); eq('asphalt 2 t', a.tonnes, 131.4);
+is('asphalt warn thick', c.asphaltWarnings(40, 2.4, 0).indexOf('w_thick') >= 0); is('asphalt warn density', c.asphaltWarnings(5, 1.0, 0).indexOf('w_density') >= 0); is('asphalt no warn', c.asphaltWarnings(5, 2.4, 5).length === 0);
+// angles
+eq('100 gon = 90 deg', c.toDeg(100, 'gon'), 90); eq('200 gon = 180', c.toDeg(200, 'gon'), 180); eq('50 gon = 45', c.toDeg(50, 'gon'), 45); eq('400 gon = 360', c.toDeg(400, 'gon'), 360);
+eq('pi rad = 180', c.toDeg(Math.PI, 'rad'), 180); eq('90 deg = 100 gon', c.fromDeg(90, 'gon'), 100); eq('1 rad = 57.29577951', c.toDeg(1, 'rad'), 57.29577951308232);
+eq('dms 36 52 11.63', c.parseDMS('36 52 11.63'), 36.86989722, 1e-8); eq('dms symbols', c.parseDMS('36\u00B052\u203211.63\u2033'), 36.86989722, 1e-8);
+eq('dms ascii symbols', c.parseDMS('36d52\'11.63"'.replace('d','\u00B0')), 36.86989722, 1e-8); eq('dms colon', c.parseDMS('10:30:00'), 10.5); eq('dms neg', c.parseDMS('-12 30 0'), -12.5);
+eq('dms deg only', c.parseDMS('45'), 45); eq('dms deg frac only', c.parseDMS('45.5'), 45.5); eq('dms deg min', c.parseDMS('45 30'), 45.5);
+is('dms minutes 60 rejected', c.parseDMS('10 60 0') === null); is('dms seconds 60 rejected', c.parseDMS('10 5 60') === null); is('dms junk rejected', c.parseDMS('abc') === null);
+is('dms empty rejected', c.parseDMS('') === null); is('dms 4 parts rejected', c.parseDMS('1 2 3 4') === null); is('dms frac deg with min rejected', c.parseDMS('10.5 30') === null);
+is('fmtDMS 36.86989765', c.fmtDMS(36.86989764584402, 2) === '36\u00B0 52\u2032 11.63\u2033'); is('fmtDMS rounding carry', c.fmtDMS(29.99999999, 2) === '30\u00B0 0\u2032 0.00\u2033');
+is('fmtDMS 0', c.fmtDMS(0, 2) === '0\u00B0 0\u2032 0.00\u2033'); is('fmtDMS 180.5', c.fmtDMS(180.5, 0) === '180\u00B0 30\u2032 0\u2033');
+eq('azToDeg gon', c.azToDeg('100', 'gon'), 90); eq('azToDeg dms', c.azToDeg('90 0 0', 'dms'), 90); eq('azToDeg 360 -> 0', c.azToDeg('360', 'deg'), 0); eq('azToDeg 400 gon -> 0', c.azToDeg('400', 'gon'), 0);
+is('azToDeg negative rejected', c.azToDeg('-5', 'deg') === null); is('azToDeg 361 rejected', c.azToDeg('361', 'deg') === null); is('azToDeg 401 gon rejected', c.azToDeg('401', 'gon') === null); is('azToDeg junk', c.azToDeg('x', 'deg') === null);
+eq('normAz -90', c.normAz(-90), 270); eq('normAz 450', c.normAz(450), 90);
+let b = c.bearing(125); is('bearing 125 = S 55 E', b.ns === 'S' && b.ew === 'E' && Math.abs(b.deg - 55) < 1e-9);
+b = c.bearing(225); is('bearing 225 = S 45 W', b.ns === 'S' && b.ew === 'W' && Math.abs(b.deg - 45) < 1e-9);
+b = c.bearing(315); is('bearing 315 = N 45 W', b.ns === 'N' && b.ew === 'W' && Math.abs(b.deg - 45) < 1e-9);
+b = c.bearing(30); is('bearing 30 = N 30 E', b.ns === 'N' && b.ew === 'E' && b.deg === 30); b = c.bearing(90); is('bearing 90 = due E', b.ew === 'E' && b.ns === '');
+b = c.bearing(0); is('bearing 0 = due N', b.ns === 'N' && b.ew === ''); b = c.bearing(180); is('bearing 180 = due S', b.ns === 'S' && b.ew === '');
+// back azimuth
+eq('back az of 36.87', c.line(0,0,30,40).backAzimuth, 216.86989764584402, 1e-9); eq('back az of 270', c.line(0,0,-5,0).backAzimuth, 90);
+// forward
+let f = c.forward(1000, 2000, 90, 50); eq('fwd E', f.e, 1050); eq('fwd N', f.n, 2000, 1e-9);
+f = c.forward(1000, 2000, 36.86989764584402, 50); eq('fwd 3-4-5 E', f.e, 1030, 1e-9); eq('fwd 3-4-5 N', f.n, 2040, 1e-9);
+f = c.forward(0, 0, 180, 10); eq('fwd south E', f.e, 0, 1e-9); eq('fwd south N', f.n, -10);
+f = c.forward(0, 0, 225, Math.sqrt(2)); eq('fwd SW E', f.e, -1, 1e-9); eq('fwd SW N', f.n, -1, 1e-9);
+is('fwd negative distance null', c.forward(0,0,0,-1) === null); is('fwd NaN null', c.forward(0,0,NaN,1) === null);
+// forward then inverse should recover azimuth and distance
+for (const az of [0.5, 33, 90, 123.456, 200, 271, 359.9]) { const p = c.forward(500000, 4000000, az, 123.456); const r = c.line(500000, 4000000, p.e, p.n); eq('roundtrip az ' + az, r.azimuth, az, 1e-9); eq('roundtrip dist ' + az, r.distance, 123.456, 1e-9); }
+// polygon parsing and checks
+let pe = c.parsePointsEx('0,0\n10,0\n10,5\n0,5\n0,0'); is('closing point dropped', pe.pts.length === 4 && pe.notes.indexOf('p_closed') >= 0);
+pe = c.parsePointsEx('0 0\n0 0\n5 0\n5 5'); is('duplicate flagged', pe.notes.indexOf('p_dup') >= 0);
+pe = c.parsePointsEx('0,0\n1,x\n2,2'); is('bad number line 2', pe.error && pe.error.code === 'nan' && pe.error.line === 2);
+pe = c.parsePointsEx('0,0\n1\n2,2'); is('one column line 2', pe.error && pe.error.code === 'cols' && pe.error.line === 2);
+pe = c.parsePointsEx('0,0\n1,2,3\n2,2'); is('three columns', pe.error && pe.error.code === 'cols' && pe.error.line === 2);
+pe = c.parsePointsEx('\u0663 \u0664\n1 1'); is('arabic digits point', pe.pts[0][0] === 3 && pe.pts[0][1] === 4);
+pe = c.parsePointsEx('1.5, 2.5\n3\t4'); is('mixed separators', pe.pts.length === 2 && pe.pts[0][0] === 1.5 && pe.pts[1][1] === 4);
+is('bowtie self intersects', c.selfIntersects([[0,0],[2,2],[2,0],[0,2]])); is('square no intersect', !c.selfIntersects([[0,0],[2,0],[2,2],[0,2]]));
+is('concave no intersect', !c.selfIntersects([[0,0],[4,0],[4,4],[2,2],[0,4]])); is('triangle no intersect', !c.selfIntersects([[0,0],[4,0],[0,3]]));
+is('figure-8 six pts intersects', c.selfIntersects([[0,0],[4,4],[4,0],[0,4],[1,5],[-1,5]]));
+p = c.polygon([[0,0],[1,0],[2,0]]); eq('collinear area 0', p.area, 0);
+p = c.polygon([[0,0],[4,0],[4,3]]); eq('right triangle 3-4-5 area', p.area, 6); eq('right triangle perim', p.perimeter, 12);
+p = c.polygon([[0,0],[6,0],[6,2],[3,2],[3,5],[0,5]]); eq('L shape area (6x2 + 3x3 = 21)', p.area, 21);
+// units
+for (const cat of Object.keys(c.UNITS)) { const keys = Object.keys(c.UNITS[cat]); let okAll = true;
+  for (const x of keys) for (const y of keys) { const v = c.convert(cat, 123.456, x, y); const back = c.convert(cat, v, y, x); if (Math.abs(back - 123.456) > 1e-9 * 123.456) okAll = false; }
+  is('units roundtrip all pairs: ' + cat + ' (' + keys.length + ')', okAll); }
+eq('1 turn = 400 gon', c.convert('angle', 1, 'turn', 'gon'), 400); eq('1 deg = 60 arcmin', c.convert('angle', 1, 'deg', 'arcmin'), 60); eq('1 deg = 3600 arcsec', c.convert('angle', 1, 'deg', 'arcsec'), 3600);
+eq('180 deg = pi rad', c.convert('angle', 180, 'deg', 'rad'), Math.PI); eq('1 gon = 54 arcmin', c.convert('angle', 1, 'gon', 'arcmin'), 54);
+eq('1 km -> m', c.convert('length', 1, 'km', 'm'), 1000); eq('1 yd -> ft', c.convert('length', 1, 'yd', 'ft'), 3); eq('1 mi -> ft', c.convert('length', 1, 'mi', 'ft'), 5280);
+eq('1 km2 -> ha', c.convert('area', 1, 'km²', 'ha'), 100); eq('1 acre -> ft2', c.convert('area', 1, 'acre', 'ft²'), 43560, 1e-9); eq('1 yd2 -> ft2', c.convert('area', 1, 'yd²', 'ft²'), 9);
+eq('1 yd3 -> ft3', c.convert('volume', 1, 'yd³', 'ft³'), 27); eq('1 ft3 -> in3', c.convert('volume', 1, 'ft³', 'in³'), 1728, 1e-9); eq('1 gal -> in3', c.convert('volume', 1, 'gal (US)', 'in³'), 231, 1e-9);
+eq('1 ton US -> lb', c.convert('mass', 1, 'ton (US)', 'lb'), 2000, 1e-9); eq('1 kg -> g', c.convert('mass', 1, 'kg', 'g'), 1000); eq('1 cm3 -> L', c.convert('volume', 1000, 'cm³', 'L'), 1);
+is('convert wrong category unit null', c.convert('length', 1, 'kg', 'm') === null); is('convert NaN null', c.convert('length', NaN, 'm', 'km') === null);
+is('convert string null', c.convert('length', '5', 'm', 'km') === null);
 console.log(fail ? 'FAILURES: ' + fail : 'ALL PASSED'); process.exit(fail ? 1 : 0);
