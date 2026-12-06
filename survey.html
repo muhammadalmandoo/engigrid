@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Survey Calculator: Azimuth, Distance, Polygon Area, Grads | EngiKit</title>
+<title>Survey Calculator: Azimuth, Distance, Polygon Area, Grads | EngiGrid</title>
 <meta name="description" content="Free survey calculator: distance and azimuth between two points, forward point from azimuth and distance, polygon area and perimeter, and angle conversion between degrees, grads (gon) and DMS.">
 <link rel="canonical" href="https://engikit-a27.pages.dev/survey">
 <link rel="alternate" hreflang="en" href="https://engikit-a27.pages.dev/survey"><link rel="alternate" hreflang="ar" href="https://engikit-a27.pages.dev/ar/survey"><link rel="alternate" hreflang="x-default" href="https://engikit-a27.pages.dev/survey">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="EngiKit">
-<meta property="og:title" content="Survey Calculator: Azimuth, Distance, Polygon Area, Grads | EngiKit"><meta property="og:description" content="Free survey calculator: distance and azimuth between two points, forward point from azimuth and distance, polygon area and perimeter, and angle conversion between degrees, grads (gon) and DMS.">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="Survey Calculator: Azimuth, Distance, Polygon Area, Grads | EngiGrid"><meta property="og:description" content="Free survey calculator: distance and azimuth between two points, forward point from azimuth and distance, polygon area and perimeter, and angle conversion between degrees, grads (gon) and DMS.">
 <meta property="og:url" content="https://engikit-a27.pages.dev/survey"><meta property="og:image" content="https://engikit-a27.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5fff">
 <link rel="stylesheet" href="/style.css"></head>
 <body data-title="s_title" data-desc="s_desc">
-<header><div class="bar"><a class="logo" href="/">Engi<b>Kit</b></a><nav><a href="/" data-i18n="nav_home">Home</a><a href="/asphalt" data-i18n="nav_asphalt">Asphalt</a><a href="/concrete" data-i18n="nav_concrete">Concrete</a><a href="/survey" class=on data-i18n="nav_survey">Survey &amp; Coordinates</a><a href="/units" data-i18n="nav_units">Unit Converter</a><a href="/about" data-i18n="nav_about">About</a></nav><a class="lang" id="langBtn" href="/ar/survey" hreflang="ar" lang="ar">العربية</a></div></header>
+<header><div class="bar"><a class="logo" href="/">Engi<b>Grid</b></a><nav><a href="/" data-i18n="nav_home">Home</a><a href="/asphalt" data-i18n="nav_asphalt">Asphalt</a><a href="/concrete" data-i18n="nav_concrete">Concrete</a><a href="/survey" class=on data-i18n="nav_survey">Survey &amp; Coordinates</a><a href="/units" data-i18n="nav_units">Unit Converter</a><a href="/about" data-i18n="nav_about">About</a></nav><a class="lang" id="langBtn" href="/ar/survey" hreflang="ar" lang="ar">العربية</a></div></header>
 <main>
 <noscript><div class="note" data-i18n="noscript">This tool needs JavaScript to calculate. Enable JavaScript in your browser.</div></noscript><h1 data-i18n="s_h1">Survey &amp; Coordinates</h1><p data-i18n="s_intro">Inverse and forward coordinate calculations, polygon area and angle conversion. Azimuth is measured clockwise from North.</p>
     <div class="tabs"><button class="btn" id="tl" type="button" data-i18n="s_line">Inverse (two points)</button><button class="btn sec" id="tf" type="button" data-i18n="s_fwd">Forward (azimuth + distance)</button><button class="btn sec" id="tp" type="button" data-i18n="s_poly">Polygon area</button><button class="btn sec" id="ta" type="button" data-i18n="s_ang">Angle converter</button></div>
@@ -31,6 +31,6 @@ Forward: E2 = E1 + d·sin(az), N2 = N1 + d·cos(az)
 Polygon area = |Σ(Ei·Ni+1 − Ei+1·Ni)| ÷ 2 (shoelace)
 Grads: 400 gon = 360°, so 1 gon = 0.9°</div><h2 data-i18n="assump">Assumptions and notes</h2><ul><li data-i18n="s_k1">Convention: E is east, N is north. Azimuth is measured from grid North, clockwise (0° north, 90° east, 180° south, 270° west).</li><li data-i18n="s_k2">Distances are flat horizontal distances on projected coordinates (UTM and similar). No earth curvature or scale factor correction.</li><li data-i18n="s_k3">The polygon must not cross itself. Enter points in order around it, clockwise or counterclockwise. A repeated last point is ignored.</li><li data-i18n="s_k4">Angle input: degrees accept decimals. For degrees minutes seconds type for example 36 52 11.6 or 36°52′11.6″. Grads (gon) run 0 to 400.</li></ul><h2 data-i18n="ex_h">Worked example</h2><p data-i18n="s_ex">Inverse: from (1000, 2000) to (1030, 2040): ΔE = 30, ΔN = 40, distance = 50. Azimuth = atan2(30, 40) = 36.8699° = 36° 52′ 11.63″ = 40.9666 gon, quadrant bearing N 36.87° E. Forward: from (1000, 2000) with azimuth 90° and distance 50, the new point is (1050, 2000). Polygon: the 10 × 5 rectangle has area 50 and perimeter 30.</p>
 </main>
-<footer><div><a href="/about" data-i18n="foot_about">About</a><a href="/contact" data-i18n="foot_contact">Contact</a><a href="/privacy" data-i18n="foot_privacy">Privacy</a><a href="/terms" data-i18n="foot_terms">Terms</a></div><div data-i18n="foot_copy">© 2026 EngiKit. Free tools, no sign-up.</div></footer>
+<footer><div><a href="/about" data-i18n="foot_about">About</a><a href="/contact" data-i18n="foot_contact">Contact</a><a href="/privacy" data-i18n="foot_privacy">Privacy</a><a href="/terms" data-i18n="foot_terms">Terms</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. Free tools, no sign-up.</div></footer>
 <script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/survey.js"></script>
 </body></html>
