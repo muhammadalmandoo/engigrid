@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EngiKit</title><meta name="description" content="Free engineering and surveying calculators in Arabic and English. أدوات هندسية ومساحية مجانية.">
+<link rel="stylesheet" href="style.css"></head>
+<body data-title="s_title">
+<header><div class="bar"><a class="logo" href="index.html">Engi<b>Kit</b></a><nav><a href="index.html" data-i18n="nav_home"></a><a href="asphalt.html" data-i18n="nav_asphalt"></a><a href="concrete.html" data-i18n="nav_concrete"></a><a href="survey.html" class=on data-i18n="nav_survey"></a><a href="units.html" data-i18n="nav_units"></a><a href="about.html" data-i18n="nav_about"></a></nav><button class="lang" id="langBtn" type="button">العربية</button></div></header>
+<main>
+<h1 data-i18n="s_h1"></h1><p data-i18n="s_intro"></p>
+<div class="tabs"><button class="btn" id="tl" type="button" data-i18n="s_line"></button><button class="btn sec" id="tp" type="button" data-i18n="s_poly"></button></div>
+<div class="card" id="pl"><div class="row"><div><label for="e1" data-i18n="s_e1"></label><input id="e1" type="number" inputmode="decimal" step="any" min="" value="1000"></div><div><label for="n1" data-i18n="s_n1"></label><input id="n1" type="number" inputmode="decimal" step="any" min="" value="2000"></div><div><label for="e2" data-i18n="s_e2"></label><input id="e2" type="number" inputmode="decimal" step="any" min="" value="1030"></div><div><label for="n2" data-i18n="s_n2"></label><input id="n2" type="number" inputmode="decimal" step="any" min="" value="2040"></div></div><p><button class="btn" id="go1" type="button" data-i18n="calc"></button> <button class="btn sec" id="clr1" type="button" data-i18n="reset"></button></p><div class="err" id="err1" hidden></div><div class="res" id="res1" hidden></div></div>
+<div class="card" id="pp" hidden><label for="pts" data-i18n="s_pts"></label><textarea id="pts" spellcheck="false">0,0
+10,0
+10,5
+0,5</textarea><p><button class="btn" id="go2" type="button" data-i18n="calc"></button></p><div class="err" id="err2" hidden></div><div class="res" id="res2" hidden></div></div>
+<h2 data-i18n="formula"></h2><div class="formula" style="white-space:pre-line" data-i18n="s_f"></div><h2 data-i18n="assump"></h2><ul><li data-i18n="s_k1"></li><li data-i18n="s_k2"></li><li data-i18n="s_k3"></li></ul>
+</main>
+<footer><div><a href="about.html" data-i18n="foot_about"></a><a href="contact.html" data-i18n="foot_contact"></a><a href="privacy.html" data-i18n="foot_privacy"></a><a href="terms.html" data-i18n="foot_terms"></a></div><div data-i18n="foot_copy"></div></footer>
+<script src="i18n.js"></script><script src="calc.js"></script><script src="ui.js"></script><script src="survey.js"></script>
+</body></html>
