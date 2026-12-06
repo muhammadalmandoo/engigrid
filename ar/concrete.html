@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حاسبة حجم الخرسانة | EngiKit</title>
+<title>حاسبة حجم الخرسانة | EngiGrid</title>
 <meta name="description" content="حاسبة حجم خرسانة مجانية للبلاطات والقواعد والجسور والأعمدة الدائرية مع عدد العناصر والهدر. شرح المعادلة والوحدات والافتراضات.">
 <link rel="canonical" href="https://engikit-a27.pages.dev/ar/concrete">
 <link rel="alternate" hreflang="en" href="https://engikit-a27.pages.dev/concrete"><link rel="alternate" hreflang="ar" href="https://engikit-a27.pages.dev/ar/concrete"><link rel="alternate" hreflang="x-default" href="https://engikit-a27.pages.dev/concrete">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="EngiKit">
-<meta property="og:title" content="حاسبة حجم الخرسانة | EngiKit"><meta property="og:description" content="حاسبة حجم خرسانة مجانية للبلاطات والقواعد والجسور والأعمدة الدائرية مع عدد العناصر والهدر. شرح المعادلة والوحدات والافتراضات.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="حاسبة حجم الخرسانة | EngiGrid"><meta property="og:description" content="حاسبة حجم خرسانة مجانية للبلاطات والقواعد والجسور والأعمدة الدائرية مع عدد العناصر والهدر. شرح المعادلة والوحدات والافتراضات.">
 <meta property="og:url" content="https://engikit-a27.pages.dev/ar/concrete"><meta property="og:image" content="https://engikit-a27.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b5fff">
 <link rel="stylesheet" href="/style.css"></head>
 <body data-title="c_title" data-desc="c_desc">
-<header><div class="bar"><a class="logo" href="/ar/">Engi<b>Kit</b></a><nav><a href="/ar/" data-i18n="nav_home">الرئيسية</a><a href="/ar/asphalt" data-i18n="nav_asphalt">الإسفلت</a><a href="/ar/concrete" class=on data-i18n="nav_concrete">الخرسانة</a><a href="/ar/survey" data-i18n="nav_survey">المساحة والإحداثيات</a><a href="/ar/units" data-i18n="nav_units">محول الوحدات</a><a href="/ar/about" data-i18n="nav_about">عن الموقع</a></nav><a class="lang" id="langBtn" href="/concrete" hreflang="en" lang="en">English</a></div></header>
+<header><div class="bar"><a class="logo" href="/ar/">Engi<b>Grid</b></a><nav><a href="/ar/" data-i18n="nav_home">الرئيسية</a><a href="/ar/asphalt" data-i18n="nav_asphalt">الإسفلت</a><a href="/ar/concrete" class=on data-i18n="nav_concrete">الخرسانة</a><a href="/ar/survey" data-i18n="nav_survey">المساحة والإحداثيات</a><a href="/ar/units" data-i18n="nav_units">محول الوحدات</a><a href="/ar/about" data-i18n="nav_about">عن الموقع</a></nav><a class="lang" id="langBtn" href="/concrete" hreflang="en" lang="en">English</a></div></header>
 <main>
 <noscript><div class="note" data-i18n="noscript">تحتاج هذه الأداة إلى JavaScript لإجراء الحساب. فعّل JavaScript في المتصفح.</div></noscript><h1 data-i18n="c_h1">حاسبة الخرسانة</h1><p data-i18n="c_intro">تحسب حجم الخرسانة بالمتر المكعب لعناصر شائعة.</p>
     <div class="card"><div class="inputs"><div><label for="type" data-i18n="c_type">نوع العنصر</label><select id="type"><option value="box" data-i18n="c_box">مقطع مستطيل (بلاطة، قاعدة، ميدة، جسر، عمود مستطيل)</option><option value="round" data-i18n="c_round">عمود دائري</option></select></div>
@@ -23,6 +23,6 @@
 دائري: الحجم = π × القطر² ÷ 4 × الارتفاع
 الكلي = حجم العنصر × العدد × (1 + الهدر ÷ 100)</div><h2 data-i18n="assump">الافتراضات والملاحظات</h2><ul><li data-i18n="c_n1">هذا الحجم الهندسي الصافي فقط. لا يشمل حديد التسليح ولا الزيادة في الحفر ولا الانسكاب ولا نسب الخلط.</li><li data-i18n="c_n2">الهدر المعتاد يختلف حسب الموقع والمواصفات. أدخل النسبة المعتمدة في مشروعك.</li><li data-i18n="c_n3">عدد العناصر يجب أن يكون عدداً صحيحاً 1 أو أكثر.</li></ul><h2 data-i18n="ex_h">مثال محلول</h2><p data-i18n="c_ex">ثماني قواعد أبعاد كل منها 1.2 م × 1.2 م × 0.4 م: حجم القاعدة = 1.2 × 1.2 × 0.4 = 0.576 م³. الكلي = 0.576 × 8 = 4.608 م³. مع هدر 5%: 4.608 × 1.05 = 4.838 م³. عمود دائري قطره 0.4 م وارتفاعه 3.2 م: π × 0.4² ÷ 4 × 3.2 = 0.402 م³.</p>
 </main>
-<footer><div><a href="/ar/about" data-i18n="foot_about">عن الموقع</a><a href="/ar/contact" data-i18n="foot_contact">تواصل</a><a href="/ar/privacy" data-i18n="foot_privacy">الخصوصية</a><a href="/ar/terms" data-i18n="foot_terms">الشروط</a></div><div data-i18n="foot_copy">© 2026 EngiKit. أدوات مجانية، بدون تسجيل.</div></footer>
+<footer><div><a href="/ar/about" data-i18n="foot_about">عن الموقع</a><a href="/ar/contact" data-i18n="foot_contact">تواصل</a><a href="/ar/privacy" data-i18n="foot_privacy">الخصوصية</a><a href="/ar/terms" data-i18n="foot_terms">الشروط</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. أدوات مجانية، بدون تسجيل.</div></footer>
 <script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/concrete.js"></script>
 </body></html>
