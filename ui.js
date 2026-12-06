@@ -61,7 +61,7 @@ window.UI = (function () {
   U.render = function (outId, cfg) {
     var o = U.$(outId); o.innerHTML = ''; last[outId] = cfg;
     var prn = el('div', 'printonly');
-    prn.appendChild(el('h2', '', 'EngiKit: ' + EKI.t(cfg.title)));
+    prn.appendChild(el('h2', '', EKI.t('site_name') + ': ' + EKI.t(cfg.title)));
     prn.appendChild(el('p', '', EKI.t('rep_date') + ': ' + new Date().toISOString().slice(0, 10) + '  |  ' + location.href));
     var pi = el('div', 'res'); pi.appendChild(el('strong', 'ph', EKI.t('rep_inputs')));
     cfg.inputs.forEach(function (x) { var d = el('div'); d.appendChild(el('span', '', x[0])); d.appendChild(el('strong', '', x[1])); pi.appendChild(d); });
@@ -79,7 +79,7 @@ window.UI = (function () {
   };
   U.report = function (outId) {
     var c = last[outId]; if (!c) return '';
-    var L = ['EngiKit - ' + EKI.t(c.title), EKI.t('rep_date') + ': ' + new Date().toISOString().slice(0, 10), '', EKI.t('rep_inputs') + ':'];
+    var L = [EKI.t('site_name') + ' - ' + EKI.t(c.title), EKI.t('rep_date') + ': ' + new Date().toISOString().slice(0, 10), '', EKI.t('rep_inputs') + ':'];
     c.inputs.forEach(function (x) { L.push('  ' + x[0] + ': ' + x[1]); });
     L.push('', EKI.t('rep_results') + ':');
     c.rows.forEach(function (x) { L.push('  ' + (c.raw ? x[0] : EKI.t(x[0])) + ': ' + x[1]); });
