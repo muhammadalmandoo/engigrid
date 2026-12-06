@@ -126,7 +126,7 @@ var T={
 "pv_h1": "سياسة الخصوصية",
 "pv_p1": "لا يتطلب الموقع تسجيلاً ولا يطلب بيانات شخصية.",
 "pv_p2": "كل الحسابات تتم داخل متصفحك. القيم التي تدخلها لا تُرسل إلى أي خادم.",
-"pv_p3": "نحفظ اختيار اللغة فقط في تخزين المتصفح المحلي (localStorage) لتتذكره في زيارتك القادمة.",
+"pv_p3": "لا يستخدم الموقع ملفات تعريف الارتباط ولا يحفظ أي شيء في متصفحك. اللغة تتحدد بالصفحة التي تفتحها (الإنجليزية أو العربية).",
 "pv_p4": "الموقع مستضاف على Cloudflare Pages، وقد تسجل الاستضافة بيانات تقنية عادية مثل عنوان IP لتشغيل الخدمة. حالياً لا نستخدم أدوات تحليلات ولا إعلانات. إن أضفناها لاحقاً سنحدّث هذه الصفحة.",
 "tm_title": "شروط الاستخدام | EngiKit",
 "tm_h1": "شروط الاستخدام",
@@ -343,7 +343,7 @@ var T={
 "pv_h1": "Privacy Policy",
 "pv_p1": "This site needs no sign-up and does not ask for personal data.",
 "pv_p2": "All calculations run inside your browser. The values you enter are not sent to any server.",
-"pv_p3": "We only store your language choice in the browser (localStorage) so it is remembered on your next visit.",
+"pv_p3": "The site does not use cookies and does not store anything in your browser. The language is chosen by the page you open (English or Arabic).",
 "pv_p4": "The site is hosted on Cloudflare Pages, and the host may log normal technical data such as IP address to run the service. We currently use no analytics or ads. If we add them later, we will update this page.",
 "tm_title": "Terms of Use | EngiKit",
 "tm_h1": "Terms of Use",
@@ -436,8 +436,7 @@ var T={
 "ab_p5": "How we check our work: each calculation is compared against hand-calculated reference examples, and the test results are published with the code. If you find a mistake, tell us and we will fix it and add a test for it."
 }
 };
-var lang=(function(){try{var s=localStorage.getItem('ek_lang');if(s==='ar'||s==='en')return s}catch(e){}
- var n=(navigator.language||'en').toLowerCase();return n.indexOf('ar')===0?'ar':'en'})();
+var lang=document.documentElement.lang==='ar'?'ar':'en';
 function setMeta(sel,attr,val){var m=document.querySelector(sel);if(m&&val)m.setAttribute(attr,val)}
 function apply(){
  var d=T[lang];document.documentElement.lang=lang;document.documentElement.dir=d.dir;
@@ -449,9 +448,5 @@ function apply(){
  document.dispatchEvent(new CustomEvent('ek-lang',{detail:lang}));
 }
 window.EKI={t:function(k){return T[lang][k]||k},lang:function(){return lang}};
-document.addEventListener('DOMContentLoaded',function(){
- var b=document.getElementById('langBtn');
- if(b)b.addEventListener('click',function(){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('ek_lang',lang)}catch(e){}apply()});
- apply();
-});
+document.addEventListener('DOMContentLoaded',function(){apply()});
 })();
