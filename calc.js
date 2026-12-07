@@ -215,6 +215,48 @@
     return false;
   }
 
+  // ---------- Leveling ----------
+  // Readings: array of {t:'BS'|'IS'|'FS', v:meters}. Order: BS (IS)* FS, then repeat BS (IS)* FS (change point).
+  function parseLevels(text) {
+    var rows = [], lines = String(text === undefined || text === null ? '' : text).split(/\r?\n/), prev = null;
+    for (var i = 0; i < lines.length; i++) {
+      var s = lines[i].trim(); if (!s) continue;
+      var mm = /^([A-Za-z]{2})\s*[,;:]\s*(\S.*)$/.exec(s), parts = mm ? [mm[1], mm[2]] : s.split(/\s+/);
+      if (parts.length !== 2) return { rows: null, error: { code: 'cols', line: i + 1 } };
+      var t = parts[0].toUpperCase();
+      if (t !== 'BS' && t !== 'IS' && t !== 'FS') return { rows: null, error: { code: 'type', line: i + 1 } };
+      var v = num(parts[1]);
+      if (!isFinite(v) || v < 0 || v > 100) return { rows: null, error: { code: 'val', line: i + 1 } };
+      if (prev === null) { if (t !== 'BS') return { rows: null, error: { code: 'first', line: i + 1 } }; }
+      else if ((prev === 'FS' && t !== 'BS') || (prev !== 'FS' && t === 'BS')) return { rows: null, error: { code: 'order', line: i + 1 } };
+      prev = t; rows.push({ t: t, v: v });
+    }
+    if (rows.length < 2) return { rows: null, error: { code: 'few', line: 0 } };
+    if (prev !== 'FS') return { rows: null, error: { code: 'last', line: 0 } };
+    return { rows: rows, error: null };
+  }
+  // Reduces levels both ways (HI and rise/fall) and checks they agree.
+  function levels(rows, startRL) {
+    if (!rows || rows.length < 2 || typeof startRL !== 'number' || !isFinite(startRL)) return null;
+    var out = [], hi = 0, lastRL = startRL, sBS = 0, sFS = 0, ok = true, prevV = null, prevRF = null;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], rl, rf, rise = null, fall = null, cp = false;
+      if (r.t === 'BS') {
+        rl = i === 0 ? startRL : lastRL; cp = i !== 0; hi = rl + r.v; rf = rl; sBS += r.v; prevV = r.v; prevRF = rf;
+      } else {
+        rl = hi - r.v;
+        var d = prevV - r.v; rf = prevRF + d; if (d > 0) rise = d; else fall = -d;
+        prevV = r.v; prevRF = rf; if (r.t === 'FS') sFS += r.v;
+        if (Math.abs(rl - rf) > 1e-9 * Math.max(1, Math.abs(rl))) ok = false;
+      }
+      out.push({ t: r.t, v: r.v, rl: rl, hi: r.t === 'BS' ? hi : null, rise: rise, fall: fall, cp: cp });
+      if (r.t !== 'BS') lastRL = rl; else if (i !== 0) lastRL = rl;
+    }
+    var end = out[out.length - 1].rl, diff = sBS - sFS, net = end - startRL;
+    if (Math.abs(diff - net) > 1e-9 * Math.max(1, Math.abs(diff))) ok = false;
+    return { rows: out, sumBS: sBS, sumFS: sFS, diff: diff, net: net, endRL: end, ok: ok };
+  }
+
   // ---------- Units ----------
   // Factor to base unit (m, m2, m3, kg, degree). Exact definitions.
   var UNITS = {
@@ -233,6 +275,7 @@
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
+    parseLevels: parseLevels, levels: levels,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
