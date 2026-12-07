@@ -113,4 +113,16 @@ is('repeated non-consecutive point', c.selfIntersects([[0,0],[4,0],[4,4],[0,0],[
 is('fold-back spike', c.selfIntersects([[0,0],[4,0],[6,0],[4,0],[4,4],[0,4]]));
 is('rectangle ok', !c.selfIntersects([[0,0],[10,0],[10,5],[0,5]])); is('L-shape ok', !c.selfIntersects([[0,0],[4,0],[4,2],[2,2],[2,4],[0,4]]));
 is('collinear vertex on straight side ok', !c.selfIntersects([[0,0],[2,0],[4,0],[4,4],[0,4]]));
+// ===== Round 4: leveling =====
+let lp = c.parseLevels('BS 1.524\nIS 1.210\nFS 0.985\nBS 1.340\nFS 1.755'); is('level parse ok', lp.error === null && lp.rows.length === 5);
+let lr = c.levels(lp.rows, 100);
+eq('lvl IS RL', lr.rows[1].rl, 100.314); eq('lvl FS1 RL', lr.rows[2].rl, 100.539); eq('lvl CP RL', lr.rows[3].rl, 100.539); eq('lvl HI2', lr.rows[3].hi, 101.879); eq('lvl end', lr.endRL, 100.124);
+eq('lvl sumBS', lr.sumBS, 2.864); eq('lvl sumFS', lr.sumFS, 2.74); eq('lvl diff', lr.diff, 0.124); is('lvl check ok', lr.ok);
+is('lvl rise on first IS', Math.abs(lr.rows[1].rise - 0.314) < 1e-9 && lr.rows[1].fall === null); is('lvl fall on last FS', Math.abs(lr.rows[4].fall - 0.415) < 1e-9 || Math.abs(lr.rows[4].fall - 0.415) < 1e-6);
+is('lvl commas and decimal comma', c.parseLevels('bs, 1,524\nfs;0.5').error === null && c.parseLevels('bs, 1,524\nfs;0.5').rows[0].v === 1.524);
+is('lvl err first not BS', c.parseLevels('FS 1\nBS 1').error.code === 'first'); is('lvl err two BS in a row', c.parseLevels('BS 1\nBS 2\nFS 1').error.code === 'order');
+is('lvl err IS after FS', c.parseLevels('BS 1\nFS 1\nIS 1\nFS 1').error.code === 'order' && c.parseLevels('BS 1\nFS 1\nIS 1\nFS 1').error.line === 3);
+is('lvl err last not FS', c.parseLevels('BS 1\nFS 1\nBS 1').error.code === 'last'); is('lvl err few', c.parseLevels('BS 1').error.code === 'few');
+is('lvl err bad type', c.parseLevels('XX 1\nFS 1').error.code === 'type'); is('lvl err bad value', c.parseLevels('BS abc\nFS 1').error.code === 'val' && c.parseLevels('BS -1\nFS 1').error.code === 'val');
+is('lvl err cols', c.parseLevels('BS\nFS 1').error.code === 'cols' && c.parseLevels('BS 1 2\nFS 1').error.code === 'cols');
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');

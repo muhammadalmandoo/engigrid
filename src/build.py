@@ -38,7 +38,7 @@ L='en'
 def t(k): return T[L][k]
 def LP(p): return p if L=='en' else ('/ar/' if p=='/' else '/ar'+p)
 OTHER={'en':'ar','ar':'en'}
-NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/units','nav_units'),('/about','nav_about')]
+NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/units','nav_units'),('/about','nav_about')]
 def fill(k, tag_attrs=''): return f'data-i18n="{k}"'
 def I(k):  # element attribute + prefilled text helper
     return f'data-i18n="{k}"', ex(t(k))
@@ -51,6 +51,7 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     n=''.join(f'<a href="{LP(h)}"{" class=on" if h==path else ""} data-i18n="{k}">{ex(t(k))}</a>' for h,k in NAV)
     scripts='<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
     title=ex(t(titlekey)); desc=ex(t(desckey))
+    rep=f'<p class="rep"><a href="{LP("/contact")}" data-i18n="report_err">{ex(t("report_err"))}</a></p>' if nojs_tool else ''
     ns=f'<noscript><div class="note" data-i18n="noscript">{ex(t("noscript"))}</div></noscript>' if nojs_tool else ''
     doc=f'''<!doctype html>
 <html lang="{L}" dir="{T[L]['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -68,9 +69,9 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
 <body data-title="{titlekey}" data-desc="{desckey}">
 <header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav>{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a></div></header>
 <main>
-{ns}{body}
+{ns}{body}{rep}
 </main>
-<footer><div><a href="{LP("/about")}" data-i18n="foot_about">{ex(t("foot_about"))}</a><a href="{LP("/contact")}" data-i18n="foot_contact">{ex(t("foot_contact"))}</a><a href="{LP("/privacy")}" data-i18n="foot_privacy">{ex(t("foot_privacy"))}</a><a href="{LP("/terms")}" data-i18n="foot_terms">{ex(t("foot_terms"))}</a></div><div data-i18n="foot_copy">{ex(t("foot_copy"))}</div></footer>
+<footer><div><a href="{LP("/about")}" data-i18n="foot_about">{ex(t("foot_about"))}</a><a href="{LP("/methodology")}" data-i18n="foot_method">{ex(t("foot_method"))}</a><a href="{LP("/changelog")}" data-i18n="foot_changelog">{ex(t("foot_changelog"))}</a><a href="{LP("/contact")}" data-i18n="foot_contact">{ex(t("foot_contact"))}</a><a href="{LP("/privacy")}" data-i18n="foot_privacy">{ex(t("foot_privacy"))}</a><a href="{LP("/terms")}" data-i18n="foot_terms">{ex(t("foot_terms"))}</a></div><div data-i18n="foot_copy">{ex(t("foot_copy"))}</div></footer>
 {scripts}
 </body></html>
 '''
@@ -98,7 +99,7 @@ def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
 for L in ('en','ar'):
     # home
-    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/units','t_units','t_units_d')]
+    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/leveling','t_leveling','t_leveling_d'),('/units','t_units','t_units_d')]
     cards=''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{k}">{ex(t(k))}</h3><p data-i18n="{d}">{ex(t(d))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h,k,d in tools)
     T['en']['t_survey_d']  # exists
     page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
@@ -130,6 +131,12 @@ for L in ('en','ar'):
     <div class="card" id="pa" hidden><div class="inputs"><div class="row">{field('av','s_av','36.8699')}{sel('avu','s_unit',ANG4)}</div>{btns('go4','clr4')}</div>{out('out4')}</div>
     {notes('s_f',['s_k1','s_k2','s_k3','s_k4'],('s_about','s_ex'))}''','survey.js',True)
 
+    page('/leveling','l_title','l_desc',f'''{el("h1","l_h1")}{el("p","l_intro")}
+    <div class="card"><div class="inputs"><div class="row">{field('rl0','l_start','100')}{field('rlc','l_close','')}{sel('lm','l_method',[('hi','l_hi'),('rf','l_rf')])}</div>
+    <label for="lv" data-i18n="l_readings">{ex(t("l_readings"))}</label><textarea id="lv" rows="7" spellcheck="false" dir="ltr">{ex(t("l_ex_default"))}</textarea><div class="ferr" id="e_lv" role="alert"></div>
+    {btns()}</div>{out('out')}</div>
+    {notes('l_f',['l_n1','l_n2','l_n3','l_n4'],('l_about','l_ex'))}''','leveling.js',True)
+
     page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
     <div class="card"><div class="inputs"><label for="cat" data-i18n="u_cat">{ex(t("u_cat"))}</label><select id="cat"><option value="length" data-i18n="u_length">{ex(t("u_length"))}</option><option value="area" data-i18n="u_area">{ex(t("u_area"))}</option><option value="volume" data-i18n="u_volume">{ex(t("u_volume"))}</option><option value="mass" data-i18n="u_mass">{ex(t("u_mass"))}</option><option value="angle" data-i18n="u_angle">{ex(t("u_angle"))}</option></select>
     <div class="row">{field('val','u_val','1')}<div><label for="from" data-i18n="u_from">{ex(t("u_from"))}</label><select id="from"></select></div><div><label for="to" data-i18n="u_to">{ex(t("u_to"))}</label><select id="to"></select></div></div>
@@ -137,18 +144,20 @@ for L in ('en','ar'):
     {notes('u_f',['u_n1','u_n2'],('u_about','u_ex'))}''','units.js',True)
 
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
-    page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2'))
+    page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','inp','test','limit']))
+    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1207')+el('p','cl_1207')+el('h2','cl_h_old')+el('p','cl_old'))
+    page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2')+f'<p><span data-i18n="ct_mail">{ex(t("ct_mail"))}</span> <a href="mailto:engigrid@gmail.com">engigrid@gmail.com</a></p>')
     page('/privacy','pv_title','pv_desc',el('h1','pv_h1')+''.join(el('p',f'pv_p{i}') for i in range(1,5)))
     page('/terms','tm_title','tm_desc',el('h1','tm_h1')+''.join(el('p',f'tm_p{i}') for i in range(1,5)))
 
 L='en'
 # ---- sitemap, robots, favicon ----
-paths=['/','/asphalt','/concrete','/survey','/units','/about','/contact','/privacy','/terms']
+paths=['/','/asphalt','/concrete','/survey','/leveling','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
 def arp(p): return '/ar/' if p=='/' else '/ar'+p
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):
-        sm+=f'<url><loc>{SITE}{u}</loc><lastmod>2026-12-06</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{p}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp(p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p}"/></url>\n'
+        sm+=f'<url><loc>{SITE}{u}</loc><lastmod>2026-12-07</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{p}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp(p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p}"/></url>\n'
 sm+='</urlset>\n'
 open('sitemap.xml','w').write(sm)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
