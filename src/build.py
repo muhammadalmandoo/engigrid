@@ -126,9 +126,9 @@ for L in ('en','ar'):
     <div class="card" id="pp" hidden><div class="inputs"><label for="pts" data-i18n="s_pts">{ex(t("s_pts"))}</label><textarea id="pts" spellcheck="false">0,0
     10,0
     10,5
-    0,5</textarea><div class="ferr" id="e_pts" role="alert"></div><p><button class="btn" id="go2" type="button" data-i18n="calc">{ex(t("calc"))}</button></p></div>{out('out2')}</div>
+    0,5</textarea><div class="ferr" id="e_pts" role="alert"></div><p><button class="btn" id="go2" type="button" data-i18n="calc">{ex(t("calc"))}</button> <button class="btn sec" id="pex" type="button" data-i18n="p_example">{ex(t("p_example"))}</button></p></div>{out('out2')}</div>
     <div class="card" id="pa" hidden><div class="inputs"><div class="row">{field('av','s_av','36.8699')}{sel('avu','s_unit',ANG4)}</div>{btns('go4','clr4')}</div>{out('out4')}</div>
-    {notes('s_f',['s_k1','s_k2','s_k3','s_k4'],('s_about','s_ex'))}''','survey.js',True)
+    {notes('s_f',['s_k1','s_k5','s_k2','s_k3','s_k4'],('s_about','s_ex'))}''','survey.js',True)
 
     page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
     <div class="card"><div class="inputs"><label for="cat" data-i18n="u_cat">{ex(t("u_cat"))}</label><select id="cat"><option value="length" data-i18n="u_length">{ex(t("u_length"))}</option><option value="area" data-i18n="u_area">{ex(t("u_area"))}</option><option value="volume" data-i18n="u_volume">{ex(t("u_volume"))}</option><option value="mass" data-i18n="u_mass">{ex(t("u_mass"))}</option><option value="angle" data-i18n="u_angle">{ex(t("u_angle"))}</option></select>
