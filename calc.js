@@ -200,6 +200,40 @@
     return false;
   }
 
+  // Is the polygon a valid simple polygon? Returns null if OK, else a code:
+  // dupv (same vertex used twice, not next to each other), cross (two edges cross),
+  // touch (a vertex lies on a non-adjacent edge, or edges overlap), zero (area is negligible, points almost on one line)
+  function polygonIssue(all) {
+    var pts = all.filter(function (p, k) { var q = all[(k + all.length - 1) % all.length]; return !(p[0] === q[0] && p[1] === q[1]); });  // ignore a point repeated right after itself
+    var n = pts.length, i, j;
+    if (n < 3) return 'zero';
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) if (pts[i][0] === pts[j][0] && pts[i][1] === pts[j][1]) return 'dupv';
+    var minE = Infinity, maxE = -Infinity, minN = Infinity, maxN = -Infinity;
+    pts.forEach(function (p) { minE = Math.min(minE, p[0]); maxE = Math.max(maxE, p[0]); minN = Math.min(minN, p[1]); maxN = Math.max(maxN, p[1]); });
+    var ext = Math.max(maxE - minE, maxN - minN);
+    var r = polygon(pts);
+    var zero = !r || ext === 0 || r.area <= 1e-9 * ext * ext;
+    function orient(a, b, c) {
+      var v = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      var tol = 1e-12 * ext * ext;
+      return v > tol ? 1 : v < -tol ? -1 : 0;
+    }
+    function onSeg(a, b, p) { return Math.min(a[0], b[0]) <= p[0] && p[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= p[1] && p[1] <= Math.max(a[1], b[1]); }
+    var touch = false;
+    for (i = 0; i < n; i++) {
+      var a = pts[i], b = pts[(i + 1) % n];
+      for (j = i + 1; j < n; j++) {
+        if ((j + 1) % n === i || (i + 1) % n === j) continue;
+        var c = pts[j], d = pts[(j + 1) % n];
+        var o1 = orient(a, b, c), o2 = orient(a, b, d), o3 = orient(c, d, a), o4 = orient(c, d, b);
+        if (o1 * o2 < 0 && o3 * o4 < 0) return 'cross';
+        if ((o1 === 0 && onSeg(a, b, c)) || (o2 === 0 && onSeg(a, b, d)) || (o3 === 0 && onSeg(c, d, a)) || (o4 === 0 && onSeg(c, d, b))) touch = true;
+      }
+    }
+    if (zero) return 'zero';
+    return touch ? 'touch' : null;
+  }
+
   // ---------- Units ----------
   // Factor to base unit (m, m2, m3, kg, degree). Exact definitions.
   var UNITS = {
@@ -217,7 +251,7 @@
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
-    line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
+    line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects, polygonIssue: polygonIssue,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
