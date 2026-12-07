@@ -257,6 +257,48 @@
     return { rows: out, sumBS: sBS, sumFS: sFS, diff: diff, net: net, endRL: end, ok: ok };
   }
 
+  // ---------- Rebar weight ----------
+  var STEEL_DENSITY = 7850; // kg/m3
+  function rebar(dMm, len, count, wastePct) {
+    if (bad([dMm, len, count, wastePct]) || dMm <= 0 || len <= 0 || count < 1 || Math.floor(count) !== count || wastePct < 0) return null;
+    var areaMm2 = PI * dMm * dMm / 4, kgm = areaMm2 * 1e-6 * STEEL_DENSITY, totalLen = len * count, w = kgm * totalLen;
+    return { area: areaMm2, kgPerM: kgm, totalLength: totalLen, weight: w, weightWithWaste: w * (1 + wastePct / 100), tonnesWithWaste: w * (1 + wastePct / 100) / 1000 };
+  }
+
+  // ---------- Slope ----------
+  // run = horizontal distance (> 0), rise = vertical change (+ up, - down)
+  function slope(run, rise) {
+    if (bad([run, rise]) || run <= 0) return null;
+    return { percent: rise / run * 100, angleDeg: Math.atan(rise / run) * 180 / PI, ratio: rise === 0 ? null : run / Math.abs(rise), rise: rise, slopedLength: Math.sqrt(run * run + rise * rise) };
+  }
+
+  // ---------- Earthwork (average end area) ----------
+  // Lines: "station cutArea fillArea" (m, m2, m2), stations strictly increasing
+  function parseSections(text) {
+    var rows = [], lines = String(text === undefined || text === null ? '' : text).split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var s = lines[i].trim(); if (!s) continue;
+      var parts = s.split(/[\s;]+/).filter(function (x) { return x !== ''; });
+      if (parts.length !== 3) return { rows: null, error: { code: 'cols', line: i + 1 } };
+      var a = num(parts[0]), b = num(parts[1]), d = num(parts[2]);
+      if (!isFinite(a) || !isFinite(b) || !isFinite(d)) return { rows: null, error: { code: 'nan', line: i + 1 } };
+      if (b < 0 || d < 0) return { rows: null, error: { code: 'neg', line: i + 1 } };
+      if (rows.length && a <= rows[rows.length - 1].x) return { rows: null, error: { code: 'order', line: i + 1 } };
+      rows.push({ x: a, cut: b, fill: d });
+    }
+    if (rows.length < 2) return { rows: null, error: { code: 'few', line: 0 } };
+    return { rows: rows, error: null };
+  }
+  function earthwork(rows) {
+    if (!rows || rows.length < 2) return null;
+    var cut = 0, fill = 0;
+    for (var i = 0; i + 1 < rows.length; i++) {
+      var d = rows[i + 1].x - rows[i].x;
+      cut += (rows[i].cut + rows[i + 1].cut) / 2 * d; fill += (rows[i].fill + rows[i + 1].fill) / 2 * d;
+    }
+    return { cut: cut, fill: fill, net: cut - fill, length: rows[rows.length - 1].x - rows[0].x, sections: rows.length };
+  }
+
   // ---------- Units ----------
   // Factor to base unit (m, m2, m3, kg, degree). Exact definitions.
   var UNITS = {
@@ -275,7 +317,7 @@
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
-    parseLevels: parseLevels, levels: levels,
+    parseLevels: parseLevels, levels: levels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;

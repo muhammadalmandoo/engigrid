@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الحفر والردم (متوسط المساحات الطرفية) | EngiGrid</title>
+<meta name="description" content="حاسبة مجانية لحساب كميات الحفر والردم من مساحات المقاطع العرضية والمحطات بطريقة متوسط المساحات الطرفية، مع صافي الحفر أو الردم. شرح المعادلة ومثال محلول.">
+<link rel="canonical" href="https://engigrid.pages.dev/ar/earthwork">
+<link rel="alternate" hreflang="en" href="https://engigrid.pages.dev/earthwork"><link rel="alternate" hreflang="ar" href="https://engigrid.pages.dev/ar/earthwork"><link rel="alternate" hreflang="x-default" href="https://engigrid.pages.dev/earthwork">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="حاسبة الحفر والردم (متوسط المساحات الطرفية) | EngiGrid"><meta property="og:description" content="حاسبة مجانية لحساب كميات الحفر والردم من مساحات المقاطع العرضية والمحطات بطريقة متوسط المساحات الطرفية، مع صافي الحفر أو الردم. شرح المعادلة ومثال محلول.">
+<meta property="og:url" content="https://engigrid.pages.dev/ar/earthwork"><meta property="og:image" content="https://engigrid.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fff">
+<link rel="stylesheet" href="/style.css"></head>
+<body data-title="w_title" data-desc="w_desc">
+<header><div class="bar"><a class="logo" href="/ar/"><img src="/favicon.svg" width="34" height="34" alt="">Engi<b>Grid</b></a><nav><a href="/ar/" data-i18n="nav_home">الرئيسية</a><a href="/ar/asphalt" data-i18n="nav_asphalt">الإسفلت</a><a href="/ar/concrete" data-i18n="nav_concrete">الخرسانة</a><a href="/ar/survey" data-i18n="nav_survey">المساحة والإحداثيات</a><a href="/ar/leveling" data-i18n="nav_leveling">التسوية</a><a href="/ar/rebar" data-i18n="nav_rebar">الحديد</a><a href="/ar/slope" data-i18n="nav_slope">الميل</a><a href="/ar/earthwork" class=on data-i18n="nav_earthwork">الحفر والردم</a><a href="/ar/units" data-i18n="nav_units">محول الوحدات</a><a href="/ar/about" data-i18n="nav_about">عن الموقع</a></nav><a class="lang" id="langBtn" href="/earthwork" hreflang="en" lang="en">English</a></div></header>
+<main>
+<noscript><div class="note" data-i18n="noscript">تحتاج هذه الأداة إلى JavaScript لإجراء الحساب. فعّل JavaScript في المتصفح.</div></noscript><h1 data-i18n="w_h1">حاسبة الحفر والردم</h1><p data-i18n="w_intro">أدخل المحطات ومساحتي الحفر والردم لكل مقطع عرضي. تجمع الأداة الحجوم بين المقاطع.</p>
+    <div class="card"><div class="inputs"><label for="ew" data-i18n="w_sections">المقاطع، مقطع في كل سطر: المحطة (م)، مساحة الحفر (م²)، مساحة الردم (م²)</label><textarea id="ew" rows="7" spellcheck="false" dir="ltr">0 0 5
+20 2 3
+40 6 0
+60 8 0</textarea><div class="ferr" id="e_ew" role="alert"></div>
+    <p><button class="btn" id="go" type="button" data-i18n="calc">احسب</button> <button class="btn sec" id="clr" type="button" data-i18n="reset">مسح</button></p></div><div class="out" id="out" aria-live="polite"></div></div>
+    <h2 data-i18n="about_h">عن هذه الحاسبة</h2><p data-i18n="w_about">استخدم هذه الحاسبة لتقدير أعمال الحفر والردم. أدخل كل مقطع عرضي مع محطته على المحور ومساحتي الحفر والردم. تحسب الأداة حجم الحفر وحجم الردم والصافي بين أول مقطع وآخره.</p><h2 data-i18n="formula">المعادلة</h2><div class="formula" style="white-space:pre-line" data-i18n="w_f">الحجم بين مقطعين = (مساحة 1 + مساحة 2) ÷ 2 × المسافة
+يُجمع الحفر والردم كل على حدة
+الصافي = حجم الحفر - حجم الردم</div><h2 data-i18n="assump">الافتراضات والملاحظات</h2><ul><li data-i18n="w_n1">طريقة متوسط المساحات الطرفية بسيطة وتبالغ قليلاً عندما تختلف المقاطع كثيراً. للأعمال الدقيقة استخدم الطريقة التي تطلبها المواصفات.</li><li data-i18n="w_n2">لا يُطبَّق أي معامل تفكك أو انكماش أو دمك. طبّقه على النتائج إذا احتاج مشروعك.</li><li data-i18n="w_n3">يجب أن تأتي المساحات من مقاطعك العرضية. الأداة لا تحسب المساحات من المناسيب.</li></ul><h2 data-i18n="ex_h">مثال محلول</h2><p data-i18n="w_ex">مقاطع عند 0 و20 و40 و60 م، مساحات الحفر 0 و2 و6 و8 م² ومساحات الردم 5 و3 و0 و0 م²: الحفر = 20 + 80 + 140 = 240 م³، الردم = 80 + 30 + 0 = 110 م³، الصافي = 130 م³ حفر.</p><p class="rep"><a href="/ar/contact" data-i18n="report_err">لاحظت نتيجة خاطئة؟ بلّغ عنها.</a></p>
+</main>
+<footer><div><a href="/ar/about" data-i18n="foot_about">عن الموقع</a><a href="/ar/methodology" data-i18n="foot_method">المنهجية</a><a href="/ar/changelog" data-i18n="foot_changelog">سجل التغييرات</a><a href="/ar/contact" data-i18n="foot_contact">تواصل</a><a href="/ar/privacy" data-i18n="foot_privacy">الخصوصية</a><a href="/ar/terms" data-i18n="foot_terms">الشروط</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. أدوات مجانية، بدون تسجيل.</div></footer>
+<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/earthwork.js"></script>
+</body></html>

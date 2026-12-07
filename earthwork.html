@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut and Fill Calculator (Average End Area) | EngiGrid</title>
+<meta name="description" content="Free cut and fill calculator: earthwork volumes from cross-section areas and stations by the average end area method, with net cut or fill. Formula and worked example.">
+<link rel="canonical" href="https://engigrid.pages.dev/earthwork">
+<link rel="alternate" hreflang="en" href="https://engigrid.pages.dev/earthwork"><link rel="alternate" hreflang="ar" href="https://engigrid.pages.dev/ar/earthwork"><link rel="alternate" hreflang="x-default" href="https://engigrid.pages.dev/earthwork">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="Cut and Fill Calculator (Average End Area) | EngiGrid"><meta property="og:description" content="Free cut and fill calculator: earthwork volumes from cross-section areas and stations by the average end area method, with net cut or fill. Formula and worked example.">
+<meta property="og:url" content="https://engigrid.pages.dev/earthwork"><meta property="og:image" content="https://engigrid.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fff">
+<link rel="stylesheet" href="/style.css"></head>
+<body data-title="w_title" data-desc="w_desc">
+<header><div class="bar"><a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt="">Engi<b>Grid</b></a><nav><a href="/" data-i18n="nav_home">Home</a><a href="/asphalt" data-i18n="nav_asphalt">Asphalt</a><a href="/concrete" data-i18n="nav_concrete">Concrete</a><a href="/survey" data-i18n="nav_survey">Survey &amp; Coordinates</a><a href="/leveling" data-i18n="nav_leveling">Leveling</a><a href="/rebar" data-i18n="nav_rebar">Rebar</a><a href="/slope" data-i18n="nav_slope">Slope</a><a href="/earthwork" class=on data-i18n="nav_earthwork">Cut &amp; Fill</a><a href="/units" data-i18n="nav_units">Unit Converter</a><a href="/about" data-i18n="nav_about">About</a></nav><a class="lang" id="langBtn" href="/ar/earthwork" hreflang="ar" lang="ar">العربية</a></div></header>
+<main>
+<noscript><div class="note" data-i18n="noscript">This tool needs JavaScript to calculate. Enable JavaScript in your browser.</div></noscript><h1 data-i18n="w_h1">Cut and Fill Calculator</h1><p data-i18n="w_intro">Enter the stations and the cut and fill areas of each cross-section. The tool sums the volumes between sections.</p>
+    <div class="card"><div class="inputs"><label for="ew" data-i18n="w_sections">Sections, one per line: station (m), cut area (m²), fill area (m²)</label><textarea id="ew" rows="7" spellcheck="false" dir="ltr">0 0 5
+20 2 3
+40 6 0
+60 8 0</textarea><div class="ferr" id="e_ew" role="alert"></div>
+    <p><button class="btn" id="go" type="button" data-i18n="calc">Calculate</button> <button class="btn sec" id="clr" type="button" data-i18n="reset">Clear</button></p></div><div class="out" id="out" aria-live="polite"></div></div>
+    <h2 data-i18n="about_h">About this calculator</h2><p data-i18n="w_about">Use this calculator to estimate earthwork. Enter each cross-section with its station along the alignment and the cut and fill areas. The tool computes the cut volume, the fill volume and the net between the first and last section.</p><h2 data-i18n="formula">Formula</h2><div class="formula" style="white-space:pre-line" data-i18n="w_f">Volume between two sections = (area 1 + area 2) ÷ 2 × distance
+Cut and fill are summed separately
+Net = cut volume - fill volume</div><h2 data-i18n="assump">Assumptions and notes</h2><ul><li data-i18n="w_n1">The average end area method is simple and slightly overestimates when sections differ a lot. For exact work use the method your specification requires.</li><li data-i18n="w_n2">No swell, shrinkage or compaction factor is applied. Apply them to the results if your project needs them.</li><li data-i18n="w_n3">Areas must come from your own cross-sections. The tool does not compute areas from levels.</li></ul><h2 data-i18n="ex_h">Worked example</h2><p data-i18n="w_ex">Sections at 0, 20, 40 and 60 m with cut areas 0, 2, 6, 8 m² and fill areas 5, 3, 0, 0 m²: cut = 20 + 80 + 140 = 240 m³, fill = 80 + 30 + 0 = 110 m³, net = 130 m³ of cut.</p><p class="rep"><a href="/contact" data-i18n="report_err">Found a wrong result? Report it.</a></p>
+</main>
+<footer><div><a href="/about" data-i18n="foot_about">About</a><a href="/methodology" data-i18n="foot_method">Methodology</a><a href="/changelog" data-i18n="foot_changelog">Changelog</a><a href="/contact" data-i18n="foot_contact">Contact</a><a href="/privacy" data-i18n="foot_privacy">Privacy</a><a href="/terms" data-i18n="foot_terms">Terms</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. Free tools, no sign-up.</div></footer>
+<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/earthwork.js"></script>
+</body></html>
