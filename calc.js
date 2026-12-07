@@ -299,6 +299,147 @@
     return { cut: cut, fill: fill, net: cut - fill, length: rows[rows.length - 1].x - rows[0].x, sections: rows.length };
   }
 
+  // ---------- Coordinates: WGS84 latitude/longitude <-> UTM (Kruger series, order 6) ----------
+  var WA = 6378137, WF = 1 / 298.257223563, K0 = 0.9996;
+  var N3 = WF / (2 - WF), N2 = N3 * N3, N4 = N2 * N2, N5 = N4 * N3, N6 = N4 * N2, N3c = N2 * N3;
+  var AA = WA / (1 + N3) * (1 + N2 / 4 + N4 / 64 + N6 / 256);
+  var ALPHA = [
+    N3 / 2 - 2 * N2 / 3 + 5 * N3c / 16 + 41 * N4 / 180 - 127 * N5 / 288 + 7891 * N6 / 37800,
+    13 * N2 / 48 - 3 * N3c / 5 + 557 * N4 / 1440 + 281 * N5 / 630 - 1983433 * N6 / 1935360,
+    61 * N3c / 240 - 103 * N4 / 140 + 15061 * N5 / 26880 + 167603 * N6 / 181440,
+    49561 * N4 / 161280 - 179 * N5 / 168 + 6601661 * N6 / 7257600,
+    34729 * N5 / 80640 - 3418889 * N6 / 1995840,
+    212378941 * N6 / 319334400];
+  var BETA = [
+    N3 / 2 - 2 * N2 / 3 + 37 * N3c / 96 - N4 / 360 - 81 * N5 / 512 + 96199 * N6 / 604800,
+    N2 / 48 + N3c / 15 - 437 * N4 / 1440 + 46 * N5 / 105 - 1118711 * N6 / 3870720,
+    17 * N3c / 480 - 37 * N4 / 840 - 209 * N5 / 4480 + 5569 * N6 / 90720,
+    4397 * N4 / 161280 - 11 * N5 / 504 - 830251 * N6 / 7257600,
+    4583 * N5 / 161280 - 108847 * N6 / 3991680,
+    20648693 * N6 / 638668800];
+  var DELTA = [
+    2 * N3 - 2 * N2 / 3 - 2 * N3c + 116 * N4 / 45 + 26 * N5 / 45 - 2854 * N6 / 675,
+    7 * N2 / 3 - 8 * N3c / 5 - 227 * N4 / 45 + 2704 * N5 / 315 + 2323 * N6 / 945,
+    56 * N3c / 15 - 136 * N4 / 35 - 1262 * N5 / 105 + 73814 * N6 / 2835,
+    4279 * N4 / 630 - 332 * N5 / 35 - 399572 * N6 / 14175,
+    4174 * N5 / 315 - 144838 * N6 / 6237,
+    601676 * N6 / 22275];
+  var BANDS = 'CDEFGHJKLMNPQRSTUVWX';
+  function utmZone(lon) { var z = Math.floor((lon + 180) / 6) + 1; return z > 60 ? 60 : z < 1 ? 1 : z; }
+  function utmBand(lat) { if (lat < -80 || lat > 84) return ''; var i = Math.floor((lat + 80) / 8); return BANDS.charAt(i > 19 ? 19 : i); }
+  // lat, lon in degrees. zone optional (1..60, integer): forces that zone. Valid for latitude -80 to 84.
+  function toUTM(lat, lon, zone) {
+    if (bad([lat, lon]) || lat < -80 || lat > 84 || lon < -180 || lon > 180) return null;
+    if (zone === undefined || zone === null) zone = utmZone(lon);
+    else if (bad([zone]) || Math.floor(zone) !== zone || zone < 1 || zone > 60) return null;
+    var lam0 = ((zone - 1) * 6 - 180 + 3) * PI / 180, phi = lat * PI / 180, lam = lon * PI / 180 - lam0;
+    if (lam > PI) lam -= 2 * PI; if (lam < -PI) lam += 2 * PI;
+    var q = 2 * Math.sqrt(N3) / (1 + N3), s = Math.sin(phi);
+    var t = Math.sinh(Math.atanh(s) - q * Math.atanh(q * s));
+    var xi0 = Math.atan2(t, Math.cos(lam)), eta0 = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
+    var xi = xi0, eta = eta0;
+    for (var j = 1; j <= 6; j++) {
+      xi += ALPHA[j - 1] * Math.sin(2 * j * xi0) * Math.cosh(2 * j * eta0);
+      eta += ALPHA[j - 1] * Math.cos(2 * j * xi0) * Math.sinh(2 * j * eta0);
+    }
+    var E = 500000 + K0 * AA * eta, Nn = K0 * AA * xi, south = lat < 0;
+    if (south) Nn += 10000000;
+    return { zone: zone, hemisphere: south ? 'S' : 'N', band: utmBand(lat), easting: E, northing: Nn };
+  }
+  // zone 1..60, hemisphere 'N' or 'S', easting and northing in metres
+  function fromUTM(zone, hemisphere, E, Nn) {
+    if (bad([zone, E, Nn]) || Math.floor(zone) !== zone || zone < 1 || zone > 60) return null;
+    var south = String(hemisphere).toUpperCase() === 'S'; if (!south && String(hemisphere).toUpperCase() !== 'N') return null;
+    var xi = ((south ? Nn - 10000000 : Nn)) / (K0 * AA), eta = (E - 500000) / (K0 * AA);
+    var xi0 = xi, eta0 = eta;
+    for (var j = 1; j <= 6; j++) {
+      xi0 -= BETA[j - 1] * Math.sin(2 * j * xi) * Math.cosh(2 * j * eta);
+      eta0 -= BETA[j - 1] * Math.cos(2 * j * xi) * Math.sinh(2 * j * eta);
+    }
+    var chi = Math.asin(Math.sin(xi0) / Math.cosh(eta0)), phi = chi;
+    for (var k = 1; k <= 6; k++) phi += DELTA[k - 1] * Math.sin(2 * k * chi);
+    var lam = Math.atan2(Math.sinh(eta0), Math.cos(xi0)), lam0 = ((zone - 1) * 6 - 180 + 3) * PI / 180;
+    var lat = phi * 180 / PI, lon = (lam + lam0) * 180 / PI;
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 85) return null;
+    return { lat: lat, lon: lon };
+  }
+
+  // ---------- Area and perimeter from latitude/longitude points (WGS84) ----------
+  // pts: [[lat, lon], ...] in degrees. Area on the ellipsoid via the authalic sphere (equal-area), perimeter by Vincenty.
+  var E2 = WF * (2 - WF), EE = Math.sqrt(E2);
+  function authQ(sinp) { return (1 - E2) * (sinp / (1 - E2 * sinp * sinp) - Math.log((1 - EE * sinp) / (1 + EE * sinp)) / (2 * EE)); }
+  var QP = authQ(1), RQ = WA * Math.sqrt(QP / 2);
+  function vincenty(lat1, lon1, lat2, lon2) {
+    var b = WA * (1 - WF), r = Math.PI / 180;
+    var U1 = Math.atan((1 - WF) * Math.tan(lat1 * r)), U2 = Math.atan((1 - WF) * Math.tan(lat2 * r));
+    var L = (lon2 - lon1) * r, lam = L, sinS, cosS, sig, cosA2, cos2m, sinU1 = Math.sin(U1), cosU1 = Math.cos(U1), sinU2 = Math.sin(U2), cosU2 = Math.cos(U2);
+    for (var i = 0; i < 200; i++) {
+      var sl = Math.sin(lam), cl = Math.cos(lam);
+      sinS = Math.sqrt(Math.pow(cosU2 * sl, 2) + Math.pow(cosU1 * sinU2 - sinU1 * cosU2 * cl, 2));
+      if (sinS === 0) return 0;
+      cosS = sinU1 * sinU2 + cosU1 * cosU2 * cl; sig = Math.atan2(sinS, cosS);
+      var sinA = cosU1 * cosU2 * sl / sinS; cosA2 = 1 - sinA * sinA;
+      cos2m = cosA2 === 0 ? 0 : cosS - 2 * sinU1 * sinU2 / cosA2;
+      var C = WF / 16 * cosA2 * (4 + WF * (4 - 3 * cosA2)), prev = lam;
+      lam = L + (1 - C) * WF * sinA * (sig + C * sinS * (cos2m + C * cosS * (-1 + 2 * cos2m * cos2m)));
+      if (Math.abs(lam - prev) < 1e-12) break;
+    }
+    var u2 = cosA2 * (WA * WA - b * b) / (b * b), A = 1 + u2 / 16384 * (4096 + u2 * (-768 + u2 * (320 - 175 * u2))), B = u2 / 1024 * (256 + u2 * (-128 + u2 * (74 - 47 * u2)));
+    var ds = B * sinS * (cos2m + B / 4 * (cosS * (-1 + 2 * cos2m * cos2m) - B / 6 * cos2m * (-3 + 4 * sinS * sinS) * (-3 + 4 * cos2m * cos2m)));
+    return b * A * (sig - ds);
+  }
+  function geoPolygon(pts) {
+    if (!pts || pts.length < 3) return null;
+    for (var i = 0; i < pts.length; i++) {
+      if (bad(pts[i]) || pts[i][0] < -90 || pts[i][0] > 90 || pts[i][1] < -180 || pts[i][1] > 180) return null;
+    }
+    var n = pts.length, lons = [pts[0][1]], k;
+    for (k = 1; k < n; k++) { var d = pts[k][1] - pts[k - 1][1]; while (d > 180) d -= 360; while (d < -180) d += 360; lons.push(lons[k - 1] + d); }
+    var s = 0, per = 0, r = PI / 180;
+    for (k = 0; k < n; k++) {
+      var j = (k + 1) % n, l2 = j === 0 ? lons[0] : lons[j];
+      var dl = (j === 0 ? lons[0] - lons[n - 1] : lons[j] - lons[k]);
+      var b1 = authQ(Math.sin(pts[k][0] * r)) / QP, b2 = authQ(Math.sin(pts[j][0] * r)) / QP;
+      s += dl * r * (b1 + b2);
+      per += vincenty(pts[k][0], lons[k], pts[j][0], l2);
+    }
+    return { area: Math.abs(s) / 2 * RQ * RQ, perimeter: per, lons: lons };
+  }
+  // Parse "lat, lon" lines. Errors: cols, nan, lat, lon. Drops a repeated closing point.
+  function parseGeo(text) {
+    var out = [], notes = [], lines = String(text === undefined || text === null ? '' : text).split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var t = lines[i].trim(); if (!t) continue;
+      var parts = t.split(/[\s,;]+/).filter(function (x) { return x !== ''; });
+      if (parts.length !== 2) return { pts: null, error: { code: 'cols', line: i + 1 }, notes: [] };
+      var la = num(parts[0]), lo = num(parts[1]);
+      if (!isFinite(la) || !isFinite(lo)) return { pts: null, error: { code: 'nan', line: i + 1 }, notes: [] };
+      if (la < -90 || la > 90) return { pts: null, error: { code: 'lat', line: i + 1 }, notes: [] };
+      if (lo < -180 || lo > 180) return { pts: null, error: { code: 'lon', line: i + 1 }, notes: [] };
+      out.push([la, lo]);
+    }
+    if (out.length > 1) {
+      var f = out[0], l = out[out.length - 1];
+      if (f[0] === l[0] && f[1] === l[1]) { out.pop(); notes.push('p_closed'); }
+    }
+    return { pts: out, error: null, notes: notes };
+  }
+
+  // ---------- Pipe slope and full-pipe flow (Manning) ----------
+  // Invert levels (m) at the upstream and downstream ends, horizontal length (m) > 0.
+  function pipeSlope(invUp, invDown, len) {
+    if (bad([invUp, invDown, len]) || len <= 0) return null;
+    var fall = invUp - invDown;
+    return { fall: fall, percent: fall / len * 100, permille: fall / len * 1000, ratio: fall === 0 ? null : len / Math.abs(fall) };
+  }
+  // Circular pipe flowing full. dMm internal diameter (mm), slopePct (> 0), n Manning roughness (> 0).
+  function manningFull(dMm, slopePct, n) {
+    if (bad([dMm, slopePct, n]) || dMm <= 0 || slopePct <= 0 || n <= 0) return null;
+    var D = dMm / 1000, A = PI * D * D / 4, R = D / 4, S = slopePct / 100;
+    var V = Math.pow(R, 2 / 3) * Math.sqrt(S) / n, Q = V * A;
+    return { velocity: V, flowLps: Q * 1000, flowM3h: Q * 3600, area: A };
+  }
+
   // ---------- Units ----------
   // Factor to base unit (m, m2, m3, kg, degree). Exact definitions.
   var UNITS = {
@@ -318,6 +459,7 @@
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
+    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
