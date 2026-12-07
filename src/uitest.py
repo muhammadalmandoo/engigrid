@@ -63,6 +63,16 @@ try:
     set('val','x'); ok('units junk err', 'Not a valid number' in txt('e_val'))
     set('val','1'); b.ev("var s=document.getElementById('cat');s.value='angle';s.dispatchEvent(new Event('change'))"); ok('units angle 1 gon = 0.9 deg', '0.9' in txt('out'), txt('out'))
     click('swap'); ok('units swap', 'deg =' in txt('out') and '1.111111 gon' in txt('out'), txt('out'))
+    # ---- leveling
+    fresh('/leveling'); click('go'); t=txt('out')
+    for s in ['100.124','101.879','100.314','OK','2.864','2.740']: ok('leveling default has '+s, s in t, t)
+    set('rlc','100.124'); click('go'); ok('leveling misclosure 0', '0.000 m' in txt('out') and 'does not match' not in txt('out'), txt('out'))
+    set('rlc','100.200'); click('go'); ok('leveling misclosure warns', 'does not match' in txt('out'), txt('out'))
+    b.ev("var s=document.getElementById('lm');s.value='rf';"); click('go'); ok('leveling rise/fall view', 'rise' in txt('out') and 'fall' in txt('out') and '100.124' in txt('out'), txt('out'))
+    set('lv','FS 1\nBS 2'); click('go'); ok('leveling bad order err', 'first reading' in txt('e_lv'), txt('e_lv'))
+    set('lv','BS 1\nBS 2\nFS 1'); click('go'); ok('leveling bad order line', 'Line 2' in txt('e_lv'), txt('e_lv'))
+    set('rl0','x'); click('go'); ok('leveling start err', 'Not a valid number' in txt('e_rl0'))
+    fresh('/leveling','ar'); click('go'); ok('ar leveling result', '100.124' in txt('out') and 'سليم' in txt('out'), txt('out'))
     # ---- Arabic RTL
     fresh('/asphalt','ar'); ok('ar dir rtl', b.ev("document.documentElement.dir")=='rtl' and b.ev("document.documentElement.lang")=='ar')
     set('len',''); click('go'); ok('ar error text', 'أدخل قيمة' in txt('e_len'), txt('e_len')); set('len','1000'); click('go'); ok('ar result', '822.50' in txt('out') and 'الوزن' in txt('out'))
@@ -71,7 +81,7 @@ try:
     fresh('/','en'); ok('en home lang link -> /ar/', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/')
     # ---- metadata and SEO
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/units','/about','/contact','/privacy','/terms']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -83,10 +93,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 18 urls with hreflang', sm.count('<loc>')==18 and 'hreflang="ar"' in sm)
+    ok('sitemap has 24 urls with hreflang', sm.count('<loc>')==24 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/units','/about']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/units','/methodology','/changelog','/about','/contact']:
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
