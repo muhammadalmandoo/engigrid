@@ -125,4 +125,18 @@ is('lvl err IS after FS', c.parseLevels('BS 1\nFS 1\nIS 1\nFS 1').error.code ===
 is('lvl err last not FS', c.parseLevels('BS 1\nFS 1\nBS 1').error.code === 'last'); is('lvl err few', c.parseLevels('BS 1').error.code === 'few');
 is('lvl err bad type', c.parseLevels('XX 1\nFS 1').error.code === 'type'); is('lvl err bad value', c.parseLevels('BS abc\nFS 1').error.code === 'val' && c.parseLevels('BS -1\nFS 1').error.code === 'val');
 is('lvl err cols', c.parseLevels('BS\nFS 1').error.code === 'cols' && c.parseLevels('BS 1 2\nFS 1').error.code === 'cols');
+// ===== Round 5: rebar, slope, earthwork =====
+let rb = c.rebar(12, 12, 100, 0); eq('rebar kg/m 12mm', rb.kgPerM, 0.8878, 1e-3); eq('rebar total len', rb.totalLength, 1200); eq('rebar weight', rb.weight, 1065.3, 1e-3);
+rb = c.rebar(10, 6, 20, 5); eq('rebar 10mm kg/m', rb.kgPerM, 0.6165, 1e-3); eq('rebar 10mm waste', rb.weightWithWaste, 0.6165 * 120 * 1.05, 1e-3);
+eq('rebar vs d2/162 rule (16mm)', c.rebar(16, 1, 1, 0).kgPerM, 256 / 162, 5e-3);
+is('rebar invalid', c.rebar(0, 1, 1, 0) === null && c.rebar(12, 1, 1.5, 0) === null && c.rebar(12, -1, 1, 0) === null && c.rebar(12, 1, 1, -1) === null && c.rebar(NaN, 1, 1, 0) === null);
+let sl = c.slope(100, 2.5); eq('slope %', sl.percent, 2.5); eq('slope deg', sl.angleDeg, 1.4321, 1e-4); eq('slope ratio', sl.ratio, 40); eq('slope sloped length', sl.slopedLength, Math.sqrt(10006.25));
+eq('slope 100% = 45 deg', c.slope(10, 10).angleDeg, 45); eq('slope downhill %', c.slope(50, -1).percent, -2); is('slope flat ratio null', c.slope(10, 0).ratio === null);
+is('slope invalid', c.slope(0, 1) === null && c.slope(-5, 1) === null && c.slope(NaN, 1) === null);
+let sp = c.parseSections('0 0 5\n20 2 3\n40 6 0\n60 8 0'); is('sections parse', sp.error === null && sp.rows.length === 4);
+let ew = c.earthwork(sp.rows); eq('earthwork cut', ew.cut, 240); eq('earthwork fill', ew.fill, 110); eq('earthwork net', ew.net, 130); eq('earthwork length', ew.length, 60);
+eq('earthwork uneven spacing', c.earthwork(c.parseSections('0 1 0\n10 3 0\n25 3 0').rows).cut, (1 + 3) / 2 * 10 + 3 * 15);
+is('sections err cols', c.parseSections('0 1\n10 2 3').error.code === 'cols'); is('sections err nan', c.parseSections('0 a 1\n1 1 1').error.code === 'nan');
+is('sections err neg', c.parseSections('0 -1 1\n1 1 1').error.code === 'neg'); is('sections err order', c.parseSections('0 1 1\n0 1 1').error.code === 'order' && c.parseSections('5 1 1\n3 1 1').error.line === 2);
+is('sections err few', c.parseSections('0 1 1').error.code === 'few'); is('sections decimal comma', c.parseSections('0 1,5 0\n10 2 0').rows[0].cut === 1.5);
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
