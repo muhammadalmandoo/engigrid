@@ -74,6 +74,23 @@ try:
     set('lv','BS 1\nBS 2\nFS 1'); click('go'); ok('leveling bad order line', 'Line 2' in txt('e_lv'), txt('e_lv'))
     set('rl0','x'); click('go'); ok('leveling start err', 'Not a valid number' in txt('e_rl0'))
     fresh('/leveling','ar'); click('go'); ok('ar leveling result', '100.124' in txt('out') and 'سليم' in txt('out'), txt('out'))
+    # ---- rebar, slope, earthwork
+    fresh('/rebar'); click('go'); t=txt('out')
+    for s in ['0.888','1,200.00','1,065.3']: ok('rebar default has '+s, s in t, t)
+    set('rn','2.5'); click('go'); ok('rebar count int err', 'whole number' in txt('e_rn'), txt('e_rn'))
+    set('rn','10'); set('rd','0'); click('go'); ok('rebar dia zero err', 'greater than 0' in txt('e_rd'), txt('e_rd'))
+    set('rd','60'); click('go'); ok('rebar dia warning', 'normally between' in txt('out'), txt('out'))
+    fresh('/slope'); click('go1'); t=txt('out1')
+    for s in ['2.500','1.4321','1 : 40','100.031']: ok('slope A has '+s, s in t, t)
+    click('go2'); t=txt('out2'); ok('slope B rise 1.000', '1.000' in t and '1 : 50' in t, t)
+    set('sv','-2'); set('sr','100'); click('go1'); ok('slope falling', 'falling' in txt('out1') and '-2.000' in txt('out1'), txt('out1'))
+    set('sr','0'); click('go1'); ok('slope run zero err', 'greater than 0' in txt('e_sr'), txt('e_sr'))
+    fresh('/earthwork'); click('go'); t=txt('out')
+    for s in ['240.00','110.00','130.00','surplus']: ok('earthwork default has '+s, s in t, t)
+    set('ew','0 1 1\n0 2 2'); click('go'); ok('earthwork order err', 'Line 2' in txt('e_ew') and 'larger' in txt('e_ew'), txt('e_ew'))
+    set('ew','0 1'); click('go'); ok('earthwork cols err', 'Line 1' in txt('e_ew'), txt('e_ew'))
+    fresh('/earthwork','ar'); click('go'); ok('ar earthwork result', '240.00' in txt('out') and 'فائض' in txt('out'), txt('out'))
+    fresh('/rebar','ar'); click('go'); ok('ar rebar result', '1,065.3' in txt('out'), txt('out'))
     # ---- Arabic RTL
     fresh('/asphalt','ar'); ok('ar dir rtl', b.ev("document.documentElement.dir")=='rtl' and b.ev("document.documentElement.lang")=='ar')
     set('len',''); click('go'); ok('ar error text', 'أدخل قيمة' in txt('e_len'), txt('e_len')); set('len','1000'); click('go'); ok('ar result', '822.50' in txt('out') and 'الوزن' in txt('out'))
@@ -82,7 +99,7 @@ try:
     fresh('/','en'); ok('en home lang link -> /ar/', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/')
     # ---- metadata and SEO
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -94,10 +111,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 24 urls with hreflang', sm.count('<loc>')==24 and 'hreflang="ar"' in sm)
+    ok('sitemap has 30 urls with hreflang', sm.count('<loc>')==30 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/units','/methodology','/changelog','/about','/contact']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/units','/methodology','/changelog','/about','/contact']:
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
