@@ -185,16 +185,31 @@
     return { pts: out, error: null, notes: notes };
   }
   function parsePoints(text) { var r = parsePointsEx(text); return r.error ? null : r.pts; }
-  // Do any two non-adjacent edges cross? (proper intersection test)
+  // Is the polygon invalid as a simple shape? True if any two non-adjacent edges cross, touch or overlap,
+  // or two adjacent edges fold back on each other along one line. Also catches repeated non-consecutive points.
   function selfIntersects(pts) {
     var n = pts.length;
-    function orient(a, b, c) { var v = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return v > 0 ? 1 : v < 0 ? -1 : 0; }
+    function cross(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+    function sg(v) { return v > 0 ? 1 : v < 0 ? -1 : 0; }
+    function onSeg(a, b, p) { return Math.min(a[0], b[0]) <= p[0] && p[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= p[1] && p[1] <= Math.max(a[1], b[1]); }
+    function meet(a, b, c, d) {
+      var o1 = sg(cross(a, b, c)), o2 = sg(cross(a, b, d)), o3 = sg(cross(c, d, a)), o4 = sg(cross(c, d, b));
+      if (o1 * o2 < 0 && o3 * o4 < 0) return true;
+      return (o1 === 0 && onSeg(a, b, c)) || (o2 === 0 && onSeg(a, b, d)) || (o3 === 0 && onSeg(c, d, a)) || (o4 === 0 && onSeg(c, d, b));
+    }
     for (var i = 0; i < n; i++) {
       var a = pts[i], b = pts[(i + 1) % n];
       for (var j = i + 1; j < n; j++) {
-        if (j === i || (j + 1) % n === i || (i + 1) % n === j) continue;
         var c = pts[j], d = pts[(j + 1) % n];
-        if (orient(a, b, c) * orient(a, b, d) < 0 && orient(c, d, a) * orient(c, d, b) < 0) return true;
+        if ((i + 1) % n === j) {            // adjacent edges share b === c: bad only if they fold back along a line
+          if (cross(a, b, d) === 0 && ((b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1])) < 0) return true;
+          continue;
+        }
+        if ((j + 1) % n === i) {            // adjacent through the wrap-around
+          if (cross(c, d, b) === 0 && ((d[0] - c[0]) * (b[0] - a[0]) + (d[1] - c[1]) * (b[1] - a[1])) < 0) return true;
+          continue;
+        }
+        if (meet(a, b, c, d)) return true;
       }
     }
     return false;

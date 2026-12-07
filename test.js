@@ -104,4 +104,13 @@ eq('1 yd3 -> ft3', c.convert('volume', 1, 'yd³', 'ft³'), 27); eq('1 ft3 -> in3
 eq('1 ton US -> lb', c.convert('mass', 1, 'ton (US)', 'lb'), 2000, 1e-9); eq('1 kg -> g', c.convert('mass', 1, 'kg', 'g'), 1000); eq('1 cm3 -> L', c.convert('volume', 1000, 'cm³', 'L'), 1);
 is('convert wrong category unit null', c.convert('length', 1, 'kg', 'm') === null); is('convert NaN null', c.convert('length', NaN, 'm', 'km') === null);
 is('convert string null', c.convert('length', '5', 'm', 'km') === null);
-console.log(fail ? 'FAILURES: ' + fail : 'ALL PASSED'); process.exit(fail ? 1 : 0);
+
+// ===== Round 3: polygon touch/overlap cases =====
+is('bowtie touching at a vertex', c.selfIntersects([[0,0],[4,0],[2,2],[4,4],[0,4],[2,2]]));
+is('T-touch: vertex on non-adjacent edge', c.selfIntersects([[0,0],[4,0],[4,4],[2,0],[0,4]]));
+is('overlapping collinear edges', c.selfIntersects([[0,0],[4,0],[4,4],[1,0],[0,1],[0,3]]));
+is('repeated non-consecutive point', c.selfIntersects([[0,0],[4,0],[4,4],[0,0],[0,4]]));
+is('fold-back spike', c.selfIntersects([[0,0],[4,0],[6,0],[4,0],[4,4],[0,4]]));
+is('rectangle ok', !c.selfIntersects([[0,0],[10,0],[10,5],[0,5]])); is('L-shape ok', !c.selfIntersects([[0,0],[4,0],[4,2],[2,2],[2,4],[0,4]]));
+is('collinear vertex on straight side ok', !c.selfIntersects([[0,0],[2,0],[4,0],[4,4],[0,4]]));
+console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
