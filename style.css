@@ -71,3 +71,4 @@ ul{padding-inline-start:22px}
  h2::before{display:none}
  a{color:#000;text-decoration:none}
 }
+main>h3{margin:1.1em 0 .1em;font-size:1.05rem;color:var(--navy)}

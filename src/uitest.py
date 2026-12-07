@@ -34,6 +34,7 @@ try:
     set('cnt','0'); click('go'); ok('concrete count 0 err', txt('e_cnt')!='')
     set('cnt','8'); set('a','1.2'); set('b','1.2'); set('c','0.4'); click('go'); ok('concrete footings 4.608', '4.608' in txt('out'), txt('out'))
     b.ev("var s=document.getElementById('type');s.value='round';s.dispatchEvent(new Event('change'))"); set('dia','0.4'); set('h','3.2'); set('cnt','1'); click('go'); ok('concrete round 0.402', '0.402' in txt('out'), txt('out'))
+    ok('concrete page has FAQ and mistakes', 'Frequently asked' in b.ev('document.body.innerText') and 'Common mistakes' in b.ev('document.body.innerText'))
     set('dia','0'); click('go'); ok('concrete dia zero err', 'greater than 0' in txt('e_dia'))
     # ---- survey
     fresh('/survey'); click('go1'); t=txt('out1')
