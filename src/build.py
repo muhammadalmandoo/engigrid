@@ -116,7 +116,10 @@ for L in ('en','ar'):
     <div class="row" id="boxf">{field('a','c_a','5',POS)}{field('b','c_b','4',POS)}{field('c','c_c','0.2',POS)}</div>
     <div class="row" id="roundf" hidden>{field('dia','c_dia','0.5',POS)}{field('h','c_h','3',POS)}</div>
     <div class="row">{field('cnt','c_cnt','1','data-min="1" data-int="1" data-max="1000000"')}{field('waste','c_waste','0','data-min="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
-    {notes('c_f',['c_n1','c_n2','c_n3'],('c_about','c_ex'))}''','concrete.js',True)
+    {notes('c_f',['c_n1','c_n2','c_n3'],('c_about','c_ex'))}
+    {el("h2","mist_h")}<ul>{"".join(el("li",f"c_m{i}") for i in range(1,5))}</ul>
+    {el("h2","faq_h")}{"".join(el("h3",f"c_q{i}")+el("p",f"c_a{i}") for i in range(1,5))}
+    {el("h2","ref_h")}<ul>{"".join(el("li",f"c_r{i}") for i in range(1,4))}</ul>''','concrete.js',True)
 
     ANG=[('deg','u_deg'),('gon','u_gon'),('dms','u_dms')]
     ANG4=ANG+[('rad','u_rad')]
