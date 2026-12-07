@@ -104,4 +104,20 @@ eq('1 yd3 -> ft3', c.convert('volume', 1, 'yd³', 'ft³'), 27); eq('1 ft3 -> in3
 eq('1 ton US -> lb', c.convert('mass', 1, 'ton (US)', 'lb'), 2000, 1e-9); eq('1 kg -> g', c.convert('mass', 1, 'kg', 'g'), 1000); eq('1 cm3 -> L', c.convert('volume', 1000, 'cm³', 'L'), 1);
 is('convert wrong category unit null', c.convert('length', 1, 'kg', 'm') === null); is('convert NaN null', c.convert('length', NaN, 'm', 'km') === null);
 is('convert string null', c.convert('length', '5', 'm', 'km') === null);
+// Review round: polygon validity, wrap, round trips
+const PI = c.polygonIssue;
+function iss(name, got, exp) { const ok = got === exp; if (!ok) fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + ' -> ' + got); }
+iss('poly ok rect', PI([[0,0],[10,0],[10,5],[0,5]]), null);
+iss('poly ok concave', PI([[0,0],[4,0],[4,4],[2,2],[0,4]]), null);
+iss('poly ok closing point repeated', PI([[0,0],[10,0],[10,5],[0,5],[0,0]]), null);
+iss('poly bowtie', PI([[0,0],[10,10],[10,0],[0,10]]), 'cross');
+iss('poly repeated vertex', PI([[0,0],[10,0],[10,10],[0,10],[10,0]]), 'dupv');
+iss('poly vertex touches edge', PI([[0,0],[10,0],[10,10],[5,0],[0,10]]), 'touch');
+iss('poly overlapping edges', PI([[0,0],[10,0],[5,0],[5,5]]), 'touch');
+iss('poly collinear', PI([[0,0],[5,0],[10,0]]), 'zero');
+iss('poly tiny area', PI([[0,0],[1000000,0],[500000,0.0000001]]), 'zero');
+iss('poly big coords ok', PI([[500000,4000000],[500010,4000000],[500010,4000010],[500000,4000010]]), null);
+eq('az wrap 359.999', c.normAz(359.999), 359.999); eq('az wrap 360 -> 0', c.normAz(360), 0); eq('az wrap -90', c.normAz(-90), 270);
+{ const f = c.forward(1000, 2000, 36.87, 50), l2 = c.line(1000, 2000, f.e !== undefined ? f.e : f.E, f.n !== undefined ? f.n : f.N); eq('fwd->inv dist', l2.distance, 50, 1e-9); eq('fwd->inv az', l2.azimuth, 36.87, 1e-9); }
+['deg','gon','rad'].forEach(u => eq('round trip ' + u, c.toDeg(c.fromDeg(123.456789, u), u), 123.456789, 1e-9));
 console.log(fail ? 'FAILURES: ' + fail : 'ALL PASSED'); process.exit(fail ? 1 : 0);
