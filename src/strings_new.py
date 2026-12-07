@@ -122,3 +122,25 @@ AR['pv_p3']='لا يستخدم الموقع ملفات تعريف الارتبا
 
 EN['ab_p1']='EngiGrid is a set of free tools for engineers, technicians and engineering and surveying students, in Arabic and English.'
 AR['ab_p1']='EngiGrid (إنجي غريد، أي «شبكة المهندس») مجموعة أدوات مجانية للمهندسين والفنيين وطلاب الهندسة والمساحة، بالعربية والإنجليزية.'
+
+# ---- Review round (7 Dec 2026): stricter polygon checks, grid azimuth note, example button ----
+EN.update({
+ 's_k3': 'The polygon must be simple: edges must not cross, touch or overlap, and no point may be repeated (except the closing point). Enter points in order around it, clockwise or counterclockwise. A repeated last point is ignored.',
+ 's_k5': 'The azimuth is a grid azimuth (from the grid North of your coordinate system), not a true azimuth. No grid convergence, scale factor or other geodetic correction is applied. Use the same coordinate system and units for all points.',
+ 'e_pcross': 'Two edges of the polygon cross each other, so the area is not valid. Check the order of the points.',
+ 'e_ptouch': 'Two edges touch or overlap, or a point lies on another edge. Use a polygon whose edges meet only at their end points.',
+ 'e_pdupv': 'The same point appears twice in the list. Remove the duplicate (only the closing point may repeat the first one).',
+ 'e_pzero': 'These points enclose no area (all on one line, or almost).',
+ 'p_example': 'Insert example',
+ 's_pts': 'Polygon points, one per line: E,N (or E N). Use a dot for decimals. Arabic digits are accepted. Go around the polygon in order.',
+})
+AR.update({
+ 's_k3': 'يجب أن يكون المضلع بسيطاً: لا تتقاطع أضلاعه ولا تتلامس ولا تتداخل، ولا تتكرر أي نقطة (عدا نقطة الإغلاق). أدخل النقاط بالترتيب حوله باتجاه الساعة أو عكسه. النقطة الأخيرة المكررة تُتجاهل.',
+ 's_k5': 'السمت المحسوب هو سمت الشبكة (من شمال الشبكة لنظام إحداثياتك) وليس السمت الحقيقي. لا يُطبَّق تصحيح تقارب الشبكة ولا معامل المقياس ولا أي تصحيح جيوديسي آخر. استخدم نفس نظام الإحداثيات والوحدات لكل النقاط.',
+ 'e_pcross': 'ضلعان من المضلع يتقاطعان، لذلك المساحة غير صالحة. راجع ترتيب النقاط.',
+ 'e_ptouch': 'ضلعان يتلامسان أو يتداخلان، أو توجد نقطة على ضلع آخر. استخدم مضلعاً تلتقي أضلاعه عند نهاياتها فقط.',
+ 'e_pdupv': 'النقطة نفسها مكررة في القائمة. احذف التكرار (فقط نقطة الإغلاق يمكن أن تكرر الأولى).',
+ 'e_pzero': 'هذه النقاط لا تحصر مساحة (كلها على خط واحد أو تكاد).',
+ 'p_example': 'إدراج مثال',
+ 's_pts': 'نقاط المضلع، نقطة في كل سطر: E,N (أو E N). استخدم النقطة للكسور العشرية. الأرقام العربية مقبولة. سِر حول المضلع بالترتيب.',
+})
