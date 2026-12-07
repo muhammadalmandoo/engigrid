@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة التسوية (ارتفاع الجهاز والصعود والهبوط) | EngiGrid</title>
+<meta name="description" content="حاسبة تسوية مجانية: حساب المناسيب المختزلة من قراءات BS وIS وFS بطريقة ارتفاع الجهاز أو الصعود والهبوط، مع التحقق الحسابي وخطأ الإقفال.">
+<link rel="canonical" href="https://engigrid.pages.dev/ar/leveling">
+<link rel="alternate" hreflang="en" href="https://engigrid.pages.dev/leveling"><link rel="alternate" hreflang="ar" href="https://engigrid.pages.dev/ar/leveling"><link rel="alternate" hreflang="x-default" href="https://engigrid.pages.dev/leveling">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="حاسبة التسوية (ارتفاع الجهاز والصعود والهبوط) | EngiGrid"><meta property="og:description" content="حاسبة تسوية مجانية: حساب المناسيب المختزلة من قراءات BS وIS وFS بطريقة ارتفاع الجهاز أو الصعود والهبوط، مع التحقق الحسابي وخطأ الإقفال.">
+<meta property="og:url" content="https://engigrid.pages.dev/ar/leveling"><meta property="og:image" content="https://engigrid.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fff">
+<link rel="stylesheet" href="/style.css"></head>
+<body data-title="l_title" data-desc="l_desc">
+<header><div class="bar"><a class="logo" href="/ar/"><img src="/favicon.svg" width="34" height="34" alt="">Engi<b>Grid</b></a><nav><a href="/ar/" data-i18n="nav_home">الرئيسية</a><a href="/ar/asphalt" data-i18n="nav_asphalt">الإسفلت</a><a href="/ar/concrete" data-i18n="nav_concrete">الخرسانة</a><a href="/ar/survey" data-i18n="nav_survey">المساحة والإحداثيات</a><a href="/ar/leveling" class=on data-i18n="nav_leveling">التسوية</a><a href="/ar/units" data-i18n="nav_units">محول الوحدات</a><a href="/ar/about" data-i18n="nav_about">عن الموقع</a></nav><a class="lang" id="langBtn" href="/leveling" hreflang="en" lang="en">English</a></div></header>
+<main>
+<noscript><div class="note" data-i18n="noscript">تحتاج هذه الأداة إلى JavaScript لإجراء الحساب. فعّل JavaScript في المتصفح.</div></noscript><h1 data-i18n="l_h1">حاسبة التسوية</h1><p data-i18n="l_intro">أدخل قراءات المسطرة بالترتيب. تحسب الأداة المناسيب وتتحقق من الحساب وتعرض خطأ الإقفال إذا كنت تعرف منسوب الإقفال.</p>
+    <div class="card"><div class="inputs"><div class="row"><div><label for="rl0" data-i18n="l_start">منسوب (RL) النقطة الأولى، م</label><input id="rl0" type="text" inputmode="decimal" autocomplete="off" value="100" ><div class="ferr" id="e_rl0" role="alert"></div></div><div><label for="rlc" data-i18n="l_close">منسوب الإقفال المعروف، م (اختياري)</label><input id="rlc" type="text" inputmode="decimal" autocomplete="off" value="" ><div class="ferr" id="e_rlc" role="alert"></div></div><div><label for="lm" data-i18n="l_method">الطريقة</label><select id="lm"><option value="hi" data-i18n="l_hi">ارتفاع الجهاز (HI)</option><option value="rf" data-i18n="l_rf">الصعود والهبوط</option></select></div></div>
+    <label for="lv" data-i18n="l_readings">قراءات المسطرة، قراءة في كل سطر: BS أو IS أو FS ثم القيمة بالمتر</label><textarea id="lv" rows="7" spellcheck="false" dir="ltr">BS 1.524
+IS 1.210
+FS 0.985
+BS 1.340
+FS 1.755</textarea><div class="ferr" id="e_lv" role="alert"></div>
+    <p><button class="btn" id="go" type="button" data-i18n="calc">احسب</button> <button class="btn sec" id="clr" type="button" data-i18n="reset">مسح</button></p></div><div class="out" id="out" aria-live="polite"></div></div>
+    <h2 data-i18n="about_h">عن هذه الحاسبة</h2><p data-i18n="l_about">تحسب هذه الأداة المناسيب المختزلة (RL) لنقاط التسوية من قراءات الخلفية (BS) والوسطية (IS) والأمامية (FS)، بطريقة ارتفاع الجهاز أو بطريقة الصعود والهبوط. الطريقتان تعطيان المناسيب نفسها، والصفحة تتحقق من تطابقهما.</p><h2 data-i18n="formula">المعادلة</h2><div class="formula" style="white-space:pre-line" data-i18n="l_f">HI = منسوب النقطة + BS
+RL = HI - IS (أو FS)
+الصعود أو الهبوط = القراءة السابقة - القراءة التالية
+RL = RL السابق + الصعود (أو - الهبوط)
+التحقق: مجموع BS - مجموع FS = آخر RL - أول RL</div><h2 data-i18n="assump">الافتراضات والملاحظات</h2><ul><li data-i18n="l_n1">كل القيم بالمتر. أدخل القراءات كما قُرئت من المسطرة تماماً.</li><li data-i18n="l_n2">بعد قراءة FS تؤخذ قراءة BS التالية على النقطة نفسها (نقطة تحويل)، فيستمر الحساب من منسوبها.</li><li data-i18n="l_n3">التحقق الحسابي يثبت أن الحسابات متسقة، ولا يثبت أن القراءات صحيحة. خطأ الإقفال يبيّن خطأ التسوية عندما يكون منسوب الإقفال معروفاً.</li><li data-i18n="l_n4">لا يتم توزيع خطأ الإقفال تلقائياً. وزّعه بالطريقة التي تطلبها المواصفات.</li></ul><h2 data-i18n="ex_h">مثال محلول</h2><p data-i18n="l_ex">مثال: أول RL يساوي 100.000 مع القراءات BS 1.524 وIS 1.210 وFS 0.985 وBS 1.340 وFS 1.755 يعطي منسوباً نهائياً 100.124. مجموع BS هو 2.864 ومجموع FS هو 2.740 والفرق 0.124، وهو يطابق الناتج.</p><p class="rep"><a href="/ar/contact" data-i18n="report_err">لاحظت نتيجة خاطئة؟ بلّغ عنها.</a></p>
+</main>
+<footer><div><a href="/ar/about" data-i18n="foot_about">عن الموقع</a><a href="/ar/methodology" data-i18n="foot_method">المنهجية</a><a href="/ar/changelog" data-i18n="foot_changelog">سجل التغييرات</a><a href="/ar/contact" data-i18n="foot_contact">تواصل</a><a href="/ar/privacy" data-i18n="foot_privacy">الخصوصية</a><a href="/ar/terms" data-i18n="foot_terms">الشروط</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. أدوات مجانية، بدون تسجيل.</div></footer>
+<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/leveling.js"></script>
+</body></html>
