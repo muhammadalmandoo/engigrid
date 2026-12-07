@@ -49,7 +49,7 @@ try:
     click('tp'); click('go2'); t=txt('out2'); ok('polygon 50 / 30', '50' in t and '30' in t and '0.0050' in t, t)
     b.ev("document.getElementById('pts').value='0,0\\n1,x\\n2,2'"); click('go2'); ok('polygon bad line 2', 'Line 2' in txt('e_pts'), txt('e_pts'))
     b.ev("document.getElementById('pts').value='0,0\\n5,5'"); click('go2'); ok('polygon <3', 'at least 3' in txt('e_pts'))
-    b.ev("document.getElementById('pts').value='0,0\\n4,4\\n4,0\\n0,3'"); click('go2'); ok('polygon bowtie warns', 'cross' in txt('out2'), txt('out2'))
+    b.ev("document.getElementById('pts').value='0,0\\n4,4\\n4,0\\n0,3'"); click('go2'); ok('polygon bowtie rejected', 'cross each other' in txt('e_pts'), txt('e_pts'))
     b.ev("document.getElementById('pts').value='0,0\\n1,1\\n2,2'"); click('go2'); ok('polygon collinear err', 'no area' in txt('e_pts'))
     b.ev("document.getElementById('pts').value='0,0\\n10,0\\n10,5\\n0,5\\n0,0'"); click('go2'); ok('polygon closing note', 'ignored' in txt('out2') and 'Number of points' in txt('out2'))
     click('ta'); click('go4'); t=txt('out4'); ok('angle 36.8699 deg', '36° 52′ 11.64″' in t or '36° 52′ 11.6' in t, t)
