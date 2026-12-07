@@ -49,13 +49,15 @@
     if (p.error) return bad(EKI.t('e_pline_' + p.error.code).replace('{n}', p.error.line));
     if (p.pts.length < 3) return bad(EKI.t('e_pmin'));
     var r = EK.polygon(p.pts); if (!r) return bad(EKI.t('e_pmin'));
-    if (r.area === 0) return bad(EKI.t('e_pzero'));
+    var issue = EK.polygonIssue(p.pts);
+    if (issue) return bad(EKI.t('e_p' + issue));
     U.setErr('pts', '');
-    var warn = p.notes.slice(); if (EK.selfIntersects(p.pts)) warn.push('p_cross');
+    var warn = p.notes.slice();
     U.render('out2', { title: 's_poly', inputs: U.inputs(['pts']), warn: warn, rows: [['s_pts_n', String(p.pts.length)], ['s_parea', U.fmt(r.area)], ['s_pperim', U.fmt(r.perimeter)], ['s_parea_ha', U.fmt(r.area / 10000, 4)]] });
   }
   poly.outId = 'out2';
   U.$('go2').onclick = poly; U.onLang(poly);
+  U.$('pex').onclick = function () { U.$('pts').value = '0,0\n10,0\n10,5\n0,5'; U.setErr('pts', ''); U.clear('out2'); U.unmark('out2'); };
   // 4. Angle converter
   function ang() {
     U.mark('out4');
