@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area from Latitude and Longitude (GPS Points) | EngiGrid</title>
+<meta name="description" content="Free tool to find the area and perimeter of a plot from GPS latitude and longitude points. Result in square meters, hectares and acres, on the WGS84 ellipsoid. Worked example, no sign-up.">
+<link rel="canonical" href="https://engigrid.pages.dev/geo-area">
+<link rel="alternate" hreflang="en" href="https://engigrid.pages.dev/geo-area"><link rel="alternate" hreflang="ar" href="https://engigrid.pages.dev/ar/geo-area"><link rel="alternate" hreflang="x-default" href="https://engigrid.pages.dev/geo-area">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="EngiGrid">
+<meta property="og:title" content="Area from Latitude and Longitude (GPS Points) | EngiGrid"><meta property="og:description" content="Free tool to find the area and perimeter of a plot from GPS latitude and longitude points. Result in square meters, hectares and acres, on the WGS84 ellipsoid. Worked example, no sign-up.">
+<meta property="og:url" content="https://engigrid.pages.dev/geo-area"><meta property="og:image" content="https://engigrid.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5fff">
+<link rel="stylesheet" href="/style.css"></head>
+<body data-title="h_title" data-desc="h_desc">
+<header><div class="bar"><a class="logo" href="/"><img src="/favicon.svg" width="34" height="34" alt="">Engi<b>Grid</b></a><nav><a href="/" data-i18n="nav_home">Home</a><a href="/asphalt" data-i18n="nav_asphalt">Asphalt</a><a href="/concrete" data-i18n="nav_concrete">Concrete</a><a href="/survey" data-i18n="nav_survey">Survey &amp; Coordinates</a><a href="/leveling" data-i18n="nav_leveling">Leveling</a><a href="/rebar" data-i18n="nav_rebar">Rebar</a><a href="/slope" data-i18n="nav_slope">Slope</a><a href="/earthwork" data-i18n="nav_earthwork">Cut &amp; Fill</a><a href="/coordinates" data-i18n="nav_coords">Coordinates</a><a href="/geo-area" class=on data-i18n="nav_geoarea">Geo Area</a><a href="/pipe-slope" data-i18n="nav_pipe">Pipe Slope</a><a href="/units" data-i18n="nav_units">Unit Converter</a><a href="/about" data-i18n="nav_about">About</a></nav><a class="lang" id="langBtn" href="/ar/geo-area" hreflang="ar" lang="ar">العربية</a></div></header>
+<main>
+<noscript><div class="note" data-i18n="noscript">This tool needs JavaScript to calculate. Enable JavaScript in your browser.</div></noscript><h1 data-i18n="h_h1">Area from Latitude and Longitude</h1><p data-i18n="h_intro">Paste the corner points of a plot as latitude and longitude. Get the area and perimeter.</p>
+    <div class="card"><div class="inputs"><label for="gp" data-i18n="h_pts">Points, one per line: latitude, longitude (decimal degrees)</label><textarea id="gp" rows="7" spellcheck="false" dir="ltr">33.5000, 36.3000
+33.5000, 36.3010
+33.5010, 36.3010
+33.5010, 36.3000</textarea><div class="ferr" id="e_gp" role="alert"></div>
+    <p><button class="btn" id="go" type="button" data-i18n="calc">Calculate</button> <button class="btn sec" id="clr" type="button" data-i18n="reset">Clear</button></p></div><div class="out" id="out" aria-live="polite"></div></div>
+    <h2 data-i18n="about_h">About this calculator</h2><p data-i18n="h_about">Use this tool to get the area and perimeter of a piece of land from its corner points in GPS latitude and longitude, for example points read from a phone or copied from a map. The area is computed on the WGS84 ellipsoid, so it does not need a UTM zone.</p><h2 data-i18n="formula">Formula</h2><div class="formula" style="white-space:pre-line" data-i18n="h_f">Area on the WGS84 ellipsoid (equal-area sphere method)
+Perimeter = sum of geodesic distances between points (Vincenty)
+1 hectare = 10,000 m²   1 acre = 4,046.856 m²</div><h2 data-i18n="assump">Assumptions and notes</h2><ul><li data-i18n="h_n1">Write latitude first, then longitude. Mixing them up moves the plot to a different place.</li><li data-i18n="h_n2">List the corners in order around the plot, clockwise or counterclockwise. Do not repeat the first point at the end.</li><li data-i18n="h_n3">Edges are straight lines in latitude and longitude. This is accurate for plots up to a few kilometers across.</li><li data-i18n="h_n4">GPS phones are usually accurate to a few meters, so small plots carry a visible error. Use surveyed points for legal areas.</li></ul><h2 data-i18n="ex_h">Worked example</h2><p data-i18n="h_ex">A plot with corners 33.5000, 36.3000 / 33.5000, 36.3010 / 33.5010, 36.3010 / 33.5010, 36.3000 near Damascus has an area of 10,306.30 m² (1.0306 hectares) and a perimeter of 407.67 m.</p><p class="rep"><a href="/contact" data-i18n="report_err">Found a wrong result? Report it.</a></p>
+</main>
+<footer><div><a href="/about" data-i18n="foot_about">About</a><a href="/methodology" data-i18n="foot_method">Methodology</a><a href="/changelog" data-i18n="foot_changelog">Changelog</a><a href="/contact" data-i18n="foot_contact">Contact</a><a href="/privacy" data-i18n="foot_privacy">Privacy</a><a href="/terms" data-i18n="foot_terms">Terms</a></div><div data-i18n="foot_copy">© 2026 EngiGrid. Free tools, no sign-up.</div></footer>
+<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script><script src="/geoarea.js"></script>
+</body></html>
