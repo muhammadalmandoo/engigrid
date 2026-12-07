@@ -190,3 +190,38 @@ AR.update({
 'cl_h_1207':'7 ديسمبر 2026','cl_1207':'إضافة حاسبة التسوية (ارتفاع الجهاز والصعود والهبوط) وصفحة المنهجية وسجل التغييرات هذا. فحص المضلع صار ينبّه إلى الأضلاع المتلامسة أو المتداخلة وليس المتقاطعة فقط. إضافة بريد للتواصل ورابط للتبليغ عن نتيجة خاطئة.',
 'cl_h_old':'قبل 7 ديسمبر 2026','cl_old':'أدوات الإسفلت والخرسانة والمساحة والوحدات بالعربية والإنجليزية، مع التحقق من الإدخال وتقرير النسخ والطباعة واختبارات آلية.',
 })
+
+# ---- 7 Dec 2026 (brief): concrete page content, Arabic title/description audit ----
+EN.update({
+'mist_h':'Common mistakes','faq_h':'Frequently asked questions','ref_h':'References and limits',
+'c_m1':'Mixing units. Enter all dimensions in meters. A slab thickness of 20 cm is 0.2, not 20.',
+'c_m2':'Counting overlaps twice. Where columns pass through beams or beams meet slabs, the shared volume is counted by each element. Take it from one element only if your take-off method requires it.',
+'c_m3':'Forgetting the waste allowance, or applying it twice (once in the calculator and once when ordering).',
+'c_m4':'Confusing wet and dry volume. This calculator gives the volume of placed concrete. The volume of dry cement, sand and aggregate is larger, often taken as about 1.5 times as a rule of thumb. Use your mix design for the real figure.',
+'c_q1':'How many cubic meters of concrete are in a slab?','c_a1':'Multiply length × width × thickness, all in meters. For example, 1 m² of a 15 cm slab is 1 × 1 × 0.15 = 0.15 m³.',
+'c_q2':'How do I calculate the concrete for a round column?','c_a2':'Use π × diameter² ÷ 4 × height. A column of 0.4 m diameter and 3 m height is π × 0.4² ÷ 4 × 3 = 0.377 m³.',
+'c_q3':'How many liters is one cubic meter?','c_a3':'One cubic meter is 1,000 liters. You can also convert to cubic feet or cubic yards in the unit converter.',
+'c_q4':'Does the result include reinforcement steel?','c_a4':'No. The result is the geometric volume of the element. The space taken by steel is small and is normally ignored in concrete take-off, but follow your own specification.',
+'c_r1':'Geometry only: volumes of a rectangular prism and a cylinder. No design code is applied.',
+'c_r2':'Structural design, cover, and strength are covered by the design code and drawings of your project (for example ACI 318 or Eurocode 2). This tool does not replace them.',
+'c_r3':'Unit factors: see the Methodology page.',
+})
+AR.update({
+'mist_h':'أخطاء شائعة','faq_h':'أسئلة شائعة','ref_h':'المراجع والحدود',
+'c_m1':'خلط الوحدات. أدخل كل الأبعاد بالمتر. سماكة البلاطة 20 سم تُكتب 0.2 وليس 20.',
+'c_m2':'حساب التداخل مرتين. عندما تخترق الأعمدة الجسور أو تلتقي الجسور بالبلاطات، يدخل الحجم المشترك في حساب كل عنصر. اخصمه من عنصر واحد إذا كانت طريقة حصر الكميات عندك تطلب ذلك.',
+'c_m3':'نسيان نسبة الهدر، أو احتسابها مرتين (مرة بالحاسبة ومرة عند طلب الخرسانة).',
+'c_m4':'الخلط بين الحجم الرطب والجاف. هذه الحاسبة تعطي حجم الخرسانة المصبوبة. حجم الإسمنت والرمل والحصى الجاف أكبر، ويؤخذ غالباً بنحو 1.5 مرة كقاعدة تقريبية. ارجع لتصميم الخلطة للرقم الفعلي.',
+'c_q1':'كم متر مكعب خرسانة في البلاطة؟','c_a1':'اضرب الطول × العرض × السماكة، كلها بالمتر. مثلاً متر مربع واحد من بلاطة سماكتها 15 سم يساوي 1 × 1 × 0.15 = 0.15 م³.',
+'c_q2':'كيف أحسب خرسانة العمود الدائري؟','c_a2':'استخدم π × القطر² ÷ 4 × الارتفاع. عمود قطره 0.4 م وارتفاعه 3 م يساوي π × 0.4² ÷ 4 × 3 = 0.377 م³.',
+'c_q3':'كم لتراً في المتر المكعب؟','c_a3':'المتر المكعب الواحد يساوي 1000 لتر. ويمكنك التحويل إلى القدم المكعبة أو الياردة المكعبة في محوّل الوحدات.',
+'c_q4':'هل تشمل النتيجة حديد التسليح؟','c_a4':'لا. النتيجة هي الحجم الهندسي للعنصر. حجم الحديد صغير ويُهمل عادة في حصر الخرسانة، لكن التزم بمواصفات مشروعك.',
+'c_r1':'حسابات هندسية بحتة: حجم المنشور المستطيل والأسطوانة. لا يُطبَّق أي كود تصميم.',
+'c_r2':'التصميم الإنشائي والغطاء الخرساني والمقاومة تحددها أكواد التصميم ومخططات مشروعك (مثل ACI 318 أو Eurocode 2). هذه الأداة لا تحل محلها.',
+'c_r3':'معاملات الوحدات: راجع صفحة المنهجية.',
+})
+AR['c_title']='حاسبة كمية الخرسانة بالمتر المكعب | EngiKit'
+AR['c_desc']='حاسبة مجانية لحساب كمية الخرسانة بالمتر المكعب للبلاطات والقواعد والجسور والأعمدة الدائرية، مع عدد العناصر ونسبة الهدر. شرح المعادلة ومثال محلول وأسئلة شائعة.'
+EN['c_desc']='Free concrete volume calculator for slabs, footings, beams and round columns, with element count and waste. Formula, worked example, common mistakes and FAQ.'
+AR['a_title']='حاسبة كمية الإسفلت بالطن | EngiKit'
+AR['s_title']='حاسبة المساحة: مساحة الأرض من الإحداثيات والسمت والمسافة | EngiKit'
