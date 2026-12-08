@@ -85,11 +85,11 @@ try:
     click('go2'); t=txt('out2'); ok('slope B rise 1.000', '1.000' in t and '1 : 50' in t, t)
     set('sv','-2'); set('sr','100'); click('go1'); ok('slope falling', 'falling' in txt('out1') and '-2.000' in txt('out1'), txt('out1'))
     set('sr','0'); click('go1'); ok('slope run zero err', 'greater than 0' in txt('e_sr'), txt('e_sr'))
-    fresh('/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork'); click('go'); t=txt('out')
+    fresh('/earthwork'); click('go'); t=txt('out')
     for s in ['240.00','110.00','130.00','surplus']: ok('earthwork default has '+s, s in t, t)
     set('ew','0 1 1\n0 2 2'); click('go'); ok('earthwork order err', 'Line 2' in txt('e_ew') and 'larger' in txt('e_ew'), txt('e_ew'))
     set('ew','0 1'); click('go'); ok('earthwork cols err', 'Line 1' in txt('e_ew'), txt('e_ew'))
-    fresh('/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','ar'); click('go'); ok('ar earthwork result', '240.00' in txt('out') and 'فائض' in txt('out'), txt('out'))
+    fresh('/earthwork','ar'); click('go'); ok('ar earthwork result', '240.00' in txt('out') and 'فائض' in txt('out'), txt('out'))
     fresh('/rebar','ar'); click('go'); ok('ar rebar result', '1,065.3' in txt('out'), txt('out'))
     # ---- Arabic RTL
     fresh('/asphalt','ar'); ok('ar dir rtl', b.ev("document.documentElement.dir")=='rtl' and b.ev("document.documentElement.lang")=='ar')
