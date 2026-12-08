@@ -57,7 +57,7 @@ def el(tag,k,extra=''):
     return f'<{tag}{(" "+extra) if extra else ""} data-i18n="{k}">{ex(t(k))}</{tag}>'
 
 def cards_for(hs):
-    return ''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{TOOLCARD[h][0]}">{ex(t(TOOLCARD[h][0]))}</h3><p data-i18n="{TOOLCARD[h][1]}">{ex(t(TOOLCARD[h][1]))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h in hs)
+    return ''.join(f'<div class="card tool"><h3 data-i18n="{TOOLCARD[h][0]}">{ex(t(TOOLCARD[h][0]))}</h3><p data-i18n="{TOOLCARD[h][1]}">{ex(t(TOOLCARD[h][1]))}</p><a class="btn" href="{LP(h)}" data-i18n="open">{ex(t("open"))}</a></div>' for h in hs)
 
 TOOL_ART={a['tool']:s for s,a in ARTICLES.items()}
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
@@ -132,10 +132,10 @@ def btns(go='go',clr='clr'):
 def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
 def art_cards():
-    return ''.join(f'<a class="card tool" href="{LP("/articles/"+s)}"><h3 data-i18n="art_{s}_h">{ex(t("art_"+s+"_h"))}</h3><p data-i18n="art_{s}_c">{ex(t("art_"+s+"_c"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>' for s in ARTICLES)
+    return ''.join(f'<div class="card tool"><h3 data-i18n="art_{s}_h">{ex(t("art_"+s+"_h"))}</h3><p data-i18n="art_{s}_c">{ex(t("art_"+s+"_c"))}</p><a class="btn" href="{LP("/articles/"+s)}" data-i18n="read">{ex(t("read"))}</a></div>' for s in ARTICLES)
 def learn_cards():
-    return (f'<a class="card tool" href="{LP("/learn")}"><h3 data-i18n="learn_art_h">{ex(t("learn_art_h"))}</h3><p data-i18n="learn_card_a">{ex(t("learn_card_a"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>'
-            f'<a class="card tool" href="{LP("/books")}"><h3 data-i18n="nav_books">{ex(t("nav_books"))}</h3><p data-i18n="learn_card_b">{ex(t("learn_card_b"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>')
+    return (f'<div class="card tool"><h3 data-i18n="learn_art_h">{ex(t("learn_art_h"))}</h3><p data-i18n="learn_card_a">{ex(t("learn_card_a"))}</p><a class="btn" href="{LP("/learn")}" data-i18n="read">{ex(t("read"))}</a></div>'
+            f'<div class="card tool"><h3 data-i18n="nav_books">{ex(t("nav_books"))}</h3><p data-i18n="learn_card_b">{ex(t("learn_card_b"))}</p><a class="btn" href="{LP("/books")}" data-i18n="read">{ex(t("read"))}</a></div>')
 BOOKS=[('books_b1','https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-1-1005.pdf'),('books_b2','https://openstax.org/details/books/university-physics-volume-1'),('books_b3','https://ocw.mit.edu/')]
 for L in ('en','ar'):
     # home
