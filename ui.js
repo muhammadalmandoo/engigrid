@@ -109,3 +109,5 @@ window.UI = (function () {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   document.addEventListener('click', function (e) { if (h.classList.contains('open') && !h.contains(e.target)) set(false); });
 })();
+// Remember a manual language choice on this device only (local storage, never sent anywhere), so the auto language redirect never fights the user.
+(function(){var b=document.getElementById('langBtn');if(b)b.addEventListener('click',function(){try{localStorage.setItem('eg-lang',b.getAttribute('hreflang')||'en')}catch(e){}})})();
