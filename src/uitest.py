@@ -85,11 +85,11 @@ try:
     click('go2'); t=txt('out2'); ok('slope B rise 1.000', '1.000' in t and '1 : 50' in t, t)
     set('sv','-2'); set('sr','100'); click('go1'); ok('slope falling', 'falling' in txt('out1') and '-2.000' in txt('out1'), txt('out1'))
     set('sr','0'); click('go1'); ok('slope run zero err', 'greater than 0' in txt('e_sr'), txt('e_sr'))
-    fresh('/earthwork'); click('go'); t=txt('out')
+    fresh('/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork'); click('go'); t=txt('out')
     for s in ['240.00','110.00','130.00','surplus']: ok('earthwork default has '+s, s in t, t)
     set('ew','0 1 1\n0 2 2'); click('go'); ok('earthwork order err', 'Line 2' in txt('e_ew') and 'larger' in txt('e_ew'), txt('e_ew'))
     set('ew','0 1'); click('go'); ok('earthwork cols err', 'Line 1' in txt('e_ew'), txt('e_ew'))
-    fresh('/earthwork','ar'); click('go'); ok('ar earthwork result', '240.00' in txt('out') and 'فائض' in txt('out'), txt('out'))
+    fresh('/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','ar'); click('go'); ok('ar earthwork result', '240.00' in txt('out') and 'فائض' in txt('out'), txt('out'))
     fresh('/rebar','ar'); click('go'); ok('ar rebar result', '1,065.3' in txt('out'), txt('out'))
     # ---- Arabic RTL
     fresh('/asphalt','ar'); ok('ar dir rtl', b.ev("document.documentElement.dir")=='rtl' and b.ev("document.documentElement.lang")=='ar')
@@ -137,6 +137,17 @@ try:
     set('mf','50'); set('mpl','4'); set('mr','1450'); click('go2'); t=txt('out2'); ok('motor sync 1500 slip 3.33', '1,500' in t and '3.33' in t, t)
     set('mpl','3'); click('go2'); ok('motor odd poles err', txt('e_mpl')!='' or 'must be even' in txt('out2'), txt('out2'))
     fresh('/motor','ar'); click('go1'); ok('ar motor result', 'نيوتن' in txt('out1'), txt('out1'))
+    # ---- learn: articles and books
+    fresh('/learn'); ok('learn hub lists 5 articles', b.ev("document.querySelectorAll('main a.card').length")==5)
+    for sl,nums in [('asphalt-quantity',['431.8','183.75','3,500']),('rebar-weight',['1,988.7','1.578','0.617']),('cut-and-fill',['580','140','440']),('voltage-drop-cable-size',['10.63','2.66','389.4']),('pump-power-motor-size',['5.884','8.406','9.340','11 kW'])]:
+        fresh('/articles/'+sl); t=b.ev("document.querySelector('article').innerText"); ok('article '+sl+' numbers', all(n in t for n in nums), t[:200])
+        ok('article '+sl+' links to calculator', b.ev("document.querySelectorAll('article a.btn').length")==1)
+        ok('article '+sl+' h1+title', b.ev("document.querySelector('h1').innerText.length")>10 and 'EngiGrid' in b.ev("document.title"), b.ev("document.title"))
+    fresh('/articles/rebar-weight','ar'); ok('ar article rtl and Arabic', b.ev("document.documentElement.dir")=='rtl' and 'حديد' in b.ev("document.querySelector('h1').innerText"))
+    fresh('/books'); ok('books: 3 external links', b.ev("[...document.querySelectorAll('main a.btn')].filter(a=>a.href.indexOf('engigrid')<0&&a.href.indexOf('localhost')<0).length")==3)
+    fresh('/asphalt'); ok('tool page links to guide', b.ev("!!document.querySelector('a[href=\"/articles/asphalt-quantity\"]')"))
+    fresh('/','en'); ok('home has Learn cards', b.ev("!!document.querySelector('main a[href=\"/learn\"]')") and b.ev("!!document.querySelector('main a[href=\"/books\"]')"))
+
     fresh('/voltage-drop','ar'); click('go'); ok('ar vd result', 'فولت' in txt('out'), txt('out'))
     # ---- mobile menu and disciplines
     b.nav(H+'/',390,844,True)
@@ -149,7 +160,7 @@ try:
 
     # ---- metadata and SEO
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -161,10 +172,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 54 urls with hreflang', sm.count('<loc>')==54 and 'hreflang="ar"' in sm)
+    ok('sitemap has 68 urls with hreflang', sm.count('<loc>')==68 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
