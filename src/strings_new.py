@@ -117,8 +117,8 @@ assert set(EN)==set(AR), set(EN)^set(AR)
 EN.update({'a_title':'Asphalt Calculator: Tonnage and Volume | EngiKit','c_title':'Concrete Volume Calculator | EngiKit','s_title':'Survey Calculator: Azimuth, Distance, Polygon Area, Grads | EngiKit','u_title':'Engineering Unit Converter: Length, Area, Volume, Mass, Angle | EngiKit'})
 AR.update({'a_title':'حاسبة الإسفلت: الوزن والحجم | EngiKit','c_title':'حاسبة حجم الخرسانة | EngiKit','s_title':'حاسبة المساحة: السمت والمسافة ومساحة المضلع والغراد | EngiKit','u_title':'محوّل الوحدات الهندسية: طول ومساحة وحجم وكتلة وزاوية | EngiKit'})
 
-EN['pv_p3']='The site does not use cookies and does not store anything in your browser. The language is chosen by the page you open (English or Arabic).'
-AR['pv_p3']='لا يستخدم الموقع ملفات تعريف الارتباط ولا يحفظ أي شيء في متصفحك. اللغة تتحدد بالصفحة التي تفتحها (الإنجليزية أو العربية).'
+EN['pv_p3']='The site does not use cookies and does not track you. The only thing it can store in your browser is your language choice, if you press the language button. It stays on your device in local storage, is never sent anywhere, and you can clear it any time. Without that choice, Arabic browsers are sent to the Arabic pages on their first visit.'
+AR['pv_p3']='لا يستخدم الموقع ملفات تعريف الارتباط ولا يتتبعك. الشيء الوحيد الذي قد يحفظه في متصفحك هو اختيارك للغة إذا ضغطت زر اللغة. يبقى على جهازك في التخزين المحلي ولا يُرسل إلى أي مكان، ويمكنك مسحه في أي وقت. وبدون هذا الاختيار، تُحوَّل المتصفحات العربية إلى الصفحات العربية في أول زيارة.'
 
 EN['ab_p1']='EngiGrid is a set of free tools for engineers, technicians and engineering and surveying students, in Arabic and English.'
 AR['ab_p1']='EngiGrid (إنجي غريد، أي «شبكة المهندس») مجموعة أدوات مجانية للمهندسين والفنيين وطلاب الهندسة والمساحة، بالعربية والإنجليزية.'
