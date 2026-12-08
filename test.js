@@ -162,4 +162,18 @@ is('pipe backward', c.pipeSlope(99, 100, 50).percent < 0); is('pipe flat ratio n
 // Manning: D=0.3, S=0.01, n=0.013 -> R=0.075, V = 0.075^(2/3)*0.1/0.013 = 1.36804 m/s; Q = V*0.0706858 = 0.0967 m3/s
 let mf = c.manningFull(300, 1, 0.013); eq('manning V', mf.velocity, 1.3680358863423319, 1e-9); eq('manning Q L/s', mf.flowLps, 96.7007585335561, 1e-9); eq('manning m3/h', mf.flowM3h, 348.12273072080194, 1e-9);
 is('manning invalid', c.manningFull(0, 1, 0.013) === null && c.manningFull(300, 0, 0.013) === null && c.manningFull(300, 1, 0) === null && c.manningFull(NaN, 1, 0.013) === null);
+// Electrical and mechanical (reference values from independent Python calc)
+let vd = c.voltageDrop('3','cu',100,100,35,400,1); eq('vd 3ph cu pf1', vd.dv, 11.134612334371353, 1e-9);
+eq('vd pf0.9', c.voltageDrop('3','cu',100,100,35,400,0.9).dv, 10.625137855755877, 1e-9);
+eq('vd 1ph al', c.voltageDrop('1','al',32,50,16,230,0.95).dv, 6.919935974379499, 1e-9);
+eq('min section', c.minSection('3','cu',100,100,400,0.9,3).section, 35);
+console.log('vd invalid null:', c.voltageDrop('3','cu',0,100,35,400,1) === null && c.voltageDrop('3','cu',1,1,1,400,1.2) === null);
+let ef = c.elecFromKw('3',400,0.85,15); eq('ep I', ef.current, 25.471335405424668); eq('ep kva', ef.kva, 17.647058823529413); eq('ep kvar', ef.kvar, 9.296165076046538);
+eq('ep kw 1ph', c.elecFromCurrent('1',230,0.85,25).kw, 4.8875);
+let pdr = c.pipeDrop(100,100,10,0.045,1000,1); eq('pd v', pdr.velocity, 1.2732395447, 1e-9); eq('pd Re', pdr.reynolds, 127323.954, 1e-6); eq('pd f', pdr.friction, 0.01958931498877749, 1e-9); eq('pd kPa', pdr.dpKPa, 15.8785, 1e-4); eq('pd head', pdr.headM, 1.619156, 1e-5);
+eq('SJ vs Colebrook f within 1.5%', Math.abs(pdr.friction - 0.0195019) / 0.0195019 < 0.015 ? 1 : 0, 1);
+eq('pd laminar f', c.pipeDrop(20,10,0.02,0.045,1000,1).friction, 64 / c.pipeDrop(20,10,0.02,0.045,1000,1).reynolds, 1e-12);
+let pp = c.pumpPower(20,30,1000,70,90); eq('pp hyd', pp.hydraulic, 5.88399, 1e-6); eq('pp shaft', pp.shaft, 8.4057, 1e-5); eq('pp in', pp.input, 9.339667, 1e-6); eq('pp std', pp.motorStd, 11);
+eq('motor torque', c.motorTorque(15,1450).torque, 98.78582674669366); eq('sync', c.syncSpeed(50,4,1450).sync, 1500); eq('slip', c.syncSpeed(50,4,1450).slipPct, 3.3333333333, 1e-9);
+console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
