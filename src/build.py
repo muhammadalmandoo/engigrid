@@ -38,7 +38,7 @@ L='en'
 def t(k): return T[L][k]
 def LP(p): return p if L=='en' else ('/ar/' if p=='/' else '/ar'+p)
 OTHER={'en':'ar','ar':'en'}
-NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/rebar','nav_rebar'),('/slope','nav_slope'),('/earthwork','nav_earthwork'),('/units','nav_units'),('/about','nav_about')]
+NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/rebar','nav_rebar'),('/slope','nav_slope'),('/earthwork','nav_earthwork'),('/coordinates','nav_coords'),('/geo-area','nav_geoarea'),('/pipe-slope','nav_pipe'),('/units','nav_units'),('/about','nav_about')]
 def fill(k, tag_attrs=''): return f'data-i18n="{k}"'
 def I(k):  # element attribute + prefilled text helper
     return f'data-i18n="{k}"', ex(t(k))
@@ -99,7 +99,7 @@ def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
 for L in ('en','ar'):
     # home
-    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/leveling','t_leveling','t_leveling_d'),('/rebar','t_rebar','t_rebar_d'),('/slope','t_slope','t_slope_d'),('/earthwork','t_earthwork','t_earthwork_d'),('/units','t_units','t_units_d')]
+    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/leveling','t_leveling','t_leveling_d'),('/rebar','t_rebar','t_rebar_d'),('/slope','t_slope','t_slope_d'),('/earthwork','t_earthwork','t_earthwork_d'),('/coordinates','t_coords','t_coords_d'),('/geo-area','t_geoarea','t_geoarea_d'),('/pipe-slope','t_pipe','t_pipe_d'),('/units','t_units','t_units_d')]
     cards=''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{k}">{ex(t(k))}</h3><p data-i18n="{d}">{ex(t(d))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h,k,d in tools)
     T['en']['t_survey_d']  # exists
     page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
@@ -154,6 +154,21 @@ for L in ('en','ar'):
     {btns()}</div>{out('out')}</div>
     {notes('w_f',['w_n1','w_n2','w_n3'],('w_about','w_ex'))}''','earthwork.js',True)
 
+    page('/coordinates','g_title','g_desc',f'''{el("h1","g_h1")}{el("p","g_intro")}
+    <div class="card"><h3 data-i18n="g_a">{ex(t("g_a"))}</h3><div class="inputs"><div class="row">{field('glat','g_lat','33.5138','data-min="-80" data-max="84"')}{field('glon','g_lon','36.2765','data-min="-180" data-max="180"')}{field('gz','g_zonef','','data-optional="1"')}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
+    <div class="card"><h3 data-i18n="g_b">{ex(t("g_b"))}</h3><div class="inputs"><div class="row">{field('uz','g_zone','37','data-min="1" data-max="60" data-int="1"')}{sel('uh','g_hem',[('N','g_hemN'),('S','g_hemS')])}{field('ue','g_east','250000','data-min="0" data-max="1000000"')}{field('un','g_north','3700000','data-min="0" data-max="10000000"')}</div>{btns('go2','clr2')}</div>{out('out2')}</div>
+    {notes('g_f',['g_n1','g_n2','g_n3','g_n4'],('g_about','g_ex'))}''','coordinates.js',True)
+
+    page('/geo-area','h_title','h_desc',f'''{el("h1","h_h1")}{el("p","h_intro")}
+    <div class="card"><div class="inputs"><label for="gp" data-i18n="h_pts">{ex(t("h_pts"))}</label><textarea id="gp" rows="7" spellcheck="false" dir="ltr">{ex(t("h_ex_default"))}</textarea><div class="ferr" id="e_gp" role="alert"></div>
+    {btns()}</div>{out('out')}</div>
+    {notes('h_f',['h_n1','h_n2','h_n3','h_n4'],('h_about','h_ex'))}''','geoarea.js',True)
+
+    page('/pipe-slope','q_title','q_desc',f'''{el("h1","q_h1")}{el("p","q_intro")}
+    <div class="card"><h3 data-i18n="q_a">{ex(t("q_a"))}</h3><div class="inputs"><div class="row">{field('pu','q_up','100.00')}{field('pd','q_dn','99.00')}{field('pl','q_len','50',POS)}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
+    <div class="card"><h3 data-i18n="q_b">{ex(t("q_b"))}</h3><div class="inputs"><div class="row">{field('pdm','q_dia','300',POS+' data-max="10000"')}{field('ps','q_pct','1',POS+' data-max="100"')}{field('pn','q_n','0.013',POS+' data-max="0.1"')}</div>{btns('go2','clr2')}</div>{out('out2')}</div>
+    {notes('q_f',['q_n1','q_n2','q_n3'],('q_about','q_ex'))}''','pipeslope.js',True)
+
     page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
     <div class="card"><div class="inputs"><label for="cat" data-i18n="u_cat">{ex(t("u_cat"))}</label><select id="cat"><option value="length" data-i18n="u_length">{ex(t("u_length"))}</option><option value="area" data-i18n="u_area">{ex(t("u_area"))}</option><option value="volume" data-i18n="u_volume">{ex(t("u_volume"))}</option><option value="mass" data-i18n="u_mass">{ex(t("u_mass"))}</option><option value="angle" data-i18n="u_angle">{ex(t("u_angle"))}</option></select>
     <div class="row">{field('val','u_val','1')}<div><label for="from" data-i18n="u_from">{ex(t("u_from"))}</label><select id="from"></select></div><div><label for="to" data-i18n="u_to">{ex(t("u_to"))}</label><select id="to"></select></div></div>
@@ -161,15 +176,15 @@ for L in ('en','ar'):
     {notes('u_f',['u_n1','u_n2'],('u_about','u_ex'))}''','units.js',True)
 
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
-    page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','inp','test','limit']))
-    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('h2','cl_h_old')+el('p','cl_old'))
+    page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','coords','geoarea','pipe','inp','test','limit']))
+    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
     page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2')+f'<p><span data-i18n="ct_mail">{ex(t("ct_mail"))}</span> <a href="mailto:engigrid@gmail.com">engigrid@gmail.com</a></p>')
     page('/privacy','pv_title','pv_desc',el('h1','pv_h1')+''.join(el('p',f'pv_p{i}') for i in range(1,5)))
     page('/terms','tm_title','tm_desc',el('h1','tm_h1')+''.join(el('p',f'tm_p{i}') for i in range(1,5)))
 
 L='en'
 # ---- sitemap, robots, favicon ----
-paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
+paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
 def arp(p): return '/ar/' if p=='/' else '/ar'+p
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:

@@ -97,9 +97,34 @@ try:
     ok('ar page lang link -> english same tool', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/asphalt', b.ev("document.getElementById('langBtn').getAttribute('href')"))
     fresh('/asphalt','en'); ok('en page lang link -> arabic same tool', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/asphalt')
     fresh('/','en'); ok('en home lang link -> /ar/', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/')
+    # ---- coordinates, geo area, pipe slope
+    fresh('/coordinates'); click('go1'); t=txt('out1')
+    for x in ['247,029.36','3,711,570.37','37','North']: ok('coords A has '+x, x in t, t)
+    click('go2'); t=txt('out2'); ok('coords B lat/lon', '33.41025' in t and '36.31167' in t, t)
+    set('glat','85'); click('go1'); ok('coords lat range err', 'Out of range' in txt('e_glat'), txt('e_glat'))
+    set('glat','33.5'); set('gz','61'); click('go1'); ok('coords zone range err', 'Out of range' in txt('e_gz'), txt('e_gz'))
+    set('gz','2.5'); click('go1'); ok('coords zone int err', 'whole number' in txt('e_gz'), txt('e_gz'))
+    set('gz','38'); click('go1'); ok('coords forced zone warning', 'not the standard zone' in txt('out1') and txt('e_gz')=='', txt('out1'))
+    set('uz','0'); click('go2'); ok('coords utm zone err', txt('e_uz')!='', txt('e_uz'))
+    fresh('/coordinates','ar'); click('go1'); ok('ar coords result', '247,029.36' in txt('out1') and 'شمال' in txt('out1'), txt('out1'))
+    fresh('/geo-area'); click('go'); t=txt('out')
+    for x in ['10,306.30','1.0306','407.67']: ok('geo area default has '+x, x in t, t)
+    set('gp','33.5,36.3\n33.502,36.302\n33.5,36.302\n33.501,36.3'); click('go'); ok('geo area crossing warning', 'cross' in txt('out'), txt('out'))
+    set('gp','95,10\n1,2\n3,4'); click('go'); ok('geo area lat err', 'Line 1' in txt('e_gp') and 'latitude' in txt('e_gp'), txt('e_gp'))
+    set('gp','1,2\n3,4'); click('go'); ok('geo area min err', 'at least 3' in txt('e_gp'), txt('e_gp'))
+    set('gp','1,5\n2,5\n3,5'); click('go'); ok('geo area collinear err', 'no area' in txt('e_gp'), txt('e_gp'))
+    fresh('/geo-area','ar'); click('go'); ok('ar geo area result', '10,306.30' in txt('out') and 'هكتار' in txt('out'), txt('out'))
+    fresh('/pipe-slope'); click('go1'); t=txt('out1')
+    for x in ['2.000','1.000','1 : 50']: ok('pipe A has '+x, x in t, t)
+    click('go2'); t=txt('out2')
+    for x in ['1.368','96.70','348.12']: ok('pipe B has '+x, x in t, t)
+    set('pd','101'); click('go1'); ok('pipe backward warning', 'backward' in txt('out1'), txt('out1'))
+    set('ps','0.05'); click('go2'); ok('pipe slow velocity warning', 'below 0.6' in txt('out2'), txt('out2'))
+    set('ps','0'); click('go2'); ok('pipe slope zero err', 'greater than 0' in txt('e_ps'), txt('e_ps'))
+    fresh('/pipe-slope','ar'); click('go2'); ok('ar pipe result', '96.70' in txt('out2') and 'لتر' in txt('out2'), txt('out2'))
     # ---- metadata and SEO
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -111,10 +136,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 30 urls with hreflang', sm.count('<loc>')==30 and 'hreflang="ar"' in sm)
+    ok('sitemap has 30 urls with hreflang', sm.count('<loc>')==36 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/units','/methodology','/changelog','/about','/contact']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:

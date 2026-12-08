@@ -139,4 +139,27 @@ eq('earthwork uneven spacing', c.earthwork(c.parseSections('0 1 0\n10 3 0\n25 3 
 is('sections err cols', c.parseSections('0 1\n10 2 3').error.code === 'cols'); is('sections err nan', c.parseSections('0 a 1\n1 1 1').error.code === 'nan');
 is('sections err neg', c.parseSections('0 -1 1\n1 1 1').error.code === 'neg'); is('sections err order', c.parseSections('0 1 1\n0 1 1').error.code === 'order' && c.parseSections('5 1 1\n3 1 1').error.line === 2);
 is('sections err few', c.parseSections('0 1 1').error.code === 'few'); is('sections decimal comma', c.parseSections('0 1,5 0\n10 2 0').rows[0].cut === 1.5);
+// ===== Round 6: coordinates, geo area, pipe slope (reference values from PROJ / pyproj and geodesic library) =====
+let u = c.toUTM(33.5138, 36.2765); is('utm zone', u.zone === 37 && u.hemisphere === 'N' && u.band === 'S');
+eq('utm Damascus E', u.easting, 247029.35925849277, 1e-9); eq('utm Damascus N', u.northing, 3711570.3743844894, 1e-9);
+u = c.toUTM(48.8584, 2.2945); eq('utm Paris E', u.easting, 448252.0013753649, 1e-9); eq('utm Paris N', u.northing, 5411954.909947274, 1e-9);
+u = c.toUTM(-33.8688, 151.2093); is('utm Sydney south', u.zone === 56 && u.hemisphere === 'S'); eq('utm Sydney N', u.northing, 6250948.345385009, 1e-9);
+u = c.toUTM(0.5, -179.9); is('utm zone 1', u.zone === 1); eq('utm zone 1 E', u.easting, 177176.0374467527, 1e-9);
+let bk = c.fromUTM(37, 'N', 247029.35925849277, 3711570.3743844894); eq('utm back lat', bk.lat, 33.5138, 1e-9); eq('utm back lon', bk.lon, 36.2765, 1e-9);
+bk = c.fromUTM(56, 'S', 334368.633648097, 6250948.345385009); eq('utm back S lat', bk.lat, -33.8688, 1e-9);
+is('utm forced zone', c.toUTM(33.5, 41.9, 37).zone === 37 && c.toUTM(33.5, 36.3, 38).easting < 500000);
+is('utm invalid', c.toUTM(85, 10) === null && c.toUTM(-81, 10) === null && c.toUTM(10, 181) === null && c.toUTM(10, 10, 61) === null && c.toUTM(10, 10, 2.5) === null && c.fromUTM(0, 'N', 5e5, 1e6) === null && c.fromUTM(37, 'X', 5e5, 1e6) === null && c.toUTM(NaN, 1) === null);
+let rt = true; [[10, 20], [-45, 170.1], [60, 10], [0, 0], [83, 50], [-79, -100]].forEach(function (q) { const a2 = c.toUTM(q[0], q[1]), b2 = c.fromUTM(a2.zone, a2.hemisphere, a2.easting, a2.northing); if (Math.abs(b2.lat - q[0]) > 1e-9 || Math.abs(b2.lon - q[1]) > 1e-9) rt = false; }); is('utm round trip', rt);
+let ga = c.geoPolygon([[33, 36], [33, 36.001], [33.001, 36.001], [33.001, 36]]); eq('geo area small', ga.area, 10364.320415377617, 1e-6); eq('geo perimeter small', ga.perimeter, 408.7143072028415, 1e-6);
+ga = c.geoPolygon([[0, 179.9], [0, -179.9], [0.1, -179.9], [0.1, 179.9]]); eq('geo area antimeridian', ga.area, 246181571.60204673, 1e-5); eq('geo perimeter antimeridian', ga.perimeter, 66642.61802423492, 1e-6);
+ga = c.geoPolygon([[0, 0], [0, 1], [1, 1], [1, 0]]); eq('geo area 1 deg box', ga.area, 12308778361.469452, 1e-4);
+eq('geo area CW = CCW', c.geoPolygon([[33, 36], [33.001, 36], [33.001, 36.001], [33, 36.001]]).area, 10364.320415377617, 1e-6);
+is('geo invalid', c.geoPolygon([[0, 0], [1, 1]]) === null && c.geoPolygon([[91, 0], [0, 1], [1, 1]]) === null);
+let pg = c.parseGeo('33.5, 36.3\n33.5 36.301\n33.501;36.301\n33.5,36.3'); is('geo parse closes', pg.pts.length === 3 && pg.notes[0] === 'p_closed');
+is('geo parse errors', c.parseGeo('33.5').error.code === 'cols' && c.parseGeo('a,b').error.code === 'nan' && c.parseGeo('95,10').error.code === 'lat' && c.parseGeo('10,190').error.code === 'lon' && c.parseGeo('1,2\n3').error.line === 2);
+let ps = c.pipeSlope(100, 99, 50); eq('pipe fall', ps.fall, 1); eq('pipe %', ps.percent, 2); eq('pipe permille', ps.permille, 20); eq('pipe ratio', ps.ratio, 50);
+is('pipe backward', c.pipeSlope(99, 100, 50).percent < 0); is('pipe flat ratio null', c.pipeSlope(10, 10, 5).ratio === null); is('pipe invalid', c.pipeSlope(1, 0, 0) === null && c.pipeSlope(NaN, 0, 5) === null);
+// Manning: D=0.3, S=0.01, n=0.013 -> R=0.075, V = 0.075^(2/3)*0.1/0.013 = 1.36804 m/s; Q = V*0.0706858 = 0.0967 m3/s
+let mf = c.manningFull(300, 1, 0.013); eq('manning V', mf.velocity, 1.3680358863423319, 1e-9); eq('manning Q L/s', mf.flowLps, 96.7007585335561, 1e-9); eq('manning m3/h', mf.flowM3h, 348.12273072080194, 1e-9);
+is('manning invalid', c.manningFull(0, 1, 0.013) === null && c.manningFull(300, 0, 0.013) === null && c.manningFull(300, 1, 0) === null && c.manningFull(NaN, 1, 0.013) === null);
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
