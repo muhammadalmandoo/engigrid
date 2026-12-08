@@ -2,6 +2,12 @@ import json, html, os, re
 SRC=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(SRC); os.chdir(ROOT)   # run from anywhere: reads src/, writes the site files to the repo root
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from strings_new import EN, AR
+from articles import ARTICLES
+from learn_strings import LEARN_EN, LEARN_AR
+EN=dict(EN); AR=dict(AR); EN.update(LEARN_EN); AR.update(LEARN_AR)
+for _s,_a in ARTICLES.items():
+    for _lg,_D in (('en',EN),('ar',AR)):
+        _D['art_'+_s+'_h']=_a[_lg]['h1']; _D['art_'+_s+'_c']=_a[_lg]['card']; _D['art_'+_s+'_title']=_a[_lg]['title']; _D['art_'+_s+'_desc']=_a[_lg]['desc']
 NAME_A,NAME_B='Engi','Grid'   # site name = NAME_A + NAME_B (logo colors the second part). Change here to rename.
 NAME=NAME_A+NAME_B
 SITE='https://engigrid.pages.dev'   # change here if a custom domain is added later
@@ -40,7 +46,7 @@ def LP(p): return p if L=='en' else ('/ar/' if p=='/' else '/ar'+p)
 OTHER={'en':'ar','ar':'en'}
 NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/rebar','nav_rebar'),('/slope','nav_slope'),('/earthwork','nav_earthwork'),('/coordinates','nav_coords'),('/geo-area','nav_geoarea'),('/pipe-slope','nav_pipe'),('/voltage-drop','nav_vd'),('/electrical-power','nav_ep'),('/pipe-pressure-drop','nav_pd'),('/pump-power','nav_pp'),('/motor','nav_mt'),('/units','nav_units'),('/about','nav_about')]
 NAVG=[('nav_g_civil','/civil',['/asphalt','/concrete','/rebar','/earthwork','/slope','/pipe-slope']),('nav_g_survey','/surveying',['/survey','/leveling','/coordinates','/geo-area']),('nav_g_mech','/mechanical',['/pipe-pressure-drop','/pump-power','/motor']),('nav_g_elec','/electrical',['/voltage-drop','/electrical-power']),('nav_g_general',None,['/units'])]
-NAVK=dict(NAV); NAVK['/civil']='nav_g_civil'; NAVK['/surveying']='nav_g_survey'; NAVK['/mechanical']='nav_g_mech'; NAVK['/electrical']='nav_g_elec'
+NAVK=dict(NAV); NAVK['/learn']='nav_g_learn'; NAVK['/books']='nav_books'; NAVK['/civil']='nav_g_civil'; NAVK['/surveying']='nav_g_survey'; NAVK['/mechanical']='nav_g_mech'; NAVK['/electrical']='nav_g_elec'
 TOOLCARD={'/asphalt':('t_asphalt','t_asphalt_d'),'/concrete':('t_concrete','t_concrete_d'),'/survey':('t_survey','t_survey_d'),'/leveling':('t_leveling','t_leveling_d'),'/rebar':('t_rebar','t_rebar_d'),'/slope':('t_slope','t_slope_d'),'/earthwork':('t_earthwork','t_earthwork_d'),'/coordinates':('t_coords','t_coords_d'),'/geo-area':('t_geoarea','t_geoarea_d'),'/pipe-slope':('t_pipe','t_pipe_d'),'/units':('t_units','t_units_d'),'/voltage-drop':('t_vd','t_vd_d'),'/electrical-power':('t_ep','t_ep_d'),'/pipe-pressure-drop':('t_pd','t_pd_d'),'/pump-power':('t_pp','t_pp_d'),'/motor':('t_mt','t_mt_d')}
 assert sorted(h for _,_,hs in NAVG for h in hs)==sorted(TOOLCARD)
 GROUP_OF={h:(g,l) for g,l,hs in NAVG for h in hs}
@@ -53,6 +59,7 @@ def el(tag,k,extra=''):
 def cards_for(hs):
     return ''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{TOOLCARD[h][0]}">{ex(t(TOOLCARD[h][0]))}</h3><p data-i18n="{TOOLCARD[h][1]}">{ex(t(TOOLCARD[h][1]))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h in hs)
 
+TOOL_ART={a['tool']:s for s,a in ARTICLES.items()}
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
     other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
@@ -62,14 +69,19 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
         c=(cls+on).strip()
         return f'<a href="{LP(h)}"{(" class="+chr(34)+c+chr(34)) if c else ""} data-i18n="{NAVK[h]}">{ex(t(NAVK[h]))}</a>'
     def ngrp(g,land,hs):
-        inpath = path==land or path in hs
+        inpath = path==land or path in hs or (land=='/learn' and path.startswith('/articles/'))
         if land: head=f'<a class="gh{" on" if inpath else ""}" href="{LP(land)}" data-i18n="{g}">{ex(t(g))}</a>'
         else: head=f'<span class="gh" data-i18n="{g}">{ex(t(g))}</span>'
         return f'<div class="ng {"l" if land else "nl"}">'+head+''.join(na(h) for h in hs)+'</div>'
-    n=na('/')+''.join(ngrp(*g) for g in NAVG)+na('/about','ab')
+    n=na('/')+''.join(ngrp(*g) for g in NAVG)+ngrp('nav_g_learn','/learn',['/books'])+na('/about','ab')
     crumb=''
     if path in GROUP_OF and GROUP_OF[path][1]:
         crumb=f'<p class="crumb"><a href="{LP(GROUP_OF[path][1])}" data-i18n="{GROUP_OF[path][0]}">{ex(t(GROUP_OF[path][0]))}</a></p>'
+    if path.startswith('/articles/'):
+        crumb=f'<p class="crumb"><a href="{LP("/learn")}" data-i18n="nav_g_learn">{ex(t("nav_g_learn"))}</a></p>'
+    guide=''
+    if path in TOOL_ART:
+        _s=TOOL_ART[path]; guide=f'<p class="rep"><span data-i18n="guide_l">{ex(t("guide_l"))}</span> <a href="{LP("/articles/"+_s)}" data-i18n="art_{_s}_h">{ex(t("art_"+_s+"_h"))}</a></p>'
     scripts='<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
     title=ex(t(titlekey)); desc=ex(t(desckey))
     rep=f'<p class="rep"><a href="{LP("/contact")}" data-i18n="report_err">{ex(t("report_err"))}</a></p>' if nojs_tool else ''
@@ -90,13 +102,14 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
 <body data-title="{titlekey}" data-desc="{desckey}">
 <header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav id="nav">{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i><span class="sr" data-i18n="nav_menu">{ex(t("nav_menu"))}</span></button></div></header>
 <main>
-{ns}{crumb}{body}{rep}
+{ns}{crumb}{body}{guide}{rep}
 </main>
 <footer><div><a href="{LP("/about")}" data-i18n="foot_about">{ex(t("foot_about"))}</a><a href="{LP("/methodology")}" data-i18n="foot_method">{ex(t("foot_method"))}</a><a href="{LP("/changelog")}" data-i18n="foot_changelog">{ex(t("foot_changelog"))}</a><a href="{LP("/contact")}" data-i18n="foot_contact">{ex(t("foot_contact"))}</a><a href="{LP("/privacy")}" data-i18n="foot_privacy">{ex(t("foot_privacy"))}</a><a href="{LP("/terms")}" data-i18n="foot_terms">{ex(t("foot_terms"))}</a></div><div data-i18n="foot_copy">{ex(t("foot_copy"))}</div></footer>
 {scripts}
 </body></html>
 '''
     fn='index.html' if path=='/' else path[1:]+'.html'
+    if '/' in fn: os.makedirs(os.path.dirname(('ar/' if L=='ar' else '')+fn),exist_ok=True)
     if L=='ar': os.makedirs('ar',exist_ok=True); fn='ar/'+fn
     open(fn,'w',encoding='utf-8').write(doc)
 
@@ -118,10 +131,17 @@ def btns(go='go',clr='clr'):
     return f'<p><button class="btn" id="{go}" type="button" data-i18n="calc">{ex(t("calc"))}</button> <button class="btn sec" id="{clr}" type="button" data-i18n="reset">{ex(t("reset"))}</button></p>'
 def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
+def art_cards():
+    return ''.join(f'<a class="card tool" href="{LP("/articles/"+s)}"><h3 data-i18n="art_{s}_h">{ex(t("art_"+s+"_h"))}</h3><p data-i18n="art_{s}_c">{ex(t("art_"+s+"_c"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>' for s in ARTICLES)
+def learn_cards():
+    return (f'<a class="card tool" href="{LP("/learn")}"><h3 data-i18n="learn_art_h">{ex(t("learn_art_h"))}</h3><p data-i18n="learn_card_a">{ex(t("learn_card_a"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>'
+            f'<a class="card tool" href="{LP("/books")}"><h3 data-i18n="nav_books">{ex(t("nav_books"))}</h3><p data-i18n="learn_card_b">{ex(t("learn_card_b"))}</p><span class="btn" data-i18n="read">{ex(t("read"))}</span></a>')
+BOOKS=[('books_b1','https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-1-1005.pdf'),('books_b2','https://openstax.org/details/books/university-physics-volume-1'),('books_b3','https://ocw.mit.edu/')]
 for L in ('en','ar'):
     # home
     page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
     {"".join(el("h2",g)+"<div class=grid>"+cards_for(hs)+"</div>" for g,_,hs in NAVG)}
+    {el("h2","nav_g_learn")}<div class=grid>{learn_cards()}</div>
     {el("h2","home_h2")}{el("p","home_why")}
     <div class="note"><strong data-i18n="home_note_h">{ex(t("home_note_h"))}</strong>: <span data-i18n="home_note">{ex(t("home_note"))}</span></div>''')
 
@@ -218,6 +238,10 @@ for L in ('en','ar'):
     <p><button class="btn sec" id="swap" type="button" data-i18n="u_swap">{ex(t("u_swap"))}</button></p></div>{out('out')}</div>
     {notes('u_f',['u_n1','u_n2'],('u_about','u_ex'))}''','units.js',True)
 
+    page('/learn','learn_title','learn_desc',el('h1','learn_h1')+el('p','learn_intro')+'<div class=grid>'+art_cards()+'</div>'+f'<p><a class="btn sec" href="{LP("/books")}" data-i18n="nav_books">{ex(t("nav_books"))}</a></p>')
+    page('/books','books_title','books_desc',el('h1','books_h1')+el('p','books_intro')+''.join(f'<div class="card"><h3 data-i18n="{k}_t">{ex(t(k+"_t"))}</h3><p data-i18n="{k}_d">{ex(t(k+"_d"))}</p><p><a class="btn" href="{u}" rel="noopener" data-i18n="books_open">{ex(t("books_open"))}</a></p></div>' for k,u in BOOKS)+'<div class="card soon"><h3 data-i18n="books_own_t">'+ex(t('books_own_t'))+'</h3><p data-i18n="books_own_d">'+ex(t('books_own_d'))+'</p></div>'+el('p','books_note'))
+    for _s,_a in ARTICLES.items():
+        page('/articles/'+_s,'art_'+_s+'_title','art_'+_s+'_desc','<article class="art"><h1>'+ex(_a[L]['h1'])+'</h1>'+_a[L]['body']+f'<p><a class="btn" href="{LP(_a["tool"])}" data-i18n="{NAVK[_a["tool"]]}">{ex(t(NAVK[_a["tool"]]))}</a></p></article>')
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
     page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','coords','geoarea','pipe','vd','ep','pd','pp','mt','inp','test','limit']))
     page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1208')+el('p','cl_1208')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
@@ -227,7 +251,7 @@ for L in ('en','ar'):
 
 L='en'
 # ---- sitemap, robots, favicon ----
-paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
+paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms','/learn','/books']+['/articles/'+s for s in ARTICLES]
 def arp(p): return '/ar/' if p=='/' else '/ar'+p
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
