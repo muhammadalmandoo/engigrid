@@ -38,17 +38,37 @@ L='en'
 def t(k): return T[L][k]
 def LP(p): return p if L=='en' else ('/ar/' if p=='/' else '/ar'+p)
 OTHER={'en':'ar','ar':'en'}
-NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/rebar','nav_rebar'),('/slope','nav_slope'),('/earthwork','nav_earthwork'),('/coordinates','nav_coords'),('/geo-area','nav_geoarea'),('/pipe-slope','nav_pipe'),('/units','nav_units'),('/about','nav_about')]
+NAV=[('/','nav_home'),('/asphalt','nav_asphalt'),('/concrete','nav_concrete'),('/survey','nav_survey'),('/leveling','nav_leveling'),('/rebar','nav_rebar'),('/slope','nav_slope'),('/earthwork','nav_earthwork'),('/coordinates','nav_coords'),('/geo-area','nav_geoarea'),('/pipe-slope','nav_pipe'),('/voltage-drop','nav_vd'),('/electrical-power','nav_ep'),('/pipe-pressure-drop','nav_pd'),('/pump-power','nav_pp'),('/motor','nav_mt'),('/units','nav_units'),('/about','nav_about')]
+NAVG=[('nav_g_civil','/civil',['/asphalt','/concrete','/rebar','/earthwork','/slope','/pipe-slope']),('nav_g_survey','/surveying',['/survey','/leveling','/coordinates','/geo-area']),('nav_g_mech','/mechanical',['/pipe-pressure-drop','/pump-power','/motor']),('nav_g_elec','/electrical',['/voltage-drop','/electrical-power']),('nav_g_general',None,['/units'])]
+NAVK=dict(NAV); NAVK['/civil']='nav_g_civil'; NAVK['/surveying']='nav_g_survey'; NAVK['/mechanical']='nav_g_mech'; NAVK['/electrical']='nav_g_elec'
+TOOLCARD={'/asphalt':('t_asphalt','t_asphalt_d'),'/concrete':('t_concrete','t_concrete_d'),'/survey':('t_survey','t_survey_d'),'/leveling':('t_leveling','t_leveling_d'),'/rebar':('t_rebar','t_rebar_d'),'/slope':('t_slope','t_slope_d'),'/earthwork':('t_earthwork','t_earthwork_d'),'/coordinates':('t_coords','t_coords_d'),'/geo-area':('t_geoarea','t_geoarea_d'),'/pipe-slope':('t_pipe','t_pipe_d'),'/units':('t_units','t_units_d'),'/voltage-drop':('t_vd','t_vd_d'),'/electrical-power':('t_ep','t_ep_d'),'/pipe-pressure-drop':('t_pd','t_pd_d'),'/pump-power':('t_pp','t_pp_d'),'/motor':('t_mt','t_mt_d')}
+assert sorted(h for _,_,hs in NAVG for h in hs)==sorted(TOOLCARD)
+GROUP_OF={h:(g,l) for g,l,hs in NAVG for h in hs}
 def fill(k, tag_attrs=''): return f'data-i18n="{k}"'
 def I(k):  # element attribute + prefilled text helper
     return f'data-i18n="{k}"', ex(t(k))
 def el(tag,k,extra=''):
     return f'<{tag}{(" "+extra) if extra else ""} data-i18n="{k}">{ex(t(k))}</{tag}>'
 
+def cards_for(hs):
+    return ''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{TOOLCARD[h][0]}">{ex(t(TOOLCARD[h][0]))}</h3><p data-i18n="{TOOLCARD[h][1]}">{ex(t(TOOLCARD[h][1]))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h in hs)
+
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
     other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
-    n=''.join(f'<a href="{LP(h)}"{" class=on" if h==path else ""} data-i18n="{k}">{ex(t(k))}</a>' for h,k in NAV)
+    def na(h,cls=''):
+        on=' on' if h==path else ''
+        c=(cls+on).strip()
+        return f'<a href="{LP(h)}"{(" class="+chr(34)+c+chr(34)) if c else ""} data-i18n="{NAVK[h]}">{ex(t(NAVK[h]))}</a>'
+    def ngrp(g,land,hs):
+        inpath = path==land or path in hs
+        if land: head=f'<a class="gh{" on" if inpath else ""}" href="{LP(land)}" data-i18n="{g}">{ex(t(g))}</a>'
+        else: head=f'<span class="gh" data-i18n="{g}">{ex(t(g))}</span>'
+        return f'<div class="ng {"l" if land else "nl"}">'+head+''.join(na(h) for h in hs)+'</div>'
+    n=na('/')+''.join(ngrp(*g) for g in NAVG)+na('/about','ab')
+    crumb=''
+    if path in GROUP_OF and GROUP_OF[path][1]:
+        crumb=f'<p class="crumb"><a href="{LP(GROUP_OF[path][1])}" data-i18n="{GROUP_OF[path][0]}">{ex(t(GROUP_OF[path][0]))}</a></p>'
     scripts='<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
     title=ex(t(titlekey)); desc=ex(t(desckey))
     rep=f'<p class="rep"><a href="{LP("/contact")}" data-i18n="report_err">{ex(t("report_err"))}</a></p>' if nojs_tool else ''
@@ -67,9 +87,9 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
 <meta name="theme-color" content="#0b5fff">
 <link rel="stylesheet" href="/style.css"></head>
 <body data-title="{titlekey}" data-desc="{desckey}">
-<header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav>{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a></div></header>
+<header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav id="nav">{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i><span class="sr" data-i18n="nav_menu">{ex(t("nav_menu"))}</span></button></div></header>
 <main>
-{ns}{body}{rep}
+{ns}{crumb}{body}{rep}
 </main>
 <footer><div><a href="{LP("/about")}" data-i18n="foot_about">{ex(t("foot_about"))}</a><a href="{LP("/methodology")}" data-i18n="foot_method">{ex(t("foot_method"))}</a><a href="{LP("/changelog")}" data-i18n="foot_changelog">{ex(t("foot_changelog"))}</a><a href="{LP("/contact")}" data-i18n="foot_contact">{ex(t("foot_contact"))}</a><a href="{LP("/privacy")}" data-i18n="foot_privacy">{ex(t("foot_privacy"))}</a><a href="{LP("/terms")}" data-i18n="foot_terms">{ex(t("foot_terms"))}</a></div><div data-i18n="foot_copy">{ex(t("foot_copy"))}</div></footer>
 {scripts}
@@ -99,11 +119,8 @@ def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
 for L in ('en','ar'):
     # home
-    tools=[('/asphalt','t_asphalt','t_asphalt_d'),('/concrete','t_concrete','t_concrete_d'),('/survey','t_survey','t_survey_d'),('/leveling','t_leveling','t_leveling_d'),('/rebar','t_rebar','t_rebar_d'),('/slope','t_slope','t_slope_d'),('/earthwork','t_earthwork','t_earthwork_d'),('/coordinates','t_coords','t_coords_d'),('/geo-area','t_geoarea','t_geoarea_d'),('/pipe-slope','t_pipe','t_pipe_d'),('/units','t_units','t_units_d')]
-    cards=''.join(f'<a class="card tool" href="{LP(h)}"><h3 data-i18n="{k}">{ex(t(k))}</h3><p data-i18n="{d}">{ex(t(d))}</p><span class="btn" data-i18n="open">{ex(t("open"))}</span></a>' for h,k,d in tools)
-    T['en']['t_survey_d']  # exists
     page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
-    {el("h2","home_tools")}<div class="grid">{cards}</div>
+    {"".join(el("h2",g)+"<div class=grid>"+cards_for(hs)+"</div>" for g,_,hs in NAVG)}
     {el("h2","home_h2")}{el("p","home_why")}
     <div class="note"><strong data-i18n="home_note_h">{ex(t("home_note_h"))}</strong>: <span data-i18n="home_note">{ex(t("home_note"))}</span></div>''')
 
@@ -169,6 +186,31 @@ for L in ('en','ar'):
     <div class="card"><h3 data-i18n="q_b">{ex(t("q_b"))}</h3><div class="inputs"><div class="row">{field('pdm','q_dia','300',POS+' data-max="10000"')}{field('ps','q_pct','1',POS+' data-max="100"')}{field('pn','q_n','0.013',POS+' data-max="0.1"')}</div>{btns('go2','clr2')}</div>{out('out2')}</div>
     {notes('q_f',['q_n1','q_n2','q_n3'],('q_about','q_ex'))}''','pipeslope.js',True)
 
+    for (g,lp,hs),pre in zip(NAVG[:4],('civil','surv','mech','elec')):
+        page(lp,pre+'_title',pre+'_desc',el('h1',pre+'_h1')+el('p',pre+'_intro')+'<div class="grid">'+cards_for(hs)+'</div>')
+
+    page('/voltage-drop','vd_title','vd_desc',f'''{el("h1","vd_h1")}{el("p","vd_intro")}
+    <div class="card"><div class="inputs"><div class="row">{sel('vs','vd_sys',[('3','vd_s3'),('1','vd_s1')])}{sel('vm','vd_mat',[('cu','vd_cu'),('al','vd_al')])}{field('vi','vd_i','100',POS)}{field('vl','vd_l','100',POS)}{field('vsec','vd_s','35',POS)}{field('vv','vd_v','400',POS)}{field('vpf','vd_pf','0.9',POS+' data-max="1"')}{field('vmax','vd_max','3',POS+' data-max="20"')}</div>{btns()}</div>{out('out')}</div>
+    {notes('vd_f',['vd_n1','vd_n2','vd_n3','vd_n4'],('vd_about','vd_ex'))}''','voltagedrop.js',True)
+
+    page('/electrical-power','ep_title','ep_desc',f'''{el("h1","ep_h1")}{el("p","ep_intro")}
+    <div class="card"><h3 data-i18n="ep_a">{ex(t("ep_a"))}</h3><div class="inputs"><div class="row">{sel('es','ep_sys',[('3','vd_s3'),('1','vd_s1')])}{field('ev','ep_v','400',POS)}{field('epf','ep_pf','0.85',POS+' data-max="1"')}{field('ekw','ep_kw','15',POS)}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
+    <div class="card"><h3 data-i18n="ep_b">{ex(t("ep_b"))}</h3><div class="inputs"><div class="row">{sel('es2','ep_sys',[('3','vd_s3'),('1','vd_s1')])}{field('ev2','ep_v','400',POS)}{field('epf2','ep_pf','0.85',POS+' data-max="1"')}{field('ei2','ep_i','25',POS)}</div>{btns('go2','clr2')}</div>{out('out2')}</div>
+    {notes('ep_f',['ep_n1','ep_n2','ep_n3'],('ep_about','ep_ex'))}''','elecpower.js',True)
+
+    page('/pipe-pressure-drop','pd_title','pd_desc',f'''{el("h1","pd_h1")}{el("p","pd_intro")}
+    <div class="card"><div class="inputs"><div class="row">{field('pdd','pd_d','100',POS)}{field('pdl','pd_l','100',POS)}{field('pdq','pd_q','10',POS)}{field('pde','pd_e','0.045','data-min="0" data-max="10"')}{field('pdr','pd_r','1000',POS)}{field('pdm','pd_m','1',POS)}</div>{btns()}</div>{out('out')}</div>
+    {notes('pd_f',['pd_n1','pd_n2','pd_n3','pd_n4'],('pd_about','pd_ex'))}''','pipedrop.js',True)
+
+    page('/pump-power','pp_title','pp_desc',f'''{el("h1","pp_h1")}{el("p","pp_intro")}
+    <div class="card"><div class="inputs"><div class="row">{field('ppq','pp_q','20',POS)}{field('pph','pp_h','30',POS)}{field('ppr','pp_r','1000',POS)}{field('ppe','pp_e','70',POS+' data-max="100"')}{field('ppm','pp_m','90',POS+' data-max="100"')}</div>{btns()}</div>{out('out')}</div>
+    {notes('pp_f',['pp_n1','pp_n2','pp_n3'],('pp_about','pp_ex'))}''','pump.js',True)
+
+    page('/motor','mt_title','mt_desc',f'''{el("h1","mt_h1")}{el("p","mt_intro")}
+    <div class="card"><h3 data-i18n="mt_a">{ex(t("mt_a"))}</h3><div class="inputs"><div class="row">{field('mp','mt_kw','15',POS)}{field('mn','mt_rpm','1450',POS)}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
+    <div class="card"><h3 data-i18n="mt_b">{ex(t("mt_b"))}</h3><div class="inputs"><div class="row">{field('mf','mt_f','50',POS+' data-max="400"')}{field('mpl','mt_poles','4','data-min="2" data-int="1" data-max="100"')}{field('mr','mt_rated','1450',POS)}</div>{btns('go2','clr2')}</div>{out('out2')}</div>
+    {notes('mt_fm',['mt_n1','mt_n2','mt_n3'],('mt_about','mt_ex'))}''','motor.js',True)
+
     page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
     <div class="card"><div class="inputs"><label for="cat" data-i18n="u_cat">{ex(t("u_cat"))}</label><select id="cat"><option value="length" data-i18n="u_length">{ex(t("u_length"))}</option><option value="area" data-i18n="u_area">{ex(t("u_area"))}</option><option value="volume" data-i18n="u_volume">{ex(t("u_volume"))}</option><option value="mass" data-i18n="u_mass">{ex(t("u_mass"))}</option><option value="angle" data-i18n="u_angle">{ex(t("u_angle"))}</option></select>
     <div class="row">{field('val','u_val','1')}<div><label for="from" data-i18n="u_from">{ex(t("u_from"))}</label><select id="from"></select></div><div><label for="to" data-i18n="u_to">{ex(t("u_to"))}</label><select id="to"></select></div></div>
@@ -176,15 +218,15 @@ for L in ('en','ar'):
     {notes('u_f',['u_n1','u_n2'],('u_about','u_ex'))}''','units.js',True)
 
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
-    page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','coords','geoarea','pipe','inp','test','limit']))
-    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
+    page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','coords','geoarea','pipe','vd','ep','pd','pp','mt','inp','test','limit']))
+    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1208')+el('p','cl_1208')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
     page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2')+f'<p><span data-i18n="ct_mail">{ex(t("ct_mail"))}</span> <a href="mailto:engigrid@gmail.com">engigrid@gmail.com</a></p>')
     page('/privacy','pv_title','pv_desc',el('h1','pv_h1')+''.join(el('p',f'pv_p{i}') for i in range(1,5)))
     page('/terms','tm_title','tm_desc',el('h1','tm_h1')+''.join(el('p',f'tm_p{i}') for i in range(1,5)))
 
 L='en'
 # ---- sitemap, robots, favicon ----
-paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
+paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']
 def arp(p): return '/ar/' if p=='/' else '/ar'+p
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
