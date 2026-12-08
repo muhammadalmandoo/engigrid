@@ -1,0 +1,28 @@
+LEARN_EN={
+'nav_g_learn':'Learn','nav_books':'Books','read':'Read','guide_l':'Read the full guide:',
+'learn_title':'Engineering Guides and Articles | EngiGrid','learn_desc':'Short, practical engineering guides with worked examples: asphalt quantity, rebar weight, cut and fill, voltage drop and cable size, pump power. Free, in English and Arabic.',
+'learn_h1':'Guides and articles','learn_intro':'Short guides with worked examples. Each one matches a calculator on this site, and the numbers come from the same tested code.',
+'learn_art_h':'Articles','learn_card_a':'Short guides with worked examples, one for each main calculator.','learn_card_b':'Free books and course material, linked from the publisher.',
+'books_title':'Free Engineering Books and Course Material | EngiGrid','books_desc':'A short list of free engineering books and course material with open or public-release licenses, linked from the publisher.',
+'books_h1':'Books and course material','books_intro':'We link to the publisher or the official source. We do not copy books onto this site unless the license clearly allows it. The books below are in English.',
+'books_open':'Open on the publisher site',
+'books_b1_t':'Control and Topographic Surveying (EM 1110-1-1005)','books_b1_d':'US Army Corps of Engineers manual, 2007. Covers survey control, leveling and topographic surveying. The manual states it is approved for public release with unlimited distribution.',
+'books_b2_t':'University Physics, Volume 1 (OpenStax)','books_b2_d':'A free university textbook on mechanics, waves and oscillations, from OpenStax. The license is shown on the book page.',
+'books_b3_t':'MIT OpenCourseWare','books_b3_d':'Free lecture notes, problem sets and exams from MIT courses, including many engineering subjects. The materials use the Creative Commons BY-NC-SA 4.0 license, and some third-party content is excluded.',
+'books_own_t':'Our own PDF guides (coming soon)','books_own_d':'Short free PDF guides written for this site, for example a quantity estimating cheat sheet. They are not published yet.',
+'books_note':'Know a free engineering book with a clear open license, in Arabic or English? Tell us on the contact page and we will check the license before listing it.',
+}
+LEARN_AR={
+'nav_g_learn':'تعلّم','nav_books':'الكتب','read':'اقرأ','guide_l':'اقرأ الدليل الكامل:',
+'learn_title':'أدلة ومقالات هندسية | EngiGrid','learn_desc':'أدلة هندسية قصيرة وعملية مع أمثلة محلولة: كمية الإسفلت، وزن حديد التسليح، الحفر والردم، هبوط الجهد وقطر الكبل، قدرة المضخة. مجانية بالعربية والإنجليزية.',
+'learn_h1':'أدلة ومقالات','learn_intro':'أدلة قصيرة مع أمثلة محلولة. كل دليل يقابل حاسبة في هذا الموقع، وأرقامه من نفس الكود المُختبَر.',
+'learn_art_h':'مقالات','learn_card_a':'أدلة قصيرة مع أمثلة محلولة، دليل لكل حاسبة رئيسية.','learn_card_b':'كتب ومواد دراسية مجانية، برابط من الناشر.',
+'books_title':'كتب ومواد دراسية هندسية مجانية | EngiGrid','books_desc':'قائمة قصيرة بكتب ومواد دراسية هندسية مجانية برخص مفتوحة أو للنشر العام، برابط من الناشر.',
+'books_h1':'كتب ومواد دراسية','books_intro':'نضع رابط الناشر أو المصدر الرسمي. ولا ننسخ الكتب إلى هذا الموقع إلا إذا سمحت الرخصة بذلك بوضوح. الكتب أدناه بالإنجليزية.',
+'books_open':'افتح في موقع الناشر',
+'books_b1_t':'الضبط والمسح الطبوغرافي (EM 1110-1-1005)','books_b1_d':'دليل من سلاح المهندسين الأمريكي، 2007. يغطي الضبط المساحي والتسوية والمسح الطبوغرافي. ينص الدليل على أنه مُجاز للنشر العام وتوزيعه غير محدود.',
+'books_b2_t':'الفيزياء الجامعية، المجلد 1 (OpenStax)','books_b2_d':'كتاب جامعي مجاني في الميكانيك والموجات والاهتزازات، من OpenStax. الرخصة مذكورة في صفحة الكتاب.',
+'books_b3_t':'MIT OpenCourseWare','books_b3_d':'ملاحظات محاضرات وتمارين وامتحانات مجانية من مقررات MIT، منها مواد هندسية كثيرة. تستخدم المواد رخصة Creative Commons BY-NC-SA 4.0، ويُستثنى بعض محتوى الأطراف الثالثة.',
+'books_own_t':'أدلتنا الخاصة بصيغة PDF (قريباً)','books_own_d':'أدلة PDF قصيرة ومجانية مكتوبة لهذا الموقع، مثل ورقة مرجعية لحصر الكميات. لم تُنشر بعد.',
+'books_note':'تعرف كتاباً هندسياً مجانياً برخصة مفتوحة واضحة، بالعربية أو الإنجليزية؟ أخبرنا من صفحة التواصل وسنتحقق من الرخصة قبل إدراجه.',
+}
