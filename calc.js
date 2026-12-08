@@ -440,6 +440,70 @@
     return { velocity: V, flowLps: Q * 1000, flowM3h: Q * 3600, area: A };
   }
 
+  // ---------- Electrical: voltage drop, cable size, power and current ----------
+  var RHO = { cu: 0.0225, al: 0.036 };      // ohm mm2 / m at about 70 C conductor temperature
+  var X_OHM_M = 0.00008;                    // 0.08 ohm/km typical cable reactance
+  var STD_SECTIONS = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300, 400, 500, 630];
+  function sysK(sys) { return sys === '3' ? Math.sqrt(3) : sys === '1' ? 2 : null; }
+  // sys '1' (single phase, 2 conductors) or '3' (three phase). I amps, L one-way metres, S mm2, V volts, pf 0..1
+  function voltageDrop(sys, mat, I, L, S, V, pf) {
+    var k = sysK(sys);
+    if (k === null || !(mat in RHO) || bad([I, L, S, V, pf]) || I <= 0 || L <= 0 || S <= 0 || V <= 0 || pf <= 0 || pf > 1) return null;
+    var R = RHO[mat] / S, sin = Math.sqrt(Math.max(0, 1 - pf * pf)), dv = k * I * L * (R * pf + X_OHM_M * sin);
+    return { dv: dv, pct: dv / V * 100, vLoad: V - dv };
+  }
+  function minSection(sys, mat, I, L, V, pf, maxPct) {
+    if (bad([maxPct]) || maxPct <= 0) return null;
+    for (var i = 0; i < STD_SECTIONS.length; i++) {
+      var r = voltageDrop(sys, mat, I, L, STD_SECTIONS[i], V, pf);
+      if (!r) return null;
+      if (r.pct <= maxPct) return { section: STD_SECTIONS[i], pct: r.pct };
+    }
+    return { section: null, pct: null };
+  }
+  function elecFromKw(sys, V, pf, kw) {
+    var k = sys === '3' ? Math.sqrt(3) : sys === '1' ? 1 : null;
+    if (k === null || bad([V, pf, kw]) || V <= 0 || pf <= 0 || pf > 1 || kw <= 0) return null;
+    var kva = kw / pf;
+    return { current: kw * 1000 / (k * V * pf), kva: kva, kvar: Math.sqrt(Math.max(0, kva * kva - kw * kw)) };
+  }
+  function elecFromCurrent(sys, V, pf, I) {
+    var k = sys === '3' ? Math.sqrt(3) : sys === '1' ? 1 : null;
+    if (k === null || bad([V, pf, I]) || V <= 0 || pf <= 0 || pf > 1 || I <= 0) return null;
+    var kva = k * V * I / 1000, kw = kva * pf;
+    return { kw: kw, kva: kva, kvar: Math.sqrt(Math.max(0, kva * kva - kw * kw)) };
+  }
+
+  // ---------- Mechanical: pipe pressure drop, pump power, motor ----------
+  var G = 9.80665;
+  // D mm, L m, Q L/s, eps mm (roughness), rho kg/m3, mu mPa.s. Darcy-Weisbach, friction factor: 64/Re (laminar) or Swamee-Jain.
+  function pipeDrop(Dmm, L, Qls, epsMm, rho, muMPas) {
+    if (bad([Dmm, L, Qls, epsMm, rho, muMPas]) || Dmm <= 0 || L <= 0 || Qls <= 0 || epsMm < 0 || rho <= 0 || muMPas <= 0) return null;
+    var D = Dmm / 1000, Q = Qls / 1000, A = PI * D * D / 4, v = Q / A, Re = rho * v * D / (muMPas / 1000), f, regime;
+    if (Re < 2300) { f = 64 / Re; regime = 'lam'; }
+    else { f = 0.25 / Math.pow(Math.log10(epsMm / 1000 / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2); regime = Re < 4000 ? 'trans' : 'turb'; }
+    var dp = f * (L / D) * rho * v * v / 2;
+    return { velocity: v, reynolds: Re, friction: f, regime: regime, dpKPa: dp / 1000, headM: dp / (rho * G), relRough: epsMm / 1000 / D };
+  }
+  var STD_MOTORS = [0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200, 250, 315];
+  // Q L/s, H m, rho kg/m3, pump efficiency %, motor efficiency %
+  function pumpPower(Qls, H, rho, etaP, etaM) {
+    if (bad([Qls, H, rho, etaP, etaM]) || Qls <= 0 || H <= 0 || rho <= 0 || etaP <= 0 || etaP > 100 || etaM <= 0 || etaM > 100) return null;
+    var hyd = rho * G * (Qls / 1000) * H / 1000, shaft = hyd / (etaP / 100), input = shaft / (etaM / 100), need = shaft * 1.15, std = null;
+    for (var i = 0; i < STD_MOTORS.length; i++) if (STD_MOTORS[i] >= need) { std = STD_MOTORS[i]; break; }
+    return { hydraulic: hyd, shaft: shaft, input: input, motorStd: std };
+  }
+  function motorTorque(kw, rpm) {
+    if (bad([kw, rpm]) || kw <= 0 || rpm <= 0) return null;
+    var w = rpm * 2 * PI / 60;
+    return { torque: kw * 1000 / w, omega: w };
+  }
+  function syncSpeed(f, poles, rated) {
+    if (bad([f, poles, rated]) || f <= 0 || poles < 2 || Math.floor(poles) !== poles || poles % 2 !== 0 || rated <= 0) return null;
+    var ns = 120 * f / poles;
+    return { sync: ns, slipPct: (ns - rated) / ns * 100 };
+  }
+
   // ---------- Units ----------
   // Factor to base unit (m, m2, m3, kg, degree). Exact definitions.
   var UNITS = {
@@ -460,6 +524,8 @@
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
     toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull,
+    voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
+    pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
