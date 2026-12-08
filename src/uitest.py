@@ -122,9 +122,34 @@ try:
     set('ps','0.05'); click('go2'); ok('pipe slow velocity warning', 'below 0.6' in txt('out2'), txt('out2'))
     set('ps','0'); click('go2'); ok('pipe slope zero err', 'greater than 0' in txt('e_ps'), txt('e_ps'))
     fresh('/pipe-slope','ar'); click('go2'); ok('ar pipe result', '96.70' in txt('out2') and 'لتر' in txt('out2'), txt('out2'))
+    # ---- electrical and mechanical
+    fresh('/voltage-drop'); set('vi','100'); set('vl','100'); set('vsec','35'); set('vv','400'); set('vpf','0.9'); set('vmax','3'); click('go'); t=txt('out')
+    ok('vd 10.63 V', '10.63' in t and '2.66' in t, t)
+    set('vsec','10'); click('go'); ok('vd over-limit warning', 'above your limit' in txt('out') or 'above' in txt('out').lower(), txt('out'))
+    set('vi','-5'); click('go'); ok('vd invalid err', txt('e_vi')!='' or 'NaN' not in txt('out'), txt('e_vi'))
+    fresh('/electrical-power'); set('es','3'); set('ev','400'); set('epf','0.85'); set('ekw','15'); click('go1'); t=txt('out1')
+    ok('ep 25.47 A', '25.47' in t and '17.65' in t and '9.30' in t, t)
+    fresh('/pipe-pressure-drop'); set('pdd','100'); set('pdl','100'); set('pdq','10'); set('pde','0.045'); click('go'); t=txt('out')
+    ok('pd 15.88 kPa', '15.879' in t and '1.273' in t and '1.619' in t, t)
+    fresh('/pump-power'); set('ppq','20'); set('pph','30'); set('ppe','70'); set('ppm','90'); click('go'); t=txt('out')
+    ok('pump 5.884/8.406/9.340/11', '5.884' in t and '8.406' in t and '9.340' in t and '11' in t, t)
+    fresh('/motor'); set('mp','15'); set('mn','1450'); click('go1'); ok('motor 98.79', '98.79' in txt('out1'), txt('out1'))
+    set('mf','50'); set('mpl','4'); set('mr','1450'); click('go2'); t=txt('out2'); ok('motor sync 1500 slip 3.33', '1,500' in t and '3.33' in t, t)
+    set('mpl','3'); click('go2'); ok('motor odd poles err', txt('e_mpl')!='' or 'must be even' in txt('out2'), txt('out2'))
+    fresh('/motor','ar'); click('go1'); ok('ar motor result', 'نيوتن' in txt('out1'), txt('out1'))
+    fresh('/voltage-drop','ar'); click('go'); ok('ar vd result', 'فولت' in txt('out'), txt('out'))
+    # ---- mobile menu and disciplines
+    b.nav(H+'/',390,844,True)
+    ok('menu button visible', b.ev("getComputedStyle(document.getElementById('menuBtn')).display")!='none')
+    ok('menu closed by default', b.ev("document.getElementById('menuBtn').getAttribute('aria-expanded')")=='false')
+    b.ev("document.getElementById('menuBtn').click()"); ok('menu opens', b.ev("document.getElementById('menuBtn').getAttribute('aria-expanded')")=='true')
+    b.ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))"); ok('menu closes on Escape', b.ev("document.getElementById('menuBtn').getAttribute('aria-expanded')")=='false')
+    for pth in ['/civil','/surveying','/mechanical','/electrical']:
+        fresh(pth); ok('landing '+pth+' has tool cards', b.ev("document.querySelectorAll('.card a, a.card').length")>=2)
+
     # ---- metadata and SEO
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -136,10 +161,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 30 urls with hreflang', sm.count('<loc>')==36 and 'hreflang="ar"' in sm)
+    ok('sitemap has 54 urls with hreflang', sm.count('<loc>')==54 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
+        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
