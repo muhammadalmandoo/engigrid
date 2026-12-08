@@ -56,6 +56,7 @@ def cards_for(hs):
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
     other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
+    AUTOLANG=('<script>(function(){try{if(localStorage.getItem("eg-lang"))return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^ar/i.test(l))location.replace("'+other_url+'"+location.search+location.hash)}catch(e){}})()</script>') if L=='en' else ''
     def na(h,cls=''):
         on=' on' if h==path else ''
         c=(cls+on).strip()
@@ -74,7 +75,7 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     rep=f'<p class="rep"><a href="{LP("/contact")}" data-i18n="report_err">{ex(t("report_err"))}</a></p>' if nojs_tool else ''
     ns=f'<noscript><div class="note" data-i18n="noscript">{ex(t("noscript"))}</div></noscript>' if nojs_tool else ''
     doc=f'''<!doctype html>
-<html lang="{L}" dir="{T[L]['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{L}" dir="{T[L]['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{AUTOLANG}
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
