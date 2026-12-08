@@ -101,3 +101,11 @@ window.UI = (function () {
   U.unmark = function (outId) { ran[outId] = false; };
   return U;
 })();
+
+(function () {
+  var h = document.querySelector('header'), b = document.getElementById('menuBtn'); if (!h || !b) return;
+  function set(o) { h.classList.toggle('open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(!h.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  document.addEventListener('click', function (e) { if (h.classList.contains('open') && !h.contains(e.target)) set(false); });
+})();
