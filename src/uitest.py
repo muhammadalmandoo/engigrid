@@ -138,7 +138,7 @@ try:
     set('mpl','3'); click('go2'); ok('motor odd poles err', txt('e_mpl')!='' or 'must be even' in txt('out2'), txt('out2'))
     fresh('/motor','ar'); click('go1'); ok('ar motor result', 'نيوتن' in txt('out1'), txt('out1'))
     # ---- learn: articles and books
-    fresh('/learn'); ok('learn hub lists 5 articles', b.ev("document.querySelectorAll('main a.card').length")==5)
+    fresh('/learn'); ok('learn hub lists 5 articles', b.ev("document.querySelectorAll('main .card.tool').length")==5)
     for sl,nums in [('asphalt-quantity',['431.8','183.75','3,500']),('rebar-weight',['1,988.7','1.578','0.617']),('cut-and-fill',['580','140','440']),('voltage-drop-cable-size',['10.63','2.66','389.4']),('pump-power-motor-size',['5.884','8.406','9.340','11 kW'])]:
         fresh('/articles/'+sl); t=b.ev("document.querySelector('article').innerText"); ok('article '+sl+' numbers', all(n in t for n in nums), t[:200])
         ok('article '+sl+' links to calculator', b.ev("document.querySelectorAll('article a.btn').length")==1)
@@ -156,7 +156,7 @@ try:
     b.ev("document.getElementById('menuBtn').click()"); ok('menu opens', b.ev("document.getElementById('menuBtn').getAttribute('aria-expanded')")=='true')
     b.ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))"); ok('menu closes on Escape', b.ev("document.getElementById('menuBtn').getAttribute('aria-expanded')")=='false')
     for pth in ['/civil','/surveying','/mechanical','/electrical']:
-        fresh(pth); ok('landing '+pth+' has tool cards', b.ev("document.querySelectorAll('.card a, a.card').length")>=2)
+        fresh(pth); ok('landing '+pth+' has tool cards', b.ev("document.querySelectorAll('.card a.btn').length")>=2)
 
     # ---- metadata and SEO
     for lang in ['en','ar']:
