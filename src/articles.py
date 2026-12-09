@@ -543,3 +543,110 @@ ar=dict(h1='كيف تحسب أساور العمود وطول القص والوز
 <ul><li>الأساور = floor(3.00 ÷ 0.15) + 1 = 21</li><li>المحيط = 2 × (0.22 + 0.42) = 1.28 م، والخطافات = 2 × 10 × 8 مم = 0.16 م</li><li>طول القص = 1.44 م للسوار الواحد</li><li>وزن المتر لقطر 8 مم 0.395 كغ، فالسوار الواحد 0.568 كغ</li><li>21 سواراً = 11.93 كغ، و12.53 كغ مع هدر 5%</li></ul>
 <h2>انتبه إلى</h2>
 <ul><li>التباعد غالباً أقل عند طرفي العمود وعند التقاء الجوائز. راجع المخطط ثم أضف هذه الأساور الإضافية.</li><li>خصومات الثني تقصر القضيب ببضعة سنتيمترات، ويغطيها هامش صغير في الهدر.</li><li>الحديد الرئيسي والأطوال التماسية والأشاير بند منفصل، ووزنه عادة أكبر بكثير من الأساور.</li><li>الوزن بالأقطار الاسمية. وشهادات المصنع تذكر الوزن الحقيقي للمتر.</li></ul>'''))
+ARTICLES['pipe-pressure-drop']=dict(tool='/pipe-pressure-drop',
+en=dict(h1='Pressure drop in a pipe: the Darcy-Weisbach method',
+ title='Pipe Pressure Drop: Darcy-Weisbach Formula and Example | EngiGrid',
+ desc='How to calculate the pressure drop and head loss of water in a straight pipe with the Darcy-Weisbach equation, step by step with a worked example.',
+ card='Velocity, Reynolds number, friction factor and pressure drop, with a worked example.',
+ body='''<p>Water loses pressure as it flows through a pipe because of friction with the wall. You need that loss to size a pipe or to check that a pump can deliver the flow. The standard method is the Darcy-Weisbach equation.</p>
+<h2>The steps</h2>
+<ol><li>Velocity v = Q ÷ A, where A = π × D² ÷ 4. Use meters and cubic meters per second.</li><li>Reynolds number Re = ρ × v × D ÷ μ. It tells you whether the flow is laminar or turbulent.</li><li>Friction factor f. For laminar flow (Re below 2300) f = 64 ÷ Re. For turbulent flow use the Swamee-Jain formula, which needs the pipe roughness ε.</li><li>Pressure drop Δp = f × (L ÷ D) × ρ × v² ÷ 2.</li><li>Head loss = Δp ÷ (ρ × g), with g = 9.80665 m/s².</li></ol>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nf = 0.25 ÷ [log10(ε ÷ (3.7 D) + 5.74 ÷ Re^0.9)]²')+'''
+<h2>Worked example</h2>
+<p>Water (1000 kg/m³, viscosity 1 mPa·s) at 10 L/s in a steel pipe with an internal diameter of 100 mm, roughness 0.045 mm, 100 m long.</p>
+<ul><li>Area = π × 0.1² ÷ 4 = 0.007854 m²</li><li>Velocity = 0.010 ÷ 0.007854 = 1.273 m/s</li><li>Re = 1000 × 1.273 × 0.1 ÷ 0.001 = 127,324 (turbulent)</li><li>Friction factor f = 0.0196</li><li>Δp = 0.0196 × (100 ÷ 0.1) × 1000 × 1.273² ÷ 2 = 15,878 Pa = 15.88 kPa</li><li>Head loss = 15,878 ÷ (1000 × 9.80665) = 1.619 m</li></ul>
+<p>Now the same flow in an 80 mm pipe: the velocity rises to 1.989 m/s and the pressure drop to 48.63 kPa. A pipe 20% smaller loses about three times more pressure, because the velocity enters the formula squared.</p>
+<h2>Things to watch</h2>
+<ul><li>Use the internal diameter, not the nominal size.</li><li>This is the straight pipe only. Add the losses of bends, valves and fittings separately.</li><li>Old pipes have rougher walls and lose more pressure than the roughness of a new pipe suggests.</li><li>Between Re 2300 and 4000 the flow is transitional and the friction factor is uncertain.</li><li>A velocity above about 3 m/s is high for most water pipes. Check your own design limits.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='هبوط الضغط في الأنبوب: طريقة دارسي-فايسباخ',
+ title='هبوط الضغط في الأنابيب: معادلة دارسي-فايسباخ ومثال | EngiGrid',
+ desc='كيف تحسب هبوط الضغط وفاقد الضاغط للماء في أنبوب مستقيم بمعادلة دارسي-فايسباخ، خطوة بخطوة مع مثال محلول.',
+ card='السرعة ورقم رينولدز ومعامل الاحتكاك وهبوط الضغط، مع مثال محلول.',
+ body='''<p>يفقد الماء جزءاً من ضغطه أثناء جريانه في الأنبوب بسبب الاحتكاك مع الجدار. تحتاج هذا الفاقد لتحديد قطر الأنبوب أو للتأكد أن المضخة تستطيع تأمين التصريف. والطريقة المعتمدة هي معادلة دارسي-فايسباخ.</p>
+<h2>الخطوات</h2>
+<ol><li>السرعة v = Q ÷ A حيث A = π × D² ÷ 4. استخدم الأمتار والمتر المكعب في الثانية.</li><li>رقم رينولدز Re = ρ × v × D ÷ μ. يحدد إن كان الجريان صفحياً أو مضطرباً.</li><li>معامل الاحتكاك f. للجريان الصفحي (Re أقل من 2300) يكون f = 64 ÷ Re. وللمضطرب استخدم صيغة سوامي-جاين التي تحتاج خشونة الأنبوب ε.</li><li>هبوط الضغط Δp = f × (L ÷ D) × ρ × v² ÷ 2.</li><li>فاقد الضاغط = Δp ÷ (ρ × g) مع g = 9.80665 م/ث².</li></ol>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nf = 0.25 ÷ [log10(ε ÷ (3.7 D) + 5.74 ÷ Re^0.9)]²')+'''
+<p>حيث L طول الأنبوب وD قطره الداخلي وρ كثافة السائل.</p>
+<h2>مثال محلول</h2>
+<p>ماء (كثافة 1000 كغ/م³ ولزوجة 1 ملي باسكال·ث) بتصريف 10 لتر/ث في أنبوب فولاذي قطره الداخلي 100 مم وخشونته 0.045 مم وطوله 100 م.</p>
+<ul><li>المساحة = π × 0.1² ÷ 4 = 0.007854 م²</li><li>السرعة = 0.010 ÷ 0.007854 = 1.273 م/ث</li><li>Re = 1000 × 1.273 × 0.1 ÷ 0.001 = 127,324 (جريان مضطرب)</li><li>معامل الاحتكاك f = 0.0196</li><li>Δp = 0.0196 × (100 ÷ 0.1) × 1000 × 1.273² ÷ 2 = 15,878 باسكال = 15.88 kPa</li><li>فاقد الضاغط = 15,878 ÷ (1000 × 9.80665) = 1.619 م</li></ul>
+<p>وبالتصريف نفسه في أنبوب قطره 80 مم ترتفع السرعة إلى 1.989 م/ث ويرتفع هبوط الضغط إلى 48.63 kPa. أي أن أنبوباً أصغر بنسبة 20% يفقد ضغطاً أكبر بنحو ثلاثة أضعاف، لأن السرعة تدخل في المعادلة مربعة.</p>
+<h2>انتبه إلى</h2>
+<ul><li>استخدم القطر الداخلي لا الاسمي.</li><li>هذا للأنبوب المستقيم فقط. أضف فاقد الأكواع والصمامات والوصلات على حدة.</li><li>الأنابيب القديمة أخشن جداراً وتفقد ضغطاً أكبر مما توحي به خشونة الأنبوب الجديد.</li><li>بين Re يساوي 2300 و4000 يكون الجريان انتقالياً ومعامل الاحتكاك غير مؤكد.</li><li>السرعة فوق 3 م/ث تقريباً عالية لمعظم أنابيب الماء. راجع حدود تصميمك.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['drain-pipe-slope-manning']=dict(tool='/pipe-slope',
+en=dict(h1='Drain pipe slope and flow capacity with Manning',
+ title='Drain Pipe Slope and Flow Capacity (Manning Equation) | EngiGrid',
+ desc='How to find the slope of a drain pipe from invert levels, and the full-pipe flow and velocity with the Manning equation, with worked examples.',
+ card='Slope from invert levels, then full-pipe flow and velocity with Manning.',
+ body='''<p>A gravity drain works only if the pipe falls steadily in the flow direction. Two questions come up on every job: what slope does the pipe have, and how much flow can it carry at that slope.</p>
+<h2>Step 1: the slope</h2>
+'''+F('Slope % = (upstream invert - downstream invert) ÷ length × 100\nRatio = 1 : (length ÷ fall)')+'''
+<p>Invert levels are the levels of the pipe bottom inside. Length is the horizontal distance. Example: inverts of 100.00 m upstream and 99.00 m downstream over 50 m give a fall of 1.000 m, a slope of 2.000% and a ratio of 1 : 50. Another run falls from 102.35 to 101.85 over 40 m: fall 0.500 m, slope 1.250%, ratio 1 : 80.</p>
+<h2>Step 2: the full-pipe flow</h2>
+'''+F('R = D ÷ 4 (circular pipe flowing full)\nV = (1 ÷ n) × R^(2/3) × S^(1/2)\nQ = V × π × D² ÷ 4')+'''
+<p>D is the internal diameter in meters, S the slope as a fraction (1% = 0.01) and n the Manning roughness. A common value for smooth pipe is 0.013, but use the figure for your pipe material.</p>
+<h2>Worked example</h2>
+<p>A 300 mm pipe at 1% with n = 0.013.</p>
+<ul><li>R = 0.3 ÷ 4 = 0.075 m</li><li>V = (1 ÷ 0.013) × 0.075^(2/3) × 0.01^(1/2) = 1.368 m/s</li><li>Area = π × 0.3² ÷ 4 = 0.07069 m²</li><li>Q = 1.368 × 0.07069 = 0.0967 m³/s = 96.7 L/s (348.1 m³/h)</li></ul>
+<p>The same 300 mm pipe at 0.5% carries 68.4 L/s at 0.967 m/s. A 200 mm pipe at 1% carries 32.8 L/s at 1.044 m/s, and at 2% it carries 46.4 L/s at 1.476 m/s. Doubling the slope raises the flow by about 41%, because flow grows with the square root of the slope.</p>
+<h2>Things to watch</h2>
+<ul><li>These are full-pipe values. A real drain usually runs partly full, so its flow and velocity are lower.</li><li>Too little slope lets solids settle. Too much makes the flow fast and wears the pipe. Check your local code for the minimum slope and the velocity limits.</li><li>Use the internal diameter and the roughness of the actual material.</li><li>Invert levels, not the ground levels, give the slope.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='ميل أنبوب الصرف وتصريفه بمعادلة مانينغ',
+ title='ميل أنبوب الصرف والتصريف بمعادلة مانينغ: شرح ومثال | EngiGrid',
+ desc='كيف تحسب ميل أنبوب الصرف من مناسيب القاع، وتصريف الأنبوب الممتلئ وسرعته بمعادلة مانينغ، مع أمثلة محلولة.',
+ card='الميل من مناسيب القاع، ثم التصريف والسرعة للأنبوب الممتلئ بمانينغ.',
+ body='''<p>لا يعمل الصرف بالجاذبية إلا إذا كان للأنبوب هبوط مستمر باتجاه الجريان. وفي كل مشروع يظهر سؤالان: ما ميل الأنبوب، وكم يستطيع أن يحمل من التصريف عند هذا الميل.</p>
+<h2>الخطوة 1: الميل</h2>
+'''+F('Slope % = (upstream invert - downstream invert) ÷ length × 100\nRatio = 1 : (length ÷ fall)')+'''
+<p>منسوب القاع هو منسوب الجزء السفلي من داخل الأنبوب، والطول هو المسافة الأفقية. مثال: منسوب القاع 100.00 م عند المنبع و99.00 م عند المصب على طول 50 م، فالهبوط 1.000 م والميل 2.000% والنسبة 1 : 50. ومثال آخر: مقطع ينزل من 102.35 إلى 101.85 على 40 م، فالهبوط 0.500 م والميل 1.250% والنسبة 1 : 80.</p>
+<h2>الخطوة 2: التصريف للأنبوب الممتلئ</h2>
+'''+F('R = D ÷ 4\nV = (1 ÷ n) × R^(2/3) × S^(1/2)\nQ = V × π × D² ÷ 4')+'''
+<p>حيث D القطر الداخلي بالمتر وS الميل ككسر (1% يساوي 0.01) وn معامل خشونة مانينغ، والقيمة الشائعة للأنبوب الأملس 0.013، لكن استخدم قيمة مادة أنبوبك. وR هو نصف القطر الهيدروليكي.</p>
+<h2>مثال محلول</h2>
+<p>أنبوب 300 مم بميل 1% ومعامل n = 0.013.</p>
+<ul><li>R = 0.3 ÷ 4 = 0.075 م</li><li>V = (1 ÷ 0.013) × 0.075^(2/3) × 0.01^(1/2) = 1.368 م/ث</li><li>المساحة = π × 0.3² ÷ 4 = 0.07069 م²</li><li>Q = 1.368 × 0.07069 = 0.0967 م³/ث = 96.7 لتر/ث (348.1 م³/ساعة)</li></ul>
+<p>الأنبوب نفسه 300 مم بميل 0.5% يحمل 68.4 لتر/ث بسرعة 0.967 م/ث. وأنبوب 200 مم بميل 1% يحمل 32.8 لتر/ث بسرعة 1.044 م/ث، وبميل 2% يحمل 46.4 لتر/ث بسرعة 1.476 م/ث. مضاعفة الميل ترفع التصريف نحو 41% فقط، لأن التصريف يتناسب مع الجذر التربيعي للميل.</p>
+<h2>انتبه إلى</h2>
+<ul><li>هذه قيم الأنبوب الممتلئ. الصرف الفعلي يجري غالباً ممتلئاً جزئياً، فتصريفه وسرعته أقل.</li><li>الميل القليل جداً يسمح بترسب المواد الصلبة، والكبير جداً يسرّع الجريان ويبلي الأنبوب. راجع الكود المحلي للحد الأدنى للميل وحدود السرعة.</li><li>استخدم القطر الداخلي وخشونة المادة الفعلية.</li><li>مناسيب القاع هي التي تعطي الميل، لا مناسيب الأرض.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['motor-torque-kw-rpm']=dict(tool='/motor',
+en=dict(h1='Motor torque from kW and rpm, and slip',
+ title='Motor Torque from kW and rpm: Formula, Slip and Example | EngiGrid',
+ desc='How to calculate the torque of an electric motor from power and speed, the 9549 rule, and synchronous speed and slip, with worked examples.',
+ card='Torque from kW and rpm, synchronous speed and slip, with worked examples.',
+ body='''<p>The nameplate of a motor gives power and speed. Torque, the turning force on the shaft, is what the driven machine actually asks for. You get it from those two numbers.</p>
+<h2>The formulas</h2>
+'''+F('ω (rad/s) = rpm × 2π ÷ 60\nTorque (N·m) = power (W) ÷ ω\nQuick rule: torque ≈ 9549 × kW ÷ rpm')+'''
+<h2>Worked example</h2>
+<p>A 15 kW motor at 1450 rpm.</p>
+<ul><li>ω = 1450 × 2π ÷ 60 = 151.84 rad/s</li><li>Torque = 15,000 ÷ 151.84 = 98.79 N·m</li><li>Quick rule: 9549 × 15 ÷ 1450 = 98.8 N·m</li></ul>
+<p>Speed matters as much as power. The same 15 kW at 1000 rpm gives 143.24 N·m, about 45% more. And a 7.5 kW motor gives 24.70 N·m at 2900 rpm but 49.39 N·m at 1450 rpm, exactly double, because the speed is halved.</p>
+<h2>Synchronous speed and slip</h2>
+'''+F('Synchronous speed ns = 120 × f ÷ poles\nSlip % = (ns - n) ÷ ns × 100')+'''
+<p>An induction motor always runs a little below the speed of its rotating field. A 4-pole motor on 50 Hz has ns = 120 × 50 ÷ 4 = 1500 rpm. At 1450 rpm the slip is (1500 - 1450) ÷ 1500 × 100 = 3.33%. A 2-pole motor (ns = 3000 rpm) at 2900 rpm also has a slip of 3.33%, and a 6-pole motor (ns = 1000 rpm) at 960 rpm has 4.00%.</p>
+<h2>Things to watch</h2>
+<ul><li>Use the rated speed from the nameplate, not the synchronous speed, to get the rated torque.</li><li>This is the torque at the rated point. Starting torque and peak torque are different and come from the motor data sheet.</li><li>A gearbox changes speed and torque, with torque going up as speed goes down. Use the speed at the shaft you are looking at.</li><li>The number of poles must be even.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='عزم المحرك من الكيلوواط والدورات، والانزلاق',
+ title='عزم المحرك من kW وrpm: الصيغة والانزلاق ومثال | EngiGrid',
+ desc='كيف تحسب عزم المحرك الكهربائي من القدرة والسرعة، وقاعدة 9549، والسرعة التزامنية والانزلاق، مع أمثلة محلولة.',
+ card='العزم من kW وrpm والسرعة التزامنية والانزلاق، مع أمثلة محلولة.',
+ body='''<p>تعطيك لوحة المحرك القدرة والسرعة. أما العزم، أي قوة الدوران على العمود، فهو ما تطلبه الآلة المحمولة فعلاً. وتحصل عليه من هذين الرقمين.</p>
+<h2>الصيغ</h2>
+'''+F('ω (rad/s) = rpm × 2π ÷ 60\nTorque (N·m) = power (W) ÷ ω\nQuick rule: torque ≈ 9549 × kW ÷ rpm')+'''
+<p>حيث ω السرعة الزاوية وrpm عدد الدورات في الدقيقة.</p>
+<h2>مثال محلول</h2>
+<p>محرك 15 kW بسرعة 1450 rpm.</p>
+<ul><li>ω = 1450 × 2π ÷ 60 = 151.84 راديان/ث</li><li>العزم = 15,000 ÷ 151.84 = 98.79 نيوتن·م</li><li>بالقاعدة السريعة: 9549 × 15 ÷ 1450 = 98.8 نيوتن·م</li></ul>
+<p>السرعة مهمة بقدر القدرة. فالـ 15 kW نفسها عند 1000 rpm تعطي 143.24 نيوتن·م، أي أكثر بنحو 45%. ومحرك 7.5 kW يعطي 24.70 نيوتن·م عند 2900 rpm و49.39 نيوتن·م عند 1450 rpm، أي الضعف تماماً لأن السرعة صارت النصف.</p>
+<h2>السرعة التزامنية والانزلاق</h2>
+'''+F('ns = 120 × f ÷ poles\nSlip % = (ns - n) ÷ ns × 100')+'''
+<p>حيث f التردد وpoles عدد الأقطاب وns السرعة التزامنية وn السرعة الفعلية. يدور المحرك الحثي دائماً أبطأ قليلاً من المجال الدوار. محرك بأربعة أقطاب على 50 هرتز سرعته التزامنية 120 × 50 ÷ 4 = 1500 rpm. وعند 1450 rpm يكون الانزلاق (1500 - 1450) ÷ 1500 × 100 = 3.33%. ومحرك بقطبين (3000 rpm) عند 2900 rpm له الانزلاق نفسه 3.33%، ومحرك بستة أقطاب (1000 rpm) عند 960 rpm انزلاقه 4.00%.</p>
+<h2>انتبه إلى</h2>
+<ul><li>استخدم السرعة المقننة من لوحة المحرك لا السرعة التزامنية للحصول على العزم المقنن.</li><li>هذا العزم عند النقطة المقننة. عزم الإقلاع والعزم الأقصى مختلفان ويأتيان من ورقة بيانات المحرك.</li><li>علبة التروس تغيّر السرعة والعزم، فيزيد العزم كلما نقصت السرعة. استخدم السرعة عند العمود الذي تنظر إليه.</li><li>يجب أن يكون عدد الأقطاب زوجياً.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
