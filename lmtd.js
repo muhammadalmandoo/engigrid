@@ -4,7 +4,7 @@
     U.mark('out');
     var r = U.read(IDS); if (!r.ok) return U.fail('out');
     var v = r.v, x = EK.lmtd(v.thi, v.tho, v.tci, v.tco, U.$('flow').value === 'counter'); if (!x) return U.fail('out');
-    U.render('out', { title: 'lmtd_h1', inputs: U.inputs(IDS), warn: ['lmtd_w'], rows: [
+    U.render('out', { title: 'lmtd_h1', inputs: U.inputs(IDS), rows: [
       ['lmtd_o_d1', U.fmt(x.d1, 1)], ['lmtd_o_d2', U.fmt(x.d2, 1)], ['lmtd_o_lmtd', U.fmt(x.lmtd, 2)]] });
   }
   run.outId = 'out';
