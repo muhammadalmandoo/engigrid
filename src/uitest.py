@@ -144,7 +144,7 @@ try:
     set('mpl','3'); click('go2'); ok('motor odd poles err', txt('e_mpl')!='' or 'must be even' in txt('out2'), txt('out2'))
     fresh('/motor','ar'); click('go1'); ok('ar motor result', 'نيوتن' in txt('out1'), txt('out1'))
     # ---- learn: articles and books
-    fresh('/learn'); ok('learn hub lists 14 articles', b.ev("document.querySelectorAll('main .card.tool').length")==14)
+    fresh('/learn'); ok('learn hub lists 17 articles', b.ev("document.querySelectorAll('main .card.tool').length")==17)
     for sl,nums in [('asphalt-quantity',['431.8','183.75','3,500']),('rebar-weight',['1,988.7','1.578','0.617']),('cut-and-fill',['580','140','440']),('voltage-drop-cable-size',['10.63','2.66','389.4']),('pump-power-motor-size',['5.884','8.406','9.340','11 kW']),('land-area-from-coordinates',['7,500','337.08','10,306']),('azimuth-and-back-azimuth',['36.8699','216.8699','215.5377','86.023']),('hi-leveling',['101.524','100.539','100.124','0.124']),('hi-vs-rise-fall',['100.314','0.415','100.124']),('concrete-footings-volume',['10.80','3.00','14.49']),('latlon-to-utm',['247,029.36','3,711,570.37','37']),('concrete-slab-volume',['4.2','0.589','7.069','7.422','11.62']),('slope-percent-gradient',['2.5%','1.4321','1 : 40','100.031']),('kw-to-amps',['25.47','17.65','76.73','14.72','21.65'])]:
         fresh('/articles/'+sl); t=b.ev("document.querySelector('article').innerText"); ok('article '+sl+' numbers', all(n in t for n in nums), t[:200])
         ok('article '+sl+' links to calculator', b.ev("document.querySelectorAll('article a.btn').length")==1)
@@ -186,7 +186,7 @@ try:
     fresh('/concrete'); b.ev("document.getElementById('type').value='round';document.getElementById('type').dispatchEvent(new Event('change'))"); b.ev("[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent=='Example'})[0].click()")
     ok('concrete example restores box type', b.ev("document.getElementById('type').value")=='box' and b.ev("document.getElementById('boxf').hidden")==False and '4.00' in txt('out'), txt('out'))
     fresh('/rebar','ar'); ok('ar example button text', b.ev("[].slice.call(document.querySelectorAll('button')).some(function(x){return x.textContent=='مثال'})"))
-    fresh('/learn','ar'); ok('ar learn hub lists 14 articles', b.ev("document.querySelectorAll('main .card.tool').length")==14)
+    fresh('/learn','ar'); ok('ar learn hub lists 17 articles', b.ev("document.querySelectorAll('main .card.tool').length")==17)
 
     # ---- batch 3: concrete mix tool, partly full pipe
     fresh('/concrete-mix'); click('go'); t=txt('out')
@@ -199,11 +199,44 @@ try:
     set('pyd','0'); click('go2'); ok('pipe depth zero err', 'greater than 0' in txt('e_pyd'), txt('e_pyd'))
     set('pyd','150'); click('go2'); ok('pipe depth >100 err', txt('e_pyd')!='', txt('e_pyd'))
     fresh('/'); ok('home lists concrete mix card', b.ev("document.querySelectorAll('a[href=\"/concrete-mix\"]').length")>=2)
-    fresh('/civil'); ok('civil lists 7 tools', b.ev("document.querySelectorAll('.card a.btn').length")==7)
+    fresh('/civil'); ok('civil lists 10 tools', b.ev("document.querySelectorAll('.card a.btn').length")==10)
+
+    # ---- batch 4: block wall, stairs, column stirrups
+    fresh('/block'); click('go'); t=txt('out')
+    for x in ['30.00','11.61','349','14','0.425','0.565','162.8','3.26','0.452']: ok('block default has '+x, x in t, t)
+    set('bw','5'); click('go'); ok('block 5% waste -> 366 blocks', '366' in txt('out'), txt('out'))
+    set('open','6'); click('go'); t=txt('out'); ok('block with 6 m2 openings at 5% waste: 24.00 m2, 293 blocks', '24.00' in t and '293' in t, t)
+    set('hgt','0'); click('go'); ok('block height zero err', 'greater than 0' in txt('e_hgt'), txt('e_hgt'))
+    set('hgt','3'); set('open','0'); set('jt','0.03'); click('go'); ok('block 30 mm joint lowers count', 'Blocks needed' in txt('out'), txt('out'))
+    b.nav(H+'/block',390,844,True); ok('block no h-scroll phone', not b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"))
+    fresh('/block','ar'); set('bw','5'); click('go'); ok('ar block result', '366' in txt('out') and 'بلوك' in txt('out'), txt('out'))
+    fresh('/stairs'); click('go'); t=txt('out')
+    for x in ['18','0.1611','17','4.760','29.92','5.574','0.602','0.460']: ok('stairs default has '+x, x in t, t)
+    set('sw','5'); click('go'); ok('stairs 5% waste -> 0.483 m3', '0.483' in txt('out'), txt('out'))
+    set('sw','0')
+    ok('stairs comfort inside range: no warning', 'comfort rule' not in t, t)
+    set('riser_t','0.25'); click('go'); t=txt('out'); ok('stairs steep shows comfort warning', 'comfort rule' in t and '12' in t, t)
+    set('riser_t','0'); click('go'); ok('stairs riser zero err', 'greater than 0' in txt('e_riser_t'), txt('e_riser_t'))
+    b.nav(H+'/stairs',390,844,True); ok('stairs no h-scroll phone', not b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"))
+    fresh('/stairs','ar'); click('go'); ok('ar stairs result', '18' in txt('out') and 'الرافدة' in txt('out'), txt('out'))
+    fresh('/stirrups'); click('go'); t=txt('out')
+    for x in ['21','1.280','0.160','1.440','0.395','0.568','30.24','11.93']: ok('stirrup default has '+x, x in t, t)
+    set('sr_waste','5'); click('go'); ok('stirrup 5% waste -> 12.53 kg', '12.53' in txt('out'), txt('out'))
+    set('ncol','2'); set('sr_waste','0'); click('go'); t=txt('out'); ok('stirrup two columns doubles weight and length', '23.86' in t and '60.48' in t, t)
+    set('ncol','1'); set('cb','0.15'); set('cover','0.08'); click('go'); ok('stirrup cover too big -> no result', '11.93' not in txt('out') and txt('out')!='', txt('out'))
+    b.nav(H+'/stirrups',390,844,True); ok('stirrups no h-scroll phone', not b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"))
+    fresh('/stirrups','ar'); click('go'); ok('ar stirrups result', '21' in txt('out') and 'الخطافات' in txt('out'), txt('out'))
+    fresh('/'); ok('home lists block, stairs and stirrups cards', b.ev("document.querySelectorAll('a[href=\"/block\"],a[href=\"/stairs\"],a[href=\"/stirrups\"]').length")>=6)
+    fresh('/methodology'); ok('methodology lists block wall', 'Block wall quantity' in b.ev("document.querySelector('main').innerText"), '')
+    fresh('/changelog'); ok('changelog has batch 4 entry', 'block wall' in b.ev("document.querySelector('main').innerText").lower(), '')
+    import urllib.request as _ur
+    nf=_ur.urlopen(_ur.Request(H+'/404.html',headers={'User-Agent':'Mozilla/5.0'})).read().decode()
+    ok('404 page is real and noindex', 'Page not found' in nf and 'noindex' in nf, nf[:80])
+    fresh('/404'); ok('404 page renders with a link home', b.ev("document.querySelectorAll('a[href=\"/\"]').length")>=2)
 
     # ---- metadata and SEO
     for lang in LANGS:
-        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']):
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/block','/stairs','/stirrups','/articles/block-wall-quantity','/articles/stair-steps','/articles/column-stirrups','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']):
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -215,10 +248,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 88 urls with hreflang', sm.count('<loc>')==88 and 'hreflang="ar"' in sm)
+    ok('sitemap has 100 urls with hreflang', sm.count('<loc>')==100 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in LANGS:
-        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/block','/stairs','/stirrups','/articles/block-wall-quantity','/articles/stair-steps','/articles/column-stirrups','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
