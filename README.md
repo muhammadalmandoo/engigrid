@@ -57,3 +57,7 @@ Never commit passwords, tokens or keys. Nothing here needs any.
 ## Hosting
 
 Cloudflare Pages project `engigrid`, production branch `main`, no build command, output directory `/`. Pushing to `main` deploys.
+
+## Test report
+
+See [TESTING.md](TESTING.md) for the last recorded run (date, commands, counts) and the independent reference examples.
