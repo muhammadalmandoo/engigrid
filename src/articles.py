@@ -650,3 +650,67 @@ ar=dict(h1='عزم المحرك من الكيلوواط والدورات، وا�
 <h2>انتبه إلى</h2>
 <ul><li>استخدم السرعة المقننة من لوحة المحرك لا السرعة التزامنية للحصول على العزم المقنن.</li><li>هذا العزم عند النقطة المقننة. عزم الإقلاع والعزم الأقصى مختلفان ويأتيان من ورقة بيانات المحرك.</li><li>علبة التروس تغيّر السرعة والعزم، فيزيد العزم كلما نقصت السرعة. استخدم السرعة عند العمود الذي تنظر إليه.</li><li>يجب أن يكون عدد الأقطاب زوجياً.</li></ul>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['electrical-engineering-calculations']=dict(tool='/electrical',
+en=dict(h1='What you calculate in electrical work, and how to check it',
+ title='Electrical Calculations: Load, Drop, Fault Level, Lighting | EngiGrid',
+ desc='The core electrical numbers: load current, voltage drop, power factor correction, transformer size, conduit fill, fault level and lighting, with hand checks.',
+ card='Load current, voltage drop, power factor, transformer size, fault level and lighting.',
+ body='''<p>Electrical design answers a chain of questions. How much current does the load draw? What cable and what drop does that give? What does the transformer have to supply, and how much fault current can reach the boards? How much light does the room get?</p>
+<h2>What you calculate</h2>
+<ul><li>Load current and apparent power from the power and the power factor.</li><li>Voltage drop along the cable, and the smallest standard size that meets the drop limit.</li><li>Power factor correction: the kVAR that lifts the factor to what the supply asks for.</li><li>Transformer size from the load, the demand factor and a spare allowance.</li><li>Motor full load current from the rating, the efficiency and the power factor.</li><li>Conduit fill, the earthing conductor section, and the short-circuit current at the board.</li><li>Lighting by the lumen method: how many fittings give the required lux.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nDrop = k × I × L × (R × cos φ + X × sin φ)\nQc = P × (tan φ1 - tan φ2)\nIsc = kVA × 1000 ÷ (√3 × V × Z%)\nN = E × A ÷ (Φ × UF × MF)')+'''
+<h2>Worked example</h2>
+<p>A 100 kW load at power factor 0.75 on 400 V three-phase draws 192.45 A. Correcting it to 0.95 needs 55.32 kvar of capacitors and drops the current to 151.93 A, about 21% less. A 200 kW load at 0.9 with 80% demand and 20% spare needs 213.33 kVA, so the next standard transformer is 250 kVA, loaded to 71.1%. A 15 kW motor at 400 V, 0.9 power factor and 92% efficiency draws 26.15 A. Three 8.5 mm conductors need more than a 25 mm conduit at 40% fill, which takes only two. A 1,000 kVA transformer at 5% impedance gives 28.9 kA at 400 V. A 10 by 8 m room at 300 lux with 3,000 lm fittings, 0.6 utilisation and 0.8 maintenance needs 17 fittings, which give 306 lux.</p>
+<h2>How to verify a result</h2>
+<ul><li>Work the power back from the current: √3 × 400 × 24.06 × 0.9 = 15 kW. If it does not come back, the units are wrong.</li><li>Turn the drop into a percentage of the supply voltage before comparing it with a limit.</li><li>Check that the correction kVAR is smaller than the load kVA, and that the current falls by the ratio of the power factors.</li><li>Check the transformer loading: the standard size divided into the load should land near 70 to 80%, not 100%.</li><li>Check the fault level against the rating of the switchgear, not only against the transformer.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Ampacity tables, grouping, ambient temperature and derating.</li><li>Protection settings, discrimination and cable damage curves.</li><li>Motor starting current and the temporary dip it causes.</li><li>Harmonics and unbalanced loads.</li></ul>
+<p>Each calculator shows its formula, so a result you cannot reproduce by hand is a result to check again.</p>'''),
+ar=dict(h1='شو بتحسب بالكهرباء وكيف تتحقق من النتيجة',
+ title='حسابات الكهرباء: التيار والهبوط ومعامل القدرة والقصر والإنارة | EngiGrid',
+ desc='الأرقام الكهربائية الأساسية: تيار الحمل وهبوط الجهد وتصحيح معامل القدرة وتحجيم المحول وتعبئة المواسير وتيار القصر والإنارة، مع فحوص يدوية.',
+ card='التيار والهبوط ومعامل القدرة والمحول وتيار القصر والإنارة.',
+ body='''<p>التصميم الكهربائي سلسلة أسئلة: كم يسحب الحمل من تيار؟ وأي كابل وأي هبوط يعطي ذلك؟ وقديش لازم يغذي المحول، وقديش تيار القصر بيوصل للوحات؟ وقديش الإنارة بالغرفة؟</p>
+<h2>شو بتحسب</h2>
+<ul><li>تيار الحمل والقدرة الظاهرية من القدرة ومعامل القدرة.</li><li>هبوط الجهد على الكابل، وأصغر مقطع قياسي يحقق حد الهبوط.</li><li>تصحيح معامل القدرة: كم kVAR لازم لرفعه للقيمة المطلوبة.</li><li>حجم المحول من الحمل ومعامل الطلب وهامش احتياطي.</li><li>تيار الحمل الكامل للمحرك من قدرته وكفاءته ومعامل قدرته.</li><li>تعبئة المواسير ومقطع موصل التأريض وتيار القصر عند اللوحة.</li><li>الإنارة بطريقة اللومن: كم وحدة تعطي اللوكس المطلوب.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nDrop = k × I × L × (R × cos φ + X × sin φ)\nQc = P × (tan φ1 - tan φ2)\nIsc = kVA × 1000 ÷ (√3 × V × Z%)\nN = E × A ÷ (Φ × UF × MF)')+'''
+<h2>مثال محلول</h2>
+<p>حمل 100 kW بمعامل قدرة 0.75 على 400 فولت ثلاثة أطوار يسحب 192.45 أمبير. ورفعه إلى 0.95 يحتاج 55.32 kvar مكثفات وينزل التيار إلى 151.93 أمبير أي أقل بنحو 21%. وحمل 200 kW بمعامل 0.9 وطلب 80% واحتياط 20% يحتاج 213.33 kVA، فأقرب محول قياسي 250 kVA بحمل 71.1%. ومحرك 15 kW على 400 فولت بمعامل 0.9 وكفاءة 92% يسحب 26.15 أمبير. وتلات موصلات بقطر 8.5 مم ما تدخل ماسورة 25 مم بحد تعبئة 40%، اللي بتاخد موصلين فقط. ومحول 1,000 kVA بمعاوقة 5% يعطي 28.9 كيلو أمبير عند 400 فولت. وغرفة 10×8 م بإنارة 300 لوكس ووحدات 3,000 لومن واستعمال 0.6 وصيانة 0.8 تحتاج 17 وحدة تعطي 306 لوكس.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>رجّع القدرة من التيار: √3 × 400 × 24.06 × 0.9 = 15 kW. إذا ما رجعت، فالوحدات غلط.</li><li>حوّل الهبوط إلى نسبة من جهد التغذية قبل مقارنته بالحد.</li><li>تأكد أن الـkVAR التصحيحية أصغر من القدرة الظاهرية للحمل، وأن التيار نزل بنسبة معاملي القدرة.</li><li>راجع تحميل المحول: المقاس القياسي مقسوماً على الحمل لازم يقع قرب 70 إلى 80%، لا 100%.</li><li>قارن تيار القصر بقدرة القواطع واللوحات، لا بالمحول وحده.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>جداول سعة الحمل والتجميع ودرجة الحرارة والتخفيض.</li><li>إعدادات الحماية والانتقائية ومنحنيات تحمل الكابل.</li><li>تيار إقلاع المحرك والهبوط المؤقت اللي يسببه.</li><li>التوافقيات والأحمال غير المتوازنة.</li></ul>
+<p>كل حاسبة بتعرض صيغتها، فأي نتيجة ما بتقدر تعيدها باليد هي نتيجة بدها مراجعة.</p>'''))
+
+ARTICLES['mechanical-engineering-calculations']=dict(tool='/mechanical',
+en=dict(h1='What you calculate in mechanical work, and how to check it',
+ title='Mechanical Calculations: Pump, Fan, Drives, Bearings, LMTD | EngiGrid',
+ desc='The core mechanical numbers: pipe velocity and drop, pump total head, fan laws, belt and chain drives, bearing life and LMTD, with hand checks.',
+ card='Pump head, fan laws, drives, bearing life and LMTD, with hand checks.',
+ body='''<p>Mechanical work follows one chain: a flow moves through a pipe, the pipe costs pressure, a pump or a fan pays that cost, a motor drives it, and a bearing carries the load. Each link has one number that decides the next.</p>
+<h2>What you calculate</h2>
+<ul><li>Velocity and pressure drop in a pipe from the flow, the diameter and the roughness.</li><li>Pump total head: static lift, discharge pressure and friction, then the shaft power and the motor size.</li><li>Motor torque from the power and the speed.</li><li>Fan laws: what happens to flow, pressure and power when the speed changes.</li><li>Belt and chain drives: the ratio, the pulley or sprocket sizes and the belt or chain length.</li><li>Bearing life in hours from the dynamic rating and the equivalent load.</li><li>The log mean temperature difference that sizes a heat exchanger.</li></ul>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nTDH = static + discharge + friction\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm\nQ2 ÷ Q1 = n2 ÷ n1, H2 ÷ H1 = (n2 ÷ n1)², P2 ÷ P1 = (n2 ÷ n1)³\nL10 = (C ÷ P)³ × 10⁶ ÷ (60 × n)')+'''
+<h2>Worked example</h2>
+<p>10 L/s in a 100 mm steel pipe runs at 1.273 m/s with a pressure drop of 15.88 kPa over 100 m. A pump lifting 5 m with 25 m discharge and 4 m friction has a total head of 34 m, which at 10 L/s and 70% efficiency is 0.927 kW hydraulically and 1.324 kW at the shaft. A 15 kW motor at 1450 rpm gives 98.79 N m. Raising a fan from 1450 to 1740 rpm, a ratio of 1.2, takes 5 m³/s to 6 m³/s, 500 Pa to 720 Pa and 7.5 kW to 12.96 kW. A belt drive from 1450 to 725 rpm with 600 mm between centres uses 200 and 400 mm pulleys and a 2159 mm belt. A bearing rated 30 kN carrying 5 kN at 1450 rpm lasts 2,483 hours, so a 20,000 hour target needs a rating of 60.1 kN. A counter-flow exchanger from 90 to 60 °C against 20 to 40 °C has an LMTD of 44.8 K.</p>
+<h2>How to verify a result</h2>
+<ul><li>Close the flow loop: velocity times area must give back the flow you started with.</li><li>Follow the power chain: every efficiency makes the number bigger, never smaller.</li><li>Check the fan laws by their exponents. Flow follows the speed, pressure its square, power its cube.</li><li>Check the drive ratio against the pulley or sprocket sizes, and the belt length against the centres.</li><li>Compare the bearing life with the target: a life far short of it means a bigger bearing, not a longer grease interval.</li><li>Check that the LMTD is smaller than both terminal differences, which it always is.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Fittings, valves and bends, which add their own losses.</li><li>NPSH, cavitation and system curves at the operating point.</li><li>Belt slip, chain lubrication and drive service factors.</li><li>Fouling, and the exchanger area that goes with it.</li></ul>
+<p>The calculators show the formula behind each result, so a number you cannot reproduce by hand is a number to check again.</p>'''),
+ar=dict(h1='شو بتحسب بالميكانيك وكيف تتحقق من النتيجة',
+ title='حسابات ميكانيكية: المضخة والمروحة والسيور والرولمان وLMTD | EngiGrid',
+ desc='الأرقام الميكانيكية الأساسية: سرعة الأنبوب وهبوطه، وهيد المضخة، وقوانين المروحة، والسيور والسلاسل، وعمر الرولمان، وفرق الحرارة اللوغاريتمي، مع فحوص يدوية.',
+ card='هيد المضخة وقوانين المروحة والسيور والرولمان وLMTD، مع فحوص يدوية.',
+ body='''<p>الشغل الميكانيكي سلسلة واحدة: تصريف يتحرك بأنبوب، والأنبوب بيكلّف ضغط، والمضخة أو المروحة بتدفع هالكلفة، والمحرك بيدوّرها، والرولمان بيحمل الحمل. وكل حلقة فيها رقم بيحدد اللي بعده.</p>
+<h2>شو بتحسب</h2>
+<ul><li>السرعة وهبوط الضغط بأنبوب من التصريف والقطر والخشونة.</li><li>الهيد الكلي للمضخة: الرفع الساكن وضغط الطرد والاحتكاك، ثم قدرة العمود وحجم المحرك.</li><li>عزم المحرك من القدرة والسرعة.</li><li>قوانين المروحة: شو بيصير بالتصريف والضغط والقدرة لما تتغير السرعة.</li><li>نقل الحركة بالسيور والسلاسل: النسبة وأقطار البكرات وطول السير أو السلسلة.</li><li>عمر الرولمان بالساعات من التحميل الديناميكي والحمل المكافئ.</li><li>فرق الحرارة اللوغاريتمي اللي بيحدد مساحة المبادل الحراري.</li></ul>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nTDH = static + discharge + friction\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm\nL10 = (C ÷ P)³ × 10⁶ ÷ (60 × n)')+'''
+<h2>مثال محلول</h2>
+<p>10 لتر/ث بأنبوب فولاذي 100 مم سرعته 1.273 م/ث وهبوط ضغطه 15.88 kPa على 100 م. ومضخة ترفع 5 م بطرد 25 م واحتكاك 4 م هيدها الكلي 34 م، أي 0.927 kW هيدروليكياً و1.324 kW على العمود عند 10 لتر/ث وكفاءة 70%. ومحرك 15 kW عند 1450 دورة/دقيقة يعطي 98.79 نيوتن·م. ورفع سرعة مروحة من 1450 إلى 1740 دورة/دقيقة، أي نسبة 1.2، ينقل التصريف من 5 إلى 6 م³/ث والضغط من 500 إلى 720 باسكال والقدرة من 7.5 إلى 12.96 kW. وسير من 1450 إلى 725 دورة/دقيقة بمسافة 600 مم بين المحورين يستخدم بكرات 200 و400 مم وسير 2159 مم. ورولمان تحميله 30 كيلونيوتن ويحمل 5 كيلونيوتن عند 1450 دورة/دقيقة يعيش 2,483 ساعة، فهدف 20,000 ساعة يحتاج تحميلاً 60.1 كيلونيوتن. ومبادل تيار متعاكس من 90 إلى 60 مئوية مقابل 20 إلى 40 يعطي LMTD 44.8 كلفن.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>أغلق حلقة التصريف: السرعة × المساحة لازم ترجع لك التصريف اللي بدأت منه.</li><li>اتبع سلسلة القدرة: كل كفاءة تكبّر الرقم، ولا تصغّره أبداً.</li><li>تحقق من قوانين المروحة بأسسها: التصريف مع السرعة، والضغط مع مربعها، والقدرة مع مكعبها.</li><li>راجع نسبة النقل مقابل أقطار البكرات، وطول السير مقابل المسافة بين المحورين.</li><li>قارن عمر الرولمان بالهدف: عمر أقصر بكثير يعني رولمان أكبر، لا فترة تشحيم أطول.</li><li>تأكد أن الـLMTD أصغر من فرقي الطرفين، وهو دائماً كذلك.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الوصلات والصمامات والأكواع، ولها فواقدها.</li><li>NPSH والكهفية ومنحنى المنظومة عند نقطة التشغيل.</li><li>انزلاق السير وتشحيم السلسلة ومعامل خدمة النقل.</li><li>التلوث والمساحة الإضافية اللي بيطلبها المبادل.</li></ul>
+<p>الحاسبات بتعرض الصيغة وراء كل نتيجة، فأي رقم ما بتقدر تعيده باليد هو رقم بدّه مراجعة.</p>'''))
