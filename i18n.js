@@ -1253,6 +1253,14 @@ var T={
 "art_motor-torque-kw-rpm_c": "العزم من kW وrpm والسرعة التزامنية والانزلاق، مع أمثلة محلولة.",
 "art_motor-torque-kw-rpm_title": "عزم المحرك من kW وrpm: الصيغة والانزلاق ومثال | EngiGrid",
 "art_motor-torque-kw-rpm_desc": "كيف تحسب عزم المحرك الكهربائي من القدرة والسرعة، وقاعدة 9549، والسرعة التزامنية والانزلاق، مع أمثلة محلولة.",
+"art_electrical-engineering-calculations_h": "شو بتحسب بالكهرباء وكيف تتحقق من النتيجة",
+"art_electrical-engineering-calculations_c": "التيار والهبوط ومعامل القدرة والمحول وتيار القصر والإنارة.",
+"art_electrical-engineering-calculations_title": "حسابات الكهرباء: التيار والهبوط ومعامل القدرة والقصر والإنارة | EngiGrid",
+"art_electrical-engineering-calculations_desc": "الأرقام الكهربائية الأساسية: تيار الحمل وهبوط الجهد وتصحيح معامل القدرة وتحجيم المحول وتعبئة المواسير وتيار القصر والإنارة، مع فحوص يدوية.",
+"art_mechanical-engineering-calculations_h": "شو بتحسب بالميكانيك وكيف تتحقق من النتيجة",
+"art_mechanical-engineering-calculations_c": "هيد المضخة وقوانين المروحة والسيور والرولمان وLMTD، مع فحوص يدوية.",
+"art_mechanical-engineering-calculations_title": "حسابات ميكانيكية: المضخة والمروحة والسيور والرولمان وLMTD | EngiGrid",
+"art_mechanical-engineering-calculations_desc": "الأرقام الميكانيكية الأساسية: سرعة الأنبوب وهبوطه، وهيد المضخة، وقوانين المروحة، والسيور والسلاسل، وعمر الرولمان، وفرق الحرارة اللوغاريتمي، مع فحوص يدوية.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -2507,6 +2515,14 @@ var T={
 "art_motor-torque-kw-rpm_c": "Torque from kW and rpm, synchronous speed and slip, with worked examples.",
 "art_motor-torque-kw-rpm_title": "Motor Torque from kW and rpm: Formula, Slip and Example | EngiGrid",
 "art_motor-torque-kw-rpm_desc": "How to calculate the torque of an electric motor from power and speed, the 9549 rule, and synchronous speed and slip, with worked examples.",
+"art_electrical-engineering-calculations_h": "What you calculate in electrical work, and how to check it",
+"art_electrical-engineering-calculations_c": "Load current, voltage drop, power factor, transformer size, fault level and lighting.",
+"art_electrical-engineering-calculations_title": "Electrical Calculations: Load, Drop, Fault Level, Lighting | EngiGrid",
+"art_electrical-engineering-calculations_desc": "The core electrical numbers: load current, voltage drop, power factor correction, transformer size, conduit fill, fault level and lighting, with hand checks.",
+"art_mechanical-engineering-calculations_h": "What you calculate in mechanical work, and how to check it",
+"art_mechanical-engineering-calculations_c": "Pump head, fan laws, drives, bearing life and LMTD, with hand checks.",
+"art_mechanical-engineering-calculations_title": "Mechanical Calculations: Pump, Fan, Drives, Bearings, LMTD | EngiGrid",
+"art_mechanical-engineering-calculations_desc": "The core mechanical numbers: pipe velocity and drop, pump total head, fan laws, belt and chain drives, bearing life and LMTD, with hand checks.",
 "site_name": "EngiGrid"
 }
 };
