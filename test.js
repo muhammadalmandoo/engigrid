@@ -308,4 +308,17 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('chw lps', w.lps, 3.9777, 1e-4); eq('chw m3h', w.m3h, 14.3198, 1e-4);
 })();
 
+
+// ---------- batch 4: chemical ----------
+(function(){
+  var x=c.pipeRe(10,100,1000,0.001);
+  eq('re area', x.area, 0.0078540, 1e-7); eq('re v', x.velocity, 1.2732, 1e-4); eq('re re', x.re, 127324.0, 1e-1); eq('re regime', x.regime==='turbulent'?1:0, 1, 0);
+  var v=c.valveCv(20,1,1);
+  eq('cv cv', v.cv, 20, 1e-9); eq('cv kv', v.kv, 17.3, 1e-9);
+  var r=c.residence(50,100);
+  eq('res h', r.hours, 0.5, 1e-9); eq('res min', r.minutes, 30, 1e-9); eq('res day', r.volumePerDay, 2400, 1e-9);
+  var d=c.dilution(500,50,100);
+  eq('dil ratio', d.ratio, 10, 1e-9); eq('dil flow', d.dilFlow, 900, 1e-9); eq('dil total', d.total, 1000, 1e-9);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
