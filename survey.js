@@ -49,9 +49,11 @@
     if (p.error) return bad(EKI.t('e_pline_' + p.error.code).replace('{n}', p.error.line));
     if (p.pts.length < 3) return bad(EKI.t('e_pmin'));
     var r = EK.polygon(p.pts); if (!r) return bad(EKI.t('e_pmin'));
-    if (r.area === 0) return bad(EKI.t('e_pzero'));
+    if (r.degenerate) return bad(EKI.t('e_pzero'));
+    // An invalid shape has no single area, so show an error instead of a number that looks right.
+    if (EK.selfIntersects(p.pts)) return bad(EKI.t('e_pcross'));
     U.setErr('pts', '');
-    var warn = p.notes.slice(); if (EK.selfIntersects(p.pts)) warn.push('p_cross');
+    var warn = p.notes.slice();
     U.render('out2', { title: 's_poly', inputs: U.inputs(['pts']), warn: warn, rows: [['s_pts_n', String(p.pts.length)], ['s_parea', U.fmt(r.area)], ['s_pperim', U.fmt(r.perimeter)], ['s_parea_ha', U.fmt(r.area / 10000, 4)]] });
   }
   poly.outId = 'out2';
