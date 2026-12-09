@@ -188,6 +188,19 @@ try:
     fresh('/rebar','ar'); ok('ar example button text', b.ev("[].slice.call(document.querySelectorAll('button')).some(function(x){return x.textContent=='مثال'})"))
     fresh('/learn','ar'); ok('ar learn hub lists 14 articles', b.ev("document.querySelectorAll('main .card.tool').length")==14)
 
+    # ---- batch 3: concrete mix tool, partly full pipe
+    fresh('/concrete-mix'); click('go'); t=txt('out')
+    for x in ['1.540','316.8','6.3','0.440','0.880','158.4']: ok('mix default has '+x, x in t, t)
+    set('mc','0'); click('go'); ok('mix cement zero err', 'greater than 0' in txt('e_mc'), txt('e_mc'))
+    set('mc','1'); set('mx','10'); click('go'); ok('mix waste 10% -> 348.5 kg', '348.5' in txt('out'), txt('out'))
+    b.nav(H+'/concrete-mix',390,844,True); ok('mix no h-scroll phone', not b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"))
+    fresh('/concrete-mix','ar'); click('go'); ok('ar mix result', '316.8' in txt('out') and 'أكياس' in txt('out'), txt('out'))
+    fresh('/pipe-slope'); set('pyd','50'); click('go2'); t=txt('out2'); ok('pipe half full: 1.368 m/s, 48.35 L/s, 150 mm, 50.0 %', all(x in t for x in ['1.368','48.35','150.0','50.0']), t)
+    set('pyd','0'); click('go2'); ok('pipe depth zero err', 'greater than 0' in txt('e_pyd'), txt('e_pyd'))
+    set('pyd','150'); click('go2'); ok('pipe depth >100 err', txt('e_pyd')!='', txt('e_pyd'))
+    fresh('/'); ok('home lists concrete mix card', b.ev("document.querySelectorAll('a[href=\"/concrete-mix\"]').length")>=2)
+    fresh('/civil'); ok('civil lists 7 tools', b.ev("document.querySelectorAll('.card a.btn').length")==7)
+
     # ---- metadata and SEO
     for lang in LANGS:
         for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']):
@@ -202,7 +215,11 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
+<<<<<<< content-batch-1
     ok('sitemap has 88 urls with hreflang', sm.count('<loc>')==88 and 'hreflang="ar"' in sm)
+=======
+    ok('sitemap has 82 urls with hreflang', sm.count('<loc>')==82 and 'hreflang="ar"' in sm)
+>>>>>>> main
     # ---- horizontal overflow on phone, both languages
     for lang in LANGS:
         for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/articles/concrete-slab-volume','/articles/slope-percent-gradient','/articles/kw-to-amps','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):

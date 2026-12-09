@@ -488,6 +488,24 @@
     return { velocity: V, flowLps: Q * 1000, flowM3h: Q * 3600, area: A };
   }
 
+  // Circular pipe running partly full (Manning). yPct = water depth as % of the diameter, 0 < y <= 100.
+  function manningPartial(dMm, slopePct, n, yPct) {
+    if (bad([dMm, slopePct, n, yPct]) || dMm <= 0 || slopePct <= 0 || n <= 0 || yPct <= 0 || yPct > 100) return null;
+    var D = dMm / 1000, S = slopePct / 100, th = 2 * Math.acos(1 - 2 * yPct / 100);
+    var A = D * D / 8 * (th - Math.sin(th)), P = D * th / 2, R = A / P;
+    var V = Math.pow(R, 2 / 3) * Math.sqrt(S) / n, Q = V * A, full = manningFull(dMm, slopePct, n);
+    return { velocity: V, flowLps: Q * 1000, flowM3h: Q * 3600, area: A, depthMm: dMm * yPct / 100, flowPctOfFull: Q * 1000 / full.flowLps * 100 };
+  }
+
+  // ---------- Concrete mix materials (volume ratio method) ----------
+  var DRY_FACTOR = 1.54, CEMENT_KG_M3 = 1440, BAG_KG = 50;
+  // wetM3 finished concrete, parts c:s:g by volume, w/c by mass, waste %. Returns dry volume, cement kg and 50 kg bags, sand and gravel m3, water litres.
+  function mixMaterials(wetM3, pc, ps, pg, wc, wastePct) {
+    if (bad([wetM3, pc, ps, pg, wc, wastePct]) || wetM3 <= 0 || pc <= 0 || ps < 0 || pg < 0 || wc <= 0 || wc > 2 || wastePct < 0) return null;
+    var dry = wetM3 * DRY_FACTOR * (1 + wastePct / 100), sum = pc + ps + pg, cem = dry * pc / sum * CEMENT_KG_M3;
+    return { dryVolume: dry, cementKg: cem, bags: cem / BAG_KG, sandM3: dry * ps / sum, gravelM3: dry * pg / sum, waterL: cem * wc };
+  }
+
   // ---------- Electrical: voltage drop, cable size, power and current ----------
   var RHO = { cu: 0.0225, al: 0.036 };      // ohm mm2 / m at about 70 C conductor temperature
   var X_OHM_M = 0.00008;                    // 0.08 ohm/km typical cable reactance
@@ -571,7 +589,7 @@
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, adjustLevels: adjustLevels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
-    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull,
+    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull, manningPartial: manningPartial, mixMaterials: mixMaterials,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     convert: convert, UNITS: UNITS

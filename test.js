@@ -10,6 +10,16 @@ a = c.asphalt(100, 3.5, 4, 2.35, 10); eq('asphalt waste vol', a.volumeWithWaste,
   const Z = c.adjustLevels(P.rows, 0); eq('adj zero misclosure', Z[4] + 0, 0); console.log('adj bad input null:', c.adjustLevels(null, 1) === null && c.adjustLevels(P.rows, NaN) === null); }
 // Rebar stock bars: 100 bars x 12 m, 5% waste = 1260 m; 12 m stock => 105 bars. Independent weight: pi/4*0.012^2*7850 = 0.88781 kg/m
 { const x = c.rebar(12, 12, 100, 5); eq('rebar len+waste', x.lengthWithWaste, 1260); eq('rebar stock bars', Math.ceil(x.lengthWithWaste / 12 - 1e-9), 105); eq('rebar kg/m independent', x.kgPerM, Math.PI / 4 * 0.012 * 0.012 * 7850, 1e-12); }
+// Partly full pipe, D 300 mm, 1 %, n 0.013. Half full: same velocity as full, half the flow (hand: R = D/4 for y/D = 0.5).
+{ const f = c.manningFull(300, 1, 0.013), h = c.manningPartial(300, 1, 0.013, 50), z = c.manningPartial(300, 1, 0.013, 100);
+  eq('half-full velocity = full', h.velocity, f.velocity, 1e-12); eq('half-full flow = half', h.flowLps, f.flowLps / 2, 1e-12); eq('half-full depth mm', h.depthMm, 150); eq('100% = full', z.flowLps, f.flowLps, 1e-12);
+  // 25 % depth from the circular segment formulas: r = .15, h = .075
+  const r = .15, hh = .075, a = Math.acos((r - hh) / r), A = r * r * a - (r - hh) * Math.sqrt(2 * r * hh - hh * hh), P = 2 * r * a, V = Math.pow(A / P, 2 / 3) * Math.sqrt(0.01) / 0.013, q = c.manningPartial(300, 1, 0.013, 25);
+  eq('25% velocity (segment formula)', q.velocity, V, 1e-12); eq('25% flow L/s', q.flowLps, V * A * 1000, 1e-12);
+  console.log('partial invalid null:', c.manningPartial(300, 1, 0.013, 0) === null && c.manningPartial(300, 1, 0.013, 101) === null); }
+// Concrete mix: 1 m3 of 1:2:4, w/c 0.5 => dry 1.54 m3, cement 1.54/7 = 0.22 m3 = 316.8 kg = 6.336 bags, sand 0.44, gravel 0.88, water 158.4 L (hand calc)
+{ const x = c.mixMaterials(1, 1, 2, 4, 0.5, 0); eq('mix dry', x.dryVolume, 1.54); eq('mix cement kg', x.cementKg, 316.8); eq('mix bags', x.bags, 6.336); eq('mix sand', x.sandM3, 0.44); eq('mix gravel', x.gravelM3, 0.88); eq('mix water', x.waterL, 158.4);
+  const w = c.mixMaterials(10, 1, 2, 4, 0.5, 5); eq('mix 10 m3 +5% cement kg', w.cementKg, 3326.4); console.log('mix invalid null:', c.mixMaterials(0, 1, 2, 4, 0.5, 0) === null && c.mixMaterials(1, 0, 2, 4, 0.5, 0) === null && c.mixMaterials(1, 1, 2, 4, 3, 0) === null); }
 console.log('asphalt invalid null:', c.asphalt(0, 3, 5, 2.4, 0) === null && c.asphalt(1, 1, -1, 2.4, 0) === null && c.asphalt(NaN, 1, 1, 2.4, 0) === null);
 // Concrete: slab 5x4x0.2=4 m3; column 0.3x0.3x3=0.27 x10=2.7; round d=0.5,h=3 => pi*0.0625*3=0.589048622..
 let k = c.concrete('box', { a: 5, b: 4, c: 0.2 }, 1, 0); eq('slab', k.total, 4);
