@@ -713,6 +713,73 @@
     return { area: area, n: n, actual: actual, density: n * watts / area, totalW: n * watts, perFixture: lumens * uf * mf };
   }
 
+  // ---------- Mechanical: pump total dynamic head ----------
+  // q m3/h, hs suction lift m, hd discharge static m, hf friction m, eff pump efficiency %
+  function pumpTdh(q, hs, hd, hf, eff) {
+    if (bad([q, hs, hd, hf, eff])) return null;
+    if (q <= 0 || hs < 0 || hd < 0 || hf < 0 || eff <= 0 || eff > 100) return null;
+    var H = hs + hd + hf;
+    var hyd = 9.81 * (q / 3600) * H;
+    var shaft = hyd / (eff / 100);
+    return { tdh: H, lps: q / 3.6, hydKw: hyd, shaftKw: shaft };
+  }
+
+  // ---------- Mechanical: fan laws (same fan, speed change) ----------
+  function fanLaws(q, dp, kw, n1, n2) {
+    if (bad([q, dp, kw, n1, n2])) return null;
+    if (q <= 0 || dp <= 0 || kw <= 0 || n1 <= 0 || n2 <= 0) return null;
+    var r = n2 / n1;
+    return { ratio: r, q2: q * r, dp2: dp * r * r, kw2: kw * r * r * r };
+  }
+
+  // ---------- Mechanical: v-belt drive ----------
+  var STD_PULLEYS = [63, 71, 80, 90, 100, 112, 125, 140, 160, 180, 200, 224, 250, 280, 315, 355, 400];
+  function beltDrive(kw, sf, n1, n2, center) {
+    if (bad([kw, sf, n1, n2, center])) return null;
+    if (kw <= 0 || sf <= 0 || n1 <= 0 || n2 <= 0 || center <= 0) return null;
+    var design = kw * sf, ratio = n1 / n2, i, d1 = null, d2 = null, v = 0;
+    for (i = STD_PULLEYS.length - 1; i >= 0; i--) {
+      var dd1 = STD_PULLEYS[i], want = dd1 * ratio, best = null, j;
+      for (j = 0; j < STD_PULLEYS.length; j++) if (best === null || Math.abs(STD_PULLEYS[j] - want) < Math.abs(best - want)) best = STD_PULLEYS[j];
+      var vv = Math.PI * dd1 * n1 / 60000;
+      if (Math.abs(best / dd1 - ratio) / ratio <= 0.03 && vv <= 25) { d1 = dd1; d2 = best; v = vv; break; }
+    }
+    if (d1 === null) return null;
+    var L = 2 * center + Math.PI * (d2 + d1) / 2 + (d2 - d1) * (d2 - d1) / (4 * center);
+    return { design: design, ratio: ratio, d1: d1, d2: d2, actual: d2 / d1, speed: v, length: L, arc: 180 - 2 * Math.asin((d2 - d1) / (2 * center)) * 180 / Math.PI };
+  }
+
+  // ---------- Mechanical: roller chain drive ----------
+  function chainDrive(kw, n1, n2, pitch) {
+    if (bad([kw, n1, n2, pitch])) return null;
+    if (kw <= 0 || n1 <= 0 || n2 <= 0 || pitch <= 0) return null;
+    var ratio = n1 / n2, z1 = ratio > 4 ? 17 : 19, z2 = Math.round(z1 * ratio);
+    var speed = pitch * z1 * n1 / 60000;
+    var cp = 40;
+    var links = 2 * cp + (z1 + z2) / 2 + Math.pow((z2 - z1) / (2 * Math.PI), 2) / cp;
+    links = Math.round(links / 2) * 2;
+    return { ratio: ratio, z1: z1, z2: z2, actual: z2 / z1, speed: speed, tension: 1000 * kw / speed, centerMm: cp * pitch, links: links };
+  }
+
+  // ---------- Mechanical: bearing rating life ----------
+  function bearingL10(cKn, pKn, rpm, targetHours) {
+    if (bad([cKn, pKn, rpm, targetHours])) return null;
+    if (cKn <= 0 || pKn <= 0 || rpm <= 0 || targetHours < 0) return null;
+    var ratio = cKn / pKn, rev = Math.pow(ratio, 3);
+    var hours = rev * 1e6 / (60 * rpm);
+    var need = targetHours > 0 ? pKn * Math.pow(60 * rpm * targetHours / 1e6, 1 / 3) : null;
+    return { ratio: ratio, revM: rev, hours: hours, needC: need };
+  }
+
+  // ---------- Mechanical: LMTD ----------
+  function lmtd(thi, tho, tci, tco, counter) {
+    if (bad([thi, tho, tci, tco])) return null;
+    var d1 = counter ? thi - tco : thi - tci, d2 = counter ? tho - tci : tho - tco;
+    if (d1 <= 0 || d2 <= 0) return null;
+    var l = Math.abs(d1 - d2) < 1e-9 ? d1 : (d1 - d2) / Math.log(d1 / d2);
+    return { d1: d1, d2: d2, lmtd: l };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -723,6 +790,7 @@
     pfCorrect: pfCorrect, transformer: transformer, motorFlc: motorFlc, XFMR_SIZES: XFMR_SIZES,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
+    pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
