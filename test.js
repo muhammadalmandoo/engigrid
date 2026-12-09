@@ -294,4 +294,18 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('lmtd parallel d1', l2.d1, 70, 1e-9); eq('lmtd parallel d2', l2.d2, 15, 1e-9); eq('lmtd parallel', l2.lmtd, 35.7040, 1e-4);
 })();
 
+
+// ---------- batch 3: HVAC ----------
+(function(){
+  var x=c.coolingLoad(100,1.5,10,10,1000,2000,50);
+  eq('cool fabric', x.fabric, 1500, 1e-9); eq('cool sens', x.sens, 5850, 1e-9); eq('cool lat', x.lat, 550, 1e-9);
+  eq('cool total', x.total, 6400, 1e-9); eq('cool kw', x.kw, 6.4, 1e-9); eq('cool shr', x.shr, 0.9141, 1e-4);
+  var d=c.ductSize(500,5);
+  eq('duct area', d.area, 0.1, 1e-9); eq('duct dia', d.dia, 356.8248, 1e-4); eq('duct w', d.w, 447.2136, 1e-4); eq('duct h', d.h, 223.6068, 1e-4);
+  var a=c.airChanges(300,1200);
+  eq('ach', a.ach, 4, 1e-9); eq('ach lps', a.lps, 333.3333, 1e-4);
+  var w=c.chilledFlow(100,6);
+  eq('chw lps', w.lps, 3.9777, 1e-4); eq('chw m3h', w.m3h, 14.3198, 1e-4);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
