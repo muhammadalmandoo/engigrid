@@ -780,4 +780,276 @@
     return { d1: d1, d2: d2, lmtd: l };
   }
 
-  // ----------
+  // ---------- HVAC: room cooling load ----------
+  // area m2, u W/m2K, dT K, persons, lightW, equipW, vent L/s (sensible only)
+  function coolingLoad(area, u, dT, persons, lightW, equipW, ventLps) {
+    if (bad([area, u, dT, persons, lightW, equipW, ventLps])) return null;
+    if (area <= 0 || u <= 0 || dT < 0 || persons < 0 || lightW < 0 || equipW < 0 || ventLps < 0) return null;
+    var fabric = area * u * dT;
+    var pplS = persons * 75, pplL = persons * 55;
+    var ventS = 1.2 * ventLps * dT;
+    var sens = fabric + pplS + lightW + equipW + ventS;
+    var lat = pplL;
+    var total = sens + lat;
+    return { fabric: fabric, sens: sens, lat: lat, total: total, kw: total / 1000, shr: total > 0 ? sens / total : 0 };
+  }
+
+  // ---------- HVAC: duct sizing by velocity ----------
+  function ductSize(flowLps, velocity) {
+    if (bad([flowLps, velocity])) return null;
+    if (flowLps <= 0 || velocity <= 0) return null;
+    var a = flowLps / 1000 / velocity;
+    var dia = Math.sqrt(4 * a / Math.PI) * 1000;
+    var side = Math.sqrt(a * 2), other = a / side;
+    return { area: a, dia: dia, w: side * 1000, h: other * 1000 };
+  }
+
+  // ---------- HVAC: air changes per hour ----------
+  function airChanges(volume, flowM3h) {
+    if (bad([volume, flowM3h])) return null;
+    if (volume <= 0 || flowM3h <= 0) return null;
+    return { ach: flowM3h / volume, lps: flowM3h / 3.6 };
+  }
+
+  // ---------- HVAC: chilled water flow ----------
+  function chilledFlow(kw, dT) {
+    if (bad([kw, dT])) return null;
+    if (kw <= 0 || dT <= 0) return null;
+    var lps = kw / (4.19 * dT);
+    return { lps: lps, m3h: lps * 3.6 };
+  }
+
+  // ---------- Chemical: pipe velocity and Reynolds number ----------
+  // flow L/s, dia mm, density kg/m3, viscosity Pa.s
+  function pipeRe(flowLps, diaMm, density, visc) {
+    if (bad([flowLps, diaMm, density, visc])) return null;
+    if (flowLps <= 0 || diaMm <= 0 || density <= 0 || visc <= 0) return null;
+    var d = diaMm / 1000, a = Math.PI * d * d / 4;
+    var v = (flowLps / 1000) / a;
+    var re = density * v * d / visc;
+    var regime = re < 2300 ? 'laminar' : (re < 4000 ? 'transitional' : 'turbulent');
+    return { area: a, velocity: v, re: re, regime: regime };
+  }
+
+  // ---------- Chemical: valve flow coefficient ----------
+  // flow m3/h, specific gravity, pressure drop bar
+  function valveCv(flowM3h, sg, dpBar) {
+    if (bad([flowM3h, sg, dpBar])) return null;
+    if (flowM3h <= 0 || sg <= 0 || dpBar <= 0) return null;
+    var cv = flowM3h * Math.sqrt(sg / dpBar);
+    return { cv: cv, kv: cv * 0.865, flow: flowM3h };
+  }
+
+  // ---------- Chemical: residence time ----------
+  function residence(volumeM3, flowM3h) {
+    if (bad([volumeM3, flowM3h])) return null;
+    if (volumeM3 <= 0 || flowM3h <= 0) return null;
+    var h = volumeM3 / flowM3h;
+    return { hours: h, minutes: h * 60, volumePerDay: flowM3h * 24 };
+  }
+
+  // ---------- Chemical: dilution ----------
+  // inlet concentration, target concentration, waste flow m3/d
+  function dilution(cIn, cTarget, flowM3d) {
+    if (bad([cIn, cTarget, flowM3d])) return null;
+    if (cIn <= 0 || cTarget <= 0 || flowM3d <= 0 || cTarget > cIn) return null;
+    var ratio = cIn / cTarget;
+    var dil = flowM3d * (ratio - 1);
+    return { ratio: ratio, dilFlow: dil, total: flowM3d + dil };
+  }
+
+  // ---------- Industrial: conveyor belt capacity ----------
+  // speed m/s, belt width mm, bulk density t/m3, load section factor
+  function conveyorCap(speed, widthMm, density, k) {
+    if (bad([speed, widthMm, density, k])) return null;
+    if (speed <= 0 || widthMm <= 0 || density <= 0 || k <= 0) return null;
+    var bw = widthMm / 1000, a = k * bw * bw;
+    var q = 3600 * a * speed;
+    return { area: a, volumePerHour: q, tonnesPerHour: q * density };
+  }
+
+  // ---------- Industrial: takt time ----------
+  // available minutes per shift, shifts, demand units per day
+  function taktTime(availMin, shifts, demand) {
+    if (bad([availMin, shifts, demand])) return null;
+    if (availMin <= 0 || shifts <= 0 || demand <= 0) return null;
+    var totalMin = availMin * shifts, hours = totalMin / 60;
+    return { minutes: totalMin, hours: hours, taktSeconds: totalMin * 60 / demand, ratePerHour: demand / hours };
+  }
+
+  // ---------- Industrial: silo volume ----------
+  // dia m, cylinder height m, cone height m, bulk density t/m3, fill percent
+  function siloVolume(diaM, cylH, coneH, density, fillPct) {
+    if (bad([diaM, cylH, density])) return null;
+    if (diaM <= 0 || cylH <= 0 || density <= 0) return null;
+    var a = Math.PI * diaM * diaM / 4;
+    var vc = a * cylH, vk = a * (coneH > 0 ? coneH : 0) / 3;
+    var total = vc + vk, fill = (fillPct > 0 ? fillPct : 100) / 100;
+    if (fill > 1) fill = 1;
+    var usable = total * fill;
+    return { area: a, cylinder: vc, cone: vk, total: total, usable: usable, tonnes: usable * density };
+  }
+
+  // ---------- Energy: solar PV yield ----------
+  // kWp, peak sun hours per day, performance ratio percent
+  function pvYield(kwp, psh, prPct) {
+    if (bad([kwp, psh, prPct])) return null;
+    if (kwp <= 0 || psh <= 0 || prPct <= 0) return null;
+    var day = kwp * psh * prPct / 100;
+    return { daily: day, monthly: day * 30, yearly: day * 365 };
+  }
+
+  // ---------- Energy: off-grid sizing ----------
+  // daily kWh, autonomy days, depth of discharge percent, system volts, peak sun hours
+  function offGrid(dailyKwh, days, dodPct, volts, psh) {
+    if (bad([dailyKwh, days, dodPct, volts, psh])) return null;
+    if (dailyKwh <= 0 || days <= 0 || dodPct <= 0 || volts <= 0 || psh <= 0) return null;
+    var bank = dailyKwh * days / (dodPct / 100);
+    return { bankKwh: bank, bankAh: bank * 1000 / volts, pvKwp: dailyKwh / (psh * 0.75) };
+  }
+
+  // ---------- Energy: wind turbine power ----------
+  // rotor diameter m, wind speed m/s, air density, power coefficient
+  function windPower(diaM, windMs, density, cp) {
+    if (bad([diaM, windMs, density, cp])) return null;
+    if (diaM <= 0 || windMs <= 0 || density <= 0 || cp <= 0) return null;
+    var a = Math.PI * diaM * diaM / 4;
+    var p = 0.5 * density * a * windMs * windMs * windMs;
+    return { area: a, windKw: p / 1000, outputKw: p * cp / 1000 };
+  }
+
+  // ---------- Energy: boiler fuel ----------
+  // steam kg/h, feedwater C, steam enthalpy kJ/kg, efficiency percent, fuel MJ/m3
+  function boilerFuel(steamKgh, feedC, steamH, effPct, cvMjM3) {
+    if (bad([steamKgh, feedC, steamH, effPct, cvMjM3])) return null;
+    if (steamKgh <= 0 || steamH <= 0 || effPct <= 0 || cvMjM3 <= 0) return null;
+    var hfw = 4.19 * feedC;
+    var q = steamKgh / 3600 * (steamH - hfw);
+    var fuel = q / (effPct / 100);
+    return { heatKw: q, fuelKw: fuel, fuelM3h: fuel * 3600 / (cvMjM3 * 1000) };
+  }
+
+  // ---------- Materials: steel weight ----------
+  // area cm2, length m, density kg/m3, pieces
+  function steelWeight(areaCm2, lengthM, density, pieces) {
+    if (bad([areaCm2, lengthM, density])) return null;
+    if (areaCm2 <= 0 || lengthM <= 0 || density <= 0) return null;
+    var a = areaCm2 / 10000, w = a * lengthM * density;
+    var n = pieces > 0 ? pieces : 1;
+    return { area: a, weight: w, total: w * n, tonnes: w * n / 1000 };
+  }
+
+  // ---------- Materials: thermal expansion ----------
+  // length m, temperature change C, coefficient um/m/C
+  function thermalExpansion(lengthM, dTemp, alpha) {
+    if (bad([lengthM, dTemp, alpha])) return null;
+    if (lengthM <= 0 || alpha <= 0) return null;
+    var mm = alpha * lengthM * dTemp / 1000;
+    return { changeMm: mm, newLength: lengthM + mm / 1000, strain: mm / lengthM };
+  }
+
+  // ---------- Materials: stress and factor of safety ----------
+  // force kN, area mm2, yield MPa
+  function stressFos(forceKn, areaMm2, yieldMpa) {
+    if (bad([forceKn, areaMm2, yieldMpa])) return null;
+    if (forceKn <= 0 || areaMm2 <= 0 || yieldMpa <= 0) return null;
+    var s = forceKn * 1000 / areaMm2;
+    return { stress: s, fos: yieldMpa / s, allowableForce: yieldMpa * areaMm2 / 1000 / 1.5 };
+  }
+
+  // ---------- Materials: simply supported beam deflection ----------
+  // uniform load kN/m, span m, E GPa, I cm4
+  function beamDeflection(loadKnm, spanM, eGpa, iCm4) {
+    if (bad([loadKnm, spanM, eGpa, iCm4])) return null;
+    if (loadKnm <= 0 || spanM <= 0 || eGpa <= 0 || iCm4 <= 0) return null;
+    var w = loadKnm * 1000, e = eGpa * 1e9, i = iCm4 / 1e8;
+    var d = 5 * w * Math.pow(spanM, 4) / (384 * e * i);
+    return { deflectionMm: d * 1000, ratio: (spanM * 1000) / (d * 1000), moment: loadKnm * spanM * spanM / 8 };
+  }
+
+  // ---------- Environment: BOD load ----------
+  // flow m3/d, BOD in mg/L, BOD out mg/L
+  function bodLoad(flowM3d, bodIn, bodOut) {
+    if (bad([flowM3d, bodIn, bodOut])) return null;
+    if (flowM3d <= 0 || bodIn <= 0 || bodOut < 0) return null;
+    var li = flowM3d * bodIn / 1000, lo = flowM3d * bodOut / 1000;
+    return { loadIn: li, loadOut: lo, removed: li - lo, eff: li > 0 ? (li - lo) / li * 100 : 0 };
+  }
+
+  // ---------- Environment: runoff volume and peak flow ----------
+  // area ha, rainfall mm, coefficient 0-1, duration h
+  function runoffVolume(areaHa, rainMm, coef, durH) {
+    if (bad([areaHa, rainMm, coef, durH])) return null;
+    if (areaHa <= 0 || rainMm <= 0 || coef <= 0 || coef > 1 || durH <= 0) return null;
+    var v = coef * areaHa * 10 * rainMm, i = rainMm / durH;
+    return { volume: v, litres: v * 1000, intensity: i, peak: coef * i * areaHa / 360 };
+  }
+
+  // ---------- Environment: ppm to mg/m3 ----------
+  // ppm, molecular weight g/mol, temperature C
+  function ppmToMgm3(ppm, mw, tempC) {
+    if (bad([ppm, mw])) return null;
+    if (ppm <= 0 || mw <= 0) return null;
+    var t = (tempC === null || tempC === undefined || isNaN(tempC)) ? 0 : tempC;
+    var vm = 22.414 * (273.15 + t) / 273.15;
+    var mg = ppm * mw / vm;
+    return { mgm3: mg, vm: vm, back: mg * vm / mw };
+  }
+
+  // ---------- Architecture: FAR and coverage ----------
+  // plot m2, footprint m2, total floor area m2
+  function farCoverage(plot, footprint, floorArea) {
+    if (bad([plot, footprint, floorArea])) return null;
+    if (plot <= 0 || footprint <= 0 || floorArea <= 0) return null;
+    var cov = footprint / plot * 100;
+    return { far: floorArea / plot, coverage: cov, open: 100 - cov, floors: floorArea / footprint };
+  }
+
+  // ---------- Architecture: ramp slope ----------
+  // rise mm, run mm
+  function rampSlope(rise, run) {
+    if (bad([rise, run])) return null;
+    if (rise <= 0 || run <= 0) return null;
+    var r = run / rise;
+    return { percent: rise / run * 100, ratio: r, angle: Math.atan(rise / run) * 180 / Math.PI, passes: r >= 11.999 };
+  }
+
+  // ---------- Architecture: reverberation time (Sabine) ----------
+  // volume m3, surface area m2, absorption coefficient 0-1
+  function rt60(volume, area, alpha) {
+    if (bad([volume, area, alpha])) return null;
+    if (volume <= 0 || area <= 0 || alpha <= 0 || alpha > 1) return null;
+    var abs = area * alpha;
+    return { rt: 0.161 * volume / abs, absorption: abs };
+  }
+
+  // ---------- Architecture: paint quantity ----------
+  // area m2, coverage m2/L, coats, can size L
+  function paintQuantity(area, coverage, coats, canSize) {
+    if (bad([area, coverage, coats, canSize])) return null;
+    if (area <= 0 || coverage <= 0 || coats <= 0 || canSize <= 0) return null;
+    var l = area * coats / coverage, lw = l * 1.1;
+    return { litres: l, litresWaste: lw, cans: Math.ceil(lw / canSize) };
+  }
+
+  var api = {
+    num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
+    toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
+    line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
+    parseLevels: parseLevels, levels: levels, adjustLevels: adjustLevels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
+    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull, manningPartial: manningPartial, mixMaterials: mixMaterials, blockWall: blockWall, stairs: stairs, stirrups: stirrups,
+    conduitFill: conduitFill, earthConductor: earthConductor, shortCircuit: shortCircuit, lighting: lighting, CONDUIT_ID: CONDUIT_ID, PE_SIZES: PE_SIZES,
+    pfCorrect: pfCorrect, transformer: transformer, motorFlc: motorFlc, XFMR_SIZES: XFMR_SIZES,
+    voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
+    pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
+    pipeRe: pipeRe, valveCv: valveCv, residence: residence, dilution: dilution,
+    conveyorCap: conveyorCap, taktTime: taktTime, siloVolume: siloVolume,
+    pvYield: pvYield, offGrid: offGrid, windPower: windPower, boilerFuel: boilerFuel,
+    steelWeight: steelWeight, thermalExpansion: thermalExpansion, stressFos: stressFos, beamDeflection: beamDeflection,
+    bodLoad: bodLoad, runoffVolume: runoffVolume, ppmToMgm3: ppmToMgm3, farCoverage: farCoverage, rampSlope: rampSlope, rt60: rt60, paintQuantity: paintQuantity,
+    coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
+    pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
+    convert: convert, UNITS: UNITS
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
+})(typeof window !== 'undefined' ? window : this);
