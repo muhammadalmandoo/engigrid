@@ -5,13 +5,19 @@
   // ---------- Input parsing and validation ----------
   // Accepts Western and Arabic-Indic digits, "." or "," or Arabic "٫" as the decimal mark.
   // Rejects empty text, trailing junk like "5abc", and anything that is not a finite number.
+  // One place that turns Arabic-Indic and Persian digits and the Arabic decimal mark into plain ASCII.
+  // Every parser (numbers, DMS, point lists) goes through this, so a value is accepted or rejected the same way everywhere.
+  function normDigits(v) {
+    return String(v === undefined || v === null ? '' : v)
+      .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x660); })
+      .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); })
+      .replace(/\u066B/g, '.').replace(/\u2212/g, '-');
+  }
   function num(v) {
     if (typeof v === 'number') return v;
     var s = String(v === undefined || v === null ? '' : v).trim();
     if (s === '') return NaN;
-    s = s.replace(/[\u0660-\u0669]/g, function (c) { return c.charCodeAt(0) - 0x660; })
-         .replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; })
-         .replace(/\u066B/g, '.').replace(/\u066C/g, '').replace(/\u2212/g, '-').replace(/\s+/g, '');
+    s = normDigits(s).replace(/\u066C/g, '').replace(/\s+/g, '');
     var commas = (s.match(/,/g) || []).length;
     if (commas > 1) return NaN;
     if (commas === 1) { if (s.indexOf('.') !== -1) return NaN; s = s.replace(',', '.'); }
@@ -84,12 +90,12 @@
   }
   // Parse "36 52 11.6", "36°52'11.6\"", "36:52:11.6", "-12 30 0" into decimal degrees. Returns null if invalid.
   function parseDMS(text) {
-    var s = String(text === undefined || text === null ? '' : text).trim();
+    var s = normDigits(text).trim();
     if (s === '') return null;
     var neg = false;
     if (s.charAt(0) === '-' || s.charAt(0) === '\u2212') { neg = true; s = s.slice(1); }
     else if (s.charAt(0) === '+') s = s.slice(1);
-    var parts = s.split(/[^0-9.,\u0660-\u0669]+/).filter(function (x) { return x !== ''; });
+    var parts = s.split(/[^0-9.,]+/).filter(function (x) { return x !== ''; });
     if (parts.length < 1 || parts.length > 3) return null;
     var v = parts.map(num);
     for (var i = 0; i < v.length; i++) if (!isFinite(v[i]) || v[i] < 0) return null;
@@ -160,7 +166,14 @@
       s += a[0] * b[1] - b[0] * a[1];
       p += Math.sqrt(Math.pow(b[0] - a[0], 2) + Math.pow(b[1] - a[1], 2));
     }
-    return { area: Math.abs(s) / 2, perimeter: p };
+    var area = Math.abs(s) / 2;
+    // A shape whose area is a hair of its perimeter squared is a line in practice (float noise), not a real polygon.
+    return { area: area, perimeter: p, degenerate: !(area > 1e-10 * p * p) };
+  }
+  // Two points count as the same point when they differ by less than a billionth of the coordinate size.
+  function same(a, b) {
+    var t = 1e-9 * Math.max(1, Math.abs(a[0]), Math.abs(a[1]), Math.abs(b[0]), Math.abs(b[1]));
+    return Math.abs(a[0] - b[0]) <= t && Math.abs(a[1] - b[1]) <= t;
   }
   // Parse polygon lines "E,N" / "E N" / "E;N" / tab. Decimal mark must be "." here.
   // Returns {pts, error:null|{code,line}, notes:[codes]}. Drops a repeated closing point.
@@ -168,7 +181,7 @@
     var out = [], notes = [], lines = String(text).split(/\r?\n/);
     for (var i = 0; i < lines.length; i++) {
       var t = lines[i].trim(); if (!t) continue;
-      var parts = t.split(/[\s,;]+/).filter(function (x) { return x !== ''; });
+      var parts = t.split(/[\s,;\u060C\u061B]+/).filter(function (x) { return x !== ''; });
       if (parts.length !== 2) return { pts: null, error: { code: 'cols', line: i + 1 }, notes: [] };
       var e = num(parts[0]), n = num(parts[1]);
       if (!isFinite(e) || !isFinite(n)) return { pts: null, error: { code: 'nan', line: i + 1 }, notes: [] };
@@ -176,11 +189,11 @@
     }
     if (out.length > 1) {
       var f = out[0], l = out[out.length - 1];
-      if (f[0] === l[0] && f[1] === l[1]) { out.pop(); notes.push('p_closed'); }
+      if (same(f, l)) { out.pop(); notes.push('p_closed'); }
     }
     for (var k = 0; k < out.length; k++) {
       var nx = out[(k + 1) % out.length];
-      if (out.length > 1 && out[k][0] === nx[0] && out[k][1] === nx[1]) { notes.push('p_dup'); break; }
+      if (out.length > 1 && same(out[k], nx)) { notes.push('p_dup'); break; }
     }
     return { pts: out, error: null, notes: notes };
   }
@@ -189,11 +202,30 @@
   // or two adjacent edges fold back on each other along one line. Also catches repeated non-consecutive points.
   function selfIntersects(pts) {
     var n = pts.length;
+    if (n < 3) return false;
+    // Work relative to the first point and scale the tolerance to the size of the shape, so UTM-sized
+    // coordinates (millions) and small local ones are judged the same way.
+    var ox = pts[0][0], oy = pts[0][1], q = [], mx = 0, big = 0;
+    for (var z = 0; z < n; z++) {
+      q.push([pts[z][0] - ox, pts[z][1] - oy]);
+      mx = Math.max(mx, Math.abs(q[z][0]), Math.abs(q[z][1]));
+      big = Math.max(big, Math.abs(pts[z][0]), Math.abs(pts[z][1]));
+    }
+    if (mx === 0) return false;
+    pts = q;
+    // Distance tolerance: a billionth of the shape size plus a few steps of the number format at the original
+    // coordinate size (UTM values near 4,000,000 cannot be told apart below about 5e-10).
+    var dtol = 1e-9 * mx + 8 * 2.3e-16 * big;
     function cross(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
-    function sg(v) { return v > 0 ? 1 : v < 0 ? -1 : 0; }
-    function onSeg(a, b, p) { return Math.min(a[0], b[0]) <= p[0] && p[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= p[1] && p[1] <= Math.max(a[1], b[1]); }
+    function side(a, b, c) {                // which side of line a-b the point c is on; 0 when within dtol of the line
+      var L = Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1]));
+      if (L === 0) return 0;
+      var v = cross(a, b, c) / L;
+      return v > dtol ? 1 : v < -dtol ? -1 : 0;
+    }
+    function onSeg(a, b, p) { return Math.min(a[0], b[0]) - dtol <= p[0] && p[0] <= Math.max(a[0], b[0]) + dtol && Math.min(a[1], b[1]) - dtol <= p[1] && p[1] <= Math.max(a[1], b[1]) + dtol; }
     function meet(a, b, c, d) {
-      var o1 = sg(cross(a, b, c)), o2 = sg(cross(a, b, d)), o3 = sg(cross(c, d, a)), o4 = sg(cross(c, d, b));
+      var o1 = side(a, b, c), o2 = side(a, b, d), o3 = side(c, d, a), o4 = side(c, d, b);
       if (o1 * o2 < 0 && o3 * o4 < 0) return true;
       return (o1 === 0 && onSeg(a, b, c)) || (o2 === 0 && onSeg(a, b, d)) || (o3 === 0 && onSeg(c, d, a)) || (o4 === 0 && onSeg(c, d, b));
     }
@@ -202,11 +234,11 @@
       for (var j = i + 1; j < n; j++) {
         var c = pts[j], d = pts[(j + 1) % n];
         if ((i + 1) % n === j) {            // adjacent edges share b === c: bad only if they fold back along a line
-          if (cross(a, b, d) === 0 && ((b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1])) < 0) return true;
+          if (side(a, b, d) === 0 && ((b[0] - a[0]) * (d[0] - c[0]) + (b[1] - a[1]) * (d[1] - c[1])) < 0) return true;
           continue;
         }
         if ((j + 1) % n === i) {            // adjacent through the wrap-around
-          if (cross(c, d, b) === 0 && ((d[0] - c[0]) * (b[0] - a[0]) + (d[1] - c[1]) * (b[1] - a[1])) < 0) return true;
+          if (side(c, d, b) === 0 && ((d[0] - c[0]) * (b[0] - a[0]) + (d[1] - c[1]) * (b[1] - a[1])) < 0) return true;
           continue;
         }
         if (meet(a, b, c, d)) return true;
@@ -521,7 +553,7 @@
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
-    line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, selfIntersects: selfIntersects,
+    line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
     toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
