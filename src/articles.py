@@ -421,4 +421,296 @@ en=dict(h1='kW to amps: single-phase and three-phase current',
 <p>The same 15 kW on single-phase 230 V draws 76.73 A, three times the current for the same power. That is why larger loads go on three-phase.</p>
 <h2>The reverse: amps to kW</h2>
 <p>A breaker feeds a three-phase 400 V load at 25 A with power factor 0.85. The load is 1.732 × 400 × 25 × 0.85 ÷ 1000 = 14.72 kW.</p>
-<h2>Things to watch<
+<h2>Things to watch</h2>
+<ul><li>Power factor changes the answer directly. At pf 1 the same 15 kW draws 21.65 A instead of 25.47 A.</li><li>This is the running current. Motor starting current is several times higher and matters for protection settings.</li><li>Current alone does not size a cable. Voltage drop and the installation method come next.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='من الكيلوواط إلى الأمبير: تيار الأحمال أحادية وثلاثية الطور',
+ title='من kW إلى الأمبير: صيغة التيار أحادي وثلاثي الطور | EngiGrid',
+ desc='كيف تحصل على التيار بالأمبير من القدرة بالكيلوواط للأحمال أحادية وثلاثية الطور، مع مثال محلول والحساب العكسي.',
+ card='التيار من kW للطور الواحد والثلاثي، مع مثال محلول.',
+ body='''<p>يبدأ اختيار الكبل والقاطع من تيار الحمل. فإذا كانت لوحة الحمل تعطي القدرة بالكيلوواط، يأتي التيار من صيغة القدرة، وتختلف الصيغة بين أحادي الطور وثلاثي الطور.</p>
+<h2>الصيغ</h2>
+'''+F('I (A) = kW × 1000 ÷ (k × V × pf)\nk = √3 ≈ 1.732 three-phase, 1 single-phase\nkVA = kW ÷ pf')+'''
+<p>حيث V الجهد بين الخطوط للنظام ثلاثي الطور (400 فولت في كثير من البلدان) وبين الخط والمحايد لأحادي الطور (230 فولت)، وpf معامل القدرة.</p>
+<h2>مثال محلول</h2>
+<p>محرك 15 kW ثلاثي الطور على 400 فولت ومعامل قدرة 0.85.</p>
+<ul><li>التيار = 15 × 1000 ÷ (1.732 × 400 × 0.85) = 25.47 أمبير</li><li>القدرة الظاهرية = 15 ÷ 0.85 = 17.65 kVA</li></ul>
+<p>الحمل نفسه 15 kW على أحادي الطور 230 فولت يسحب 76.73 أمبير، أي ثلاثة أضعاف التيار للقدرة نفسها. ولهذا توضع الأحمال الكبيرة على ثلاثي الطور.</p>
+<h2>العكس: من الأمبير إلى الكيلوواط</h2>
+<p>قاطع يغذي حملاً ثلاثي الطور 400 فولت عند 25 أمبير ومعامل قدرة 0.85. الحمل = 1.732 × 400 × 25 × 0.85 ÷ 1000 = 14.72 kW.</p>
+<h2>انتبه إلى</h2>
+<ul><li>معامل القدرة يغيّر النتيجة مباشرة. فعند pf يساوي 1 يسحب الـ 15 kW نفسها تياراً 21.65 أمبير بدل 25.47 أمبير.</li><li>هذا هو تيار التشغيل. تيار إقلاع المحرك أعلى بعدة أضعاف ويهم عند ضبط الحماية.</li><li>التيار وحده لا يحدد مقطع الكبل. يأتي بعده هبوط الجهد وطريقة التمديد.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['block-wall-quantity']=dict(tool='/block',
+en=dict(h1='How many blocks per square metre of wall',
+ title='How Many Blocks per m² of Wall (and Mortar) | EngiGrid',
+ desc='Blocks per square metre from the block size and joint, plus the mortar, cement bags and sand for a wall, with a worked example.',
+ card='Blocks per m², mortar, cement bags and sand for a block wall.',
+ body='''<p>Blocks are ordered by count, and the mortar by bags of cement and cubic metres of sand. Both come from the same small calculation.</p>
+<h2>Blocks per square metre</h2>
+<p>A block never covers its own size, because a mortar joint sits on every face. Add the joint to the length and to the height first:</p>
+'''+F('Module = (block length + joint) × (block height + joint)\nBlocks per m² = 1 ÷ module')+'''
+<p>A 0.40 × 0.20 m block with a 10 mm joint covers 0.41 × 0.21 = 0.0861 m², so the wall needs 11.6 blocks per m². A 20 cm block wall of 30 m² needs 348 blocks before waste.</p>
+<h2>Mortar, cement and sand</h2>
+<p>Mortar fills only the joints, so its volume is the wall volume minus the volume of the blocks:</p>
+'''+F('Mortar = (wall area × wall thickness) − (blocks × block volume)\nDry materials = mortar × 1.33\nCement = dry × cement parts ÷ total parts × 1440 kg/m³\nSand = dry × sand parts ÷ total parts')+'''
+<h2>Worked example</h2>
+<p>A wall 10 m long, 3 m high, no openings, blocks 0.40 × 0.20 × 0.20 m, 10 mm joints, mix 1:4, 5% waste.</p>
+<ul><li>Net area = 30 m², module = 0.0861 m², so 11.6 blocks per m²</li><li>Blocks = 30 × 11.6 = 348.4, and 366 with 5% waste</li><li>Wall volume = 30 × 0.20 = 6.00 m³, blocks volume = 348.4 × 0.016 = 5.575 m³</li><li>Mortar = 0.425 m³ wet, 0.565 m³ of dry materials</li><li>Cement = 0.565 × 1 ÷ 5 × 1440 = 162.8 kg, about 3.3 bags of 50 kg</li><li>Sand = 0.565 × 4 ÷ 5 = 0.452 m³</li></ul>
+<h2>Things to watch</h2>
+<ul><li>Block sizes vary by country. Measure a block on site instead of trusting the nominal size.</li><li>Openings are subtracted from the area but still need lintels and cutting, so keep waste in the order.</li><li>Plaster is a separate item. A 15 mm coat on both faces needs roughly 0.03 m³ of mortar per m² of wall.</li><li>Hollow blocks are often grouted at corners and around openings, and that concrete is not in this estimate.</li></ul>'''),
+ar=dict(h1='كم بلوكة في المتر المربع من الجدار',
+ title='كم بلوكة في المتر المربع من الجدار (والمونة) | EngiGrid',
+ desc='عدد البلوك في المتر المربع من مقاس البلوك والجرعة، مع المونة وأكياس الإسمنت والرمل لجدار، ومثال محلول.',
+ card='البلوك في المتر المربع والمونة وأكياس الإسمنت والرمل لجدار بلوك.',
+ body='''<p>البلوك يُطلب بالعدد، والمونة بأكياس الإسمنت والمتر المكعب من الرمل. والاثنان من نفس الحساب القصير.</p>
+<h2>البلوك في المتر المربع</h2>
+<p>البلوكة لا تغطي مقاسها تماماً، لأن الجرعة تحيط بكل وجه. أضف الجرعة إلى الطول وإلى الارتفاع أولاً:</p>
+'''+F('Module = (block length + joint) × (block height + joint)\nBlocks per m² = 1 ÷ module')+'''
+<p>بلوكة 0.40 × 0.20 م مع جرعة 10 مم تغطي 0.41 × 0.21 = 0.0861 م²، فالجدار يحتاج 11.6 بلوكة في المتر المربع. جدار 20 سم بمساحة 30 م² يحتاج 348 بلوكة قبل الهدر.</p>
+<h2>المونة والإسمنت والرمل</h2>
+<p>المونة تملأ الجرعات فقط، فحجمها هو حجم الجدار ناقص حجم البلوك:</p>
+'''+F('Mortar = (wall area × wall thickness) − (blocks × block volume)\nDry materials = mortar × 1.33\nCement = dry × cement parts ÷ total parts × 1440 kg/m³\nSand = dry × sand parts ÷ total parts')+'''
+<h2>مثال محلول</h2>
+<p>جدار بطول 10 م وارتفاع 3 م، بلا فتحات، بلوك 0.40 × 0.20 × 0.20 م، جرعة 10 مم، خلطة 1:4، هدر 5%.</p>
+<ul><li>المساحة الصافية = 30 م²، والوحدة = 0.0861 م²، أي 11.6 بلوكة في المتر المربع</li><li>البلوك = 30 × 11.6 = 348.4، و366 مع هدر 5%</li><li>حجم الجدار = 30 × 0.20 = 6.00 م³، وحجم البلوك = 348.4 × 0.016 = 5.575 م³</li><li>المونة = 0.425 م³ رطبة، و0.565 م³ مواد جافة</li><li>الإسمنت = 0.565 × 1 ÷ 5 × 1440 = 162.8 كغ، نحو 3.3 كيس 50 كغ</li><li>الرمل = 0.565 × 4 ÷ 5 = 0.452 م³</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>مقاسات البلوك تختلف بين البلدان. قس بلوكة من الموقع ولا تعتمد على المقاس الاسمي.</li><li>الفتحات تُطرح من المساحة لكنها تحتاج عتبات وقصاً، فاحتفظ بالهدر في الطلب.</li><li>اللياسة بند منفصل. طبقة 15 مم على الوجهين تحتاج نحو 0.03 م³ مونة لكل متر مربع من الجدار.</li><li>البلوك المفرغ يُعبّى خرسانة عند الزوايا وحول الفتحات، وهذه الخرسانة غير محسوبة في هذا التقدير.</li></ul>'''))
+
+ARTICLES['stair-steps']=dict(tool='/stairs',
+en=dict(h1='How to calculate stair risers and treads',
+ title='How to Calculate Stair Risers and Treads (with Example) | EngiGrid',
+ desc='Riser count, real riser height, treads, total going, pitch and stringer length from the floor height, with a worked example and the comfort rule.',
+ card='Risers, treads, going, pitch and stringer from the floor height.',
+ body='''<p>A stair is fixed by two numbers: the floor to floor height, and the step you want to climb. Everything else follows.</p>
+<h2>The steps</h2>
+<ol><li>Divide the floor height by the riser you want, and round up. That is the number of risers.</li><li>Divide the height by that count. That is the real riser, and every riser in the flight must be equal to it.</li><li>Treads are one less than risers, because the last riser lands on the floor above.</li><li>Total going = treads × tread. Pitch = atan(riser ÷ tread). Stringer = √(going² + height²).</li></ol>
+'''+F('Risers = ceil(height ÷ wanted riser)\nReal riser = height ÷ risers\nTreads = risers − 1\nGoing = treads × tread\nPitch = atan(riser ÷ tread)\nStringer = √(going² + height²)')+'''
+<h2>Worked example</h2>
+<p>Floor height 2.90 m, wanted riser 0.17 m, tread 0.28 m, width 1.20 m.</p>
+<ul><li>Risers = 2.90 ÷ 0.17 = 17.06, so 18 risers</li><li>Real riser = 2.90 ÷ 18 = 0.1611 m, about 16.1 cm</li><li>Treads = 17, going = 17 × 0.28 = 4.76 m</li><li>Pitch = atan(0.1611 ÷ 0.28) = 29.9 degrees</li><li>Stringer = √(4.76² + 2.90²) = 5.574 m</li><li>Comfort = 2 × 0.1611 + 0.28 = 0.602 m, inside the usual range</li><li>Steps concrete = 17 × 0.5 × 0.1611 × 0.28 × 1.20 = 0.460 m³</li></ul>
+<h2>Things to watch</h2>
+<ul><li>The comfort rule, 2 × riser + tread between 0.60 and 0.64 m, is a good check but local codes set the limits.</li><li>A riser above 0.18 m is steep for a home, and below 0.15 m wastes plan length.</li><li>Landings break a long flight and count as part of the going, not as treads.</li><li>The steps volume is the triangular prisms only. A concrete stair needs a waist slab, landings and reinforcement on top of it.</li></ul>'''),
+ar=dict(h1='كيف تحسب قوائم السلم ونوائمه',
+ title='كيف تحسب قوائم السلم ونوائمه (مع مثال) | EngiGrid',
+ desc='عدد القوائم وارتفاع القائمة الحقيقي والنوائم والمسافة الأفقية والميل وطول الرافدة من ارتفاع الطابق، مع مثال محلول وقاعدة الراحة.',
+ card='القوائم والنوائم والمسافة الأفقية والميل والرافدة من ارتفاع الطابق.',
+ body='''<p>السلم يتحدد برقمين: ارتفاع الطابق من الأرض للأرض، والدرجة التي تريد صعودها. والباقي يتبع.</p>
+<h2>الخطوات</h2>
+<ol><li>اقسم ارتفاع الطابق على القائمة المطلوبة، وقرّب للأعلى. هذا عدد القوائم.</li><li>اقسم الارتفاع على هذا العدد. هذا هو ارتفاع القائمة الحقيقي، وكل القوائم في القلبة يجب أن تساويه.</li><li>النوائم أقل بواحدة من القوائم، لأن آخر قائمة تصعد إلى منسوب الطابق الأعلى.</li><li>المسافة الأفقية = النوائم × النائمة. الميل = atan(القائمة ÷ النائمة). الرافدة = √(المسافة² + الارتفاع²).</li></ol>
+'''+F('Risers = ceil(height ÷ wanted riser)\nReal riser = height ÷ risers\nTreads = risers − 1\nGoing = treads × tread\nPitch = atan(riser ÷ tread)\nStringer = √(going² + height²)')+'''
+<h2>مثال محلول</h2>
+<p>ارتفاع طابق 2.90 م، قائمة مطلوبة 0.17 م، نائمة 0.28 م، عرض 1.20 م.</p>
+<ul><li>القوائم = 2.90 ÷ 0.17 = 17.06، أي 18 قائمة</li><li>القائمة الحقيقية = 2.90 ÷ 18 = 0.1611 م، نحو 16.1 سم</li><li>النوائم = 17، والمسافة الأفقية = 17 × 0.28 = 4.76 م</li><li>الميل = atan(0.1611 ÷ 0.28) = 29.9 درجة</li><li>الرافدة = √(4.76² + 2.90²) = 5.574 م</li><li>الراحة = 2 × 0.1611 + 0.28 = 0.602 م، داخل المدى المعتاد</li><li>خرسانة الدرجات = 17 × 0.5 × 0.1611 × 0.28 × 1.20 = 0.460 م³</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>قاعدة الراحة 2 × القائمة + النائمة بين 0.60 و0.64 م فحص جيد، لكن الأكواد المحلية تحدد الحدود.</li><li>قائمة أعلى من 0.18 م شديدة الانحدار للبيوت، وأقل من 0.15 م تهدر طول المسقط.</li><li>البسطات تقسم القلبة الطويلة وتُحسب من المسافة الأفقية لا من النوائم.</li><li>حجم الدرجات هو المنشورات المثلثية فقط. السلم الخرساني يحتاج بلاطة رافدة وبسطات وتسليحاً فوقها.</li></ul>'''))
+
+ARTICLES['column-stirrups']=dict(tool='/stirrups',
+en=dict(h1='How to count column stirrups, cutting length and weight',
+ title='How to Count Column Stirrups (Number, Cutting Length, Weight) | EngiGrid',
+ desc='Stirrup count from column height and spacing, cutting length with hooks, and steel weight, with a worked example.',
+ card='Stirrup count, cutting length and steel weight for a column.',
+ body='''<p>Stirrups are ordered as cut and bent bars, so you need three numbers: how many, how long each one is, and what the whole set weighs.</p>
+<h2>How many</h2>
+<p>Divide the column height by the spacing and add one, because there is a stirrup at the top and at the bottom:</p>
+'''+F('Stirrups = floor(column height ÷ spacing) + 1')+'''
+<h2>Cutting length</h2>
+<p>Measure the tie on the bar centre line, from the cover to the outside of the stirrup, then add the two hooks:</p>
+'''+F('Perimeter = 2 × ((b − 2 × cover) + (h − 2 × cover))\nHooks = 2 × 10 × bar diameter\nCutting length = perimeter + hooks')+'''
+<h2>Weight</h2>
+'''+F('Bar weight = π × d² ÷ 4 × 7850 ÷ 1,000,000 kg/m\nTotal weight = cutting length × bar weight × stirrups × columns')+'''
+<h2>Worked example</h2>
+<p>A column 3.00 m high, 0.30 × 0.50 m, cover 0.04 m, stirrups 8 mm at 0.15 m, one column, 5% waste.</p>
+<ul><li>Stirrups = floor(3.00 ÷ 0.15) + 1 = 21</li><li>Perimeter = 2 × (0.22 + 0.42) = 1.28 m, hooks = 2 × 10 × 8 mm = 0.16 m</li><li>Cutting length = 1.44 m per stirrup</li><li>An 8 mm bar weighs 0.395 kg/m, so one stirrup is 0.568 kg</li><li>21 stirrups = 11.93 kg, and 12.53 kg with 5% waste</li></ul>
+<h2>Things to watch</h2>
+<ul><li>Spacing is often tighter at the column ends and at beam junctions. Check the drawing, then add those extra ties.</li><li>Bend deductions shorten the bar by a few centimetres. A small allowance in the waste covers it.</li><li>The main bars, laps and dowels are a separate item and usually weigh far more than the stirrups.</li><li>Weight uses the nominal diameter. Mill certificates state the real weight per meter.</li></ul>'''),
+ar=dict(h1='كيف تحسب أساور العمود وطول القص والوزن',
+ title='كيف تحسب أساور العمود (العدد وطول القص والوزن) | EngiGrid',
+ desc='عدد الأساور من ارتفاع العمود والتباعد، وطول القص مع الخطافات، ووزن الحديد، مع مثال محلول.',
+ card='عدد الأساور وطول القص ووزن الحديد لعمود.',
+ body='''<p>الأساور تُطلب مقصوصة ومثنية، فتحتاج ثلاثة أرقام: كم عددها، وكم طول الواحد، وكم وزن المجموعة.</p>
+<h2>العدد</h2>
+<p>اقسم ارتفاع العمود على التباعد وأضف واحداً، لأن هناك سواراً في الأعلى وآخر في الأسفل:</p>
+'''+F('Stirrups = floor(column height ÷ spacing) + 1')+'''
+<h2>طول القص</h2>
+<p>قِس السوار على محور القضيب، من الغطاء إلى الوجه الخارجي للسوار، ثم أضف الخطافين:</p>
+'''+F('Perimeter = 2 × ((b − 2 × cover) + (h − 2 × cover))\nHooks = 2 × 10 × bar diameter\nCutting length = perimeter + hooks')+'''
+<h2>الوزن</h2>
+'''+F('Bar weight = π × d² ÷ 4 × 7850 ÷ 1,000,000 kg/m\nTotal weight = cutting length × bar weight × stirrups × columns')+'''
+<h2>مثال محلول</h2>
+<p>عمود بارتفاع 3.00 م ومقطع 0.30 × 0.50 م، غطاء 0.04 م، أساور 8 مم كل 0.15 م، عمود واحد، هدر 5%.</p>
+<ul><li>الأساور = floor(3.00 ÷ 0.15) + 1 = 21</li><li>المحيط = 2 × (0.22 + 0.42) = 1.28 م، والخطافات = 2 × 10 × 8 مم = 0.16 م</li><li>طول القص = 1.44 م للسوار الواحد</li><li>وزن المتر لقطر 8 مم 0.395 كغ، فالسوار الواحد 0.568 كغ</li><li>21 سواراً = 11.93 كغ، و12.53 كغ مع هدر 5%</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>التباعد غالباً أقل عند طرفي العمود وعند التقاء الجوائز. راجع المخطط ثم أضف هذه الأساور الإضافية.</li><li>خصومات الثني تقصر القضيب ببضعة سنتيمترات، ويغطيها هامش صغير في الهدر.</li><li>الحديد الرئيسي والأطوال التماسية والأشاير بند منفصل، ووزنه عادة أكبر بكثير من الأساور.</li><li>الوزن بالأقطار الاسمية. وشهادات المصنع تذكر الوزن الحقيقي للمتر.</li></ul>'''))
+ARTICLES['pipe-pressure-drop']=dict(tool='/pipe-pressure-drop',
+en=dict(h1='Pressure drop in a pipe: the Darcy-Weisbach method',
+ title='Pipe Pressure Drop: Darcy-Weisbach Formula and Example | EngiGrid',
+ desc='How to calculate the pressure drop and head loss of water in a straight pipe with the Darcy-Weisbach equation, step by step with a worked example.',
+ card='Velocity, Reynolds number, friction factor and pressure drop, with a worked example.',
+ body='''<p>Water loses pressure as it flows through a pipe because of friction with the wall. You need that loss to size a pipe or to check that a pump can deliver the flow. The standard method is the Darcy-Weisbach equation.</p>
+<h2>The steps</h2>
+<ol><li>Velocity v = Q ÷ A, where A = π × D² ÷ 4. Use meters and cubic meters per second.</li><li>Reynolds number Re = ρ × v × D ÷ μ. It tells you whether the flow is laminar or turbulent.</li><li>Friction factor f. For laminar flow (Re below 2300) f = 64 ÷ Re. For turbulent flow use the Swamee-Jain formula, which needs the pipe roughness ε.</li><li>Pressure drop Δp = f × (L ÷ D) × ρ × v² ÷ 2.</li><li>Head loss = Δp ÷ (ρ × g), with g = 9.80665 m/s².</li></ol>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nf = 0.25 ÷ [log10(ε ÷ (3.7 D) + 5.74 ÷ Re^0.9)]²')+'''
+<h2>Worked example</h2>
+<p>Water (1000 kg/m³, viscosity 1 mPa·s) at 10 L/s in a steel pipe with an internal diameter of 100 mm, roughness 0.045 mm, 100 m long.</p>
+<ul><li>Area = π × 0.1² ÷ 4 = 0.007854 m²</li><li>Velocity = 0.010 ÷ 0.007854 = 1.273 m/s</li><li>Re = 1000 × 1.273 × 0.1 ÷ 0.001 = 127,324 (turbulent)</li><li>Friction factor f = 0.0196</li><li>Δp = 0.0196 × (100 ÷ 0.1) × 1000 × 1.273² ÷ 2 = 15,878 Pa = 15.88 kPa</li><li>Head loss = 15,878 ÷ (1000 × 9.80665) = 1.619 m</li></ul>
+<p>Now the same flow in an 80 mm pipe: the velocity rises to 1.989 m/s and the pressure drop to 48.63 kPa. A pipe 20% smaller loses about three times more pressure, because the velocity enters the formula squared.</p>
+<h2>Things to watch</h2>
+<ul><li>Use the internal diameter, not the nominal size.</li><li>This is the straight pipe only. Add the losses of bends, valves and fittings separately.</li><li>Old pipes have rougher walls and lose more pressure than the roughness of a new pipe suggests.</li><li>Between Re 2300 and 4000 the flow is transitional and the friction factor is uncertain.</li><li>A velocity above about 3 m/s is high for most water pipes. Check your own design limits.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='هبوط الضغط في الأنبوب: طريقة دارسي-فايسباخ',
+ title='هبوط الضغط في الأنابيب: معادلة دارسي-فايسباخ ومثال | EngiGrid',
+ desc='كيف تحسب هبوط الضغط وفاقد الضاغط للماء في أنبوب مستقيم بمعادلة دارسي-فايسباخ، خطوة بخطوة مع مثال محلول.',
+ card='السرعة ورقم رينولدز ومعامل الاحتكاك وهبوط الضغط، مع مثال محلول.',
+ body='''<p>يفقد الماء جزءاً من ضغطه أثناء جريانه في الأنبوب بسبب الاحتكاك مع الجدار. تحتاج هذا الفاقد لتحديد قطر الأنبوب أو للتأكد أن المضخة تستطيع تأمين التصريف. والطريقة المعتمدة هي معادلة دارسي-فايسباخ.</p>
+<h2>الخطوات</h2>
+<ol><li>السرعة v = Q ÷ A حيث A = π × D² ÷ 4. استخدم الأمتار والمتر المكعب في الثانية.</li><li>رقم رينولدز Re = ρ × v × D ÷ μ. يحدد إن كان الجريان صفحياً أو مضطرباً.</li><li>معامل الاحتكاك f. للجريان الصفحي (Re أقل من 2300) يكون f = 64 ÷ Re. وللمضطرب استخدم صيغة سوامي-جاين التي تحتاج خشونة الأنبوب ε.</li><li>هبوط الضغط Δp = f × (L ÷ D) × ρ × v² ÷ 2.</li><li>فاقد الضاغط = Δp ÷ (ρ × g) مع g = 9.80665 م/ث².</li></ol>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nf = 0.25 ÷ [log10(ε ÷ (3.7 D) + 5.74 ÷ Re^0.9)]²')+'''
+<p>حيث L طول الأنبوب وD قطره الداخلي وρ كثافة السائل.</p>
+<h2>مثال محلول</h2>
+<p>ماء (كثافة 1000 كغ/م³ ولزوجة 1 ملي باسكال·ث) بتصريف 10 لتر/ث في أنبوب فولاذي قطره الداخلي 100 مم وخشونته 0.045 مم وطوله 100 م.</p>
+<ul><li>المساحة = π × 0.1² ÷ 4 = 0.007854 م²</li><li>السرعة = 0.010 ÷ 0.007854 = 1.273 م/ث</li><li>Re = 1000 × 1.273 × 0.1 ÷ 0.001 = 127,324 (جريان مضطرب)</li><li>معامل الاحتكاك f = 0.0196</li><li>Δp = 0.0196 × (100 ÷ 0.1) × 1000 × 1.273² ÷ 2 = 15,878 باسكال = 15.88 kPa</li><li>فاقد الضاغط = 15,878 ÷ (1000 × 9.80665) = 1.619 م</li></ul>
+<p>وبالتصريف نفسه في أنبوب قطره 80 مم ترتفع السرعة إلى 1.989 م/ث ويرتفع هبوط الضغط إلى 48.63 kPa. أي أن أنبوباً أصغر بنسبة 20% يفقد ضغطاً أكبر بنحو ثلاثة أضعاف، لأن السرعة تدخل في المعادلة مربعة.</p>
+<h2>انتبه إلى</h2>
+<ul><li>استخدم القطر الداخلي لا الاسمي.</li><li>هذا للأنبوب المستقيم فقط. أضف فاقد الأكواع والصمامات والوصلات على حدة.</li><li>الأنابيب القديمة أخشن جداراً وتفقد ضغطاً أكبر مما توحي به خشونة الأنبوب الجديد.</li><li>بين Re يساوي 2300 و4000 يكون الجريان انتقالياً ومعامل الاحتكاك غير مؤكد.</li><li>السرعة فوق 3 م/ث تقريباً عالية لمعظم أنابيب الماء. راجع حدود تصميمك.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['drain-pipe-slope-manning']=dict(tool='/pipe-slope',
+en=dict(h1='Drain pipe slope and flow capacity with Manning',
+ title='Drain Pipe Slope and Flow Capacity (Manning Equation) | EngiGrid',
+ desc='How to find the slope of a drain pipe from invert levels, and the full-pipe flow and velocity with the Manning equation, with worked examples.',
+ card='Slope from invert levels, then full-pipe flow and velocity with Manning.',
+ body='''<p>A gravity drain works only if the pipe falls steadily in the flow direction. Two questions come up on every job: what slope does the pipe have, and how much flow can it carry at that slope.</p>
+<h2>Step 1: the slope</h2>
+'''+F('Slope % = (upstream invert - downstream invert) ÷ length × 100\nRatio = 1 : (length ÷ fall)')+'''
+<p>Invert levels are the levels of the pipe bottom inside. Length is the horizontal distance. Example: inverts of 100.00 m upstream and 99.00 m downstream over 50 m give a fall of 1.000 m, a slope of 2.000% and a ratio of 1 : 50. Another run falls from 102.35 to 101.85 over 40 m: fall 0.500 m, slope 1.250%, ratio 1 : 80.</p>
+<h2>Step 2: the full-pipe flow</h2>
+'''+F('R = D ÷ 4 (circular pipe flowing full)\nV = (1 ÷ n) × R^(2/3) × S^(1/2)\nQ = V × π × D² ÷ 4')+'''
+<p>D is the internal diameter in meters, S the slope as a fraction (1% = 0.01) and n the Manning roughness. A common value for smooth pipe is 0.013, but use the figure for your pipe material.</p>
+<h2>Worked example</h2>
+<p>A 300 mm pipe at 1% with n = 0.013.</p>
+<ul><li>R = 0.3 ÷ 4 = 0.075 m</li><li>V = (1 ÷ 0.013) × 0.075^(2/3) × 0.01^(1/2) = 1.368 m/s</li><li>Area = π × 0.3² ÷ 4 = 0.07069 m²</li><li>Q = 1.368 × 0.07069 = 0.0967 m³/s = 96.7 L/s (348.1 m³/h)</li></ul>
+<p>The same 300 mm pipe at 0.5% carries 68.4 L/s at 0.967 m/s. A 200 mm pipe at 1% carries 32.8 L/s at 1.044 m/s, and at 2% it carries 46.4 L/s at 1.476 m/s. Doubling the slope raises the flow by about 41%, because flow grows with the square root of the slope.</p>
+<h2>Things to watch</h2>
+<ul><li>These are full-pipe values. A real drain usually runs partly full, so its flow and velocity are lower.</li><li>Too little slope lets solids settle. Too much makes the flow fast and wears the pipe. Check your local code for the minimum slope and the velocity limits.</li><li>Use the internal diameter and the roughness of the actual material.</li><li>Invert levels, not the ground levels, give the slope.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='ميل أنبوب الصرف وتصريفه بمعادلة مانينغ',
+ title='ميل أنبوب الصرف والتصريف بمعادلة مانينغ: شرح ومثال | EngiGrid',
+ desc='كيف تحسب ميل أنبوب الصرف من مناسيب القاع، وتصريف الأنبوب الممتلئ وسرعته بمعادلة مانينغ، مع أمثلة محلولة.',
+ card='الميل من مناسيب القاع، ثم التصريف والسرعة للأنبوب الممتلئ بمانينغ.',
+ body='''<p>لا يعمل الصرف بالجاذبية إلا إذا كان للأنبوب هبوط مستمر باتجاه الجريان. وفي كل مشروع يظهر سؤالان: ما ميل الأنبوب، وكم يستطيع أن يحمل من التصريف عند هذا الميل.</p>
+<h2>الخطوة 1: الميل</h2>
+'''+F('Slope % = (upstream invert - downstream invert) ÷ length × 100\nRatio = 1 : (length ÷ fall)')+'''
+<p>منسوب القاع هو منسوب الجزء السفلي من داخل الأنبوب، والطول هو المسافة الأفقية. مثال: منسوب القاع 100.00 م عند المنبع و99.00 م عند المصب على طول 50 م، فالهبوط 1.000 م والميل 2.000% والنسبة 1 : 50. ومثال آخر: مقطع ينزل من 102.35 إلى 101.85 على 40 م، فالهبوط 0.500 م والميل 1.250% والنسبة 1 : 80.</p>
+<h2>الخطوة 2: التصريف للأنبوب الممتلئ</h2>
+'''+F('R = D ÷ 4\nV = (1 ÷ n) × R^(2/3) × S^(1/2)\nQ = V × π × D² ÷ 4')+'''
+<p>حيث D القطر الداخلي بالمتر وS الميل ككسر (1% يساوي 0.01) وn معامل خشونة مانينغ، والقيمة الشائعة للأنبوب الأملس 0.013، لكن استخدم قيمة مادة أنبوبك. وR هو نصف القطر الهيدروليكي.</p>
+<h2>مثال محلول</h2>
+<p>أنبوب 300 مم بميل 1% ومعامل n = 0.013.</p>
+<ul><li>R = 0.3 ÷ 4 = 0.075 م</li><li>V = (1 ÷ 0.013) × 0.075^(2/3) × 0.01^(1/2) = 1.368 م/ث</li><li>المساحة = π × 0.3² ÷ 4 = 0.07069 م²</li><li>Q = 1.368 × 0.07069 = 0.0967 م³/ث = 96.7 لتر/ث (348.1 م³/ساعة)</li></ul>
+<p>الأنبوب نفسه 300 مم بميل 0.5% يحمل 68.4 لتر/ث بسرعة 0.967 م/ث. وأنبوب 200 مم بميل 1% يحمل 32.8 لتر/ث بسرعة 1.044 م/ث، وبميل 2% يحمل 46.4 لتر/ث بسرعة 1.476 م/ث. مضاعفة الميل ترفع التصريف نحو 41% فقط، لأن التصريف يتناسب مع الجذر التربيعي للميل.</p>
+<h2>انتبه إلى</h2>
+<ul><li>هذه قيم الأنبوب الممتلئ. الصرف الفعلي يجري غالباً ممتلئاً جزئياً، فتصريفه وسرعته أقل.</li><li>الميل القليل جداً يسمح بترسب المواد الصلبة، والكبير جداً يسرّع الجريان ويبلي الأنبوب. راجع الكود المحلي للحد الأدنى للميل وحدود السرعة.</li><li>استخدم القطر الداخلي وخشونة المادة الفعلية.</li><li>مناسيب القاع هي التي تعطي الميل، لا مناسيب الأرض.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['motor-torque-kw-rpm']=dict(tool='/motor',
+en=dict(h1='Motor torque from kW and rpm, and slip',
+ title='Motor Torque from kW and rpm: Formula, Slip and Example | EngiGrid',
+ desc='How to calculate the torque of an electric motor from power and speed, the 9549 rule, and synchronous speed and slip, with worked examples.',
+ card='Torque from kW and rpm, synchronous speed and slip, with worked examples.',
+ body='''<p>The nameplate of a motor gives power and speed. Torque, the turning force on the shaft, is what the driven machine actually asks for. You get it from those two numbers.</p>
+<h2>The formulas</h2>
+'''+F('ω (rad/s) = rpm × 2π ÷ 60\nTorque (N·m) = power (W) ÷ ω\nQuick rule: torque ≈ 9549 × kW ÷ rpm')+'''
+<h2>Worked example</h2>
+<p>A 15 kW motor at 1450 rpm.</p>
+<ul><li>ω = 1450 × 2π ÷ 60 = 151.84 rad/s</li><li>Torque = 15,000 ÷ 151.84 = 98.79 N·m</li><li>Quick rule: 9549 × 15 ÷ 1450 = 98.8 N·m</li></ul>
+<p>Speed matters as much as power. The same 15 kW at 1000 rpm gives 143.24 N·m, about 45% more. And a 7.5 kW motor gives 24.70 N·m at 2900 rpm but 49.39 N·m at 1450 rpm, exactly double, because the speed is halved.</p>
+<h2>Synchronous speed and slip</h2>
+'''+F('Synchronous speed ns = 120 × f ÷ poles\nSlip % = (ns - n) ÷ ns × 100')+'''
+<p>An induction motor always runs a little below the speed of its rotating field. A 4-pole motor on 50 Hz has ns = 120 × 50 ÷ 4 = 1500 rpm. At 1450 rpm the slip is (1500 - 1450) ÷ 1500 × 100 = 3.33%. A 2-pole motor (ns = 3000 rpm) at 2900 rpm also has a slip of 3.33%, and a 6-pole motor (ns = 1000 rpm) at 960 rpm has 4.00%.</p>
+<h2>Things to watch</h2>
+<ul><li>Use the rated speed from the nameplate, not the synchronous speed, to get the rated torque.</li><li>This is the torque at the rated point. Starting torque and peak torque are different and come from the motor data sheet.</li><li>A gearbox changes speed and torque, with torque going up as speed goes down. Use the speed at the shaft you are looking at.</li><li>The number of poles must be even.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='عزم المحرك من الكيلوواط والدورات، والانزلاق',
+ title='عزم المحرك من kW وrpm: الصيغة والانزلاق ومثال | EngiGrid',
+ desc='كيف تحسب عزم المحرك الكهربائي من القدرة والسرعة، وقاعدة 9549، والسرعة التزامنية والانزلاق، مع أمثلة محلولة.',
+ card='العزم من kW وrpm والسرعة التزامنية والانزلاق، مع أمثلة محلولة.',
+ body='''<p>تعطيك لوحة المحرك القدرة والسرعة. أما العزم، أي قوة الدوران على العمود، فهو ما تطلبه الآلة المحمولة فعلاً. وتحصل عليه من هذين الرقمين.</p>
+<h2>الصيغ</h2>
+'''+F('ω (rad/s) = rpm × 2π ÷ 60\nTorque (N·m) = power (W) ÷ ω\nQuick rule: torque ≈ 9549 × kW ÷ rpm')+'''
+<p>حيث ω السرعة الزاوية وrpm عدد الدورات في الدقيقة.</p>
+<h2>مثال محلول</h2>
+<p>محرك 15 kW بسرعة 1450 rpm.</p>
+<ul><li>ω = 1450 × 2π ÷ 60 = 151.84 راديان/ث</li><li>العزم = 15,000 ÷ 151.84 = 98.79 نيوتن·م</li><li>بالقاعدة السريعة: 9549 × 15 ÷ 1450 = 98.8 نيوتن·م</li></ul>
+<p>السرعة مهمة بقدر القدرة. فالـ 15 kW نفسها عند 1000 rpm تعطي 143.24 نيوتن·م، أي أكثر بنحو 45%. ومحرك 7.5 kW يعطي 24.70 نيوتن·م عند 2900 rpm و49.39 نيوتن·م عند 1450 rpm، أي الضعف تماماً لأن السرعة صارت النصف.</p>
+<h2>السرعة التزامنية والانزلاق</h2>
+'''+F('ns = 120 × f ÷ poles\nSlip % = (ns - n) ÷ ns × 100')+'''
+<p>حيث f التردد وpoles عدد الأقطاب وns السرعة التزامنية وn السرعة الفعلية. يدور المحرك الحثي دائماً أبطأ قليلاً من المجال الدوار. محرك بأربعة أقطاب على 50 هرتز سرعته التزامنية 120 × 50 ÷ 4 = 1500 rpm. وعند 1450 rpm يكون الانزلاق (1500 - 1450) ÷ 1500 × 100 = 3.33%. ومحرك بقطبين (3000 rpm) عند 2900 rpm له الانزلاق نفسه 3.33%، ومحرك بستة أقطاب (1000 rpm) عند 960 rpm انزلاقه 4.00%.</p>
+<h2>انتبه إلى</h2>
+<ul><li>استخدم السرعة المقننة من لوحة المحرك لا السرعة التزامنية للحصول على العزم المقنن.</li><li>هذا العزم عند النقطة المقننة. عزم الإقلاع والعزم الأقصى مختلفان ويأتيان من ورقة بيانات المحرك.</li><li>علبة التروس تغيّر السرعة والعزم، فيزيد العزم كلما نقصت السرعة. استخدم السرعة عند العمود الذي تنظر إليه.</li><li>يجب أن يكون عدد الأقطاب زوجياً.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['electrical-engineering-calculations']=dict(tool='/electrical',
+en=dict(h1='What you calculate in electrical work, and how to check it',
+ title='Electrical Calculations: Load, Drop, Fault Level, Lighting | EngiGrid',
+ desc='The core electrical numbers: load current, voltage drop, power factor correction, transformer size, conduit fill, fault level and lighting, with hand checks.',
+ card='Load current, voltage drop, power factor, transformer size, fault level and lighting.',
+ body='''<p>Electrical design answers a chain of questions. How much current does the load draw? What cable and what drop does that give? What does the transformer have to supply, and how much fault current can reach the boards? How much light does the room get?</p>
+<h2>What you calculate</h2>
+<ul><li>Load current and apparent power from the power and the power factor.</li><li>Voltage drop along the cable, and the smallest standard size that meets the drop limit.</li><li>Power factor correction: the kVAR that lifts the factor to what the supply asks for.</li><li>Transformer size from the load, the demand factor and a spare allowance.</li><li>Motor full load current from the rating, the efficiency and the power factor.</li><li>Conduit fill, the earthing conductor section, and the short-circuit current at the board.</li><li>Lighting by the lumen method: how many fittings give the required lux.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nDrop = k × I × L × (R × cos φ + X × sin φ)\nQc = P × (tan φ1 - tan φ2)\nIsc = kVA × 1000 ÷ (√3 × V × Z%)\nN = E × A ÷ (Φ × UF × MF)')+'''
+<h2>Worked example</h2>
+<p>A 100 kW load at power factor 0.75 on 400 V three-phase draws 192.45 A. Correcting it to 0.95 needs 55.32 kvar of capacitors and drops the current to 151.93 A, about 21% less. A 200 kW load at 0.9 with 80% demand and 20% spare needs 213.33 kVA, so the next standard transformer is 250 kVA, loaded to 71.1%. A 15 kW motor at 400 V, 0.9 power factor and 92% efficiency draws 26.15 A. Three 8.5 mm conductors need more than a 25 mm conduit at 40% fill, which takes only two. A 1,000 kVA transformer at 5% impedance gives 28.9 kA at 400 V. A 10 by 8 m room at 300 lux with 3,000 lm fittings, 0.6 utilisation and 0.8 maintenance needs 17 fittings, which give 306 lux.</p>
+<h2>How to verify a result</h2>
+<ul><li>Work the power back from the current: √3 × 400 × 24.06 × 0.9 = 15 kW. If it does not come back, the units are wrong.</li><li>Turn the drop into a percentage of the supply voltage before comparing it with a limit.</li><li>Check that the correction kVAR is smaller than the load kVA, and that the current falls by the ratio of the power factors.</li><li>Check the transformer loading: the standard size divided into the load should land near 70 to 80%, not 100%.</li><li>Check the fault level against the rating of the switchgear, not only against the transformer.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Ampacity tables, grouping, ambient temperature and derating.</li><li>Protection settings, discrimination and cable damage curves.</li><li>Motor starting current and the temporary dip it causes.</li><li>Harmonics and unbalanced loads.</li></ul>
+<p>Each calculator shows its formula, so a result you cannot reproduce by hand is a result to check again.</p>'''),
+ar=dict(h1='شو بتحسب بالكهرباء وكيف تتحقق من النتيجة',
+ title='حسابات الكهرباء: التيار والهبوط ومعامل القدرة والقصر والإنارة | EngiGrid',
+ desc='الأرقام الكهربائية الأساسية: تيار الحمل وهبوط الجهد وتصحيح معامل القدرة وتحجيم المحول وتعبئة المواسير وتيار القصر والإنارة، مع فحوص يدوية.',
+ card='التيار والهبوط ومعامل القدرة والمحول وتيار القصر والإنارة.',
+ body='''<p>التصميم الكهربائي سلسلة أسئلة: كم يسحب الحمل من تيار؟ وأي كابل وأي هبوط يعطي ذلك؟ وقديش لازم يغذي المحول، وقديش تيار القصر بيوصل للوحات؟ وقديش الإنارة بالغرفة؟</p>
+<h2>شو بتحسب</h2>
+<ul><li>تيار الحمل والقدرة الظاهرية من القدرة ومعامل القدرة.</li><li>هبوط الجهد على الكابل، وأصغر مقطع قياسي يحقق حد الهبوط.</li><li>تصحيح معامل القدرة: كم kVAR لازم لرفعه للقيمة المطلوبة.</li><li>حجم المحول من الحمل ومعامل الطلب وهامش احتياطي.</li><li>تيار الحمل الكامل للمحرك من قدرته وكفاءته ومعامل قدرته.</li><li>تعبئة المواسير ومقطع موصل التأريض وتيار القصر عند اللوحة.</li><li>الإنارة بطريقة اللومن: كم وحدة تعطي اللوكس المطلوب.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nDrop = k × I × L × (R × cos φ + X × sin φ)\nQc = P × (tan φ1 - tan φ2)\nIsc = kVA × 1000 ÷ (√3 × V × Z%)\nN = E × A ÷ (Φ × UF × MF)')+'''
+<h2>مثال محلول</h2>
+<p>حمل 100 kW بمعامل قدرة 0.75 على 400 فولت ثلاثة أطوار يسحب 192.45 أمبير. ورفعه إلى 0.95 يحتاج 55.32 kvar مكثفات وينزل التيار إلى 151.93 أمبير أي أقل بنحو 21%. وحمل 200 kW بمعامل 0.9 وطلب 80% واحتياط 20% يحتاج 213.33 kVA، فأقرب محول قياسي 250 kVA بحمل 71.1%. ومحرك 15 kW على 400 فولت بمعامل 0.9 وكفاءة 92% يسحب 26.15 أمبير. وتلات موصلات بقطر 8.5 مم ما تدخل ماسورة 25 مم بحد تعبئة 40%، اللي بتاخد موصلين فقط. ومحول 1,000 kVA بمعاوقة 5% يعطي 28.9 كيلو أمبير عند 400 فولت. وغرفة 10×8 م بإنارة 300 لوكس ووحدات 3,000 لومن واستعمال 0.6 وصيانة 0.8 تحتاج 17 وحدة تعطي 306 لوكس.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>رجّع القدرة من التيار: √3 × 400 × 24.06 × 0.9 = 15 kW. إذا ما رجعت، فالوحدات غلط.</li><li>حوّل الهبوط إلى نسبة من جهد التغذية قبل مقارنته بالحد.</li><li>تأكد أن الـkVAR التصحيحية أصغر من القدرة الظاهرية للحمل، وأن التيار نزل بنسبة معاملي القدرة.</li><li>راجع تحميل المحول: المقاس القياسي مقسوماً على الحمل لازم يقع قرب 70 إلى 80%، لا 100%.</li><li>قارن تيار القصر بقدرة القواطع واللوحات، لا بالمحول وحده.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>جداول سعة الحمل والتجميع ودرجة الحرارة والتخفيض.</li><li>إعدادات الحماية والانتقائية ومنحنيات تحمل الكابل.</li><li>تيار إقلاع المحرك والهبوط المؤقت اللي يسببه.</li><li>التوافقيات والأحمال غير المتوازنة.</li></ul>
+<p>كل حاسبة بتعرض صيغتها، فأي نتيجة ما بتقدر تعيدها باليد هي نتيجة بدها مراجعة.</p>'''))
+
+ARTICLES['mechanical-engineering-calculations']=dict(tool='/mechanical',
+en=dict(h1='What you calculate in mechanical work, and how to check it',
+ title='Mechanical Calculations: Pump, Fan, Drives, Bearings, LMTD | EngiGrid',
+ desc='The core mechanical numbers: pipe velocity and drop, pump total head, fan laws, belt and chain drives, bearing life and LMTD, with hand checks.',
+ card='Pump head, fan laws, drives, bearing life and LMTD, with hand checks.',
+ body='''<p>Mechanical work follows one chain: a flow moves through a pipe, the pipe costs pressure, a pump or a fan pays that cost, a motor drives it, and a bearing carries the load. Each link has one number that decides the next.</p>
+<h2>What you calculate</h2>
+<ul><li>Velocity and pressure drop in a pipe from the flow, the diameter and the roughness.</li><li>Pump total head: static lift, discharge pressure and friction, then the shaft power and the motor size.</li><li>Motor torque from the power and the speed.</li><li>Fan laws: what happens to flow, pressure and power when the speed changes.</li><li>Belt and chain drives: the ratio, the pulley or sprocket sizes and the belt or chain length.</li><li>Bearing life in hours from the dynamic rating and the equivalent load.</li><li>The log mean temperature difference that sizes a heat exchanger.</li></ul>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nTDH = static + discharge + friction\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm\nQ2 ÷ Q1 = n2 ÷ n1, H2 ÷ H1 = (n2 ÷ n1)², P2 ÷ P1 = (n2 ÷ n1)³\nL10 = (C ÷ P)³ × 10⁶ ÷ (60 × n)')+'''
+<h2>Worked example</h2>
+<p>10 L/s in a 100 mm steel pipe runs at 1.273 m/s with a pressure drop of 15.88 kPa over 100 m. A pump lifting 5 m with 25 m discharge and 4 m friction has a total head of 34 m, which at 10 L/s and 70% efficiency is 0.927 kW hydraulically and 1.324 kW at the shaft. A 15 kW motor at 1450 rpm gives 98.79 N m. Raising a fan from 1450 to 1740 rpm, a ratio of 1.2, takes 5 m³/s to 6 m³/s, 500 Pa to 720 Pa and 7.5 kW to 12.96 kW. A belt drive from 1450 to 725 rpm with 600 mm between centres uses 200 and 400 mm pulleys and a 2159 mm belt. A bearing rated 30 kN carrying 5 kN at 1450 rpm lasts 2,483 hours, so a 20,000 hour target needs a rating of 60.1 kN. A counter-flow exchanger from 90 to 60 °C against 20 to 40 °C has an LMTD of 44.8 K.</p>
+<h2>How to verify a result</h2>
+<ul><li>Close the flow loop: velocity times area must give back the flow you started with.</li><li>Follow the power chain: every efficiency makes the number bigger, never smaller.</li><li>Check the fan laws by their exponents. Flow follows the speed, pressure its square, power its cube.</li><li>Check the drive ratio against the pulley or sprocket sizes, and the belt length against the centres.</li><li>Compare the bearing life with the target: a life far short of it means a bigger bearing, not a longer grease interval.</li><li>Check that the LMTD is smaller than both terminal differences, which it always is.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Fittings, valves and bends, which add their own losses.</li><li>NPSH, cavitation and system curves at the operating point.</li><li>Belt slip, chain lubrication and drive service factors.</li><li>Fouling, and the exchanger area that goes with it.</li></ul>
+<p>The calculators show the formula behind each result, so a number you cannot reproduce by hand is a number to check again.</p>'''),
+ar=dict(h1='شو بتحسب بالميكانيك وكيف تتحقق من النتيجة',
+ title='حسابات ميكانيكية: المضخة والمروحة والسيور والرولمان وLMTD | EngiGrid',
+ desc='الأرقام الميكانيكية الأساسية: سرعة الأنبوب وهبوطه، وهيد المضخة، وقوانين المروحة، والسيور والسلاسل، وعمر الرولمان، وفرق الحرارة اللوغاريتمي، مع فحوص يدوية.',
+ card='هيد المضخة وقوانين المروحة والسيور والرولمان وLMTD، مع فحوص يدوية.',
+ body='''<p>الشغل الميكانيكي سلسلة واحدة: تصريف يتحرك بأنبوب، والأنبوب بيكلّف ضغط، والمضخة أو المروحة بتدفع هالكلفة، والمحرك بيدوّرها، والرولمان بيحمل الحمل. وكل حلقة فيها رقم بيحدد اللي بعده.</p>
+<h2>شو بتحسب</h2>
+<ul><li>السرعة وهبوط الضغط بأنبوب من التصريف والقطر والخشونة.</li><li>الهيد الكلي للمضخة: الرفع الساكن وضغط الطرد والاحتكاك، ثم قدرة العمود وحجم المحرك.</li><li>عزم المحرك من القدرة والسرعة.</li><li>قوانين المروحة: شو بيصير بالتصريف والضغط والقدرة لما تتغير السرعة.</li><li>نقل الحركة بالسيور والسلاسل: النسبة وأقطار البكرات وطول السير أو السلسلة.</li><li>عمر الرولمان بالساعات من التحميل الديناميكي والحمل المكافئ.</li><li>فرق الحرارة اللوغاريتمي اللي بيحدد مساحة المبادل الحراري.</li></ul>
+'''+F('Δp = f × (L ÷ D) × ρ × v² ÷ 2\nTDH = static + discharge + friction\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm\nL10 = (C ÷ P)³ × 10⁶ ÷ (60 × n)')+'''
+<h2>مثال محلول</h2>
+<p>10 لتر/ث بأنبوب فولاذي 100 مم سرعته 1.273 م/ث وهبوط ضغطه 15.88 kPa على 100 م. ومضخة ترفع 5 م بطرد 25 م واحتكاك 4 م هيدها الكلي 34 م، أي 0.927 kW هيدروليكياً و1.324 kW على العمود عند 10 لتر/ث وكفاءة 70%. ومحرك 15 kW عند 1450 دورة/دقيقة يعطي 98.79 نيوتن·م. ورفع سرعة مروحة من 1450 إلى 1740 دورة/دقيقة، أي نسبة 1.2، ينقل التصريف من 5 إلى 6 م³/ث والضغط من 500 إلى 720 باسكال والقدرة من 7.5 إلى 12.96 kW. وسير من 1450 إلى 725 دورة/دقيقة بمسافة 600 مم بين المحورين يستخدم بكرات 200 و400 مم وسير 2159 مم. ورولمان تحميله 30 كيلونيوتن ويحمل 5 كيلونيوتن عند 1450 دورة/دقيقة يعيش 2,483 ساعة، فهدف 20,000 ساعة يحتاج تحميلاً 60.1 كيلونيوتن. ومبادل تيار متعاكس من 90 إلى 60 مئوية مقابل 20 إلى 40 يعطي LMTD 44.8 كلفن.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>أغلق حلقة التصريف: السرعة × المساحة لازم ترجع لك التصريف اللي بدأت منه.</li><li>اتبع سلسلة القدرة: كل كفاءة تكبّر الرقم، ولا تصغّره أبداً.</li><li>تحقق من قوانين المروحة بأسسها: التصريف مع السرعة، والضغط مع مربعها، والقدرة مع مكعبها.</li><li>راجع نسبة النقل مقابل أقطار البكرات، وطول السير مقابل المسافة بين المحورين.</li><li>قارن عمر الرولمان بالهدف: عمر أقصر بكثير يعني رولمان أكبر، لا فترة تشحيم أطول.</li><li>تأكد أن الـLMTD أصغر من فرقي الطرفين، وهو دائماً كذلك.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الوصلات والصمامات والأكواع، ولها فواقدها.</li><li>NPSH والكهفية ومنحنى المنظومة عند نقطة التشغيل.</li><li>انزلاق السير وتشحيم السلسلة ومعامل خدمة النقل.</li><li>التلوث والمساحة الإضافية اللي بيطلبها المبادل.</li></ul>
+<p>الحاسبات بتعرض الصيغة وراء كل نتيجة، فأي رقم ما بتقدر تعيده باليد هو رقم بدّه مراجعة.</p>'''))
