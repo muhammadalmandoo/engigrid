@@ -933,6 +933,18 @@ var T={
 "art_column-stirrups_c": "عدد الأساور وطول القص ووزن الحديد لعمود.",
 "art_column-stirrups_title": "كيف تحسب أساور العمود (العدد وطول القص والوزن) | EngiGrid",
 "art_column-stirrups_desc": "عدد الأساور من ارتفاع العمود والتباعد، وطول القص مع الخطافات، ووزن الحديد، مع مثال محلول.",
+"art_pipe-pressure-drop_h": "هبوط الضغط في الأنبوب: طريقة دارسي-فايسباخ",
+"art_pipe-pressure-drop_c": "السرعة ورقم رينولدز ومعامل الاحتكاك وهبوط الضغط، مع مثال محلول.",
+"art_pipe-pressure-drop_title": "هبوط الضغط في الأنابيب: معادلة دارسي-فايسباخ ومثال | EngiGrid",
+"art_pipe-pressure-drop_desc": "كيف تحسب هبوط الضغط وفاقد الضاغط للماء في أنبوب مستقيم بمعادلة دارسي-فايسباخ، خطوة بخطوة مع مثال محلول.",
+"art_drain-pipe-slope-manning_h": "ميل أنبوب الصرف وتصريفه بمعادلة مانينغ",
+"art_drain-pipe-slope-manning_c": "الميل من مناسيب القاع، ثم التصريف والسرعة للأنبوب الممتلئ بمانينغ.",
+"art_drain-pipe-slope-manning_title": "ميل أنبوب الصرف والتصريف بمعادلة مانينغ: شرح ومثال | EngiGrid",
+"art_drain-pipe-slope-manning_desc": "كيف تحسب ميل أنبوب الصرف من مناسيب القاع، وتصريف الأنبوب الممتلئ وسرعته بمعادلة مانينغ، مع أمثلة محلولة.",
+"art_motor-torque-kw-rpm_h": "عزم المحرك من الكيلوواط والدورات، والانزلاق",
+"art_motor-torque-kw-rpm_c": "العزم من kW وrpm والسرعة التزامنية والانزلاق، مع أمثلة محلولة.",
+"art_motor-torque-kw-rpm_title": "عزم المحرك من kW وrpm: الصيغة والانزلاق ومثال | EngiGrid",
+"art_motor-torque-kw-rpm_desc": "كيف تحسب عزم المحرك الكهربائي من القدرة والسرعة، وقاعدة 9549، والسرعة التزامنية والانزلاق، مع أمثلة محلولة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -1867,6 +1879,18 @@ var T={
 "art_column-stirrups_c": "Stirrup count, cutting length and steel weight for a column.",
 "art_column-stirrups_title": "How to Count Column Stirrups (Number, Cutting Length, Weight) | EngiGrid",
 "art_column-stirrups_desc": "Stirrup count from column height and spacing, cutting length with hooks, and steel weight, with a worked example.",
+"art_pipe-pressure-drop_h": "Pressure drop in a pipe: the Darcy-Weisbach method",
+"art_pipe-pressure-drop_c": "Velocity, Reynolds number, friction factor and pressure drop, with a worked example.",
+"art_pipe-pressure-drop_title": "Pipe Pressure Drop: Darcy-Weisbach Formula and Example | EngiGrid",
+"art_pipe-pressure-drop_desc": "How to calculate the pressure drop and head loss of water in a straight pipe with the Darcy-Weisbach equation, step by step with a worked example.",
+"art_drain-pipe-slope-manning_h": "Drain pipe slope and flow capacity with Manning",
+"art_drain-pipe-slope-manning_c": "Slope from invert levels, then full-pipe flow and velocity with Manning.",
+"art_drain-pipe-slope-manning_title": "Drain Pipe Slope and Flow Capacity (Manning Equation) | EngiGrid",
+"art_drain-pipe-slope-manning_desc": "How to find the slope of a drain pipe from invert levels, and the full-pipe flow and velocity with the Manning equation, with worked examples.",
+"art_motor-torque-kw-rpm_h": "Motor torque from kW and rpm, and slip",
+"art_motor-torque-kw-rpm_c": "Torque from kW and rpm, synchronous speed and slip, with worked examples.",
+"art_motor-torque-kw-rpm_title": "Motor Torque from kW and rpm: Formula, Slip and Example | EngiGrid",
+"art_motor-torque-kw-rpm_desc": "How to calculate the torque of an electric motor from power and speed, the 9549 rule, and synchronous speed and slip, with worked examples.",
 "site_name": "EngiGrid"
 }
 };
