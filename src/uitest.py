@@ -11,6 +11,8 @@ def set(i,v): b.ev("(function(){var e=document.getElementById('%s');e.value=%s;e
 def click(i): b.ev("document.getElementById('%s').click()"%i)
 def txt(i): return b.ev("document.getElementById('%s').innerText"%i)
 def lp(path,lang): return path if lang=='en' else ('/ar/' if path=='/' else '/ar'+path)
+def SL(l): return l[int(os.environ.get('PS',0)):int(os.environ.get('PE',999))]   # run the long page loops in slices: PS/PE env, LANGS env
+LANGS=os.environ.get('LANGS','en,ar').split(',')
 def fresh(path,lang='en'):
     b.nav(H+lp(path,lang))
 try:
@@ -142,8 +144,8 @@ try:
     set('mpl','3'); click('go2'); ok('motor odd poles err', txt('e_mpl')!='' or 'must be even' in txt('out2'), txt('out2'))
     fresh('/motor','ar'); click('go1'); ok('ar motor result', 'نيوتن' in txt('out1'), txt('out1'))
     # ---- learn: articles and books
-    fresh('/learn'); ok('learn hub lists 5 articles', b.ev("document.querySelectorAll('main .card.tool').length")==5)
-    for sl,nums in [('asphalt-quantity',['431.8','183.75','3,500']),('rebar-weight',['1,988.7','1.578','0.617']),('cut-and-fill',['580','140','440']),('voltage-drop-cable-size',['10.63','2.66','389.4']),('pump-power-motor-size',['5.884','8.406','9.340','11 kW'])]:
+    fresh('/learn'); ok('learn hub lists 11 articles', b.ev("document.querySelectorAll('main .card.tool').length")==11)
+    for sl,nums in [('asphalt-quantity',['431.8','183.75','3,500']),('rebar-weight',['1,988.7','1.578','0.617']),('cut-and-fill',['580','140','440']),('voltage-drop-cable-size',['10.63','2.66','389.4']),('pump-power-motor-size',['5.884','8.406','9.340','11 kW']),('land-area-from-coordinates',['7,500','337.08','10,306']),('azimuth-and-back-azimuth',['36.8699','216.8699','215.5377','86.023']),('hi-leveling',['101.524','100.539','100.124','0.124']),('hi-vs-rise-fall',['100.314','0.415','100.124']),('concrete-footings-volume',['10.80','3.00','14.49']),('latlon-to-utm',['247,029.36','3,711,570.37','37'])]:
         fresh('/articles/'+sl); t=b.ev("document.querySelector('article').innerText"); ok('article '+sl+' numbers', all(n in t for n in nums), t[:200])
         ok('article '+sl+' links to calculator', b.ev("document.querySelectorAll('article a.btn').length")==1)
         ok('article '+sl+' h1+title', b.ev("document.querySelector('h1').innerText.length")>10 and 'EngiGrid' in b.ev("document.title"), b.ev("document.title"))
@@ -162,9 +164,33 @@ try:
     for pth in ['/civil','/surveying','/mechanical','/electrical']:
         fresh(pth); ok('landing '+pth+' has tool cards', b.ev("document.querySelectorAll('.card a.btn').length")>=2)
 
+    # ---- batch 2: example button, search, formula in report, misclosure spread, rebar stock bars, hints
+    fresh('/rebar'); set('rd','20'); click('clr'); b.ev("[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent=='Example'})[0].click()")
+    ok('example button restores defaults and runs', b.ev("document.getElementById('rd').value")=='12' and '1,065.3' in txt('out'), txt('out'))
+    t=txt('out'); ok('rebar stock bars 100 default', 'Stock bars needed' in t and '100' in t, t)
+    set('rw','5'); click('go'); t=txt('out'); ok('rebar 5% waste -> 105 stock bars, 1,260 m', '105' in t and '1,260.00' in t, t)
+    ok('rebar standard weights table', b.ev("document.querySelectorAll('table.tbl tbody tr').length")==13 and '0.888' in b.ev("document.querySelector('table.tbl').innerText"))
+    b.ev("window.__c=null;navigator.clipboard&&(navigator.clipboard.writeText=function(x){window.__c=x;return Promise.resolve()})"); b.ev("document.querySelector('#out .actions button').click()"); time.sleep(.3)
+    rep=b.ev("window.__c") or ''; ok('copied report has formula', 'Formula:' in rep and 'Weight per meter' in rep, rep[:300])
+    ok('print block has formula', 'Weight per meter' in b.ev("document.querySelector('#out .printonly').textContent"))
+    fresh('/leveling'); set('rlc','100.1'); b.ev("var s=document.getElementById('ld');s.value='eq';s.dispatchEvent(new Event('change'))"); click('go'); t=txt('out')
+    ok('leveling spreads misclosure: adjusted last RL = 100.100', 'adjusted RL 100.100' in t and 'adjusted RL 100.302' in t and 'adjusted RL 100.527' in t, t)
+    b.ev("var s=document.getElementById('ld');s.value='no';s.dispatchEvent(new Event('change'))"); click('go'); ok('leveling report only has no adjusted RL', 'adjusted' not in txt('out'))
+    set('rlc',''); b.ev("var s=document.getElementById('ld');s.value='eq';s.dispatchEvent(new Event('change'))"); click('go'); ok('leveling spread without closing level warns', 'closing level' in txt('out'), txt('out'))
+    fresh('/'); ok('home has search box', b.ev("!!document.getElementById('q')"))
+    n0=b.ev("document.querySelectorAll('main .card.tool:not([hidden])').length"); set('q','rebar')
+    n1=b.ev("document.querySelectorAll('main .card.tool:not([hidden])').length"); ok('home search narrows cards', 1<=n1<n0 and b.ev("document.getElementById('qn').hidden"), (n0,n1))
+    set('q','zzzz'); ok('home search none -> message', b.ev("!document.getElementById('qn').hidden") and b.ev("document.querySelectorAll('main .card.tool:not([hidden])').length")==0)
+    set('q',''); ok('home search clear restores', b.ev("document.querySelectorAll('main .card.tool:not([hidden])').length")==n0)
+    fresh('/survey'); ok('survey input hints shown', b.ev("document.querySelectorAll('p.hint').length")>=3)
+    fresh('/concrete'); b.ev("document.getElementById('type').value='round';document.getElementById('type').dispatchEvent(new Event('change'))"); b.ev("[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent=='Example'})[0].click()")
+    ok('concrete example restores box type', b.ev("document.getElementById('type').value")=='box' and b.ev("document.getElementById('boxf').hidden")==False and '4.00' in txt('out'), txt('out'))
+    fresh('/rebar','ar'); ok('ar example button text', b.ev("[].slice.call(document.querySelectorAll('button')).some(function(x){return x.textContent=='مثال'})"))
+    fresh('/learn','ar'); ok('ar learn hub lists 11 articles', b.ev("document.querySelectorAll('main .card.tool').length")==11)
+
     # ---- metadata and SEO
-    for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+    for lang in LANGS:
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']):
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -176,10 +202,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 68 urls with hreflang', sm.count('<loc>')==68 and 'hreflang="ar"' in sm)
+    ok('sitemap has 80 urls with hreflang', sm.count('<loc>')==80 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
-    for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
+    for lang in LANGS:
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:
