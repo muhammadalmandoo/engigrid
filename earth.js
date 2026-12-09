@@ -9,6 +9,6 @@
   }
   run.outId = 'out';
   U.$('go').onclick = run;
-  U.$('clr').onclick = function () { U.$('s').value = ''; U.clearErr(IDS); U.clear('out'); U.unmark('out'); };
+  U.$('clr').onclick = function () { U.$('s').value = '95'; U.clearErr(IDS); U.clear('out'); U.unmark('out'); };
   U.onLang(run);
 })();
