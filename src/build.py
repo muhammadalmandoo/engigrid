@@ -1,4 +1,4 @@
-import json, html, os, re
+import json, html, os, re, math
 SRC=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(SRC); os.chdir(ROOT)   # run from anywhere: reads src/, writes the site files to the repo root
 import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from strings_new import EN, AR
@@ -59,7 +59,8 @@ def el(tag,k,extra=''):
 def cards_for(hs):
     return ''.join(f'<div class="card tool"><h3 data-i18n="{TOOLCARD[h][0]}">{ex(t(TOOLCARD[h][0]))}</h3><p data-i18n="{TOOLCARD[h][1]}">{ex(t(TOOLCARD[h][1]))}</p><a class="btn" href="{LP(h)}" data-i18n="open">{ex(t("open"))}</a></div>' for h in hs)
 
-TOOL_ART={a['tool']:s for s,a in ARTICLES.items()}
+TOOL_ART={}
+for _s0,_a0 in ARTICLES.items(): TOOL_ART.setdefault(_a0['tool'],_s0)   # first article of a tool is its guide link
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False):
     canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
     other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
@@ -140,6 +141,7 @@ BOOKS=[('books_b1','https://www.publications.usace.army.mil/Portals/76/Publicati
 for L in ('en','ar'):
     # home
     page('/','home_title','home_desc',f'''<section class="hero">{el("h1","home_h1")}{el("p","site_tag",'style="font-size:1.1rem"')}{el("p","home_p1")}{el("p","home_p2")}</section>
+    <p class="srch"><label for="q" data-i18n="srch_l">{ex(t("srch_l"))}</label><input id="q" type="search" autocomplete="off"></p><p id="qn" class="note" hidden data-i18n="srch_none">{ex(t("srch_none"))}</p>
     {"".join(el("h2",g)+"<div class=grid>"+cards_for(hs)+"</div>" for g,_,hs in NAVG)}
     {el("h2","nav_g_learn")}<div class=grid>{learn_cards()}</div>
     {el("h2","home_h2")}{el("p","home_why")}
@@ -164,23 +166,24 @@ for L in ('en','ar'):
     page('/survey','s_title','s_desc',f'''{el("h1","s_h1")}{el("p","s_intro")}
     <div class="tabs"><button class="btn" id="tl" type="button" data-i18n="s_line">{ex(t("s_line"))}</button><button class="btn sec" id="tf" type="button" data-i18n="s_fwd">{ex(t("s_fwd"))}</button><button class="btn sec" id="tp" type="button" data-i18n="s_poly">{ex(t("s_poly"))}</button><button class="btn sec" id="ta" type="button" data-i18n="s_ang">{ex(t("s_ang"))}</button></div>
     <div class="card" id="pl"><div class="inputs"><div class="row">{field('e1','s_e1','1000')}{field('n1','s_n1','2000')}{field('e2','s_e2','1030')}{field('n2','s_n2','2040')}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
-    <div class="card" id="pf" hidden><div class="inputs"><div class="row">{field('fe','s_fe','1000')}{field('fn','s_fn','2000')}{field('faz','s_faz','90')}{sel('fazu','s_unit',ANG)}{field('fd','s_fd','50','data-min="0"')}</div>{btns('go3','clr3')}</div>{out('out3')}</div>
+    <div class="card" id="pf" hidden><div class="inputs"><div class="row">{field('fe','s_fe','1000')}{field('fn','s_fn','2000')}{field('faz','s_faz','90')}{sel('fazu','s_unit',ANG)}{field('fd','s_fd','50','data-min="0"')}</div><p class="hint" data-i18n="s_hint">{ex(t("s_hint"))}</p>{btns('go3','clr3')}</div>{out('out3')}</div>
     <div class="card" id="pp" hidden><div class="inputs"><label for="pts" data-i18n="s_pts">{ex(t("s_pts"))}</label><textarea id="pts" spellcheck="false">0,0
     10,0
     10,5
-    0,5</textarea><div class="ferr" id="e_pts" role="alert"></div><p><button class="btn" id="go2" type="button" data-i18n="calc">{ex(t("calc"))}</button></p></div>{out('out2')}</div>
-    <div class="card" id="pa" hidden><div class="inputs"><div class="row">{field('av','s_av','36.8699')}{sel('avu','s_unit',ANG4)}</div>{btns('go4','clr4')}</div>{out('out4')}</div>
+    0,5</textarea><div class="ferr" id="e_pts" role="alert"></div><p class="hint" data-i18n="s_pts_hint">{ex(t("s_pts_hint"))}</p><p><button class="btn" id="go2" type="button" data-i18n="calc">{ex(t("calc"))}</button></p></div>{out('out2')}</div>
+    <div class="card" id="pa" hidden><div class="inputs"><div class="row">{field('av','s_av','36.8699')}{sel('avu','s_unit',ANG4)}</div><p class="hint" data-i18n="s_hint">{ex(t("s_hint"))}</p>{btns('go4','clr4')}</div>{out('out4')}</div>
     {notes('s_f',['s_k1','s_k2','s_k3','s_k4'],('s_about','s_ex'))}''','survey.js',True)
 
     page('/leveling','l_title','l_desc',f'''{el("h1","l_h1")}{el("p","l_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('rl0','l_start','100')}{field('rlc','l_close','')}{sel('lm','l_method',[('hi','l_hi'),('rf','l_rf')])}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('rl0','l_start','100')}{field('rlc','l_close','')}{sel('lm','l_method',[('hi','l_hi'),('rf','l_rf')])}{sel('ld','l_dist',[('no','l_dist_no'),('eq','l_dist_eq')])}</div>
     <label for="lv" data-i18n="l_readings">{ex(t("l_readings"))}</label><textarea id="lv" rows="7" spellcheck="false" dir="ltr">{ex(t("l_ex_default"))}</textarea><div class="ferr" id="e_lv" role="alert"></div>
     {btns()}</div>{out('out')}</div>
-    {notes('l_f',['l_n1','l_n2','l_n3','l_n4'],('l_about','l_ex'))}''','leveling.js',True)
+    {notes('l_f',['l_n1','l_n2','l_n3','l_n4','l_n5'],('l_about','l_ex'))}''','leveling.js',True)
 
     page('/rebar','r_title','r_desc',f'''{el("h1","r_h1")}{el("p","r_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('rd','r_dia','12',POS+' data-max="100"')}{field('rl','r_len','12',POS)}{field('rn','r_cnt','100','data-min="1" data-int="1" data-max="1000000"')}{field('rw','r_waste','0','data-min="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
-    {notes('r_f',['r_n1','r_n2','r_n3'],('r_about','r_ex'))}''','rebar.js',True)
+    <div class="card"><div class="inputs"><div class="row">{field('rd','r_dia','12',POS+' data-max="100"')}{field('rl','r_len','12',POS)}{field('rn','r_cnt','100','data-min="1" data-int="1" data-max="1000000"')}{field('rw','r_waste','0','data-min="0" data-max="100"')}{field('rs','r_stock','12',POS+' data-max="100"')}</div>{btns()}</div>{out('out')}</div>
+    {notes('r_f',['r_n1','r_n2','r_n3'],('r_about','r_ex'))}
+    {el("h2","r_tbl_h")}<table class="tbl"><thead><tr><th data-i18n="r_tbl_d">{ex(t("r_tbl_d"))}</th><th data-i18n="r_tbl_k">{ex(t("r_tbl_k"))}</th></tr></thead><tbody>{"".join(f'<tr><td>{d}</td><td>{math.pi*d*d/4*7850e-6:.3f}</td></tr>' for d in (6,8,10,12,14,16,18,20,22,25,28,32,40))}</tbody></table>{el("p","r_tbl_n")}''','rebar.js',True)
 
     page('/slope','k_title','k_desc',f'''{el("h1","k_h1")}{el("p","k_intro")}
     <div class="card"><h3 data-i18n="k_a">{ex(t("k_a"))}</h3><div class="inputs"><div class="row">{field('sr','k_run','100',POS)}{field('sv','k_rise','2.5')}</div>{btns('go1','clr1')}</div>{out('out1')}</div>
@@ -198,7 +201,7 @@ for L in ('en','ar'):
     {notes('g_f',['g_n1','g_n2','g_n3','g_n4'],('g_about','g_ex'))}''','coordinates.js',True)
 
     page('/geo-area','h_title','h_desc',f'''{el("h1","h_h1")}{el("p","h_intro")}
-    <div class="card"><div class="inputs"><label for="gp" data-i18n="h_pts">{ex(t("h_pts"))}</label><textarea id="gp" rows="7" spellcheck="false" dir="ltr">{ex(t("h_ex_default"))}</textarea><div class="ferr" id="e_gp" role="alert"></div>
+    <div class="card"><div class="inputs"><label for="gp" data-i18n="h_pts">{ex(t("h_pts"))}</label><textarea id="gp" rows="7" spellcheck="false" dir="ltr">{ex(t("h_ex_default"))}</textarea><div class="ferr" id="e_gp" role="alert"></div><p class="hint" data-i18n="h_pts_hint">{ex(t("h_pts_hint"))}</p>
     {btns()}</div>{out('out')}</div>
     {notes('h_f',['h_n1','h_n2','h_n3','h_n4'],('h_about','h_ex'))}''','geoarea.js',True)
 
@@ -244,7 +247,7 @@ for L in ('en','ar'):
         page('/articles/'+_s,'art_'+_s+'_title','art_'+_s+'_desc','<article class="art"><h1>'+ex(_a[L]['h1'])+'</h1>'+_a[L]['body']+f'<p><a class="btn" href="{LP(_a["tool"])}" data-i18n="{NAVK[_a["tool"]]}">{ex(t(NAVK[_a["tool"]]))}</a></p></article>')
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))+'<p><a href="https://github.com/muhammadalmandoo/engigrid">github.com/muhammadalmandoo/engigrid</a></p>')
     page('/methodology','m_title','m_desc',el('h1','m_h1')+el('p','m_intro')+''.join(el('h2','m_h_'+x)+el('p','m_'+x) for x in ['asph','conc','surv','ang','unit','lev','reb','slope','ew','coords','geoarea','pipe','vd','ep','pd','pp','mt','inp','test','limit']))
-    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1209')+el('p','cl_1209')+el('h2','cl_h_1208')+el('p','cl_1208')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
+    page('/changelog','cl_title','cl_desc',el('h1','cl_h1')+el('p','cl_intro')+el('h2','cl_h_1209b')+el('p','cl_1209b')+el('h2','cl_h_1209')+el('p','cl_1209')+el('h2','cl_h_1208')+el('p','cl_1208')+el('h2','cl_h_1207')+el('p','cl_1207')+el('p','cl_1207b')+el('p','cl_1207c')+el('h2','cl_h_old')+el('p','cl_old'))
     page('/contact','ct_title','ct_desc',el('h1','ct_h1')+el('p','ct_p1')+f'<p><a class="btn" href="https://github.com/muhammadalmandoo/engigrid/issues" data-i18n="ct_link">{ex(t("ct_link"))}</a></p>'+el('p','ct_p2')+f'<p><span data-i18n="ct_mail">{ex(t("ct_mail"))}</span> <a href="mailto:engigrid@gmail.com">engigrid@gmail.com</a></p>')
     page('/privacy','pv_title','pv_desc',el('h1','pv_h1')+''.join(el('p',f'pv_p{i}') for i in range(1,5)))
     page('/terms','tm_title','tm_desc',el('h1','tm_h1')+''.join(el('p',f'tm_p{i}') for i in range(1,5)))
@@ -254,11 +257,12 @@ L='en'
 paths=['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms','/learn','/books']+['/articles/'+s for s in ARTICLES]
 def arp(p): return '/ar/' if p=='/' else '/ar'+p
 # last change date of each page (git commit date of its file; update when a page's content really changes)
-LASTMOD={'/': '2026-12-09', '/ar/': '2026-12-09', '/asphalt': '2026-12-08', '/ar/asphalt': '2026-12-08', '/concrete': '2026-12-08', '/ar/concrete': '2026-12-08', '/survey': '2026-12-09', '/ar/survey': '2026-12-09', '/leveling': '2026-12-08', '/ar/leveling': '2026-12-08', '/rebar': '2026-12-08', '/ar/rebar': '2026-12-08', '/slope': '2026-12-08', '/ar/slope': '2026-12-08', '/civil': '2026-12-08', '/ar/civil': '2026-12-08', '/surveying': '2026-12-08', '/ar/surveying': '2026-12-08', '/mechanical': '2026-12-08', '/ar/mechanical': '2026-12-08', '/electrical': '2026-12-08', '/ar/electrical': '2026-12-08', '/voltage-drop': '2026-12-08', '/ar/voltage-drop': '2026-12-08', '/electrical-power': '2026-12-08', '/ar/electrical-power': '2026-12-08', '/pipe-pressure-drop': '2026-12-08', '/ar/pipe-pressure-drop': '2026-12-08', '/pump-power': '2026-12-08', '/ar/pump-power': '2026-12-08', '/motor': '2026-12-08', '/ar/motor': '2026-12-08', '/earthwork': '2026-12-08', '/ar/earthwork': '2026-12-08', '/coordinates': '2026-12-08', '/ar/coordinates': '2026-12-08', '/geo-area': '2026-12-09', '/ar/geo-area': '2026-12-09', '/pipe-slope': '2026-12-08', '/ar/pipe-slope': '2026-12-08', '/units': '2026-12-08', '/ar/units': '2026-12-08', '/methodology': '2026-12-09', '/ar/methodology': '2026-12-09', '/changelog': '2026-12-09', '/ar/changelog': '2026-12-09', '/about': '2026-12-08', '/ar/about': '2026-12-08', '/contact': '2026-12-08', '/ar/contact': '2026-12-08', '/privacy': '2026-12-08', '/ar/privacy': '2026-12-08', '/terms': '2026-12-08', '/ar/terms': '2026-12-08', '/learn': '2026-12-08', '/ar/learn': '2026-12-08', '/books': '2026-12-08', '/ar/books': '2026-12-08', '/articles/asphalt-quantity': '2026-12-08', '/ar/articles/asphalt-quantity': '2026-12-08', '/articles/rebar-weight': '2026-12-08', '/ar/articles/rebar-weight': '2026-12-08', '/articles/cut-and-fill': '2026-12-08', '/ar/articles/cut-and-fill': '2026-12-08', '/articles/voltage-drop-cable-size': '2026-12-08', '/ar/articles/voltage-drop-cable-size': '2026-12-08', '/articles/pump-power-motor-size': '2026-12-08', '/ar/articles/pump-power-motor-size': '2026-12-08'}
+DEFLM='2026-12-09'
+LASTMOD={'/': '2026-12-09', '/ar/': '2026-12-09', '/asphalt': '2026-12-08', '/ar/asphalt': '2026-12-08', '/concrete': '2026-12-08', '/ar/concrete': '2026-12-08', '/survey': '2026-12-09', '/ar/survey': '2026-12-09', '/leveling': '2026-12-09', '/ar/leveling': '2026-12-09', '/rebar': '2026-12-09', '/ar/rebar': '2026-12-09', '/slope': '2026-12-08', '/ar/slope': '2026-12-08', '/civil': '2026-12-08', '/ar/civil': '2026-12-08', '/surveying': '2026-12-08', '/ar/surveying': '2026-12-08', '/mechanical': '2026-12-08', '/ar/mechanical': '2026-12-08', '/electrical': '2026-12-08', '/ar/electrical': '2026-12-08', '/voltage-drop': '2026-12-08', '/ar/voltage-drop': '2026-12-08', '/electrical-power': '2026-12-08', '/ar/electrical-power': '2026-12-08', '/pipe-pressure-drop': '2026-12-08', '/ar/pipe-pressure-drop': '2026-12-08', '/pump-power': '2026-12-08', '/ar/pump-power': '2026-12-08', '/motor': '2026-12-08', '/ar/motor': '2026-12-08', '/earthwork': '2026-12-08', '/ar/earthwork': '2026-12-08', '/coordinates': '2026-12-08', '/ar/coordinates': '2026-12-08', '/geo-area': '2026-12-09', '/ar/geo-area': '2026-12-09', '/pipe-slope': '2026-12-08', '/ar/pipe-slope': '2026-12-08', '/units': '2026-12-08', '/ar/units': '2026-12-08', '/methodology': '2026-12-09', '/ar/methodology': '2026-12-09', '/changelog': '2026-12-09', '/ar/changelog': '2026-12-09', '/about': '2026-12-08', '/ar/about': '2026-12-08', '/contact': '2026-12-08', '/ar/contact': '2026-12-08', '/privacy': '2026-12-08', '/ar/privacy': '2026-12-08', '/terms': '2026-12-08', '/ar/terms': '2026-12-08', '/learn': '2026-12-09', '/ar/learn': '2026-12-09', '/books': '2026-12-08', '/ar/books': '2026-12-08', '/articles/asphalt-quantity': '2026-12-08', '/ar/articles/asphalt-quantity': '2026-12-08', '/articles/rebar-weight': '2026-12-08', '/ar/articles/rebar-weight': '2026-12-08', '/articles/cut-and-fill': '2026-12-08', '/ar/articles/cut-and-fill': '2026-12-08', '/articles/voltage-drop-cable-size': '2026-12-08', '/ar/articles/voltage-drop-cable-size': '2026-12-08', '/articles/pump-power-motor-size': '2026-12-08', '/ar/articles/pump-power-motor-size': '2026-12-08'}
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):
-        sm+=f'<url><loc>{SITE}{u}</loc><lastmod>{LASTMOD[u]}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{p}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp(p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p}"/></url>\n'
+        sm+=f'<url><loc>{SITE}{u}</loc><lastmod>{LASTMOD.get(u,DEFLM)}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{p}"/><xhtml:link rel="alternate" hreflang="ar" href="{SITE}{arp(p)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{p}"/></url>\n'
 sm+='</urlset>\n'
 open('sitemap.xml','w').write(sm)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
