@@ -1498,6 +1498,14 @@ var T={
 "art_mechanical-engineering-calculations_c": "هيد المضخة وقوانين المروحة والسيور والرولمان وLMTD، مع فحوص يدوية.",
 "art_mechanical-engineering-calculations_title": "حسابات ميكانيكية: المضخة والمروحة والسيور والرولمان وLMTD | EngiGrid",
 "art_mechanical-engineering-calculations_desc": "الأرقام الميكانيكية الأساسية: سرعة الأنبوب وهبوطه، وهيد المضخة، وقوانين المروحة، والسيور والسلاسل، وعمر الرولمان، وفرق الحرارة اللوغاريتمي، مع فحوص يدوية.",
+"art_hvac-engineering-calculations_h": "شو بتحسب بتهوية وتكييف المباني وكيف تتحقق من النتيجة",
+"art_hvac-engineering-calculations_c": "حمل التبريد ومقطع الدكت وتبديل الهواء وتصريف الماء المبرد، مع فحوص يدوية.",
+"art_hvac-engineering-calculations_title": "حسابات التكييف: حمل التبريد ومقطع الدكت وتبديل الهواء | EngiGrid",
+"art_hvac-engineering-calculations_desc": "أرقام التكييف الأساسية: حمل التبريد من الجدران والأحمال الداخلية، ومقطع الدكت من التصريف والسرعة، وتبديل الهواء بالساعة، وتصريف الماء المبرد، مع فحوص يدوية.",
+"art_chemical-engineering-calculations_h": "شو بتحسب بالهندسة الكيميائية وكيف تتحقق من النتيجة",
+"art_chemical-engineering-calculations_c": "السرعة ورينولدز ومعامل الصمام وزمن المكوث والتخفيف، مع فحوص يدوية.",
+"art_chemical-engineering-calculations_title": "حسابات كيميائية: السرعة ورينولدز ومعامل الصمام وزمن المكوث | EngiGrid",
+"art_chemical-engineering-calculations_desc": "أرقام العملية الأساسية: سرعة السائل ورقم رينولدز، ومعامل الصمام Cv، وزمن المكوث، والتخفيف، مع مثال محلول وفحوص يدوية.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -2997,6 +3005,14 @@ var T={
 "art_mechanical-engineering-calculations_c": "Pump head, fan laws, drives, bearing life and LMTD, with hand checks.",
 "art_mechanical-engineering-calculations_title": "Mechanical Calculations: Pump, Fan, Drives, Bearings, LMTD | EngiGrid",
 "art_mechanical-engineering-calculations_desc": "The core mechanical numbers: pipe velocity and drop, pump total head, fan laws, belt and chain drives, bearing life and LMTD, with hand checks.",
+"art_hvac-engineering-calculations_h": "What you calculate in HVAC work, and how to check it",
+"art_hvac-engineering-calculations_c": "Cooling load, duct size, air changes and chilled water flow, with hand checks.",
+"art_hvac-engineering-calculations_title": "HVAC Calculations: Cooling Load, Duct Size, Air Changes | EngiGrid",
+"art_hvac-engineering-calculations_desc": "The core HVAC numbers: cooling load from the fabric and the internal gains, duct size from flow and velocity, air changes per hour and chilled water flow, with hand checks.",
+"art_chemical-engineering-calculations_h": "What you calculate in chemical work, and how to check it",
+"art_chemical-engineering-calculations_c": "Velocity and Reynolds, valve Cv, residence time and dilution, with hand checks.",
+"art_chemical-engineering-calculations_title": "Chemical Engineering Calculations: Velocity, Cv, Residence | EngiGrid",
+"art_chemical-engineering-calculations_desc": "The core process numbers: pipe velocity and Reynolds number, valve Cv, residence time and dilution, with a worked example and hand checks.",
 "site_name": "EngiGrid"
 }
 };
