@@ -441,3 +441,105 @@ ar=dict(h1='من الكيلوواط إلى الأمبير: تيار الأحما
 <h2>انتبه إلى</h2>
 <ul><li>معامل القدرة يغيّر النتيجة مباشرة. فعند pf يساوي 1 يسحب الـ 15 kW نفسها تياراً 21.65 أمبير بدل 25.47 أمبير.</li><li>هذا هو تيار التشغيل. تيار إقلاع المحرك أعلى بعدة أضعاف ويهم عند ضبط الحماية.</li><li>التيار وحده لا يحدد مقطع الكبل. يأتي بعده هبوط الجهد وطريقة التمديد.</li></ul>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['block-wall-quantity']=dict(tool='/block',
+en=dict(h1='How many blocks per square metre of wall',
+ title='How Many Blocks per m² of Wall (and Mortar) | EngiGrid',
+ desc='Blocks per square metre from the block size and joint, plus the mortar, cement bags and sand for a wall, with a worked example.',
+ card='Blocks per m², mortar, cement bags and sand for a block wall.',
+ body='''<p>Blocks are ordered by count, and the mortar by bags of cement and cubic metres of sand. Both come from the same small calculation.</p>
+<h2>Blocks per square metre</h2>
+<p>A block never covers its own size, because a mortar joint sits on every face. Add the joint to the length and to the height first:</p>
+'''+F('Module = (block length + joint) × (block height + joint)\nBlocks per m² = 1 ÷ module')+'''
+<p>A 0.40 × 0.20 m block with a 10 mm joint covers 0.41 × 0.21 = 0.0861 m², so the wall needs 11.6 blocks per m². A 20 cm block wall of 30 m² needs 348 blocks before waste.</p>
+<h2>Mortar, cement and sand</h2>
+<p>Mortar fills only the joints, so its volume is the wall volume minus the volume of the blocks:</p>
+'''+F('Mortar = (wall area × wall thickness) − (blocks × block volume)\nDry materials = mortar × 1.33\nCement = dry × cement parts ÷ total parts × 1440 kg/m³\nSand = dry × sand parts ÷ total parts')+'''
+<h2>Worked example</h2>
+<p>A wall 10 m long, 3 m high, no openings, blocks 0.40 × 0.20 × 0.20 m, 10 mm joints, mix 1:4, 5% waste.</p>
+<ul><li>Net area = 30 m², module = 0.0861 m², so 11.6 blocks per m²</li><li>Blocks = 30 × 11.6 = 348.4, and 366 with 5% waste</li><li>Wall volume = 30 × 0.20 = 6.00 m³, blocks volume = 348.4 × 0.016 = 5.575 m³</li><li>Mortar = 0.425 m³ wet, 0.565 m³ of dry materials</li><li>Cement = 0.565 × 1 ÷ 5 × 1440 = 162.8 kg, about 3.3 bags of 50 kg</li><li>Sand = 0.565 × 4 ÷ 5 = 0.452 m³</li></ul>
+<h2>Things to watch</h2>
+<ul><li>Block sizes vary by country. Measure a block on site instead of trusting the nominal size.</li><li>Openings are subtracted from the area but still need lintels and cutting, so keep waste in the order.</li><li>Plaster is a separate item. A 15 mm coat on both faces needs roughly 0.03 m³ of mortar per m² of wall.</li><li>Hollow blocks are often grouted at corners and around openings, and that concrete is not in this estimate.</li></ul>'''),
+ar=dict(h1='كم بلوكة في المتر المربع من الجدار',
+ title='كم بلوكة في المتر المربع من الجدار (والمونة) | EngiGrid',
+ desc='عدد البلوك في المتر المربع من مقاس البلوك والجرعة، مع المونة وأكياس الإسمنت والرمل لجدار، ومثال محلول.',
+ card='البلوك في المتر المربع والمونة وأكياس الإسمنت والرمل لجدار بلوك.',
+ body='''<p>البلوك يُطلب بالعدد، والمونة بأكياس الإسمنت والمتر المكعب من الرمل. والاثنان من نفس الحساب القصير.</p>
+<h2>البلوك في المتر المربع</h2>
+<p>البلوكة لا تغطي مقاسها تماماً، لأن الجرعة تحيط بكل وجه. أضف الجرعة إلى الطول وإلى الارتفاع أولاً:</p>
+'''+F('Module = (block length + joint) × (block height + joint)\nBlocks per m² = 1 ÷ module')+'''
+<p>بلوكة 0.40 × 0.20 م مع جرعة 10 مم تغطي 0.41 × 0.21 = 0.0861 م²، فالجدار يحتاج 11.6 بلوكة في المتر المربع. جدار 20 سم بمساحة 30 م² يحتاج 348 بلوكة قبل الهدر.</p>
+<h2>المونة والإسمنت والرمل</h2>
+<p>المونة تملأ الجرعات فقط، فحجمها هو حجم الجدار ناقص حجم البلوك:</p>
+'''+F('Mortar = (wall area × wall thickness) − (blocks × block volume)\nDry materials = mortar × 1.33\nCement = dry × cement parts ÷ total parts × 1440 kg/m³\nSand = dry × sand parts ÷ total parts')+'''
+<h2>مثال محلول</h2>
+<p>جدار بطول 10 م وارتفاع 3 م، بلا فتحات، بلوك 0.40 × 0.20 × 0.20 م، جرعة 10 مم، خلطة 1:4، هدر 5%.</p>
+<ul><li>المساحة الصافية = 30 م²، والوحدة = 0.0861 م²، أي 11.6 بلوكة في المتر المربع</li><li>البلوك = 30 × 11.6 = 348.4، و366 مع هدر 5%</li><li>حجم الجدار = 30 × 0.20 = 6.00 م³، وحجم البلوك = 348.4 × 0.016 = 5.575 م³</li><li>المونة = 0.425 م³ رطبة، و0.565 م³ مواد جافة</li><li>الإسمنت = 0.565 × 1 ÷ 5 × 1440 = 162.8 كغ، نحو 3.3 كيس 50 كغ</li><li>الرمل = 0.565 × 4 ÷ 5 = 0.452 م³</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>مقاسات البلوك تختلف بين البلدان. قس بلوكة من الموقع ولا تعتمد على المقاس الاسمي.</li><li>الفتحات تُطرح من المساحة لكنها تحتاج عتبات وقصاً، فاحتفظ بالهدر في الطلب.</li><li>اللياسة بند منفصل. طبقة 15 مم على الوجهين تحتاج نحو 0.03 م³ مونة لكل متر مربع من الجدار.</li><li>البلوك المفرغ يُعبّى خرسانة عند الزوايا وحول الفتحات، وهذه الخرسانة غير محسوبة في هذا التقدير.</li></ul>'''))
+
+ARTICLES['stair-steps']=dict(tool='/stairs',
+en=dict(h1='How to calculate stair risers and treads',
+ title='How to Calculate Stair Risers and Treads (with Example) | EngiGrid',
+ desc='Riser count, real riser height, treads, total going, pitch and stringer length from the floor height, with a worked example and the comfort rule.',
+ card='Risers, treads, going, pitch and stringer from the floor height.',
+ body='''<p>A stair is fixed by two numbers: the floor to floor height, and the step you want to climb. Everything else follows.</p>
+<h2>The steps</h2>
+<ol><li>Divide the floor height by the riser you want, and round up. That is the number of risers.</li><li>Divide the height by that count. That is the real riser, and every riser in the flight must be equal to it.</li><li>Treads are one less than risers, because the last riser lands on the floor above.</li><li>Total going = treads × tread. Pitch = atan(riser ÷ tread). Stringer = √(going² + height²).</li></ol>
+'''+F('Risers = ceil(height ÷ wanted riser)\nReal riser = height ÷ risers\nTreads = risers − 1\nGoing = treads × tread\nPitch = atan(riser ÷ tread)\nStringer = √(going² + height²)')+'''
+<h2>Worked example</h2>
+<p>Floor height 2.90 m, wanted riser 0.17 m, tread 0.28 m, width 1.20 m.</p>
+<ul><li>Risers = 2.90 ÷ 0.17 = 17.06, so 18 risers</li><li>Real riser = 2.90 ÷ 18 = 0.1611 m, about 16.1 cm</li><li>Treads = 17, going = 17 × 0.28 = 4.76 m</li><li>Pitch = atan(0.1611 ÷ 0.28) = 29.9 degrees</li><li>Stringer = √(4.76² + 2.90²) = 5.574 m</li><li>Comfort = 2 × 0.1611 + 0.28 = 0.602 m, inside the usual range</li><li>Steps concrete = 17 × 0.5 × 0.1611 × 0.28 × 1.20 = 0.460 m³</li></ul>
+<h2>Things to watch</h2>
+<ul><li>The comfort rule, 2 × riser + tread between 0.60 and 0.64 m, is a good check but local codes set the limits.</li><li>A riser above 0.18 m is steep for a home, and below 0.15 m wastes plan length.</li><li>Landings break a long flight and count as part of the going, not as treads.</li><li>The steps volume is the triangular prisms only. A concrete stair needs a waist slab, landings and reinforcement on top of it.</li></ul>'''),
+ar=dict(h1='كيف تحسب قوائم السلم ونوائمه',
+ title='كيف تحسب قوائم السلم ونوائمه (مع مثال) | EngiGrid',
+ desc='عدد القوائم وارتفاع القائمة الحقيقي والنوائم والمسافة الأفقية والميل وطول الرافدة من ارتفاع الطابق، مع مثال محلول وقاعدة الراحة.',
+ card='القوائم والنوائم والمسافة الأفقية والميل والرافدة من ارتفاع الطابق.',
+ body='''<p>السلم يتحدد برقمين: ارتفاع الطابق من الأرض للأرض، والدرجة التي تريد صعودها. والباقي يتبع.</p>
+<h2>الخطوات</h2>
+<ol><li>اقسم ارتفاع الطابق على القائمة المطلوبة، وقرّب للأعلى. هذا عدد القوائم.</li><li>اقسم الارتفاع على هذا العدد. هذا هو ارتفاع القائمة الحقيقي، وكل القوائم في القلبة يجب أن تساويه.</li><li>النوائم أقل بواحدة من القوائم، لأن آخر قائمة تصعد إلى منسوب الطابق الأعلى.</li><li>المسافة الأفقية = النوائم × النائمة. الميل = atan(القائمة ÷ النائمة). الرافدة = √(المسافة² + الارتفاع²).</li></ol>
+'''+F('Risers = ceil(height ÷ wanted riser)\nReal riser = height ÷ risers\nTreads = risers − 1\nGoing = treads × tread\nPitch = atan(riser ÷ tread)\nStringer = √(going² + height²)')+'''
+<h2>مثال محلول</h2>
+<p>ارتفاع طابق 2.90 م، قائمة مطلوبة 0.17 م، نائمة 0.28 م، عرض 1.20 م.</p>
+<ul><li>القوائم = 2.90 ÷ 0.17 = 17.06، أي 18 قائمة</li><li>القائمة الحقيقية = 2.90 ÷ 18 = 0.1611 م، نحو 16.1 سم</li><li>النوائم = 17، والمسافة الأفقية = 17 × 0.28 = 4.76 م</li><li>الميل = atan(0.1611 ÷ 0.28) = 29.9 درجة</li><li>الرافدة = √(4.76² + 2.90²) = 5.574 م</li><li>الراحة = 2 × 0.1611 + 0.28 = 0.602 م، داخل المدى المعتاد</li><li>خرسانة الدرجات = 17 × 0.5 × 0.1611 × 0.28 × 1.20 = 0.460 م³</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>قاعدة الراحة 2 × القائمة + النائمة بين 0.60 و0.64 م فحص جيد، لكن الأكواد المحلية تحدد الحدود.</li><li>قائمة أعلى من 0.18 م شديدة الانحدار للبيوت، وأقل من 0.15 م تهدر طول المسقط.</li><li>البسطات تقسم القلبة الطويلة وتُحسب من المسافة الأفقية لا من النوائم.</li><li>حجم الدرجات هو المنشورات المثلثية فقط. السلم الخرساني يحتاج بلاطة رافدة وبسطات وتسليحاً فوقها.</li></ul>'''))
+
+ARTICLES['column-stirrups']=dict(tool='/stirrups',
+en=dict(h1='How to count column stirrups, cutting length and weight',
+ title='How to Count Column Stirrups (Number, Cutting Length, Weight) | EngiGrid',
+ desc='Stirrup count from column height and spacing, cutting length with hooks, and steel weight, with a worked example.',
+ card='Stirrup count, cutting length and steel weight for a column.',
+ body='''<p>Stirrups are ordered as cut and bent bars, so you need three numbers: how many, how long each one is, and what the whole set weighs.</p>
+<h2>How many</h2>
+<p>Divide the column height by the spacing and add one, because there is a stirrup at the top and at the bottom:</p>
+'''+F('Stirrups = floor(column height ÷ spacing) + 1')+'''
+<h2>Cutting length</h2>
+<p>Measure the tie on the bar centre line, from the cover to the outside of the stirrup, then add the two hooks:</p>
+'''+F('Perimeter = 2 × ((b − 2 × cover) + (h − 2 × cover))\nHooks = 2 × 10 × bar diameter\nCutting length = perimeter + hooks')+'''
+<h2>Weight</h2>
+'''+F('Bar weight = π × d² ÷ 4 × 7850 ÷ 1,000,000 kg/m\nTotal weight = cutting length × bar weight × stirrups × columns')+'''
+<h2>Worked example</h2>
+<p>A column 3.00 m high, 0.30 × 0.50 m, cover 0.04 m, stirrups 8 mm at 0.15 m, one column, 5% waste.</p>
+<ul><li>Stirrups = floor(3.00 ÷ 0.15) + 1 = 21</li><li>Perimeter = 2 × (0.22 + 0.42) = 1.28 m, hooks = 2 × 10 × 8 mm = 0.16 m</li><li>Cutting length = 1.44 m per stirrup</li><li>An 8 mm bar weighs 0.395 kg/m, so one stirrup is 0.568 kg</li><li>21 stirrups = 11.93 kg, and 12.53 kg with 5% waste</li></ul>
+<h2>Things to watch</h2>
+<ul><li>Spacing is often tighter at the column ends and at beam junctions. Check the drawing, then add those extra ties.</li><li>Bend deductions shorten the bar by a few centimetres. A small allowance in the waste covers it.</li><li>The main bars, laps and dowels are a separate item and usually weigh far more than the stirrups.</li><li>Weight uses the nominal diameter. Mill certificates state the real weight per meter.</li></ul>'''),
+ar=dict(h1='كيف تحسب أساور العمود وطول القص والوزن',
+ title='كيف تحسب أساور العمود (العدد وطول القص والوزن) | EngiGrid',
+ desc='عدد الأساور من ارتفاع العمود والتباعد، وطول القص مع الخطافات، ووزن الحديد، مع مثال محلول.',
+ card='عدد الأساور وطول القص ووزن الحديد لعمود.',
+ body='''<p>الأساور تُطلب مقصوصة ومثنية، فتحتاج ثلاثة أرقام: كم عددها، وكم طول الواحد، وكم وزن المجموعة.</p>
+<h2>العدد</h2>
+<p>اقسم ارتفاع العمود على التباعد وأضف واحداً، لأن هناك سواراً في الأعلى وآخر في الأسفل:</p>
+'''+F('Stirrups = floor(column height ÷ spacing) + 1')+'''
+<h2>طول القص</h2>
+<p>قِس السوار على محور القضيب، من الغطاء إلى الوجه الخارجي للسوار، ثم أضف الخطافين:</p>
+'''+F('Perimeter = 2 × ((b − 2 × cover) + (h − 2 × cover))\nHooks = 2 × 10 × bar diameter\nCutting length = perimeter + hooks')+'''
+<h2>الوزن</h2>
+'''+F('Bar weight = π × d² ÷ 4 × 7850 ÷ 1,000,000 kg/m\nTotal weight = cutting length × bar weight × stirrups × columns')+'''
+<h2>مثال محلول</h2>
+<p>عمود بارتفاع 3.00 م ومقطع 0.30 × 0.50 م، غطاء 0.04 م، أساور 8 مم كل 0.15 م، عمود واحد، هدر 5%.</p>
+<ul><li>الأساور = floor(3.00 ÷ 0.15) + 1 = 21</li><li>المحيط = 2 × (0.22 + 0.42) = 1.28 م، والخطافات = 2 × 10 × 8 مم = 0.16 م</li><li>طول القص = 1.44 م للسوار الواحد</li><li>وزن المتر لقطر 8 مم 0.395 كغ، فالسوار الواحد 0.568 كغ</li><li>21 سواراً = 11.93 كغ، و12.53 كغ مع هدر 5%</li></ul>
+<h2>انتبه إلى</h2>
+<ul><li>التباعد غالباً أقل عند طرفي العمود وعند التقاء الجوائز. راجع المخطط ثم أضف هذه الأساور الإضافية.</li><li>خصومات الثني تقصر القضيب ببضعة سنتيمترات، ويغطيها هامش صغير في الهدر.</li><li>الحديد الرئيسي والأطوال التماسية والأشاير بند منفصل، ووزنه عادة أكبر بكثير من الأساور.</li><li>الوزن بالأقطار الاسمية. وشهادات المصنع تذكر الوزن الحقيقي للمتر.</li></ul>'''))

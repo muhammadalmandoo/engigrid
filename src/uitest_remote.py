@@ -84,7 +84,7 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 82 urls with hreflang', sm.count('<loc>')==82 and 'hreflang="ar"' in sm)
+    ok('sitemap has 100 urls with hreflang', sm.count('<loc>')==100 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
     for lang in LANGS:
         for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):

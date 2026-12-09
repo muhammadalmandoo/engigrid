@@ -214,4 +214,30 @@ eq('pd laminar f', c.pipeDrop(20,10,0.02,0.045,1000,1).friction, 64 / c.pipeDrop
 let pp = c.pumpPower(20,30,1000,70,90); eq('pp hyd', pp.hydraulic, 5.88399, 1e-6); eq('pp shaft', pp.shaft, 8.4057, 1e-5); eq('pp in', pp.input, 9.339667, 1e-6); eq('pp std', pp.motorStd, 11);
 eq('motor torque', c.motorTorque(15,1450).torque, 98.78582674669366); eq('sync', c.syncSpeed(50,4,1450).sync, 1500); eq('slip', c.syncSpeed(50,4,1450).slipPct, 3.3333333333, 1e-9);
 console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
+// Block wall: 10 x 3 m, 0.40x0.20x0.20 blocks, 10 mm joint, 1:4, 5% waste. Module 0.41*0.21 = 0.0861 m2 => 11.6144 blocks/m2 (hand calc)
+{ const x = c.blockWall(10, 3, 0, 0.4, 0.2, 0.2, 0.01, 1, 4, 5);
+  eq('block per m2', x.perM2, 1 / (0.41 * 0.21), 1e-12); eq('block net', x.blocksNet, 30 / (0.41 * 0.21), 1e-12);
+  eq('block count ceil', x.blocks, Math.ceil(30 / (0.41 * 0.21) * 1.05 - 1e-9)); eq('block count', x.blocks, 366);
+  eq('block wall vol', x.wallVolume, 6); eq('block mortar wet', x.mortarWet, 6 - 30 / (0.41 * 0.21) * 0.4 * 0.2 * 0.2, 1e-12);
+  eq('block mortar dry', x.mortarDry, x.mortarWet * 1.33, 1e-12); eq('block cement kg', x.cementKg, x.mortarDry / 5 * 1440, 1e-12);
+  eq('block bags', x.bags, x.mortarDry / 5 * 1440 / 50, 1e-12); eq('block sand', x.sandM3, x.mortarDry * 4 / 5, 1e-12);
+  eq('block courses', x.courses, 14);
+  const o = c.blockWall(10, 3, 6, 0.4, 0.2, 0.2, 0.01, 1, 4, 0); eq('block with openings area', o.area, 24); eq('block openings count', o.blocks, Math.ceil(24 / (0.41 * 0.21) - 1e-9));
+  console.log('block invalid null:', c.blockWall(10, 0, 0, 0.4, 0.2, 0.2, 0.01, 1, 4, 0) === null && c.blockWall(10, 3, 31, 0.4, 0.2, 0.2, 0.01, 1, 4, 0) === null && c.blockWall(10, 3, 0, 0, 0.2, 0.2, 0.01, 1, 4, 0) === null); }
+// Stairs: 2.90 m, wanted riser 0.17, tread 0.28, width 1.20, 5% waste (hand calc: 18 risers, real riser 0.16111, going 4.76, pitch 29.916 deg, stringer 5.5738)
+{ const x = c.stairs(2.9, 0.17, 0.28, 1.2, 5);
+  eq('stairs risers', x.risers, 18); eq('stairs riser', x.riser, 2.9 / 18, 1e-12); eq('stairs treads', x.treads, 17);
+  eq('stairs going', x.going, 17 * 0.28, 1e-12); eq('stairs pitch', x.pitch, Math.atan(2.9 / 18 / 0.28) * 180 / Math.PI, 1e-12);
+  eq('stairs stringer', x.stringer, Math.sqrt(4.76 * 4.76 + 2.9 * 2.9), 1e-12); eq('stairs comfort', x.comfort, 2 * 2.9 / 18 + 0.28, 1e-12);
+  eq('stairs volume', x.volume, 17 * 0.5 * (2.9 / 18) * 0.28 * 1.2, 1e-12); eq('stairs volume waste', x.volumeWithWaste, x.volume * 1.05, 1e-12);
+  const r = c.stairs(2.8, 0.2, 0.3, 1, 0); eq('stairs exact risers', r.risers, 14); eq('stairs exact riser', r.riser, 0.2, 1e-12); eq('stairs exact treads', r.treads, 13);
+  console.log('stairs invalid null:', c.stairs(0, 0.17, 0.28, 1.2, 0) === null && c.stairs(2.9, 0, 0.28, 1.2, 0) === null && c.stairs(2.9, 0.17, 0, 1.2, 0) === null); }
+// Stirrups: 3.00 m, spacing 0.15, 0.30x0.50, cover 0.04, 8 mm, 1 column, 5% waste (hand calc: 21, cut 1.44 m, 0.568 kg each, 11.93 kg)
+{ const x = c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 1, 5);
+  eq('stirrup count', x.count, 21); eq('stirrup perimeter', x.perimeter, 2 * (0.22 + 0.42), 1e-12); eq('stirrup hooks', x.hooks, 0.16, 1e-12);
+  eq('stirrup cut', x.cutLength, 1.44, 1e-12); eq('stirrup kg/m independent', x.kgPerM, Math.PI / 4 * 0.008 * 0.008 * 7850, 1e-12);
+  eq('stirrup per kg', x.kgPerStirrup, 1.44 * Math.PI / 4 * 0.008 * 0.008 * 7850, 1e-12); eq('stirrup weight', x.weight, 21 * x.kgPerStirrup, 1e-12);
+  eq('stirrup weight waste', x.weightWithWaste, x.weight * 1.05, 1e-12); eq('stirrup total length', x.totalLength, 21 * 1.44, 1e-12);
+  const two = c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 2, 0); eq('stirrup two columns', two.weight, 2 * x.weight, 1e-12);
+  console.log('stirrups invalid null:', c.stirrups(3, 0, 0.3, 0.5, 0.04, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.3, 0.15, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 0.5, 0) === null); }
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
