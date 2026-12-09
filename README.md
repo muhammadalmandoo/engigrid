@@ -1,24 +1,33 @@
 # EngiGrid
 
-Free engineering and surveying calculators in Arabic and English. No login, no ads, no tracking. Plain HTML, CSS and JS that runs in the browser.
+Free engineering calculators in Arabic and English, grouped by field. No login, no ads, no tracking. Plain HTML, CSS and JS that runs in the browser.
 
 Live site: https://engigrid.pages.dev
 
-Tools: asphalt, concrete volume, survey (inverse, forward, polygon area, angle converter with degrees, DMS and grads), unit converter (length, area, volume, mass, angle). Results are estimates for planning. Check specifications and your engineer before building.
+## Tools
+
+- Civil: [asphalt](https://engigrid.pages.dev/asphalt), [concrete volume](https://engigrid.pages.dev/concrete), [rebar weight](https://engigrid.pages.dev/rebar), [cut and fill](https://engigrid.pages.dev/earthwork), [slope](https://engigrid.pages.dev/slope), [pipe slope](https://engigrid.pages.dev/pipe-slope). Field page: `/civil`.
+- Surveying: [survey](https://engigrid.pages.dev/survey) (inverse, forward, polygon area, angle converter), [leveling](https://engigrid.pages.dev/leveling) (height of instrument, rise and fall), [coordinates](https://engigrid.pages.dev/coordinates) (lat/lon and UTM), [GPS polygon area](https://engigrid.pages.dev/geo-area). Field page: `/surveying`.
+- Mechanical: [pipe pressure drop](https://engigrid.pages.dev/pipe-pressure-drop), [pump power](https://engigrid.pages.dev/pump-power), [motor torque and speed](https://engigrid.pages.dev/motor). Field page: `/mechanical`.
+- Electrical: [cable voltage drop and size](https://engigrid.pages.dev/voltage-drop), [power and current](https://engigrid.pages.dev/electrical-power). Field page: `/electrical`.
+- General: [unit converter](https://engigrid.pages.dev/units).
+- Learn: [guides and articles](https://engigrid.pages.dev/learn) (five worked-example guides tied to the calculators) and [books](https://engigrid.pages.dev/books) (links to free, openly licensed books). Also [methodology](https://engigrid.pages.dev/methodology) and the [changelog](https://engigrid.pages.dev/changelog).
+
+Results are estimates for planning, not a replacement for the specifications and an engineer's review. A polygon whose edges cross, touch or overlap gets an error, not an area.
 
 ## Languages
 
-English pages are at the root (`/asphalt`), Arabic pages are standalone under `/ar/` (`/ar/asphalt`, right to left). Language is fixed per page. The language button links to the same page in the other language, and `hreflang` tags connect each pair. The site stores nothing in the browser.
+English pages are at the root (`/asphalt`), Arabic pages are standalone under `/ar/` (`/ar/asphalt`, right to left). The language button links to the same page in the other language, and `hreflang` tags connect each pair. On a first visit, a browser whose first language is Arabic is sent to the Arabic page. Pressing the language button saves the choice in local storage (`eg-lang`), and that is the only thing the site stores. It never leaves the device.
 
 ## Files
 
-- `*.html` and `ar/*.html`: the 18 generated pages. Do not edit by hand, they are overwritten by the build.
-- `calc.js`: calculation functions and input validation (pure, tested).
-- `asphalt.js`, `concrete.js`, `survey.js`, `units.js`: page wiring. `ui.js`: shared UI (messages, copy, print). `style.css`: styles.
+- `*.html`, `ar/*.html`, `articles/*.html`, `ar/articles/*.html`: generated pages (English at the root, Arabic under `/ar/`). Do not edit by hand, the build overwrites them.
+- `calc.js`: calculation functions and input parsing (pure, tested). One function, `normDigits`, turns Arabic-Indic and Persian digits into plain digits for every parser.
+- One script per tool (`asphalt.js`, `survey.js`, `leveling.js`, `voltagedrop.js`, and so on) wires the page. `ui.js` is the shared UI. `style.css` is the styles.
 - `i18n.js`: all text in both languages (generated).
-- `sitemap.xml`, `robots.txt`, `favicon.svg`: generated. `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `og.png`: images.
+- `sitemap.xml`, `robots.txt`, `favicon.svg`: generated. Page dates in the sitemap come from the `LASTMOD` table in `src/build.py`: update an entry only when that page's content really changes.
 - `test.js`: calculation tests.
-- `src/`: build and test sources (see below).
+- `src/`: build and test sources (see below). Text lives in `src/strings0.json`, `src/strings_new.py`, `src/learn_strings.py`, and article bodies in `src/articles.py`.
 
 ## Build
 
