@@ -156,3 +156,190 @@ ar=dict(h1='قدرة المضخة وحجم المحرك: من التدفق وا�
 <p>قاعدة شائعة تضيف هامش 15% إلى قدرة العمود: 8.406 × 1.15 = 9.67 kW. وحجم المحرك القياسي التالي هو 11 kW.</p>
 <h2>نصائح</h2>
 <ul><li>خذ كفاءة المضخة من منحنى المضخة عند نقطة التشغيل. التخمين 70% مجرد بديل مؤقت.</li><li>الهامش قاعدة عملية. قد يطلب كودك أو المورّد هامشاً مختلفاً.</li><li>راجع منحنى المضخة وبيانات المورّد قبل الشراء.</li></ul>'''))
+
+# ---- added 9 Dec 2026 (review content plan). Every number below was computed with calc.js and hand-checked. ----
+ARTICLES['land-area-from-coordinates']=dict(tool='/survey',
+en=dict(h1='How to calculate land area from coordinates',
+ title='How to Calculate Land Area from Coordinates (Shoelace Method) | EngiGrid',
+ desc='Area of a plot from E,N coordinates or from latitude and longitude, with a worked example, the shoelace formula and the mistakes that give a wrong area.',
+ card='Area of a plot from E,N or latitude and longitude, with a worked example.',
+ body='''<p>If you have the corner coordinates of a plot, you can get its area without drawing it. The shoelace method does it with simple multiplication.</p>
+<h2>The steps</h2>
+<ol><li>List the corners in order around the plot, clockwise or counter-clockwise. Do not jump across the plot.</li><li>For each corner, multiply its E by the next corner's N, and its N by the next corner's E. The last corner connects back to the first.</li><li>Subtract the two sums, take the absolute value and divide by 2.</li></ol>
+'''+F('Area = | Σ (E<sub>i</sub> × N<sub>i+1</sub> − E<sub>i+1</sub> × N<sub>i</sub>) | ÷ 2')+'''
+<h2>Worked example</h2>
+<p>Corners in meters: (0,0), (100,0), (100,60), (40,90), (0,60).</p>
+<ul><li>This is a 100 × 60 rectangle (6,000 m²) plus a triangle with base 100 m and height 30 m (1,500 m²).</li><li>Area = 7,500 m². The shoelace sum gives the same number.</li><li>Perimeter = 100 + 60 + 67.08 + 50 + 60 = 337.08 m.</li></ul>
+<h2>Latitude and longitude</h2>
+<p>If your points are GPS coordinates, use the geographic area tool. It projects the points first, so the answer is in square meters. For example, the four corners (33.5000, 36.3000), (33.5000, 36.3010), (33.5010, 36.3010), (33.5010, 36.3000) give about 10,306 m² (1.03 ha).</p>
+<h2>Common mistakes</h2>
+<ul><li>Points in the wrong order. If the lines cross, the result is not a real area, and the calculator shows an error instead of a number.</li><li>Mixing E,N with N,E. Keep one order for every point.</li><li>Using GPS coordinates as if they were meters.</li><li>Repeating the first point at the end is fine. The calculator removes the duplicate.</li></ul>
+<p>GPS area is for early estimates. For legal boundaries use a proper survey.</p>'''),
+ar=dict(h1='كيف تحسب مساحة أرض من الإحداثيات',
+ title='كيف تحسب مساحة أرض من الإحداثيات (طريقة الحذاء) | EngiGrid',
+ desc='مساحة قطعة أرض من إحداثيات E,N أو من خطوط الطول والعرض، مع مثال محلول وقانون الحذاء وأخطاء تعطي مساحة خاطئة.',
+ card='مساحة قطعة أرض من E,N أو من خطوط الطول والعرض، مع مثال محلول.',
+ body='''<p>إذا عندك إحداثيات زوايا قطعة الأرض، فيمكنك حساب مساحتها دون رسمها. طريقة الحذاء (Shoelace) تعتمد على ضرب وجمع بسيط.</p>
+<h2>الخطوات</h2>
+<ol><li>اكتب الزوايا بالترتيب حول القطعة، مع عقارب الساعة أو عكسها. لا تقفز عبر القطعة.</li><li>لكل زاوية، اضرب E الخاص بها في N للزاوية التالية، واضرب N الخاص بها في E للزاوية التالية. الزاوية الأخيرة ترتبط بالأولى.</li><li>اطرح المجموعين، وخذ القيمة المطلقة، واقسم على 2.</li></ol>
+'''+F('Area = | Σ (E<sub>i</sub> × N<sub>i+1</sub> − E<sub>i+1</sub> × N<sub>i</sub>) | ÷ 2')+'''
+<h2>مثال محلول</h2>
+<p>الزوايا بالأمتار: (0,0)، (100,0)، (100,60)، (40,90)، (0,60).</p>
+<ul><li>هذا مستطيل 100 × 60 (6,000 م²) مع مثلث قاعدته 100 م وارتفاعه 30 م (1,500 م²).</li><li>المساحة = 7,500 م². ومجموع طريقة الحذاء يعطي الرقم نفسه.</li><li>المحيط = 100 + 60 + 67.08 + 50 + 60 = 337.08 م.</li></ul>
+<h2>خطوط الطول والعرض</h2>
+<p>إذا كانت نقاطك إحداثيات GPS، استخدم أداة المساحة الجغرافية. هي تسقط النقاط أولاً، فيأتي الناتج بالمتر المربع. مثلاً الزوايا الأربع (33.5000, 36.3000)، (33.5000, 36.3010)، (33.5010, 36.3010)، (33.5010, 36.3000) تعطي نحو 10,306 م² (1.03 هكتار).</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>ترتيب النقاط خاطئ. إذا تقاطعت الخطوط فالنتيجة ليست مساحة حقيقية، والحاسبة تعرض خطأً بدل الرقم.</li><li>خلط E,N مع N,E. حافظ على ترتيب واحد لكل النقاط.</li><li>استخدام إحداثيات GPS كأنها أمتار.</li><li>تكرار النقطة الأولى في النهاية مقبول. الحاسبة تحذف التكرار.</li></ul>
+<p>مساحة GPS للتقدير الأولي. للحدود القانونية استخدم رفعاً مساحياً حقيقياً.</p>'''))
+
+ARTICLES['azimuth-and-back-azimuth']=dict(tool='/survey',
+en=dict(h1='How to calculate azimuth and back azimuth',
+ title='How to Calculate Azimuth and Back Azimuth Between Two Points | EngiGrid',
+ desc='Azimuth, back azimuth and distance from E,N coordinates, with two worked examples including a point in the south-west quadrant.',
+ card='Azimuth, back azimuth and distance from E,N, with two worked examples.',
+ body='''<p>Azimuth is the angle measured clockwise from grid north to the line, from 0° to 360°. The back azimuth is the same line seen from the other end.</p>
+<h2>The steps</h2>
+<ol><li>ΔE = E2 − E1 and ΔN = N2 − N1.</li><li>Distance = √(ΔE² + ΔN²).</li><li>Azimuth = atan2(ΔE, ΔN). If the result is negative, add 360°. Note the order: ΔE first, then ΔN.</li><li>Back azimuth = azimuth + 180°, or minus 180° if the sum is above 360°.</li></ol>
+'''+F('Az = atan2(ΔE, ΔN)  (add 360° if negative)\nBack Az = Az ± 180°')+'''
+<h2>Example 1: north-east</h2>
+<p>From (1000, 2000) to (1030, 2040): ΔE = 30, ΔN = 40.</p>
+<ul><li>Distance = 50.000 m</li><li>Azimuth = 36.8699° (36°52′12″)</li><li>Back azimuth = 216.8699°</li></ul>
+<h2>Example 2: south-west</h2>
+<p>From (500, 500) to (450, 430): ΔE = −50, ΔN = −70.</p>
+<ul><li>Distance = 86.023 m</li><li>atan2 gives −144.4623°, so azimuth = 215.5377°</li><li>Back azimuth = 35.5377°</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Using a plain arctan(ΔE ÷ ΔN). It loses the quadrant, so a south-west line shows as north-east.</li><li>Swapping E and N in the formula.</li><li>Forgetting that the result is from grid north, not true or magnetic north.</li><li>Mixing degrees, gon and radians. The calculator accepts all three and DMS.</li></ul>'''),
+ar=dict(h1='كيف تحسب السمت والسمت العكسي',
+ title='كيف تحسب السمت والسمت العكسي بين نقطتين | EngiGrid',
+ desc='السمت والسمت العكسي والمسافة من إحداثيات E,N، مع مثالين محلولين منهما نقطة في الربع الجنوبي الغربي.',
+ card='السمت والسمت العكسي والمسافة من E,N، مع مثالين محلولين.',
+ body='''<p>السمت هو الزاوية المقاسة مع عقارب الساعة من الشمال الشبكي إلى الخط، من 0° إلى 360°. والسمت العكسي هو الخط نفسه منظوراً من الطرف الآخر.</p>
+<h2>الخطوات</h2>
+<ol><li>ΔE = E2 − E1 وΔN = N2 − N1.</li><li>المسافة = √(ΔE² + ΔN²).</li><li>السمت = atan2(ΔE, ΔN). إذا كانت النتيجة سالبة أضف 360°. انتبه للترتيب: ΔE أولاً ثم ΔN.</li><li>السمت العكسي = السمت + 180°، أو ناقص 180° إذا زاد المجموع على 360°.</li></ol>
+'''+F('Az = atan2(ΔE, ΔN)  (add 360° if negative)\nBack Az = Az ± 180°')+'''
+<h2>مثال 1: شمال شرق</h2>
+<p>من (1000, 2000) إلى (1030, 2040): ΔE = 30 وΔN = 40.</p>
+<ul><li>المسافة = 50.000 م</li><li>السمت = 36.8699° (36°52′12″)</li><li>السمت العكسي = 216.8699°</li></ul>
+<h2>مثال 2: جنوب غرب</h2>
+<p>من (500, 500) إلى (450, 430): ΔE = −50 وΔN = −70.</p>
+<ul><li>المسافة = 86.023 م</li><li>atan2 تعطي −144.4623° فيكون السمت = 215.5377°</li><li>السمت العكسي = 35.5377°</li></ul>
+<h2>أخطاء شائعة</h2>
+<ul><li>استخدام arctan(ΔE ÷ ΔN) البسيط. فهو يضيّع الربع، فيظهر خط جنوبي غربي كأنه شمالي شرقي.</li><li>تبديل E وN في القانون.</li><li>نسيان أن النتيجة من الشمال الشبكي، وليس الشمال الحقيقي أو المغناطيسي.</li><li>خلط الدرجات والغراد والراديان. الحاسبة تقبل الثلاثة وصيغة DMS.</li></ul>'''))
+
+ARTICLES['hi-leveling']=dict(tool='/leveling',
+en=dict(h1='How to calculate levels with the height of instrument (HI) method',
+ title='How to Calculate Levels with the HI Method (Height of Instrument) | EngiGrid',
+ desc='Height of instrument leveling step by step: backsight, foresight, intermediate sights and change points, with a worked example and the arithmetic check.',
+ card='Backsight, foresight and change points with a worked example and the arithmetic check.',
+ body='''<p>In the HI method you find the height of the instrument line of sight, then subtract each reading from it.</p>
+<h2>The steps</h2>
+<ol><li>HI = known RL + backsight (BS).</li><li>RL of any other point = HI − reading (intermediate IS or foresight FS).</li><li>At a change point, the foresight gives the RL of that point. Then a new BS from the new instrument position gives a new HI: new HI = that RL + new BS.</li><li>Check: ΣBS − ΣFS must equal last RL − first RL.</li></ol>
+'''+F('HI = RL + BS\nRL = HI − IS (or FS)\nCheck: ΣBS − ΣFS = RL(last) − RL(first)')+'''
+<h2>Worked example</h2>
+<p>Start RL = 100.000. Readings: BS 1.524, IS 1.210, FS 0.985, BS 1.340, FS 1.755.</p>
+<ul><li>HI = 100.000 + 1.524 = 101.524</li><li>IS: RL = 101.524 − 1.210 = 100.314</li><li>FS (change point): RL = 101.524 − 0.985 = 100.539</li><li>New HI = 100.539 + 1.340 = 101.879</li><li>Last FS: RL = 101.879 − 1.755 = 100.124</li></ul>
+<p>Check: ΣBS = 2.864, ΣFS = 2.740, difference = 0.124. Last RL − first RL = 0.124. The two agree, so the arithmetic is right.</p>
+<h2>Common mistakes</h2>
+<ul><li>Treating an intermediate sight as a foresight. Only the foresight before the instrument moves is a change point.</li><li>Not applying the arithmetic check. It catches subtraction errors, but not wrong readings.</li><li>If the closing level is known, compare it with your last RL. The difference is the misclosure.</li></ul>'''),
+ar=dict(h1='كيف تحسب المناسيب بطريقة ارتفاع الجهاز (HI)',
+ title='كيف تحسب المناسيب بطريقة ارتفاع الجهاز (HI) | EngiGrid',
+ desc='التسوية بطريقة ارتفاع الجهاز خطوة بخطوة: القراءة الخلفية والأمامية والوسيطة ونقاط التحويل، مع مثال محلول وفحص الحساب.',
+ card='القراءة الخلفية والأمامية ونقاط التحويل مع مثال محلول وفحص الحساب.',
+ body='''<p>في طريقة HI تجد ارتفاع خط نظر الجهاز، ثم تطرح كل قراءة منه.</p>
+<h2>الخطوات</h2>
+<ol><li>HI = المنسوب المعلوم + القراءة الخلفية (BS).</li><li>منسوب أي نقطة أخرى = HI − القراءة (وسيطة IS أو أمامية FS).</li><li>عند نقطة التحويل تعطيك القراءة الأمامية منسوب تلك النقطة. ثم تعطي قراءة خلفية جديدة من موضع الجهاز الجديد ارتفاعاً جديداً: HI الجديد = ذلك المنسوب + BS الجديدة.</li><li>الفحص: ΣBS − ΣFS يجب أن يساوي المنسوب الأخير − المنسوب الأول.</li></ol>
+'''+F('HI = RL + BS\nRL = HI − IS (or FS)\nCheck: ΣBS − ΣFS = RL(last) − RL(first)')+'''
+<h2>مثال محلول</h2>
+<p>المنسوب الابتدائي = 100.000. القراءات: BS 1.524، IS 1.210، FS 0.985، BS 1.340، FS 1.755.</p>
+<ul><li>HI = 100.000 + 1.524 = 101.524</li><li>IS: المنسوب = 101.524 − 1.210 = 100.314</li><li>FS (نقطة تحويل): المنسوب = 101.524 − 0.985 = 100.539</li><li>HI الجديد = 100.539 + 1.340 = 101.879</li><li>آخر FS: المنسوب = 101.879 − 1.755 = 100.124</li></ul>
+<p>الفحص: ΣBS = 2.864 وΣFS = 2.740 والفرق = 0.124. المنسوب الأخير − الأول = 0.124. الرقمان متطابقان، فالحساب سليم.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>اعتبار القراءة الوسيطة قراءة أمامية. فقط القراءة الأمامية قبل نقل الجهاز هي نقطة تحويل.</li><li>عدم تطبيق فحص الحساب. هو يكشف أخطاء الطرح، لا القراءات الخاطئة.</li><li>إذا كان منسوب الإقفال معلوماً قارنه بآخر منسوب عندك. الفرق هو خطأ الإقفال.</li></ul>'''))
+
+ARTICLES['hi-vs-rise-fall']=dict(tool='/leveling',
+en=dict(h1='Height of instrument vs rise and fall: which leveling method to use',
+ title='HI Method vs Rise and Fall Method: Differences and Example | EngiGrid',
+ desc='The difference between the height of instrument and rise and fall methods, when to use each, and the same example reduced both ways.',
+ card='The same readings reduced both ways, and when each method fits.',
+ body='''<p>Both methods give the same levels when the arithmetic is right. They differ in how they get there and what checks they give you.</p>
+<h2>How they differ</h2>
+<ul><li>HI: one subtraction per point from the instrument height. Faster when there are many intermediate sights.</li><li>Rise and fall: compare each reading with the one before it. A smaller reading is a rise, a larger one is a fall. Every point is checked against its neighbor.</li></ul>
+'''+F('Rise / Fall = previous reading − this reading\nRL = previous RL + rise (or − fall)')+'''
+<h2>Same example, rise and fall</h2>
+<p>Start RL = 100.000. Readings: BS 1.524, IS 1.210, FS 0.985, BS 1.340, FS 1.755.</p>
+<ul><li>BS 1.524 to IS 1.210: rise 0.314, RL = 100.314</li><li>IS 1.210 to FS 0.985: rise 0.225, RL = 100.539</li><li>BS 1.340 to FS 1.755: fall 0.415, RL = 100.124</li></ul>
+<p>The final RL is 100.124, the same as the HI method. Check: ΣBS − ΣFS = Σrise − Σfall = last RL − first RL = 0.124.</p>
+<h2>Which to use</h2>
+<ul><li>Many intermediate points, such as a profile or a grid: HI, because it is faster.</li><li>Few points and a need to check every step: rise and fall.</li><li>The calculator lets you switch between them and always checks that both agree.</li></ul>'''),
+ar=dict(h1='ارتفاع الجهاز مقابل الصعود والهبوط: أي طريقة تسوية تستخدم',
+ title='طريقة HI مقابل طريقة الصعود والهبوط: الفرق ومثال | EngiGrid',
+ desc='الفرق بين طريقة ارتفاع الجهاز وطريقة الصعود والهبوط، ومتى تستخدم كل واحدة، والمثال نفسه محلولاً بالطريقتين.',
+ card='القراءات نفسها محلولة بالطريقتين، ومتى تناسب كل طريقة.',
+ body='''<p>الطريقتان تعطيان المناسيب نفسها إذا كان الحساب صحيحاً. الفرق في طريقة الوصول والفحوص التي تعطيك إياها.</p>
+<h2>كيف تختلفان</h2>
+<ul><li>HI: طرح واحد لكل نقطة من ارتفاع الجهاز. أسرع عندما تكون القراءات الوسيطة كثيرة.</li><li>الصعود والهبوط: قارن كل قراءة بالتي قبلها. القراءة الأصغر صعود والأكبر هبوط. كل نقطة تُفحص مع جارتها.</li></ul>
+'''+F('Rise / Fall = previous reading − this reading\nRL = previous RL + rise (or − fall)')+'''
+<h2>المثال نفسه بالصعود والهبوط</h2>
+<p>المنسوب الابتدائي = 100.000. القراءات: BS 1.524، IS 1.210، FS 0.985، BS 1.340، FS 1.755.</p>
+<ul><li>من BS 1.524 إلى IS 1.210: صعود 0.314، المنسوب = 100.314</li><li>من IS 1.210 إلى FS 0.985: صعود 0.225، المنسوب = 100.539</li><li>من BS 1.340 إلى FS 1.755: هبوط 0.415، المنسوب = 100.124</li></ul>
+<p>المنسوب النهائي 100.124، وهو نفسه بطريقة HI. الفحص: ΣBS − ΣFS = Σالصعود − Σالهبوط = المنسوب الأخير − الأول = 0.124.</p>
+<h2>أيهما تستخدم</h2>
+<ul><li>نقاط وسيطة كثيرة، كمقطع طولي أو شبكة: HI لأنها أسرع.</li><li>نقاط قليلة وتريد فحص كل خطوة: الصعود والهبوط.</li><li>الحاسبة تتيح التبديل بينهما وتتحقق دائماً أن الطريقتين متفقتان.</li></ul>'''))
+
+ARTICLES['concrete-footings-volume']=dict(tool='/concrete',
+en=dict(h1='How to calculate concrete volume for footings and tie beams',
+ title='How to Calculate Concrete Volume for Footings and Tie Beams | EngiGrid',
+ desc='Concrete volume for isolated footings and tie beams with a worked example, waste allowance and the mistakes that cause shortages.',
+ card='Footing and tie beam concrete volume with a worked example and waste.',
+ body='''<p>Footings and tie beams are boxes, so the volume is length × width × depth for each element, times the count.</p>
+<h2>The steps</h2>
+<ol><li>Volume of one footing = A × B × depth, all in meters.</li><li>Multiply by the number of identical footings.</li><li>Tie beams: width × depth × total length.</li><li>Add the volumes, then add waste for spill and uneven excavation.</li></ol>
+'''+F('V = A × B × H × count\nV beam = b × h × L\nTotal = (V footings + V beams) × (1 + waste)')+'''
+<h2>Worked example</h2>
+<p>12 footings of 1.5 m × 1.5 m × 0.4 m, and tie beams 0.25 m × 0.40 m with a total length of 30 m, with 5% waste.</p>
+<ul><li>Footings = 1.5 × 1.5 × 0.4 × 12 = 10.80 m³</li><li>Tie beams = 0.25 × 0.40 × 30 = 3.00 m³</li><li>Total = 13.80 m³</li><li>With 5% waste = 14.49 m³</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Using centimeters as meters.</li><li>Counting the beam length through the footings twice. Use the length between footings if the footing is poured with the beam.</li><li>No allowance for waste. The result is the geometric volume only. It does not include reinforcement, voids or spill.</li><li>Ordering the exact figure. Round up to the truck size you can order.</li></ul>'''),
+ar=dict(h1='كيف تحسب حجم الخرسانة للقواعد والميدات',
+ title='كيف تحسب حجم الخرسانة للقواعد والميدات | EngiGrid',
+ desc='حجم الخرسانة للقواعد المنفردة والميدات مع مثال محلول وهدر مسموح وأخطاء تسبب نقصاً في الكمية.',
+ card='حجم خرسانة القواعد والميدات مع مثال محلول والهدر.',
+ body='''<p>القواعد والميدات علب مستطيلة، فالحجم = الطول × العرض × العمق لكل عنصر، مضروباً في العدد.</p>
+<h2>الخطوات</h2>
+<ol><li>حجم قاعدة واحدة = A × B × العمق، كلها بالأمتار.</li><li>اضرب في عدد القواعد المتماثلة.</li><li>الميدات: العرض × العمق × الطول الكلي.</li><li>اجمع الأحجام، ثم أضف هدراً للانسكاب وعدم انتظام الحفر.</li></ol>
+'''+F('V = A × B × H × count\nV beam = b × h × L\nTotal = (V footings + V beams) × (1 + waste)')+'''
+<h2>مثال محلول</h2>
+<p>12 قاعدة أبعادها 1.5 م × 1.5 م × 0.4 م، وميدات 0.25 م × 0.40 م بطول كلي 30 م، وهدر 5%.</p>
+<ul><li>القواعد = 1.5 × 1.5 × 0.4 × 12 = 10.80 م³</li><li>الميدات = 0.25 × 0.40 × 30 = 3.00 م³</li><li>المجموع = 13.80 م³</li><li>مع هدر 5% = 14.49 م³</li></ul>
+<h2>أخطاء شائعة</h2>
+<ul><li>استخدام السنتيمترات كأنها أمتار.</li><li>حساب طول الميدة عبر القواعد مرتين. استخدم الطول بين القواعد إذا صُبّت القاعدة مع الميدة.</li><li>عدم إضافة هدر. الناتج هو الحجم الهندسي فقط، ولا يشمل الحديد أو الفراغات أو الانسكاب.</li><li>طلب الرقم الدقيق. قرّب للأعلى إلى حجم الشاحنة المتاح.</li></ul>'''))
+
+ARTICLES['latlon-to-utm']=dict(tool='/coordinates',
+en=dict(h1='How to convert latitude and longitude to UTM',
+ title='How to Convert Latitude and Longitude to UTM Coordinates | EngiGrid',
+ desc='Find the UTM zone, hemisphere, easting and northing for a GPS point, with a worked example for Damascus and the common mistakes.',
+ card='UTM zone, easting and northing from a GPS point, with a worked example.',
+ body='''<p>UTM splits the world into 60 zones, each 6° of longitude wide. Inside a zone, positions are in meters from a central meridian, so you can measure distances directly.</p>
+<h2>The steps</h2>
+<ol><li>Zone = floor((longitude + 180) ÷ 6) + 1. There are a few exceptions near Norway and Svalbard.</li><li>Hemisphere: N for positive latitude, S for negative. The southern hemisphere adds 10,000,000 m to the northing so it stays positive.</li><li>Project the point on the WGS84 ellipsoid with the transverse Mercator formulas. The calculator does this and uses a false easting of 500,000 m.</li></ol>
+'''+F('Zone = floor((lon + 180) / 6) + 1\nEasting at the zone center = 500,000 m')+'''
+<h2>Worked example</h2>
+<p>Damascus, latitude 33.5138°, longitude 36.2765°.</p>
+<ul><li>Zone = floor((36.2765 + 180) ÷ 6) + 1 = floor(36.046) + 1 = 37</li><li>Hemisphere: N</li><li>Easting = 247,029.36 m</li><li>Northing = 3,711,570.37 m</li></ul>
+<p>The easting is below 500,000 m because Damascus is west of the zone center (39°E).</p>
+<h2>Common mistakes</h2>
+<ul><li>Entering longitude first. The calculator wants latitude, then longitude.</li><li>Mixing WGS84 with a local datum. The two can differ by tens or hundreds of meters.</li><li>Using the wrong zone near a boundary. You can force the zone if your project uses a neighboring one.</li><li>Dropping the hemisphere. An easting and northing mean nothing without it.</li></ul>'''),
+ar=dict(h1='كيف تحوّل خط العرض والطول إلى UTM',
+ title='كيف تحوّل خطوط الطول والعرض إلى إحداثيات UTM | EngiGrid',
+ desc='إيجاد نطاق UTM ونصف الكرة والإحداثي الشرقي والشمالي لنقطة GPS، مع مثال محلول لدمشق وأخطاء شائعة.',
+ card='نطاق UTM والإحداثي الشرقي والشمالي من نقطة GPS، مع مثال محلول.',
+ body='''<p>يقسم UTM العالم إلى 60 نطاقاً، عرض كل منها 6° من خط الطول. داخل النطاق تكون المواقع بالمتر من خط الطول المركزي، فتقيس المسافات مباشرة.</p>
+<h2>الخطوات</h2>
+<ol><li>النطاق = floor((خط الطول + 180) ÷ 6) + 1. هناك استثناءات قليلة قرب النرويج وسفالبارد.</li><li>نصف الكرة: N لخط العرض الموجب وS للسالب. نصف الكرة الجنوبي يضيف 10,000,000 م إلى الإحداثي الشمالي ليبقى موجباً.</li><li>أسقط النقطة على مجسم WGS84 بمعادلات مركاتور المستعرض. الحاسبة تفعل ذلك وتستخدم إزاحة شرقية وهمية 500,000 م.</li></ol>
+'''+F('Zone = floor((lon + 180) / 6) + 1\nEasting at the zone center = 500,000 m')+'''
+<h2>مثال محلول</h2>
+<p>دمشق، خط العرض 33.5138° وخط الطول 36.2765°.</p>
+<ul><li>النطاق = floor((36.2765 + 180) ÷ 6) + 1 = floor(36.046) + 1 = 37</li><li>نصف الكرة: N</li><li>الإحداثي الشرقي = 247,029.36 م</li><li>الإحداثي الشمالي = 3,711,570.37 م</li></ul>
+<p>الإحداثي الشرقي أقل من 500,000 م لأن دمشق غرب مركز النطاق (خط الطول 39°).</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>إدخال خط الطول أولاً. الحاسبة تريد خط العرض ثم خط الطول.</li><li>خلط WGS84 مع مرجع محلي. قد يختلفان بعشرات أو مئات الأمتار.</li><li>استخدام نطاق خاطئ قرب الحدّ. يمكنك فرض النطاق إذا كان مشروعك يستخدم النطاق المجاور.</li><li>إهمال نصف الكرة. الإحداثيان الشرقي والشمالي بلا معنى بدونه.</li></ul>'''))

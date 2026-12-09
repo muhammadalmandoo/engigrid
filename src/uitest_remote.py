@@ -10,6 +10,8 @@ def set(i,v): b.ev("(function(){var e=document.getElementById('%s');e.value=%s;e
 def click(i): b.ev("document.getElementById('%s').click()"%i)
 def txt(i): return b.ev("document.getElementById('%s').innerText"%i)
 def lp(path,lang): return path if lang=='en' else ('/ar/' if path=='/' else '/ar'+path)
+def SL(l): return l[int(os.environ.get('PS',0)):int(os.environ.get('PE',999))]   # run the long page loops in slices: PS/PE env, LANGS env
+LANGS=os.environ.get('LANGS','en,ar').split(',')
 def fresh(path,lang='en'):
     b.nav(H+lp(path,lang))
 try:
@@ -69,8 +71,8 @@ try:
     fresh('/asphalt','en'); ok('en page lang link -> arabic same tool', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/asphalt')
     fresh('/','en'); ok('en home lang link -> /ar/', b.ev("document.getElementById('langBtn').getAttribute('href')")=='/ar/')
     # ---- metadata and SEO
-    for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']:
+    for lang in LANGS:
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact','/privacy','/terms']):
             fresh(p,lang)
             q=lambda x: b.ev(x)
             ok('page %s %s meta'%(lang,p), len(q('document.title'))>8 and len(q("document.querySelector('meta[name=description]').content"))>50 and q("document.querySelector('link[rel=canonical]').href")=='https://engigrid.pages.dev'+lp(p,lang) and q("document.documentElement.lang")==lang and q("document.documentElement.dir")==('rtl' if lang=='ar' else 'ltr') and q("document.querySelectorAll('link[rel=alternate][hreflang]').length")==3 and q("!!document.querySelector('meta[property=\"og:image\"]')"), (q('document.title'),q("document.querySelector('link[rel=canonical]').href")))
@@ -82,10 +84,10 @@ try:
     h=g('/ar/survey')
     ok('ar static html has Arabic h1 and no English-only title', 'المساحة والإحداثيات' in h and '<html lang="ar" dir="rtl">' in h)
     sm=g('/sitemap.xml')
-    ok('sitemap has 68 urls with hreflang', sm.count('<loc>')==68 and 'hreflang="ar"' in sm)
+    ok('sitemap has 80 urls with hreflang', sm.count('<loc>')==80 and 'hreflang="ar"' in sm)
     # ---- horizontal overflow on phone, both languages
-    for lang in ['en','ar']:
-        for p in ['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']:
+    for lang in LANGS:
+        for p in SL(['/','/asphalt','/concrete','/survey','/leveling','/rebar','/slope','/civil','/surveying','/mechanical','/electrical','/voltage-drop','/electrical-power','/pipe-pressure-drop','/pump-power','/motor','/learn','/books','/articles/asphalt-quantity','/articles/rebar-weight','/articles/cut-and-fill','/articles/voltage-drop-cable-size','/articles/pump-power-motor-size','/articles/land-area-from-coordinates','/articles/azimuth-and-back-azimuth','/articles/hi-leveling','/articles/hi-vs-rise-fall','/articles/concrete-footings-volume','/articles/latlon-to-utm','/earthwork','/coordinates','/geo-area','/pipe-slope','/units','/methodology','/changelog','/about','/contact']):
             fresh(p,lang); b.nav(H+p,390,844,True); ov=b.ev("document.documentElement.scrollWidth>document.documentElement.clientWidth+1"); ok('no h-scroll phone %s %s'%(lang,p), not ov)
     ok('no JS errors', not b.errors, b.errors[:3])
 finally:

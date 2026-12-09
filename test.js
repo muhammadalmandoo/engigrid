@@ -3,6 +3,13 @@ function eq(name, got, exp, tol) { tol = tol || 1e-9; const ok = Math.abs(got - 
 // Asphalt: 1000 m x 7 m x 5 cm = 350 m3 ; x2.4 = 840 t (hand calc)
 let a = c.asphalt(1000, 7, 5, 2.4, 0); eq('asphalt vol', a.volume, 350); eq('asphalt t', a.tonnes, 840); eq('asphalt area', a.area, 7000);
 a = c.asphalt(100, 3.5, 4, 2.35, 10); eq('asphalt waste vol', a.volumeWithWaste, 14 * 1.1); eq('asphalt waste t', a.tonnesWithWaste, 14 * 1.1 * 2.35);
+// Misclosure spread (hand calc): start 100, readings BS 1.524 IS 1.210 FS 0.985 BS 1.340 FS 1.755 -> end 100.124. Known closing 100.100 => m = +0.024, 2 setups.
+{ const P = c.parseLevels('BS 1.524\nIS 1.210\nFS 0.985\nBS 1.340\nFS 1.755'), R = c.levels(P.rows, 100), A = c.adjustLevels(P.rows, R.endRL - 100.1);
+  eq('adj row0', A[0], 0); eq('adj IS', A[1], -0.012); eq('adj FS (cp)', A[2], -0.012); eq('adj BS (cp)', A[3], -0.012); eq('adj last', A[4], -0.024);
+  eq('adj last RL = closing', R.rows[4].rl + A[4], 100.1, 1e-12);
+  const Z = c.adjustLevels(P.rows, 0); eq('adj zero misclosure', Z[4] + 0, 0); console.log('adj bad input null:', c.adjustLevels(null, 1) === null && c.adjustLevels(P.rows, NaN) === null); }
+// Rebar stock bars: 100 bars x 12 m, 5% waste = 1260 m; 12 m stock => 105 bars. Independent weight: pi/4*0.012^2*7850 = 0.88781 kg/m
+{ const x = c.rebar(12, 12, 100, 5); eq('rebar len+waste', x.lengthWithWaste, 1260); eq('rebar stock bars', Math.ceil(x.lengthWithWaste / 12 - 1e-9), 105); eq('rebar kg/m independent', x.kgPerM, Math.PI / 4 * 0.012 * 0.012 * 7850, 1e-12); }
 console.log('asphalt invalid null:', c.asphalt(0, 3, 5, 2.4, 0) === null && c.asphalt(1, 1, -1, 2.4, 0) === null && c.asphalt(NaN, 1, 1, 2.4, 0) === null);
 // Concrete: slab 5x4x0.2=4 m3; column 0.3x0.3x3=0.27 x10=2.7; round d=0.5,h=3 => pi*0.0625*3=0.589048622..
 let k = c.concrete('box', { a: 5, b: 4, c: 0.2 }, 1, 0); eq('slab', k.total, 4);
