@@ -346,4 +346,17 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('bf heat', b.heatKw, 726.7222222, 1e-5); eq('bf fuel', b.fuelKw, 854.9673202, 1e-5); eq('bf m3', b.fuelM3h, 86.7009113, 1e-5);
 })();
 
+
+// ---------- batch 7: materials ----------
+(function(){
+  var s=c.steelWeight(50,6,7850,10);
+  eq('sw area', s.area, 0.005, 1e-9); eq('sw w', s.weight, 235.5, 1e-6); eq('sw total', s.total, 2355, 1e-6); eq('sw t', s.tonnes, 2.355, 1e-9);
+  var t=c.thermalExpansion(20,40,12);
+  eq('te mm', t.changeMm, 9.6, 1e-9); eq('te new', t.newLength, 20.0096, 1e-9); eq('te strain', t.strain, 0.48, 1e-9);
+  var st=c.stressFos(100,500,250);
+  eq('st stress', st.stress, 200, 1e-9); eq('st fos', st.fos, 1.25, 1e-9); eq('st allow', st.allowableForce, 83.3333333, 1e-6);
+  var b=c.beamDeflection(10,6,200,8000);
+  eq('bd mm', b.deflectionMm, 10.546875, 1e-6); eq('bd ratio', b.ratio, 568.8888889, 1e-6); eq('bd moment', b.moment, 45, 1e-9);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
