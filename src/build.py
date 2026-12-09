@@ -272,7 +272,7 @@ for L in ('en','ar'):
     {notes('ec_f',['ec_n1','ec_n2','ec_n3'],('str_about','ec_ex'))}''','earth.js',True)
 
     page('/short-circuit','sc_title','sc_desc',f'''{el("h1","sc_h1")}{el("p","sc_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('kva','sc_kva','1000',POS)}{field('z','sc_z','6',POS)}{field('v','sc_v','400',POS)}{field('zc','sc_zc','0',POS)}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('kva','sc_kva','1000',POS)}{field('z','sc_z','6',POS)}{field('v','sc_v','400',POS)}{field('zc','sc_zc','0','data-min="0"')}</div>{btns()}</div>{out('out')}</div>
     {notes('sc_f',['sc_n1','sc_n2','sc_n3'],('str_about','sc_ex'))}''','shortcircuit.js',True)
 
     page('/lighting-lux','lx_title','lx_desc',f'''{el("h1","lx_h1")}{el("p","lx_intro")}
