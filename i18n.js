@@ -764,6 +764,18 @@ var T={
 "art_latlon-to-utm_c": "نطاق UTM والإحداثي الشرقي والشمالي من نقطة GPS، مع مثال محلول.",
 "art_latlon-to-utm_title": "كيف تحوّل خطوط الطول والعرض إلى إحداثيات UTM | EngiGrid",
 "art_latlon-to-utm_desc": "إيجاد نطاق UTM ونصف الكرة والإحداثي الشرقي والشمالي لنقطة GPS، مع مثال محلول لدمشق وأخطاء شائعة.",
+"art_concrete-slab-volume_h": "كيف تحسب حجم الخرسانة للبلاطات والأعمدة",
+"art_concrete-slab-volume_c": "الحجم للبلاطات والأعمدة المستديرة، مع مثال محلول والهدر.",
+"art_concrete-slab-volume_title": "حجم الخرسانة للبلاطات والأعمدة المستديرة: الصيغة ومثال | EngiGrid",
+"art_concrete-slab-volume_desc": "حجم الخرسانة للبلاطات المستطيلة والأعمدة المستديرة: الصيغة ومثال محلول مع الهدر ونصائح للطلب.",
+"art_slope-percent-gradient_h": "نسبة الميل والزاوية والنسبة: شرح ومثال",
+"art_slope-percent-gradient_c": "النسبة المئوية والدرجات ونسبة 1:N من فرق المناسيب والمسافة، مع مثال محلول.",
+"art_slope-percent-gradient_title": "كيف تحسب الميل: النسبة المئوية والدرجات والنسبة | EngiGrid",
+"art_slope-percent-gradient_desc": "الميل كنسبة مئوية وكزاوية بالدرجات وكنسبة 1 إلى N: الصيغ ومثال محلول والتحويلات الشائعة.",
+"art_kw-to-amps_h": "من الكيلوواط إلى الأمبير: تيار الأحمال أحادية وثلاثية الطور",
+"art_kw-to-amps_c": "التيار من kW للطور الواحد والثلاثي، مع مثال محلول.",
+"art_kw-to-amps_title": "من kW إلى الأمبير: صيغة التيار أحادي وثلاثي الطور | EngiGrid",
+"art_kw-to-amps_desc": "كيف تحصل على التيار بالأمبير من القدرة بالكيلوواط للأحمال أحادية وثلاثية الطور، مع مثال محلول والحساب العكسي.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -1529,6 +1541,18 @@ var T={
 "art_latlon-to-utm_c": "UTM zone, easting and northing from a GPS point, with a worked example.",
 "art_latlon-to-utm_title": "How to Convert Latitude and Longitude to UTM Coordinates | EngiGrid",
 "art_latlon-to-utm_desc": "Find the UTM zone, hemisphere, easting and northing for a GPS point, with a worked example for Damascus and the common mistakes.",
+"art_concrete-slab-volume_h": "How to calculate concrete volume for slabs and columns",
+"art_concrete-slab-volume_c": "Volume for slabs and round columns, with a worked example and waste.",
+"art_concrete-slab-volume_title": "Concrete Volume for Slabs and Columns: Formula and Example | EngiGrid",
+"art_concrete-slab-volume_desc": "Concrete volume for rectangular slabs and round columns: the formulas, a worked example with waste, and ordering tips.",
+"art_slope-percent-gradient_h": "Slope percentage, angle and ratio explained",
+"art_slope-percent-gradient_c": "Percent, degrees and 1:N ratio from rise and run, with a worked example.",
+"art_slope-percent-gradient_title": "How to Calculate Slope: Percent, Degrees and Ratio | EngiGrid",
+"art_slope-percent-gradient_desc": "Slope as a percentage, an angle in degrees and a 1 to N ratio: the formulas, a worked example and common conversions.",
+"art_kw-to-amps_h": "kW to amps: single-phase and three-phase current",
+"art_kw-to-amps_c": "Current from kW for single and three phase, with a worked example.",
+"art_kw-to-amps_title": "kW to Amps: Single-Phase and Three-Phase Current | EngiGrid",
+"art_kw-to-amps_desc": "How to get current in amps from power in kW for single-phase and three-phase loads, with a worked example and the reverse calculation.",
 "site_name": "EngiGrid"
 }
 };
