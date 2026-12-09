@@ -286,6 +286,6 @@ sm+='</urlset>\n'
 open('sitemap.xml','w').write(sm)
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 # Cloudflare Pages redirects: the English site lives at / and /<path>, so /en and /en/* go there permanently
-open('_redirects','w').write('/en/ / 301\n/en / 301\n/en/* /:splat 301\n')
+open('_redirects','w').write('/ar /ar/index.html 200\n/en/ / 301\n/en / 301\n/en/* /:splat 301\n')
 open('favicon.svg','w').write(open(os.path.join(SRC,'engigrid_logo_variant_1_icon.svg')).read())
 print('built', len(T['en']),'keys')
