@@ -1,16 +1,16 @@
 # Test report
 
-Run date: 9 December 2026 (batch 3). Code: the batch on top of PR #16 (see the git history for the exact commit).
+Run date: 9 December 2026 (batch 4). Code: the batch on top of the merged batch 3 and content batch 1 (see the git history for the exact commit).
 
 ## What was run
 
 | Command | Result |
 |---|---|
-| `node test.js` | 335 checks passed, 0 failed (ALL PASSED) |
+| `node test.js` | 370 checks passed, 0 failed (ALL PASSED) |
 | `python3 src/uitest.py`, run in slices because of the tool time limit | 0 failures |
-| Phone overflow check (390 px wide), every page in English and Arabic | 38 pages x 2 languages, plus the new Concrete Mix page, no horizontal scroll |
+| Phone overflow check (390 px wide), every page in English and Arabic | every page, plus the batch 4 tool and guide pages, no horizontal scroll |
 | Metadata and SEO check, every page in both languages | all passed |
-| Sitemap | 82 URLs with hreflang |
+| Sitemap | 100 URLs with hreflang |
 
 The preview and production checks are recorded in the pull request that adds this file.
 
@@ -57,6 +57,7 @@ concrete mix max rel err (hand formula, volumes add to dry volume) = 7.105427357
 | Manning full pipe, partly full pipe | 140 | 3e-15 relative |
 | Voltage drop, pump, motor, rebar, line, polygon area | 440 | rounding only |
 | Concrete mix materials | 60 | rounding only |
+| Block wall, stairs, column stirrups | 90 | rounding only, each case against a hand calculation (11.6 blocks/m2, 18 risers of 0.1611 m, 21 stirrups of 1.44 m) |
 
 ## Not covered
 
