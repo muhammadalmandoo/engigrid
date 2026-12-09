@@ -333,4 +333,17 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('sv total', sv.total, 60.08296, 1e-4); eq('sv usable', sv.usable, 54.07467, 1e-4); eq('sv t', sv.tonnes, 40.55600, 1e-4);
 })();
 
+
+// ---------- batch 6: energy ----------
+(function(){
+  var p=c.pvYield(5,5,80);
+  eq('pv day', p.daily, 20, 1e-9); eq('pv month', p.monthly, 600, 1e-9); eq('pv year', p.yearly, 7300, 1e-9);
+  var o=c.offGrid(10,2,80,48,5);
+  eq('og bank', o.bankKwh, 25, 1e-9); eq('og ah', o.bankAh, 520.8333333, 1e-6); eq('og pv', o.pvKwp, 2.6666666, 1e-6);
+  var w=c.windPower(10,8,1.225,0.4);
+  eq('wp area', w.area, 78.5398163, 1e-6); eq('wp wind', w.windKw, 24.6300864, 1e-5); eq('wp out', w.outputKw, 9.8520346, 1e-5);
+  var b=c.boilerFuel(1000,20,2700,85,35.5);
+  eq('bf heat', b.heatKw, 726.7222222, 1e-5); eq('bf fuel', b.fuelKw, 854.9673202, 1e-5); eq('bf m3', b.fuelM3h, 86.7009113, 1e-5);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
