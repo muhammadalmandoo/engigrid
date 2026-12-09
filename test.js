@@ -240,4 +240,38 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('stirrup weight waste', x.weightWithWaste, x.weight * 1.05, 1e-12); eq('stirrup total length', x.totalLength, 21 * 1.44, 1e-12);
   const two = c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 2, 0); eq('stirrup two columns', two.weight, 2 * x.weight, 1e-12);
   console.log('stirrups invalid null:', c.stirrups(3, 0, 0.3, 0.5, 0.04, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.3, 0.15, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 0.5, 0) === null); }
+
+// ---- batch 5: electrical part 1 ----
+{ const x = c.pfCorrect(100, 0.8, 0.95, 400, 50, 3);
+  eq('pf s1', x.s1, 125); eq('pf q1', x.q1, 75); eq('pf s2', x.s2, 105.26315789); eq('pf q2', x.q2, 32.8681, 1e-4);
+  eq('pf qc', x.qc, 42.1319, 1e-4); eq('pf cap uF', x.cap * 1e6, 838.2, 1e-3); eq('pf cap per phase', x.capPerPhase * 1e6, 279.4, 1e-3);
+  eq('pf i1', x.i1, 180.4217, 1e-4); eq('pf i2', x.i2, 151.9345, 1e-4); eq('pf red', x.redPct, 15.7895, 1e-4);
+  console.log('pf invalid null:', c.pfCorrect(100, 0.9, 0.8, 400, 50, 3) === null && c.pfCorrect(0, 0.8, 0.95, 400, 50, 3) === null && c.pfCorrect(100, 0.8, 1.2, 400, 50, 3) === null); }
+{ const x = c.transformer(400, 0.85, 80, 20, 400, 11, 3);
+  eq('xfmr load kva', x.loadKva, 376.4706, 1e-4); eq('xfmr need', x.needKva, 451.7647, 1e-4); eq('xfmr size', x.size, 500);
+  eq('xfmr loading', x.loading, 75.2941, 1e-4); eq('xfmr ipri', x.iPri, 26.2436, 1e-4); eq('xfmr isec', x.iSec, 721.6878, 1e-4);
+  eq('xfmr next size up', c.transformer(100, 0.9, 100, 0, 400, 11, 3).size, 125);
+  console.log('xfmr invalid null:', c.transformer(0, 0.85, 80, 20, 400, 11, 3) === null && c.transformer(400, 0, 80, 20, 400, 11, 3) === null); }
+{ const x = c.motorFlc(15, 400, 0.86, 91, 3);
+  eq('flc input kw', x.inputKw, 16.4835, 1e-4); eq('flc kva', x.kva, 19.1679, 1e-4); eq('flc current', x.current, 27.6650, 1e-4);
+  eq('flc losses', x.losses, 1.4835, 1e-4); eq('flc hp', x.hp, 20.1156, 1e-4);
+  eq('flc single phase', c.motorFlc(2.2, 230, 0.85, 88, 1).current, 12.7877, 1e-4);
+  console.log('flc invalid null:', c.motorFlc(15, 0, 0.86, 91, 3) === null && c.motorFlc(15, 400, 0.86, 0, 3) === null); }
+{ const x = c.conduitFill('25', 4.5, 4, 40);
+  eq('conduit area', x.conduitArea, 359.6803, 1e-4); eq('conduit cond area', x.condArea, 15.9043, 1e-4);
+  eq('conduit fill', x.fill, 17.6879, 1e-4); eq('conduit max', x.max, 9); eq('conduit spare', x.spare, 5);
+  console.log('conduit invalid null:', c.conduitFill('99', 4.5, 4, 40) === null && c.conduitFill('25', 0, 4, 40) === null); }
+{ const x = c.earthConductor(95); eq('earth need', x.need, 47.5); eq('earth size', x.size, 50);
+  eq('earth small', c.earthConductor(10).size, 10); eq('earth mid', c.earthConductor(25).size, 16);
+  console.log('earth invalid null:', c.earthConductor(0) === null); }
+{ const x = c.shortCircuit(1000, 6, 400, 0);
+  eq('sc zt ohm', x.zt, 0.0096, 1e-9); eq('sc isc1 ka', x.isc1 / 1000, 24.0563, 1e-4); eq('sc mva1', x.mva1, 16.6667, 1e-4);
+  const y = c.shortCircuit(1000, 6, 400, 5);
+  eq('sc ztot', y.ztot, 0.0146, 1e-9); eq('sc isc2 ka', y.isc2 / 1000, 15.8178, 1e-4);
+  console.log('sc invalid null:', c.shortCircuit(0, 6, 400, 0) === null && c.shortCircuit(1000, 0, 400, 0) === null); }
+{ const x = c.lighting(12, 8, 300, 3000, 0.6, 0.8, 36);
+  eq('lux area', x.area, 96); eq('lux n', x.n, 20); eq('lux actual', x.actual, 300); eq('lux density', x.density, 7.5);
+  eq('lux rounds up', c.lighting(5, 4, 300, 3000, 0.6, 0.8, 36).n, 5);
+  console.log('lux invalid null:', c.lighting(0, 8, 300, 3000, 0.6, 0.8, 36) === null && c.lighting(12, 8, 300, 3000, 1.5, 0.8, 36) === null); }
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
