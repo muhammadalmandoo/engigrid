@@ -511,3 +511,30 @@ AR.update({
 })
 EN.update({'e_pcross':'The edges cross, touch or overlap, so the shape has no single area and none is shown. Enter the points in order around the boundary and remove repeated points.','cl_h_1209':'9 December 2026','cl_1209':'A polygon whose edges cross, touch or overlap now shows an error instead of an area (survey and GPS area tools). Crossing and touching checks now tolerate tiny rounding differences, including UTM-size coordinates. Persian and Arabic-Indic digits and the Arabic decimal mark now work the same in every field, including degrees, minutes and seconds. Cards on the home and field pages open only from their button. Updated the home page description.'})
 AR.update({'e_pcross':'الأضلاع تتقاطع أو تتلامس أو تتداخل، فلا توجد للشكل مساحة واحدة ولذلك لا تُعرض. أدخل النقاط بالترتيب حول الحدود واحذف النقاط المكررة.','cl_h_1209':'9 ديسمبر 2026','cl_1209':'المضلع الذي تتقاطع أضلاعه أو تتلامس أو تتداخل صار يعرض رسالة خطأ بدل المساحة (أداتا المساحة من الإحداثيات ومن GPS). فحص التقاطع والتلامس صار يتسامح مع فروق التقريب الصغيرة جداً، بما فيها إحداثيات بحجم UTM. الأرقام الفارسية والهندية العربية والفاصلة العشرية العربية صارت تعمل بالطريقة نفسها في كل الحقول، بما فيها الدرجات والدقائق والثواني. البطاقات في الصفحة الرئيسية وصفحات المجالات تُفتح من زرها فقط. تحديث وصف الصفحة الرئيسية.'})
+
+
+# ---- 9 Dec 2026 batch 2: example button, home search, report formula, input hints, leveling misclosure, rebar table ----
+EN.update({
+'ex_btn':'Example','srch_l':'Find a calculator','srch_none':'No calculator matches your search.','rep_formula':'Formula',
+'s_hint':'Angles: decimal degrees, gon, radians or DMS such as 36°52\'11.6" (36 52 11.6 also works). Arabic and Persian digits and the Arabic decimal mark are accepted. Minutes and seconds must be below 60.',
+'s_pts_hint':'Separate E and N with a comma, an Arabic comma, a semicolon or a space. The first point may be repeated at the end. Edges must not cross.',
+'h_pts_hint':'Latitude then longitude, in decimal degrees or DMS. The points must go around the area in order and the edges must not cross.',
+'l_dist':'Misclosure','l_dist_no':'Report only','l_dist_eq':'Spread equally over the instrument setups',
+'l_adj':'adjusted','l_w_needclose':'Enter the known closing level to spread the misclosure.',
+'l_n5':'Spreading the misclosure equally per instrument setup is one common rule. Your specification may ask for another rule, such as by distance. Raw and adjusted levels are both shown.',
+'r_stock':'Stock bar length, m','r_tlenw':'Total length with waste, m','r_bars':'Stock bars needed','r_w_stock':'Stock bars = total length with waste ÷ stock length, rounded up. This assumes offcuts are reused. If every bar is cut from its own stock bar, you need more.',
+'r_tbl_h':'Standard bar weights (theoretical)','r_tbl_d':'Diameter, mm','r_tbl_k':'Weight, kg/m','r_tbl_n':'Theoretical weights from area × 7850 kg/m³. Rolled bars differ slightly, so use the supplier table for orders.',
+'cl_h_1209b':'9 December 2026 (batch 2)','cl_1209b':'Added an Example button to every tool and a search box on the home page. Copy and print reports now include the formula. Leveling can spread the misclosure over the instrument setups. Rebar shows the number of stock bars and a table of standard bar weights. Input format hints for the survey tools. Five new learning articles, ten in total, each with a solved example from the tested calculators.',
+})
+AR.update({
+'ex_btn':'مثال','srch_l':'ابحث عن حاسبة','srch_none':'ما في حاسبة تطابق بحثك.','rep_formula':'المعادلة',
+'s_hint':'الزوايا: درجات عشرية أو غراد أو راديان أو DMS مثل 36°52\'11.6" (و 36 52 11.6 تعمل أيضاً). الأرقام العربية والفارسية والفاصلة العشرية العربية مقبولة. يجب أن تكون الدقائق والثواني أقل من 60.',
+'s_pts_hint':'افصل E عن N بفاصلة أو فاصلة عربية أو فاصلة منقوطة أو مسافة. يمكن تكرار النقطة الأولى في النهاية. يجب ألا تتقاطع الأضلاع.',
+'h_pts_hint':'خط العرض ثم خط الطول، بالدرجات العشرية أو DMS. يجب أن تدور النقاط حول المنطقة بالترتيب وألا تتقاطع الأضلاع.',
+'l_dist':'خطأ الإقفال','l_dist_no':'عرضه فقط','l_dist_eq':'توزيعه بالتساوي على مواضع الجهاز',
+'l_adj':'معدّل','l_w_needclose':'أدخل منسوب الإقفال المعروف لتوزيع خطأ الإقفال.',
+'l_n5':'توزيع خطأ الإقفال بالتساوي على مواضع الجهاز قاعدة شائعة. قد تطلب مواصفاتك قاعدة أخرى، مثل التوزيع حسب المسافة. تُعرض المناسيب الخام والمعدّلة معاً.',
+'r_stock':'طول القضيب الأصلي (من المصنع)، م','r_tlenw':'الطول الكلي مع الهدر، م','r_bars':'عدد القضبان الأصلية المطلوبة','r_w_stock':'عدد القضبان = الطول الكلي مع الهدر ÷ طول القضيب الأصلي، مقرّباً للأعلى. هذا يفترض إعادة استخدام القصاصات. إذا قُطع كل قضيب من قضيب أصلي خاص به فستحتاج عدداً أكبر.',
+'r_tbl_h':'أوزان القضبان القياسية (نظرية)','r_tbl_d':'القطر، مم','r_tbl_k':'الوزن، كغ/م','r_tbl_n':'أوزان نظرية من المساحة × 7850 كغ/م³. القضبان المدرفلة تختلف قليلاً، فاستخدم جدول المورّد عند الطلب.',
+'cl_h_1209b':'9 ديسمبر 2026 (الدفعة الثانية)','cl_1209b':'أُضيف زر «مثال» لكل أداة وصندوق بحث في الصفحة الرئيسية. نسخ التقرير وطباعته صارا يتضمنان المعادلة. أداة التسوية صارت توزّع خطأ الإقفال على مواضع الجهاز. أداة الحديد تعرض عدد القضبان الأصلية وجدول أوزان القضبان القياسية. تلميحات لصيغ الإدخال في أدوات المساحة. خمس مقالات تعليمية جديدة (المجموع عشر)، كل واحدة بمثال محلول من الحاسبات المختبَرة.',
+})
