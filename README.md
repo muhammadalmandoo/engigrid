@@ -6,7 +6,7 @@ Live site: https://engigrid.pages.dev
 
 ## Tools
 
-- Civil: [asphalt](https://engigrid.pages.dev/asphalt), [concrete volume](https://engigrid.pages.dev/concrete), [concrete mix](https://engigrid.pages.dev/concrete-mix), [rebar weight](https://engigrid.pages.dev/rebar), [cut and fill](https://engigrid.pages.dev/earthwork), [slope](https://engigrid.pages.dev/slope), [pipe slope](https://engigrid.pages.dev/pipe-slope). Field page: `/civil`.
+- Civil: [asphalt](https://engigrid.pages.dev/asphalt), [concrete volume](https://engigrid.pages.dev/concrete), [concrete mix](https://engigrid.pages.dev/concrete-mix), [block wall](https://engigrid.pages.dev/block), [stairs](https://engigrid.pages.dev/stairs), [column stirrups](https://engigrid.pages.dev/stirrups), [rebar weight](https://engigrid.pages.dev/rebar), [cut and fill](https://engigrid.pages.dev/earthwork), [slope](https://engigrid.pages.dev/slope), [pipe slope](https://engigrid.pages.dev/pipe-slope). Field page: `/civil`.
 - Surveying: [survey](https://engigrid.pages.dev/survey) (inverse, forward, polygon area, angle converter), [leveling](https://engigrid.pages.dev/leveling) (height of instrument, rise and fall), [coordinates](https://engigrid.pages.dev/coordinates) (lat/lon and UTM), [GPS polygon area](https://engigrid.pages.dev/geo-area). Field page: `/surveying`.
 - Mechanical: [pipe pressure drop](https://engigrid.pages.dev/pipe-pressure-drop), [pump power](https://engigrid.pages.dev/pump-power), [motor torque and speed](https://engigrid.pages.dev/motor). Field page: `/mechanical`.
 - Electrical: [cable voltage drop and size](https://engigrid.pages.dev/voltage-drop), [power and current](https://engigrid.pages.dev/electrical-power). Field page: `/electrical`.
