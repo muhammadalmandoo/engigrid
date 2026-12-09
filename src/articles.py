@@ -650,3 +650,77 @@ ar=dict(h1='عزم المحرك من الكيلوواط والدورات، وا�
 <h2>انتبه إلى</h2>
 <ul><li>استخدم السرعة المقننة من لوحة المحرك لا السرعة التزامنية للحصول على العزم المقنن.</li><li>هذا العزم عند النقطة المقننة. عزم الإقلاع والعزم الأقصى مختلفان ويأتيان من ورقة بيانات المحرك.</li><li>علبة التروس تغيّر السرعة والعزم، فيزيد العزم كلما نقصت السرعة. استخدم السرعة عند العمود الذي تنظر إليه.</li><li>يجب أن يكون عدد الأقطاب زوجياً.</li></ul>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['electrical-engineering-calculations']=dict(tool='/electrical',
+en=dict(h1='What you calculate in electrical work, and how to check it',
+ title='Electrical Calculations: Load Current, Cable and Drop | EngiGrid',
+ desc='The core electrical numbers on site: load current, voltage drop, cable size and power factor, with a worked example and simple hand checks.',
+ card='Load current, voltage drop and cable size, with hand checks.',
+ body='''<p>Most electrical questions on site come down to three numbers: how much current a load draws, how much voltage it loses along the cable, and which cable size covers both. The rest of the discipline builds on those.</p>
+<h2>What you calculate</h2>
+<ul><li>Load current from power: I = P ÷ (√3 × V × cos φ) for three-phase, and I = P ÷ (V × cos φ) for single-phase.</li><li>Apparent power: kVA = kW ÷ cos φ.</li><li>Voltage drop along the run, from the current, the length, and the cable resistance and reactance.</li><li>The smallest standard cable that meets the drop limit, usually 3% for lighting and 5% for other loads, subject to your local code.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nS = P ÷ cos φ\nDrop = k × I × L × (R × cos φ + X × sin φ)')+'''
+<h2>Worked example</h2>
+<p>A 15 kW load on a 400 V three-phase supply at power factor 0.9.</p>
+<ul><li>Current = 15,000 ÷ (1.732 × 400 × 0.9) = 24.06 A</li><li>Apparent power = 15 ÷ 0.9 = 16.67 kVA</li><li>Reactive power = 7.26 kvar</li></ul>
+<p>The same 15 kW on a 230 V single-phase supply draws 72.46 A, about three times as much. That is why larger loads are run on three phases.</p>
+<p>Now a 35 mm² copper cable, 100 m long, carrying 100 A at power factor 0.9 on 400 V: the drop is 10.63 V, which is 2.66%, so the voltage at the load is 389.4 V. That passes a 3% limit.</p>
+<h2>How to verify a result</h2>
+<ul><li>Work the power back: √3 × 400 × 24.06 × 0.9 = 15,000 W. If it does not come back, the formula or the units are wrong.</li><li>Keep the rough currents in mind: 1 kW at 230 V is about 4.3 A at unity power factor, and 1 kW at 400 V three-phase is about 1.4 A.</li><li>Turn the drop into a percentage before comparing it with a limit, because the limit is a share of the supply voltage.</li><li>Look at the voltage at the load, not only at the drop, when the equipment is sensitive.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Current capacity. A cable can pass the drop check and still overheat. Check ampacity for the installation method, grouping and temperature.</li><li>Short-circuit withstand and protection settings.</li><li>Motor starting current, which causes a bigger temporary drop.</li><li>Harmonics, which matter when much of the load is electronic.</li></ul>
+<p>The electrical calculators on the site do this arithmetic and show the formula behind each result.</p>'''),
+ar=dict(h1='شو بتحسب بالكهرباء وكيف تتحقق من النتيجة',
+ title='حسابات الكهرباء: تيار الحمل وهبوط الجهد ومقطع الكابل | EngiGrid',
+ desc='الأرقام الكهربائية الأساسية في الموقع: تيار الحمل وهبوط الجهد ومقطع الكابل ومعامل القدرة، مع مثال محلول وفحوص يدوية سريعة.',
+ card='تيار الحمل وهبوط الجهد ومقطع الكابل، مع فحوص يدوية.',
+ body='''<p>معظم أسئلة الكهرباء في الموقع ترجع لثلاثة أرقام: كم يسحب الحمل من تيار، وكم يفقد من جهد على طول الكابل، وأي مقطع كابل يغطي الاثنين. وباقي التخصص مبني على هالأرقام.</p>
+<h2>شو بتحسب</h2>
+<ul><li>تيار الحمل من القدرة: I = P ÷ (√3 × V × cos φ) لثلاثة أطوار، و I = P ÷ (V × cos φ) لطور واحد.</li><li>القدرة الظاهرية: kVA = kW ÷ cos φ.</li><li>هبوط الجهد على المسار، من التيار والطول ومقاومة الكابل ومفاعلته.</li><li>أصغر مقطع كابل قياسي يحقق حد الهبوط، وهو عادة 3% للإنارة و5% لباقي الأحمال، حسب الكود المحلي عندك.</li></ul>
+'''+F('I = P ÷ (√3 × V × cos φ)\nS = P ÷ cos φ\nDrop = k × I × L × (R × cos φ + X × sin φ)')+'''
+<h2>مثال محلول</h2>
+<p>حمل 15 kW على شبكة 400 فولت ثلاثة أطوار بمعامل قدرة 0.9.</p>
+<ul><li>التيار = 15,000 ÷ (1.732 × 400 × 0.9) = 24.06 أمبير</li><li>القدرة الظاهرية = 15 ÷ 0.9 = 16.67 kVA</li><li>القدرة الردية = 7.26 kvar</li></ul>
+<p>ونفس الـ15 kW على 230 فولت بطور واحد تسحب 72.46 أمبير، أي نحو ثلاثة أضعاف. ولهذا تُشغّل الأحمال الكبيرة على ثلاثة أطوار.</p>
+<p>وكابل نحاس 35 مم² بطول 100 م يحمل 100 أمبير بمعامل قدرة 0.9 على 400 فولت: الهبوط 10.63 فولت أي 2.66%، فيكون الجهد عند الحمل 389.4 فولت. وهذا يجتاز حد 3%.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>رجّع القدرة من التيار: √3 × 400 × 24.06 × 0.9 = 15,000 واط. إذا ما رجعت، فالصيغة أو الوحدات غلط.</li><li>احفظ التيارات التقريبية: 1 kW على 230 فولت نحو 4.3 أمبير عند معامل قدرة واحد، و1 kW على 400 فولت ثلاثة أطوار نحو 1.4 أمبير.</li><li>حوّل الهبوط إلى نسبة مئوية قبل ما تقارنه بالحد، لأن الحد نسبة من جهد التغذية.</li><li>انظر إلى الجهد عند الحمل نفسه، لا إلى الهبوط فقط، إذا كان الجهاز حساساً.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>سعة الحمل الحالية للكابل. الكابل ممكن ينجح بفحص الهبوط ويظل يسخن. راجع الجدول حسب طريقة التمديد والتجميع ودرجة الحرارة.</li><li>تحمّل القصر وإعدادات الحماية.</li><li>تيار إقلاع المحركات، اللي يسبب هبوطاً مؤقتاً أكبر.</li><li>التوافقيات، وهي مهمة لما يكون معظم الحمل إلكترونياً.</li></ul>
+<p>حاسبات الكهرباء على الموقع تعمل هالحسابات وتعرض الصيغة وراء كل نتيجة.</p>'''))
+
+ARTICLES['mechanical-engineering-calculations']=dict(tool='/mechanical',
+en=dict(h1='What you calculate in mechanical work, and how to check it',
+ title='Mechanical Calculations: Flow, Pressure Drop, Power, Torque | EngiGrid',
+ desc='The core mechanical numbers for pipes and machines: velocity, pressure drop, pump power and motor torque, with a worked example and hand checks.',
+ card='Flow, pressure drop, pump power and motor torque, with hand checks.',
+ body='''<p>Mechanical work on a plant or a machine follows one chain: a flow has to move through a pipe, the pipe costs pressure, a pump pays that cost, and a motor turns the pump. Each link has one number that decides the next.</p>
+<h2>The chain</h2>
+<ul><li>Velocity from flow and diameter: v = Q ÷ (π × D² ÷ 4).</li><li>Pressure drop from the Darcy-Weisbach equation, which needs a friction factor from the Reynolds number and the pipe roughness.</li><li>Pump power in three steps: hydraulic, then shaft, then the power the motor draws.</li><li>Motor torque from power and speed: T = 9550 × kW ÷ rpm.</li></ul>
+'''+F('v = Q ÷ (π × D² ÷ 4)\nΔp = f × (L ÷ D) × ρ × v² ÷ 2\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm')+'''
+<h2>Worked example</h2>
+<p>10 L/s of water in a 100 mm steel pipe, 100 m long, roughness 0.045 mm.</p>
+<ul><li>Velocity = 0.010 ÷ 0.007854 = 1.273 m/s</li><li>Reynolds number 127,324, friction factor 0.0196</li><li>Pressure drop 15.88 kPa, head loss 1.619 m</li></ul>
+<p>A pump lifting 30 m at 10 L/s, with 70% pump efficiency and a 90% motor, needs 2.942 kW hydraulically, 4.203 kW at the shaft and 4.670 kW at the motor input, so the next standard motor is 5.5 kW. A 15 kW motor at 1450 rpm delivers 98.79 N·m.</p>
+<h2>How to verify a result</h2>
+<ul><li>Close the flow loop: 1.273 m/s × 0.007854 m² = 0.010 m³/s. If it does not, the area or the units are wrong.</li><li>Follow the power chain: 2.942 ÷ 0.70 = 4.203, and 4.203 ÷ 0.90 = 4.670. Every efficiency makes the number bigger, never smaller.</li><li>Use the quick torque rule: 9550 × 15 ÷ 1450 = 98.8 N·m.</li><li>Sanity-check the velocity. Water pipes below 0.5 m/s silt up, and above 3 m/s they wear and lose a lot of pressure.</li><li>Check the flow regime. A Reynolds number under 2300 means laminar flow and a different friction factor.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Fittings, valves and bends, which add their own losses.</li><li>NPSH and cavitation at the pump suction.</li><li>Transients, water hammer and vibration.</li><li>Material strength, which is a separate check with its own code.</li></ul>
+<p>The mechanical calculators on the site do this arithmetic and show the formula behind each result.</p>'''),
+ar=dict(h1='شو بتحسب بالميكانيك وكيف تتحقق من النتيجة',
+ title='حسابات الميكانيك: التصريف وهبوط الضغط والقدرة والعزم | EngiGrid',
+ desc='الأرقام الميكانيكية الأساسية للأنابيب والآلات: السرعة وهبوط الضغط وقدرة المضخة وعزم المحرك، مع مثال محلول وفحوص يدوية.',
+ card='التصريف وهبوط الضغط وقدرة المضخة وعزم المحرك، مع فحوص يدوية.',
+ body='''<p>الشغل الميكانيكي في معمل أو آلة يمشي بسلسلة واحدة: تصريف لازم يتحرك بأنبوب، والأنبوب بيكلّف ضغط، والمضخة بتدفع هالكلفة، والمحرك بيدوّر المضخة. وكل حلقة فيها رقم واحد بيحدد اللي بعده.</p>
+<h2>السلسلة</h2>
+<ul><li>السرعة من التصريف والقطر: v = Q ÷ (π × D² ÷ 4).</li><li>هبوط الضغط من معادلة دارسي-فايسباخ، وهي تحتاج معامل احتكاك من رقم رينولدز وخشونة الأنبوب.</li><li>قدرة المضخة على ثلاث درجات: الهيدروليكية، ثم على العمود، ثم اللي يسحبه المحرك من الشبكة.</li><li>عزم المحرك من القدرة والسرعة: T = 9550 × kW ÷ rpm.</li></ul>
+'''+F('v = Q ÷ (π × D² ÷ 4)\nΔp = f × (L ÷ D) × ρ × v² ÷ 2\nP = ρ × g × Q × H ÷ η\nT = 9550 × kW ÷ rpm')+'''
+<h2>مثال محلول</h2>
+<p>10 لتر/ث ماء بأنبوب فولاذي 100 مم، طوله 100 م وخشونته 0.045 مم.</p>
+<ul><li>السرعة = 0.010 ÷ 0.007854 = 1.273 م/ث</li><li>رقم رينولدز 127,324 ومعامل الاحتكاك 0.0196</li><li>هبوط الضغط 15.88 kPa وفاقد الضاغط 1.619 م</li></ul>
+<p>ومضخة ترفع 30 م بتصريف 10 لتر/ث بكفاءة مضخة 70% ومحرك 90%: تحتاج 2.942 kW هيدروليكياً، و4.203 kW على العمود، و4.670 kW عند مدخل المحرك، فأقرب محرك قياسي 5.5 kW. ومحرك 15 kW عند 1450 دورة/دقيقة يعطي عزماً 98.79 نيوتن·م.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>أغلق حلقة التصريف: 1.273 م/ث × 0.007854 م² = 0.010 م³/ث. إذا ما طلعت، فالمساحة أو الوحدات غلط.</li><li>اتبع سلسلة القدرة: 2.942 ÷ 0.70 = 4.203، و4.203 ÷ 0.90 = 4.670. كل كفاءة تكبّر الرقم، ولا تصغّره أبداً.</li><li>استخدم قاعدة العزم السريعة: 9550 × 15 ÷ 1450 = 98.8 نيوتن·م.</li><li>راجع السرعة بالحس الهندسي: أنابيب الماء تحت 0.5 م/ث تترسب فيها الأوساخ، وفوق 3 م/ث تتآكل وتفقد ضغطاً كبيراً.</li><li>تحقق من نظام الجريان: رقم رينولدز تحت 2300 يعني جرياناً صفحياً ومعامل احتكاك مختلف.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الوصلات والصمامات والأكواع، ولها فواقدها الخاصة.</li><li>NPSH والكهفية عند مدخل المضخة.</li><li>الظواهر العابرة والمطرقة المائية والاهتزاز.</li><li>مقاومة المواد، وهي فحص منفصل بكود خاص فيه.</li></ul>
+<p>حاسبات الميكانيك على الموقع تعمل هالحسابات وتعرض الصيغة وراء كل نتيجة.</p>'''))
