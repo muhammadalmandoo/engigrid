@@ -584,12 +584,57 @@
     return v * t[from] / t[to];
   }
 
+
+  // ---------- Block wall quantity ----------
+  // wall length/height m, openings m2, block length/height/thickness m, mortar joint m, mortar parts, waste %
+  var MORTAR_DRY = 1.33; // wet mortar -> dry loose materials
+  function blockWall(len, hgt, openM2, bl, bh, bt, joint, pc, ps, wastePct) {
+    if (bad([len, hgt, openM2, bl, bh, bt, joint, pc, ps, wastePct])) return null;
+    if (len <= 0 || hgt <= 0 || openM2 < 0 || bl <= 0 || bh <= 0 || bt <= 0 || joint < 0 || pc <= 0 || ps < 0 || wastePct < 0) return null;
+    var gross = len * hgt, net = gross - openM2;
+    if (net <= 0) return null;
+    var modW = bl + joint, modH = bh + joint, perM2 = 1 / (modW * modH);
+    var blocksNet = net * perM2, blocks = Math.ceil(blocksNet * (1 + wastePct / 100) - 1e-9);
+    var wallVol = net * bt, blockVol = blocksNet * bl * bh * bt;
+    var mortarWet = wallVol - blockVol; if (mortarWet < 0) mortarWet = 0;
+    var mortarDry = mortarWet * MORTAR_DRY, sum = pc + ps;
+    var cementM3 = mortarDry * pc / sum, sandM3 = mortarDry * ps / sum, cementKg = cementM3 * CEMENT_KG_M3;
+    return { grossArea: gross, area: net, perM2: perM2, blocksNet: blocksNet, blocks: blocks,
+      courses: Math.floor(hgt / modH + 1e-9), wallVolume: wallVol, mortarWet: mortarWet, mortarDry: mortarDry,
+      cementKg: cementKg, bags: cementKg / BAG_KG, sandM3: sandM3 };
+  }
+
+  // ---------- Stair steps ----------
+  function stairs(totalRise, riserTarget, tread, width, wastePct) {
+    if (bad([totalRise, riserTarget, tread, width, wastePct])) return null;
+    if (totalRise <= 0 || riserTarget <= 0 || tread <= 0 || width <= 0 || wastePct < 0) return null;
+    var risers = Math.max(1, Math.ceil(totalRise / riserTarget - 1e-9));
+    var riser = totalRise / risers, treads = risers - 1, going = treads * tread;
+    var pitch = Math.atan(riser / tread) * 180 / PI, stringer = Math.sqrt(going * going + totalRise * totalRise);
+    var vol = treads * 0.5 * riser * tread * width;
+    return { risers: risers, riser: riser, treads: treads, going: going, pitch: pitch, stringer: stringer,
+      comfort: 2 * riser + tread, volume: vol, volumeWithWaste: vol * (1 + wastePct / 100) };
+  }
+
+  // ---------- Column stirrups ----------
+  function stirrups(colH, spacing, b, h, cover, diaMm, cols, wastePct) {
+    if (bad([colH, spacing, b, h, cover, diaMm, cols, wastePct])) return null;
+    if (colH <= 0 || spacing <= 0 || b <= 0 || h <= 0 || cover < 0 || diaMm <= 0 || cols < 1 || Math.floor(cols) !== cols || wastePct < 0) return null;
+    if (2 * cover >= Math.min(b, h)) return null;
+    var n = Math.floor(colH / spacing + 1e-9) + 1;
+    var perim = 2 * ((b - 2 * cover) + (h - 2 * cover)), hooks = 2 * 10 * diaMm / 1000;
+    var cut = perim + hooks, kgm = PI * diaMm * diaMm / 4 * 1e-6 * STEEL_DENSITY;
+    var per = cut * kgm, total = per * n * cols;
+    return { count: n, perimeter: perim, hooks: hooks, cutLength: cut, kgPerM: kgm, kgPerStirrup: per,
+      totalLength: cut * n * cols, weight: total, weightWithWaste: total * (1 + wastePct / 100) };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, adjustLevels: adjustLevels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
-    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull, manningPartial: manningPartial, mixMaterials: mixMaterials,
+    toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull, manningPartial: manningPartial, mixMaterials: mixMaterials, blockWall: blockWall, stairs: stairs, stirrups: stirrups,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     convert: convert, UNITS: UNITS
