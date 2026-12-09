@@ -714,3 +714,71 @@ ar=dict(h1='شو بتحسب بالميكانيك وكيف تتحقق من الن
 <h2>شو ما بتغطيه الحاسبات</h2>
 <ul><li>الوصلات والصمامات والأكواع، ولها فواقدها.</li><li>NPSH والكهفية ومنحنى المنظومة عند نقطة التشغيل.</li><li>انزلاق السير وتشحيم السلسلة ومعامل خدمة النقل.</li><li>التلوث والمساحة الإضافية اللي بيطلبها المبادل.</li></ul>
 <p>الحاسبات بتعرض الصيغة وراء كل نتيجة، فأي رقم ما بتقدر تعيده باليد هو رقم بدّه مراجعة.</p>'''))
+
+ARTICLES['hvac-engineering-calculations']=dict(tool='/hvac',
+en=dict(h1='What you calculate in HVAC work, and how to check it',
+ title='HVAC Calculations: Cooling Load, Duct Size, Air Changes | EngiGrid',
+ desc='The core HVAC numbers: cooling load from the fabric and the internal gains, duct size from flow and velocity, air changes per hour and chilled water flow, with hand checks.',
+ card='Cooling load, duct size, air changes and chilled water flow, with hand checks.',
+ body='''<p>An HVAC design answers four questions in order: how much heat the space gains, how much air must move to carry it away, how big the duct is, and how much chilled water feeds the coil. Each answer is the input to the next.</p>
+<h2>What you calculate</h2>
+<ul><li>Cooling load from the fabric, the people, the lights, the equipment and the ventilation air, split into sensible and latent.</li><li>Duct size from the flow and the velocity you allow.</li><li>Air changes per hour from the room volume and the supply flow.</li><li>Chilled water flow from the coil load and the temperature difference.</li></ul>
+'''+F('Q fabric = area × U × ΔT\nQ sensible = fabric + people × 75 + lights + equipment + 1.2 × L/s × ΔT\nQ latent = people × 55\nA = Q ÷ v, and D = √(4A ÷ π)\nAir changes = m³/h ÷ room volume\nChilled water m³/h = kW ÷ (1.163 × ΔT)')+'''
+<h2>Worked example</h2>
+<p>A 20 m² office with U = 2.5 W/m²K and a 10 K difference gains 500 W through the fabric. Two people add 150 W sensible and 110 W latent, and with 200 W of lighting and 300 W of equipment the room needs 1.15 kW sensible and 0.11 kW latent, which is 1.26 kW in total at a sensible heat ratio of 0.91.</p>
+<p>Moving 500 L/s at 5 m/s needs a duct of 0.1 m², which is 357 mm round or 447 by 224 mm rectangular. A 60 m³ room on 360 m³/h has 6 air changes an hour. A 10 kW coil with a 5 K difference needs 1.718 m³/h of chilled water.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the load per m² against the room type. Offices usually sit near 80 to 120 W/m², and a figure far outside that needs the assumptions checked.</li><li>Check the sensible heat ratio. With no latent gain it is 1.0, and a low ratio means the coil has to do a lot of dehumidifying.</li><li>Check the duct velocity: 4 to 6 m/s is normal for a main run, and above 8 m/s the duct becomes noisy.</li><li>Turn the air change rate back into flow, and the flow back into velocity, to close the loop.</li><li>Check that the chilled water difference of 5 to 7 K gives a flow you can actually pump.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Solar gain through glass, which needs the orientation and the shading.</li><li>Fresh air rates required by your local code.</li><li>Duct pressure loss and fan selection.</li><li>Part load, controls and humidity control.</li></ul>
+<p>Use the number as a design starting point, then check it against the room and the equipment you are actually installing.</p>'''),
+ar=dict(h1='شو بتحسب بتهوية وتكييف المباني وكيف تتحقق من النتيجة',
+ title='حسابات التكييف: حمل التبريد ومقطع الدكت وتبديل الهواء | EngiGrid',
+ desc='أرقام التكييف الأساسية: حمل التبريد من الجدران والأحمال الداخلية، ومقطع الدكت من التصريف والسرعة، وتبديل الهواء بالساعة، وتصريف الماء المبرد، مع فحوص يدوية.',
+ card='حمل التبريد ومقطع الدكت وتبديل الهواء وتصريف الماء المبرد، مع فحوص يدوية.',
+ body='''<p>تصميم التكييف بجاوب على أربع أسئلة بالترتيب: كم حرارة تكسبها الغرفة، وكم هواء لازم يمر ليشيلها، وشو مقطع الدكت، وكم ماء مبرد يغذي الملف. وكل جواب هو مدخل اللي بعده.</p>
+<h2>شو بتحسب</h2>
+<ul><li>حمل التبريد من الجدران والأشخاص والإنارة والمعدات وهواء التهوية، مقسّماً إلى محسوس وكامن.</li><li>مقطع الدكت من التصريف والسرعة المسموحة.</li><li>تبديل الهواء بالساعة من حجم الغرفة وتصريف التغذية.</li><li>تصريف الماء المبرد من حمل الملف وفرق الحرارة.</li></ul>
+'''+F('Q fabric = area × U × ΔT\nQ sensible = fabric + people × 75 + lights + equipment + 1.2 × L/s × ΔT\nQ latent = people × 55\nA = Q ÷ v, and D = √(4A ÷ π)\nAir changes = m³/h ÷ room volume\nChilled water m³/h = kW ÷ (1.163 × ΔT)')+'''
+<h2>مثال محلول</h2>
+<p>مكتب 20 م² بمعامل U = 2.5 واط/م²كلفن وفرق 10 كلفن يكسب 500 واط عبر الجدران. وشخصان يضيفان 150 واط محسوس و110 واط كامن، ومع 200 واط إنارة و300 واط معدات تحتاج الغرفة 1.15 kW محسوس و0.11 kW كامن، أي 1.26 kW إجمالاً بنسبة حرارة محسوسة 0.91.</p>
+<p>وتحريك 500 لتر/ث بسرعة 5 م/ث يحتاج دكت 0.1 م² أي 357 مم دائري أو 447×224 مم مستطيل. وغرفة 60 م³ على 360 م³/س فيها 6 تبديلات هواء بالساعة. وملف 10 kW بفرق 5 كلفن يحتاج 1.718 م³/س ماء مبرد.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>قارن الحمل لكل متر مربع بنوع الغرفة: المكاتب عادة بين 80 و120 واط/م²، ورقم بعيد عن هالمجال بيحتاج مراجعة الافتراضات.</li><li>راجع نسبة الحرارة المحسوسة: بدون حمل كامن تكون 1.0، ونسبة قليلة تعني أن الملف لازم يجفف هواءً كثيراً.</li><li>راجع سرعة الدكت: 4 إلى 6 م/ث طبيعية للخط الرئيسي، وفوق 8 م/ث يصير الدكت مزعج الصوت.</li><li>رجّع تبديل الهواء إلى تصريف، والتصريف إلى سرعة، لتغلق الحلقة.</li><li>تأكد أن فرق حرارة الماء المبرد بين 5 و7 كلفن يعطي تصريفاً قابلاً للضخ.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الكسب الشمسي من الزجاج، ويحتاج اتجاه الواجهة والتظليل.</li><li>معدلات الهواء النقي حسب الكود المحلي.</li><li>فاقد ضغط الدكت واختيار المروحة.</li><li>الحمل الجزئي والتحكم والرطوبة.</li></ul>
+<p>خُد الرقم كنقطة بداية للتصميم، ثم راجعه على الغرفة والمعدات اللي رح تركّبها فعلاً.</p>'''))
+
+ARTICLES['chemical-engineering-calculations']=dict(tool='/chem',
+en=dict(h1='What you calculate in chemical work, and how to check it',
+ title='Chemical Engineering Calculations: Velocity, Cv, Residence | EngiGrid',
+ desc='The core process numbers: pipe velocity and Reynolds number, valve Cv, residence time and dilution, with a worked example and hand checks.',
+ card='Velocity and Reynolds, valve Cv, residence time and dilution, with hand checks.',
+ body='''<p>Most process questions are about how fast a fluid moves, how much a valve passes, how long it stays in a vessel, and how far a solution must be diluted. All four are simple arithmetic once the units are consistent.</p>
+<h2>What you calculate</h2>
+<ul><li>Velocity and Reynolds number from the flow, the diameter, the density and the viscosity. The Reynolds number decides whether the flow is laminar or turbulent.</li><li>Valve Cv from the flow, the pressure drop and the specific gravity.</li><li>Residence time from the vessel volume and the flow.</li><li>Dilution from C1 × V1 = C2 × V2.</li></ul>
+'''+F('v = Q ÷ (π × D² ÷ 4)\nRe = ρ × v × D ÷ μ\nCv = Q × √(SG ÷ ΔP)\nτ = V ÷ Q, and C1 × V1 = C2 × V2')+'''
+<h2>Worked example</h2>
+<p>Water at 10 L/s in a 100 mm pipe, density 1,000 kg/m³ and viscosity 0.001 Pa s, runs at 1.273 m/s with a Reynolds number of 127,324, so the flow is turbulent.</p>
+<p>A valve passing 10 m³/h of water, specific gravity 1, at a drop of 1 bar needs a Cv of 10, which is Kv 8.65. A 5 m³ tank with 10 m³/h through it holds the liquid for 0.5 h, which is 30 minutes. Diluting a 10% stream down to 2% takes five times the volume: 10 m³ a day becomes 50 m³ a day, so 40 m³ of water is added.</p>
+<h2>How to verify a result</h2>
+<ul><li>Close the flow loop: velocity times area must give back the flow you started with.</li><li>Check the viscosity unit. Water is about 0.001 Pa s, and entering 1 makes the Reynolds number a thousand times too small and the flow wrongly laminar.</li><li>Check the Reynolds number against 2,300 and 4,000. Below 2,300 the flow is laminar, and a friction factor from a turbulent formula will be wrong there.</li><li>Check the residence time in the unit that matters to the process, minutes or hours, not seconds.</li><li>For dilution, check the mass balance: the amount of solute before and after must be equal.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Two-phase flow, slurries and non-Newtonian fluids.</li><li>Choked flow and cavitation in valves.</li><li>Mixing quality, which residence time alone does not prove.</li><li>Reaction kinetics and heat balance.</li></ul>
+<p>Keep the units consistent and the arithmetic will follow.</p>'''),
+ar=dict(h1='شو بتحسب بالهندسة الكيميائية وكيف تتحقق من النتيجة',
+ title='حسابات كيميائية: السرعة ورينولدز ومعامل الصمام وزمن المكوث | EngiGrid',
+ desc='أرقام العملية الأساسية: سرعة السائل ورقم رينولدز، ومعامل الصمام Cv، وزمن المكوث، والتخفيف، مع مثال محلول وفحوص يدوية.',
+ card='السرعة ورينولدز ومعامل الصمام وزمن المكوث والتخفيف، مع فحوص يدوية.',
+ body='''<p>معظم أسئلة العمليات عن أربع أشياء: كيف يتحرك السائل وبأي سرعة، وكم يمر صمام، وكم يبقى السائل داخل الوعاء، وقديش لازم نخفف محلولاً. وكلها حساب بسيط لما تكون الوحدات موحّدة.</p>
+<h2>شو بتحسب</h2>
+<ul><li>السرعة ورقم رينولدز من التصريف والقطر والكثافة واللزوجة. ورقم رينولدز يحدد إن كان الجريان صفحياً أم مضطرباً.</li><li>معامل الصمام Cv من التصريف وفرق الضغط والكثافة النوعية.</li><li>زمن المكوث من حجم الوعاء والتصريف.</li><li>التخفيف من C1 × V1 = C2 × V2.</li></ul>
+'''+F('v = Q ÷ (π × D² ÷ 4)\nRe = ρ × v × D ÷ μ\nCv = Q × √(SG ÷ ΔP)\nτ = V ÷ Q, and C1 × V1 = C2 × V2')+'''
+<h2>مثال محلول</h2>
+<p>ماء بتصريف 10 لتر/ث في أنبوب 100 مم، بكثافة 1,000 كغ/م³ ولزوجة 0.001 باسكال·ث، سرعته 1.273 م/ث ورقم رينولدزه 127,324 أي جريان مضطرب.</p>
+<p>وصمام يمرر 10 م³/س ماء بكثافة نوعية 1 وفرق ضغط 1 بار يحتاج Cv يساوي 10 أي Kv 8.65. وخزان 5 م³ بتصريف 10 م³/س يحتفظ بالسائل 0.5 ساعة أي 30 دقيقة. وتخفيف تيار 10% إلى 2% يحتاج خمسة أضعاف الحجم: 10 م³ يومياً تصير 50 م³ يومياً، أي نضيف 40 م³ ماء.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>أغلق حلقة التصريف: السرعة × المساحة لازم ترجع لك التصريف اللي بدأت منه.</li><li>تحقق من وحدة اللزوجة. الماء نحو 0.001 باسكال·ث، وإدخال 1 يجعل رقم رينولدز أصغر بألف مرة والجريان صفحياً بالخطأ.</li><li>قارن رقم رينولدز بـ2,300 و4,000. تحت 2,300 الجريان صفحي، ومعامل احتكاك من صيغة مضطربة يكون غلط هناك.</li><li>حوّل زمن المكوث للوحدة اللي بتفرق بالعملية: دقائق أو ساعات، لا ثواني.</li><li>بالتخفيف، تحقق من توازن المادة: كمية المذاب قبل وبعد لازم تكون متساوية.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الجريان ثنائي الطور والملاط والسوائل غير النيوتونية.</li><li>الجريان المخنوق والكهفية في الصمامات.</li><li>جودة الخلط، وزمن المكوث وحده ما يثبتها.</li><li>حركية التفاعل والتوازن الحراري.</li></ul>
+<p>وحّد الوحدات والحساب بيمشي لحاله.</p>'''))
