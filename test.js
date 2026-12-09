@@ -90,6 +90,27 @@ is('bowtie self intersects', c.selfIntersects([[0,0],[2,2],[2,0],[0,2]])); is('s
 is('concave no intersect', !c.selfIntersects([[0,0],[4,0],[4,4],[2,2],[0,4]])); is('triangle no intersect', !c.selfIntersects([[0,0],[4,0],[0,3]]));
 is('figure-8 six pts intersects', c.selfIntersects([[0,0],[4,4],[4,0],[0,4],[1,5],[-1,5]]));
 p = c.polygon([[0,0],[1,0],[2,0]]); eq('collinear area 0', p.area, 0);
+// review fixes: near-degenerate polygons, tolerance, digits
+is('collinear polygon flagged degenerate', c.polygon([[0,0],[1,0],[2,0]]).degenerate === true);
+is('float-noise sliver flagged degenerate', c.polygon([[0,0],[0.1,0.1],[0.3,0.3],[0.6,0.6000000000000001]]).degenerate === true);
+is('real polygon not degenerate', c.polygon([[0,0],[10,0],[10,5],[0,5]]).degenerate === false);
+is('long thin real polygon not degenerate', c.polygon([[0,0],[1000,0],[1000,0.01],[0,0.01]]).degenerate === false);
+is('utm-size bowtie intersects', c.selfIntersects([[500000,4000000],[500100,4000100],[500100,4000000],[500000,4000100]]));
+is('utm-size rectangle ok', !c.selfIntersects([[500000.123,4000000.456],[500100.123,4000000.456],[500100.123,4000050.456],[500000.123,4000050.456]]));
+is('utm-size T-touch within float noise', c.selfIntersects([[500000,4000000],[500040,4000000],[500040,4000040],[500020,4000000.00000001],[500000,4000040]]));
+is('utm-size collinear vertex ok', !c.selfIntersects([[500000,4000000],[500020,4000000],[500040,4000000],[500040,4000040],[500000,4000040]]));
+is('tiny coordinates bowtie', c.selfIntersects([[0,0],[2e-6,2e-6],[2e-6,0],[0,2e-6]]));
+is('all same point no crash', c.selfIntersects([[1,1],[1,1],[1,1]]) === false);
+pe = c.parsePointsEx('500000 4000000\n500100 4000000\n500100 4000100\n500000.0000000001 4000000'); is('near-identical closing point dropped', pe.notes.indexOf('p_closed') >= 0 && pe.pts.length === 3);
+pe = c.parsePointsEx('\u06F3 \u06F4\n1 1'); is('persian digits point', pe.pts[0][0] === 3 && pe.pts[0][1] === 4);
+pe = c.parsePointsEx('\u0663\u060C\u0664\n1\u061B1'); is('arabic comma and semicolon separate columns', pe.pts && pe.pts[0][0] === 3 && pe.pts[0][1] === 4 && pe.pts[1][0] === 1);
+eq('persian digits DMS', c.parseDMS("\u06F3\u06F6\u00B0 \u06F5\u06F2' \u06F1\u06F1.\u06F6\u06F3\""), 36 + 52/60 + 11.63/3600);
+eq('arabic digits DMS', c.parseDMS("\u0663\u0666\u00B0 \u0665\u0662' \u0661\u0661.\u0666\u0663\""), 36 + 52/60 + 11.63/3600);
+eq('arabic decimal mark DMS', c.parseDMS('\u0663\u0666\u066B\u0665'), 36.5);
+is('DMS minutes 60 rejected (persian)', c.parseDMS('\u06F1\u06F0 \u06F6\u06F0 \u06F0') === null);
+is('DMS seconds 60 rejected', c.parseDMS('10 5 60') === null);
+eq('normDigits mixed', c.normDigits('\u06F1\u0662.\u06F5'), '12.5');
+
 p = c.polygon([[0,0],[4,0],[4,3]]); eq('right triangle 3-4-5 area', p.area, 6); eq('right triangle perim', p.perimeter, 12);
 p = c.polygon([[0,0],[6,0],[6,2],[3,2],[3,5],[0,5]]); eq('L shape area (6x2 + 3x3 = 21)', p.area, 21);
 // units
