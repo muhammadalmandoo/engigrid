@@ -629,12 +629,98 @@
       totalLength: cut * n * cols, weight: total, weightWithWaste: total * (1 + wastePct / 100) };
   }
 
+
+  // ---------- Electrical: power factor correction ----------
+  function pfCorrect(p, pf1, pf2, v, f, ph) {
+    if (bad([p, pf1, pf2, v, f, ph])) return null;
+    if (p <= 0 || pf1 <= 0 || pf1 > 1 || pf2 <= 0 || pf2 > 1 || pf2 < pf1 || v <= 0 || f <= 0 || (ph !== 1 && ph !== 3)) return null;
+    var s1 = p / pf1, s2 = p / pf2;
+    var q1 = Math.sqrt(Math.max(0, s1 * s1 - p * p)), q2 = Math.sqrt(Math.max(0, s2 * s2 - p * p));
+    var qc = q1 - q2;
+    var k = ph === 3 ? Math.sqrt(3) : 1;
+    var i1 = p * 1000 / (k * v * pf1), i2 = p * 1000 / (k * v * pf2);
+    var c = qc * 1000 / (2 * PI * f * v * v);
+    return { s1: s1, s2: s2, q1: q1, q2: q2, qc: qc, cap: c, capPerPhase: ph === 3 ? c / 3 : c,
+      i1: i1, i2: i2, redPct: i1 > 0 ? (i1 - i2) / i1 * 100 : 0 };
+  }
+
+  // ---------- Electrical: transformer sizing ----------
+  var XFMR_SIZES = [15, 25, 37.5, 50, 75, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500];
+  function transformer(kw, pf, demandPct, sparePct, vSec, vPri, ph) {
+    if (bad([kw, pf, demandPct, sparePct, vSec, vPri, ph])) return null;
+    if (kw <= 0 || pf <= 0 || pf > 1 || demandPct <= 0 || sparePct < 0 || vSec <= 0 || vPri <= 0) return null;
+    var loadKva = kw / pf * demandPct / 100;
+    var need = loadKva * (1 + sparePct / 100);
+    var size = null, i;
+    for (i = 0; i < XFMR_SIZES.length; i++) { if (XFMR_SIZES[i] >= need - 1e-9) { size = XFMR_SIZES[i]; break; } }
+    if (size === null) size = Math.ceil(need / 100) * 100;
+    var k = ph === 1 ? 1 : Math.sqrt(3);
+    var iPri = size * 1000 / (k * vPri * 1000), iSec = size * 1000 / (k * vSec);
+    return { loadKva: loadKva, needKva: need, size: size, loading: loadKva / size * 100, iPri: iPri, iSec: iSec };
+  }
+
+  // ---------- Electrical: motor full load current ----------
+  function motorFlc(kw, v, pf, effPct, ph) {
+    if (bad([kw, v, pf, effPct, ph])) return null;
+    if (kw <= 0 || v <= 0 || pf <= 0 || pf > 1 || effPct <= 0 || effPct > 100) return null;
+    var eff = effPct / 100, k = ph === 1 ? 1 : Math.sqrt(3);
+    var inputKw = kw / eff, i = inputKw * 1000 / (k * v * pf);
+    return { inputKw: inputKw, kva: inputKw / pf, current: i, losses: inputKw - kw, hp: kw / 0.745699872 };
+  }
+
+
+  // ---------- Electrical: conduit fill ----------
+  var CONDUIT_ID = { '20': 16.1, '25': 21.4, '32': 27.4, '40': 35.4, '50': 44.0, '63': 55.4, '75': 66.9 };
+  function conduitFill(size, condOd, count, limitPct) {
+    if (bad([condOd, count, limitPct])) return null;
+    var id = CONDUIT_ID[String(size)];
+    if (!id || condOd <= 0 || count <= 0 || limitPct <= 0 || limitPct > 100) return null;
+    var ac = PI * id * id / 4, ak = PI * condOd * condOd / 4;
+    var used = ak * count, fill = used / ac * 100;
+    var maxN = Math.floor(limitPct / 100 * ac / ak + 1e-9);
+    return { inner: id, conduitArea: ac, condArea: ak, used: used, fill: fill, max: maxN, spare: maxN - count };
+  }
+
+  // ---------- Electrical: earthing conductor ----------
+  var PE_SIZES = [1.5, 2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300];
+  function earthConductor(phase) {
+    if (bad([phase])) return null;
+    if (phase <= 0) return null;
+    var need = phase <= 16 ? phase : (phase <= 35 ? 16 : phase / 2);
+    var pick = null, i;
+    for (i = 0; i < PE_SIZES.length; i++) { if (PE_SIZES[i] >= need - 1e-9) { pick = PE_SIZES[i]; break; } }
+    if (pick === null) pick = Math.ceil(need);
+    return { need: need, size: pick, ratio: pick / phase };
+  }
+
+  // ---------- Electrical: short circuit current ----------
+  function shortCircuit(kva, zPct, vSec, cableMohm) {
+    if (bad([kva, zPct, vSec, cableMohm])) return null;
+    if (kva <= 0 || zPct <= 0 || vSec <= 0 || cableMohm < 0) return null;
+    var zt = (vSec * vSec * zPct / 100) / (kva * 1000);
+    var zc = cableMohm / 1000, ztot = zt + zc;
+    var i1 = vSec / (Math.sqrt(3) * zt), i2 = vSec / (Math.sqrt(3) * ztot);
+    return { zt: zt, zc: zc, ztot: ztot, isc1: i1, isc2: i2, mva1: Math.sqrt(3) * vSec * i1 / 1e6, mva2: Math.sqrt(3) * vSec * i2 / 1e6 };
+  }
+
+  // ---------- Electrical: lighting by lumen method ----------
+  function lighting(l, w, lux, lumens, uf, mf, watts) {
+    if (bad([l, w, lux, lumens, uf, mf, watts])) return null;
+    if (l <= 0 || w <= 0 || lux <= 0 || lumens <= 0 || uf <= 0 || uf > 1 || mf <= 0 || mf > 1 || watts < 0) return null;
+    var area = l * w;
+    var n = Math.ceil(lux * area / (lumens * uf * mf) - 1e-9);
+    var actual = n * lumens * uf * mf / area;
+    return { area: area, n: n, actual: actual, density: n * watts / area, totalW: n * watts, perFixture: lumens * uf * mf };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
     parseLevels: parseLevels, levels: levels, adjustLevels: adjustLevels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
     toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull, manningPartial: manningPartial, mixMaterials: mixMaterials, blockWall: blockWall, stairs: stairs, stirrups: stirrups,
+    conduitFill: conduitFill, earthConductor: earthConductor, shortCircuit: shortCircuit, lighting: lighting, CONDUIT_ID: CONDUIT_ID, PE_SIZES: PE_SIZES,
+    pfCorrect: pfCorrect, transformer: transformer, motorFlc: motorFlc, XFMR_SIZES: XFMR_SIZES,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     convert: convert, UNITS: UNITS
