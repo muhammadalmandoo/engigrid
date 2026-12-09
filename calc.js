@@ -858,6 +858,38 @@
     return { ratio: ratio, dilFlow: dil, total: flowM3d + dil };
   }
 
+  // ---------- Industrial: conveyor belt capacity ----------
+  // speed m/s, belt width mm, bulk density t/m3, load section factor
+  function conveyorCap(speed, widthMm, density, k) {
+    if (bad([speed, widthMm, density, k])) return null;
+    if (speed <= 0 || widthMm <= 0 || density <= 0 || k <= 0) return null;
+    var bw = widthMm / 1000, a = k * bw * bw;
+    var q = 3600 * a * speed;
+    return { area: a, volumePerHour: q, tonnesPerHour: q * density };
+  }
+
+  // ---------- Industrial: takt time ----------
+  // available minutes per shift, shifts, demand units per day
+  function taktTime(availMin, shifts, demand) {
+    if (bad([availMin, shifts, demand])) return null;
+    if (availMin <= 0 || shifts <= 0 || demand <= 0) return null;
+    var totalMin = availMin * shifts, hours = totalMin / 60;
+    return { minutes: totalMin, hours: hours, taktSeconds: totalMin * 60 / demand, ratePerHour: demand / hours };
+  }
+
+  // ---------- Industrial: silo volume ----------
+  // dia m, cylinder height m, cone height m, bulk density t/m3, fill percent
+  function siloVolume(diaM, cylH, coneH, density, fillPct) {
+    if (bad([diaM, cylH, density])) return null;
+    if (diaM <= 0 || cylH <= 0 || density <= 0) return null;
+    var a = Math.PI * diaM * diaM / 4;
+    var vc = a * cylH, vk = a * (coneH > 0 ? coneH : 0) / 3;
+    var total = vc + vk, fill = (fillPct > 0 ? fillPct : 100) / 100;
+    if (fill > 1) fill = 1;
+    var usable = total * fill;
+    return { area: a, cylinder: vc, cone: vk, total: total, usable: usable, tonnes: usable * density };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -869,6 +901,7 @@
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     pipeRe: pipeRe, valveCv: valveCv, residence: residence, dilution: dilution,
+    conveyorCap: conveyorCap, taktTime: taktTime, siloVolume: siloVolume,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
