@@ -929,6 +929,44 @@
     return { heatKw: q, fuelKw: fuel, fuelM3h: fuel * 3600 / (cvMjM3 * 1000) };
   }
 
+  // ---------- Materials: steel weight ----------
+  // area cm2, length m, density kg/m3, pieces
+  function steelWeight(areaCm2, lengthM, density, pieces) {
+    if (bad([areaCm2, lengthM, density])) return null;
+    if (areaCm2 <= 0 || lengthM <= 0 || density <= 0) return null;
+    var a = areaCm2 / 10000, w = a * lengthM * density;
+    var n = pieces > 0 ? pieces : 1;
+    return { area: a, weight: w, total: w * n, tonnes: w * n / 1000 };
+  }
+
+  // ---------- Materials: thermal expansion ----------
+  // length m, temperature change C, coefficient um/m/C
+  function thermalExpansion(lengthM, dTemp, alpha) {
+    if (bad([lengthM, dTemp, alpha])) return null;
+    if (lengthM <= 0 || alpha <= 0) return null;
+    var mm = alpha * lengthM * dTemp / 1000;
+    return { changeMm: mm, newLength: lengthM + mm / 1000, strain: mm / lengthM };
+  }
+
+  // ---------- Materials: stress and factor of safety ----------
+  // force kN, area mm2, yield MPa
+  function stressFos(forceKn, areaMm2, yieldMpa) {
+    if (bad([forceKn, areaMm2, yieldMpa])) return null;
+    if (forceKn <= 0 || areaMm2 <= 0 || yieldMpa <= 0) return null;
+    var s = forceKn * 1000 / areaMm2;
+    return { stress: s, fos: yieldMpa / s, allowableForce: yieldMpa * areaMm2 / 1000 / 1.5 };
+  }
+
+  // ---------- Materials: simply supported beam deflection ----------
+  // uniform load kN/m, span m, E GPa, I cm4
+  function beamDeflection(loadKnm, spanM, eGpa, iCm4) {
+    if (bad([loadKnm, spanM, eGpa, iCm4])) return null;
+    if (loadKnm <= 0 || spanM <= 0 || eGpa <= 0 || iCm4 <= 0) return null;
+    var w = loadKnm * 1000, e = eGpa * 1e9, i = iCm4 / 1e8;
+    var d = 5 * w * Math.pow(spanM, 4) / (384 * e * i);
+    return { deflectionMm: d * 1000, ratio: (spanM * 1000) / (d * 1000), moment: loadKnm * spanM * spanM / 8 };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -942,6 +980,7 @@
     pipeRe: pipeRe, valveCv: valveCv, residence: residence, dilution: dilution,
     conveyorCap: conveyorCap, taktTime: taktTime, siloVolume: siloVolume,
     pvYield: pvYield, offGrid: offGrid, windPower: windPower, boilerFuel: boilerFuel,
+    steelWeight: steelWeight, thermalExpansion: thermalExpansion, stressFos: stressFos, beamDeflection: beamDeflection,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
