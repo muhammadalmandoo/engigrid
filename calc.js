@@ -780,6 +780,45 @@
     return { d1: d1, d2: d2, lmtd: l };
   }
 
+  // ---------- HVAC: room cooling load ----------
+  // area m2, u W/m2K, dT K, persons, lightW, equipW, vent L/s (sensible only)
+  function coolingLoad(area, u, dT, persons, lightW, equipW, ventLps) {
+    if (bad([area, u, dT, persons, lightW, equipW, ventLps])) return null;
+    if (area <= 0 || u <= 0 || dT < 0 || persons < 0 || lightW < 0 || equipW < 0 || ventLps < 0) return null;
+    var fabric = area * u * dT;
+    var pplS = persons * 75, pplL = persons * 55;
+    var ventS = 1.2 * ventLps * dT;
+    var sens = fabric + pplS + lightW + equipW + ventS;
+    var lat = pplL;
+    var total = sens + lat;
+    return { fabric: fabric, sens: sens, lat: lat, total: total, kw: total / 1000, shr: total > 0 ? sens / total : 0 };
+  }
+
+  // ---------- HVAC: duct sizing by velocity ----------
+  function ductSize(flowLps, velocity) {
+    if (bad([flowLps, velocity])) return null;
+    if (flowLps <= 0 || velocity <= 0) return null;
+    var a = flowLps / 1000 / velocity;
+    var dia = Math.sqrt(4 * a / Math.PI) * 1000;
+    var side = Math.sqrt(a * 2), other = a / side;
+    return { area: a, dia: dia, w: side * 1000, h: other * 1000 };
+  }
+
+  // ---------- HVAC: air changes per hour ----------
+  function airChanges(volume, flowM3h) {
+    if (bad([volume, flowM3h])) return null;
+    if (volume <= 0 || flowM3h <= 0) return null;
+    return { ach: flowM3h / volume, lps: flowM3h / 3.6 };
+  }
+
+  // ---------- HVAC: chilled water flow ----------
+  function chilledFlow(kw, dT) {
+    if (bad([kw, dT])) return null;
+    if (kw <= 0 || dT <= 0) return null;
+    var lps = kw / (4.19 * dT);
+    return { lps: lps, m3h: lps * 3.6 };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -790,6 +829,7 @@
     pfCorrect: pfCorrect, transformer: transformer, motorFlc: motorFlc, XFMR_SIZES: XFMR_SIZES,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
+    coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
   };
