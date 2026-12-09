@@ -890,6 +890,45 @@
     return { area: a, cylinder: vc, cone: vk, total: total, usable: usable, tonnes: usable * density };
   }
 
+  // ---------- Energy: solar PV yield ----------
+  // kWp, peak sun hours per day, performance ratio percent
+  function pvYield(kwp, psh, prPct) {
+    if (bad([kwp, psh, prPct])) return null;
+    if (kwp <= 0 || psh <= 0 || prPct <= 0) return null;
+    var day = kwp * psh * prPct / 100;
+    return { daily: day, monthly: day * 30, yearly: day * 365 };
+  }
+
+  // ---------- Energy: off-grid sizing ----------
+  // daily kWh, autonomy days, depth of discharge percent, system volts, peak sun hours
+  function offGrid(dailyKwh, days, dodPct, volts, psh) {
+    if (bad([dailyKwh, days, dodPct, volts, psh])) return null;
+    if (dailyKwh <= 0 || days <= 0 || dodPct <= 0 || volts <= 0 || psh <= 0) return null;
+    var bank = dailyKwh * days / (dodPct / 100);
+    return { bankKwh: bank, bankAh: bank * 1000 / volts, pvKwp: dailyKwh / (psh * 0.75) };
+  }
+
+  // ---------- Energy: wind turbine power ----------
+  // rotor diameter m, wind speed m/s, air density, power coefficient
+  function windPower(diaM, windMs, density, cp) {
+    if (bad([diaM, windMs, density, cp])) return null;
+    if (diaM <= 0 || windMs <= 0 || density <= 0 || cp <= 0) return null;
+    var a = Math.PI * diaM * diaM / 4;
+    var p = 0.5 * density * a * windMs * windMs * windMs;
+    return { area: a, windKw: p / 1000, outputKw: p * cp / 1000 };
+  }
+
+  // ---------- Energy: boiler fuel ----------
+  // steam kg/h, feedwater C, steam enthalpy kJ/kg, efficiency percent, fuel MJ/m3
+  function boilerFuel(steamKgh, feedC, steamH, effPct, cvMjM3) {
+    if (bad([steamKgh, feedC, steamH, effPct, cvMjM3])) return null;
+    if (steamKgh <= 0 || steamH <= 0 || effPct <= 0 || cvMjM3 <= 0) return null;
+    var hfw = 4.19 * feedC;
+    var q = steamKgh / 3600 * (steamH - hfw);
+    var fuel = q / (effPct / 100);
+    return { heatKw: q, fuelKw: fuel, fuelM3h: fuel * 3600 / (cvMjM3 * 1000) };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -902,6 +941,7 @@
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
     pipeRe: pipeRe, valveCv: valveCv, residence: residence, dilution: dilution,
     conveyorCap: conveyorCap, taktTime: taktTime, siloVolume: siloVolume,
+    pvYield: pvYield, offGrid: offGrid, windPower: windPower, boilerFuel: boilerFuel,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
