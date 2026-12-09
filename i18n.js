@@ -1589,6 +1589,10 @@ var T={
 "art_chemical-engineering-calculations_c": "السرعة ورينولدز ومعامل الصمام وزمن المكوث والتخفيف، مع فحوص يدوية.",
 "art_chemical-engineering-calculations_title": "حسابات كيميائية: السرعة ورينولدز ومعامل الصمام وزمن المكوث | EngiGrid",
 "art_chemical-engineering-calculations_desc": "أرقام العملية الأساسية: سرعة السائل ورقم رينولدز، ومعامل الصمام Cv، وزمن المكوث، والتخفيف، مع مثال محلول وفحوص يدوية.",
+"art_industrial-engineering-calculations_h": "شو بتحسب بالهندسة الصناعية وكيف تتحقق من النتيجة",
+"art_industrial-engineering-calculations_c": "سعة السير ووقت التاكت وحجم السايلو، مع فحوص يدوية.",
+"art_industrial-engineering-calculations_title": "حسابات صناعية: سعة السير، وقت التاكت، حجم السايلو | EngiGrid",
+"art_industrial-engineering-calculations_desc": "ثلاثة أرقام صناعية: سعة سير النقل من العرض والسرعة ومعامل الحمل، ووقت التاكت من الوقت المتاح والطلب، وحجم السايلو مع المخروط، مع فحوص يدوية.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3179,6 +3183,10 @@ var T={
 "art_chemical-engineering-calculations_c": "Velocity and Reynolds, valve Cv, residence time and dilution, with hand checks.",
 "art_chemical-engineering-calculations_title": "Chemical Engineering Calculations: Velocity, Cv, Residence | EngiGrid",
 "art_chemical-engineering-calculations_desc": "The core process numbers: pipe velocity and Reynolds number, valve Cv, residence time and dilution, with a worked example and hand checks.",
+"art_industrial-engineering-calculations_h": "What you calculate in industrial work, and how to check it",
+"art_industrial-engineering-calculations_c": "Conveyor capacity, takt time and silo volume, with hand checks.",
+"art_industrial-engineering-calculations_title": "Industrial Calculations: Conveyor Capacity, Takt Time, Silo Volume | EngiGrid",
+"art_industrial-engineering-calculations_desc": "Three industrial numbers: conveyor belt capacity from width, speed and load factor, takt time from the available time and the demand, and silo volume with the cone, with hand checks.",
 "site_name": "EngiGrid"
 }
 };
