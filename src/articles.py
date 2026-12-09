@@ -343,3 +343,101 @@ ar=dict(h1='كيف تحوّل خط العرض والطول إلى UTM',
 <p>الإحداثي الشرقي أقل من 500,000 م لأن دمشق غرب مركز النطاق (خط الطول 39°).</p>
 <h2>أخطاء شائعة</h2>
 <ul><li>إدخال خط الطول أولاً. الحاسبة تريد خط العرض ثم خط الطول.</li><li>خلط WGS84 مع مرجع محلي. قد يختلفان بعشرات أو مئات الأمتار.</li><li>استخدام نطاق خاطئ قرب الحدّ. يمكنك فرض النطاق إذا كان مشروعك يستخدم النطاق المجاور.</li><li>إهمال نصف الكرة. الإحداثيان الشرقي والشمالي بلا معنى بدونه.</li></ul>'''))
+
+ARTICLES['concrete-slab-volume']=dict(tool='/concrete',
+en=dict(h1='How to calculate concrete volume for slabs and columns',
+ title='Concrete Volume for Slabs and Columns: Formula and Example | EngiGrid',
+ desc='Concrete volume for rectangular slabs and round columns: the formulas, a worked example with waste, and ordering tips.',
+ card='Volume for slabs and round columns, with a worked example and waste.',
+ body='''<p>Concrete is ordered in cubic meters, but drawings give lengths, widths and thicknesses. The job is to turn dimensions into volume and add a margin for waste.</p>
+<h2>The formulas</h2>
+'''+F('Slab, footing or beam:  V = L × W × T\nRound column:  V = π × D² ÷ 4 × H\nOrder quantity = V × number of identical elements × (1 + waste)')+'''
+<p>Keep every dimension in meters. A thickness of 20 cm is 0.2 m.</p>
+<h2>Worked example</h2>
+<p>A ground slab 5 m by 4 m and 0.2 m thick, plus 12 round columns of 0.5 m diameter and 3 m height. Waste is 5%.</p>
+<ul><li>Slab: V = 5 × 4 × 0.2 = 4 m³. With 5% waste = 4.2 m³</li><li>One column: V = π × 0.5² ÷ 4 × 3 = 0.589 m³</li><li>All columns: 0.589 × 12 = 7.069 m³. With 5% waste = 7.422 m³</li><li>Total order ≈ 4.2 + 7.422 = 11.62 m³</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Using centimeters as if they were meters. The thickness is 0.2 m, not 20.</li><li>One volume for elements that differ. Group identical elements, then multiply by the count.</li><li>Skipping waste. Many jobs use 5 to 10 percent for spillage, over-excavation and pump leftovers.</li><li>Ordering the neat volume when the excavation is irregular. Measure the actual pour, not only the drawing.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='كيف تحسب حجم الخرسانة للبلاطات والأعمدة',
+ title='حجم الخرسانة للبلاطات والأعمدة المستديرة: الصيغة ومثال | EngiGrid',
+ desc='حجم الخرسانة للبلاطات المستطيلة والأعمدة المستديرة: الصيغة ومثال محلول مع الهدر ونصائح للطلب.',
+ card='الحجم للبلاطات والأعمدة المستديرة، مع مثال محلول والهدر.',
+ body='''<p>تُطلب الخرسانة بالمتر المكعب، لكن المخططات تعطيك الأطوال والأعراض والسماكات. والعمل كله هو تحويل الأبعاد إلى حجم وإضافة هامش للهدر.</p>
+<h2>الصيغ</h2>
+'''+F('Slab or beam:  V = L × W × T\nRound column:  V = π × D² ÷ 4 × H\nOrder = V × count × (1 + waste)')+'''
+<p>حيث L الطول وW العرض وT السماكة وD قطر العمود وH ارتفاعه. اجعل كل الأبعاد بالمتر، فسماكة 20 سم هي 0.2 م.</p>
+<h2>مثال محلول</h2>
+<p>بلاطة أرضية 5 م في 4 م وسماكتها 0.2 م، مع 12 عموداً مستديراً قطره 0.5 م وارتفاعه 3 م. الهدر 5%.</p>
+<ul><li>البلاطة: الحجم = 5 × 4 × 0.2 = 4 م³. ومع هدر 5% = 4.2 م³</li><li>العمود الواحد: الحجم = π × 0.5² ÷ 4 × 3 = 0.589 م³</li><li>كل الأعمدة: 0.589 × 12 = 7.069 م³. ومع هدر 5% = 7.422 م³</li><li>مجموع الطلب ≈ 4.2 + 7.422 = 11.62 م³</li></ul>
+<h2>أخطاء شائعة</h2>
+<ul><li>استخدام السنتيمترات كأنها أمتار. السماكة 0.2 م وليست 20.</li><li>حجم واحد لعناصر مختلفة. جمّع العناصر المتطابقة ثم اضرب بعددها.</li><li>نسيان الهدر. كثير من الأعمال تستخدم من 5 إلى 10 بالمئة للانسكاب وزيادة الحفر وبقايا المضخة.</li><li>طلب الحجم الصافي والحفر غير منتظم. قس الصبّة الفعلية لا المخطط فقط.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['slope-percent-gradient']=dict(tool='/slope',
+en=dict(h1='Slope percentage, angle and ratio explained',
+ title='How to Calculate Slope: Percent, Degrees and Ratio | EngiGrid',
+ desc='Slope as a percentage, an angle in degrees and a 1 to N ratio: the formulas, a worked example and common conversions.',
+ card='Percent, degrees and 1:N ratio from rise and run, with a worked example.',
+ body='''<p>Slope appears on drawings in three forms: a percentage, an angle in degrees, or a ratio such as 1 in 40. They all say the same thing, and converting between them takes one formula each.</p>
+<h2>The formulas</h2>
+'''+F('Slope % = rise ÷ run × 100\nAngle (degrees) = atan(rise ÷ run)\nRatio = 1 : (run ÷ rise)\nSloped length = √(run² + rise²)')+'''
+<p>Rise and run use the same unit. A positive rise climbs, a negative rise falls.</p>
+<h2>Worked example</h2>
+<p>A ramp runs 100 m horizontally and climbs 2.5 m.</p>
+<ul><li>Slope = 2.5 ÷ 100 × 100 = 2.5%</li><li>Angle = atan(0.025) = 1.4321°</li><li>Ratio = 1 : 40</li><li>Sloped length = √(100² + 2.5²) = 100.031 m</li></ul>
+<p>The reverse question is just as common: you need a 2% slope over 50 m, so the level difference is 2 ÷ 100 × 50 = 1 m.</p>
+<h2>Things to watch</h2>
+<ul><li>Percent and degrees are not the same. A 100% slope is 45°, and 10% is about 5.7°.</li><li>A ratio of "1 in 40" compares vertical to horizontal: 1 m of rise over 40 m of run, which is the same as 2.5%.</li><li>On small slopes the sloped length barely differs from the horizontal run. The difference grows fast on steep ground.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='نسبة الميل والزاوية والنسبة: شرح ومثال',
+ title='كيف تحسب الميل: النسبة المئوية والدرجات والنسبة | EngiGrid',
+ desc='الميل كنسبة مئوية وكزاوية بالدرجات وكنسبة 1 إلى N: الصيغ ومثال محلول والتحويلات الشائعة.',
+ card='النسبة المئوية والدرجات ونسبة 1:N من فرق المناسيب والمسافة، مع مثال محلول.',
+ body='''<p>يظهر الميل على المخططات بثلاث صيغ: نسبة مئوية، أو زاوية بالدرجات، أو نسبة مثل 1 إلى 40. وكلها تقول الشيء نفسه، والتحويل بينها صيغة واحدة لكل منها.</p>
+<h2>الصيغ</h2>
+'''+F('Slope % = rise ÷ run × 100\nAngle = atan(rise ÷ run)\nRatio = 1 : (run ÷ rise)\nSloped length = √(run² + rise²)')+'''
+<p>حيث rise فرق المناسيب وrun المسافة الأفقية، وكلاهما بنفس الوحدة. الفرق الموجب صعود والسالب نزول.</p>
+<h2>مثال محلول</h2>
+<p>منحدر يمتد 100 م أفقياً ويرتفع 2.5 م.</p>
+<ul><li>الميل = 2.5 ÷ 100 × 100 = 2.5%</li><li>الزاوية = atan(0.025) = 1.4321°</li><li>النسبة = 1 : 40</li><li>الطول المائل = √(100² + 2.5²) = 100.031 م</li></ul>
+<p>والسؤال المعكوس شائع أيضاً: تحتاج ميلاً 2% على مسافة 50 م، فيكون فرق المنسوب = 2 ÷ 100 × 50 = 1 م.</p>
+<h2>انتبه إلى</h2>
+<ul><li>النسبة المئوية والدرجات ليستا الشيء نفسه. الميل 100% هو 45°، و10% نحو 5.7°.</li><li>النسبة "1 إلى 40" تقارن الرأسي بالأفقي: متر واحد ارتفاعاً على 40 م مسافة، أي 2.5% نفسها.</li><li>في الميول الصغيرة يكاد الطول المائل لا يختلف عن المسافة الأفقية، ويكبر الفرق بسرعة على الأرض شديدة الانحدار.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['kw-to-amps']=dict(tool='/electrical-power',
+en=dict(h1='kW to amps: single-phase and three-phase current',
+ title='kW to Amps: Single-Phase and Three-Phase Current | EngiGrid',
+ desc='How to get current in amps from power in kW for single-phase and three-phase loads, with a worked example and the reverse calculation.',
+ card='Current from kW for single and three phase, with a worked example.',
+ body='''<p>Cable and breaker sizing starts with the load current. When the nameplate gives power in kW, the current comes from the power formula, and the formula changes between single-phase and three-phase.</p>
+<h2>The formulas</h2>
+'''+F('Current (A) = kW × 1000 ÷ (k × V × power factor)\nk = √3 ≈ 1.732 for three-phase, 1 for single-phase\nApparent power (kVA) = kW ÷ power factor')+'''
+<p>V is the line-to-line voltage for three-phase (400 V in many countries) and the line-to-neutral voltage for single-phase (230 V).</p>
+<h2>Worked example</h2>
+<p>A 15 kW motor, three-phase 400 V, power factor 0.85.</p>
+<ul><li>Current = 15 × 1000 ÷ (1.732 × 400 × 0.85) = 25.47 A</li><li>Apparent power = 15 ÷ 0.85 = 17.65 kVA</li></ul>
+<p>The same 15 kW on single-phase 230 V draws 76.73 A, three times the current for the same power. That is why larger loads go on three-phase.</p>
+<h2>The reverse: amps to kW</h2>
+<p>A breaker feeds a three-phase 400 V load at 25 A with power factor 0.85. The load is 1.732 × 400 × 25 × 0.85 ÷ 1000 = 14.72 kW.</p>
+<h2>Things to watch</h2>
+<ul><li>Power factor changes the answer directly. At pf 1 the same 15 kW draws 21.65 A instead of 25.47 A.</li><li>This is the running current. Motor starting current is several times higher and matters for protection settings.</li><li>Current alone does not size a cable. Voltage drop and the installation method come next.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='من الكيلوواط إلى الأمبير: تيار الأحمال أحادية وثلاثية الطور',
+ title='من kW إلى الأمبير: صيغة التيار أحادي وثلاثي الطور | EngiGrid',
+ desc='كيف تحصل على التيار بالأمبير من القدرة بالكيلوواط للأحمال أحادية وثلاثية الطور، مع مثال محلول والحساب العكسي.',
+ card='التيار من kW للطور الواحد والثلاثي، مع مثال محلول.',
+ body='''<p>يبدأ اختيار الكبل والقاطع من تيار الحمل. فإذا كانت لوحة الحمل تعطي القدرة بالكيلوواط، يأتي التيار من صيغة القدرة، وتختلف الصيغة بين أحادي الطور وثلاثي الطور.</p>
+<h2>الصيغ</h2>
+'''+F('I (A) = kW × 1000 ÷ (k × V × pf)\nk = √3 ≈ 1.732 three-phase, 1 single-phase\nkVA = kW ÷ pf')+'''
+<p>حيث V الجهد بين الخطوط للنظام ثلاثي الطور (400 فولت في كثير من البلدان) وبين الخط والمحايد لأحادي الطور (230 فولت)، وpf معامل القدرة.</p>
+<h2>مثال محلول</h2>
+<p>محرك 15 kW ثلاثي الطور على 400 فولت ومعامل قدرة 0.85.</p>
+<ul><li>التيار = 15 × 1000 ÷ (1.732 × 400 × 0.85) = 25.47 أمبير</li><li>القدرة الظاهرية = 15 ÷ 0.85 = 17.65 kVA</li></ul>
+<p>الحمل نفسه 15 kW على أحادي الطور 230 فولت يسحب 76.73 أمبير، أي ثلاثة أضعاف التيار للقدرة نفسها. ولهذا توضع الأحمال الكبيرة على ثلاثي الطور.</p>
+<h2>العكس: من الأمبير إلى الكيلوواط</h2>
+<p>قاطع يغذي حملاً ثلاثي الطور 400 فولت عند 25 أمبير ومعامل قدرة 0.85. الحمل = 1.732 × 400 × 25 × 0.85 ÷ 1000 = 14.72 kW.</p>
+<h2>انتبه إلى</h2>
+<ul><li>معامل القدرة يغيّر النتيجة مباشرة. فعند pf يساوي 1 يسحب الـ 15 kW نفسها تياراً 21.65 أمبير بدل 25.47 أمبير.</li><li>هذا هو تيار التشغيل. تيار إقلاع المحرك أعلى بعدة أضعاف ويهم عند ضبط الحماية.</li><li>التيار وحده لا يحدد مقطع الكبل. يأتي بعده هبوط الجهد وطريقة التمديد.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
