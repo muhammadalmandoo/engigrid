@@ -321,4 +321,16 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('dil ratio', d.ratio, 10, 1e-9); eq('dil flow', d.dilFlow, 900, 1e-9); eq('dil total', d.total, 1000, 1e-9);
 })();
 
+
+// ---------- batch 5: industrial ----------
+(function(){
+  var cv=c.conveyorCap(1.5,800,1.6,0.09);
+  eq('cvc area', cv.area, 0.0576, 1e-9); eq('cvc q', cv.volumePerHour, 311.04, 1e-6); eq('cvc t', cv.tonnesPerHour, 497.664, 1e-5);
+  var tk=c.taktTime(450,2,1800);
+  eq('tk hours', tk.hours, 15, 1e-9); eq('tk s', tk.taktSeconds, 30, 1e-9); eq('tk rate', tk.ratePerHour, 120, 1e-9);
+  var sv=c.siloVolume(3,8,1.5,0.75,90);
+  eq('sv area', sv.area, 7.068583, 1e-5); eq('sv cyl', sv.cylinder, 56.54867, 1e-4); eq('sv cone', sv.cone, 3.53429, 1e-4);
+  eq('sv total', sv.total, 60.08296, 1e-4); eq('sv usable', sv.usable, 54.07467, 1e-4); eq('sv t', sv.tonnes, 40.55600, 1e-4);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
