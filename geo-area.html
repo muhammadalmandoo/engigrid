@@ -18,7 +18,7 @@
     <div class="card"><div class="inputs"><label for="gp" data-i18n="h_pts">Points, one per line: latitude, longitude (decimal degrees)</label><textarea id="gp" rows="7" spellcheck="false" dir="ltr">33.5000, 36.3000
 33.5000, 36.3010
 33.5010, 36.3010
-33.5010, 36.3000</textarea><div class="ferr" id="e_gp" role="alert"></div>
+33.5010, 36.3000</textarea><div class="ferr" id="e_gp" role="alert"></div><p class="hint" data-i18n="h_pts_hint">Latitude then longitude, in decimal degrees or DMS. The points must go around the area in order and the edges must not cross.</p>
     <p><button class="btn" id="go" type="button" data-i18n="calc">Calculate</button> <button class="btn sec" id="clr" type="button" data-i18n="reset">Clear</button></p></div><div class="out" id="out" aria-live="polite"></div></div>
     <h2 data-i18n="about_h">About this calculator</h2><p data-i18n="h_about">Use this tool to get the area and perimeter of a piece of land from its corner points in GPS latitude and longitude, for example points read from a phone or copied from a map. The area is computed on the WGS84 ellipsoid, so it does not need a UTM zone.</p><h2 data-i18n="formula">Formula</h2><div class="formula" style="white-space:pre-line" data-i18n="h_f">Area on the WGS84 ellipsoid (equal-area sphere method)
 Perimeter = sum of geodesic distances between points (Vincenty)
