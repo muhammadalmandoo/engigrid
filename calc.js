@@ -819,6 +819,45 @@
     return { lps: lps, m3h: lps * 3.6 };
   }
 
+  // ---------- Chemical: pipe velocity and Reynolds number ----------
+  // flow L/s, dia mm, density kg/m3, viscosity Pa.s
+  function pipeRe(flowLps, diaMm, density, visc) {
+    if (bad([flowLps, diaMm, density, visc])) return null;
+    if (flowLps <= 0 || diaMm <= 0 || density <= 0 || visc <= 0) return null;
+    var d = diaMm / 1000, a = Math.PI * d * d / 4;
+    var v = (flowLps / 1000) / a;
+    var re = density * v * d / visc;
+    var regime = re < 2300 ? 'laminar' : (re < 4000 ? 'transitional' : 'turbulent');
+    return { area: a, velocity: v, re: re, regime: regime };
+  }
+
+  // ---------- Chemical: valve flow coefficient ----------
+  // flow m3/h, specific gravity, pressure drop bar
+  function valveCv(flowM3h, sg, dpBar) {
+    if (bad([flowM3h, sg, dpBar])) return null;
+    if (flowM3h <= 0 || sg <= 0 || dpBar <= 0) return null;
+    var cv = flowM3h * Math.sqrt(sg / dpBar);
+    return { cv: cv, kv: cv * 0.865, flow: flowM3h };
+  }
+
+  // ---------- Chemical: residence time ----------
+  function residence(volumeM3, flowM3h) {
+    if (bad([volumeM3, flowM3h])) return null;
+    if (volumeM3 <= 0 || flowM3h <= 0) return null;
+    var h = volumeM3 / flowM3h;
+    return { hours: h, minutes: h * 60, volumePerDay: flowM3h * 24 };
+  }
+
+  // ---------- Chemical: dilution ----------
+  // inlet concentration, target concentration, waste flow m3/d
+  function dilution(cIn, cTarget, flowM3d) {
+    if (bad([cIn, cTarget, flowM3d])) return null;
+    if (cIn <= 0 || cTarget <= 0 || flowM3d <= 0 || cTarget > cIn) return null;
+    var ratio = cIn / cTarget;
+    var dil = flowM3d * (ratio - 1);
+    return { ratio: ratio, dilFlow: dil, total: flowM3d + dil };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -829,6 +868,7 @@
     pfCorrect: pfCorrect, transformer: transformer, motorFlc: motorFlc, XFMR_SIZES: XFMR_SIZES,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
+    pipeRe: pipeRe, valveCv: valveCv, residence: residence, dilution: dilution,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS
