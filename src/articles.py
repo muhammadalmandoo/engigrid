@@ -782,3 +782,39 @@ ar=dict(h1='شو بتحسب بالهندسة الكيميائية وكيف تت�
 <h2>شو ما بتغطيه الحاسبات</h2>
 <ul><li>الجريان ثنائي الطور والملاط والسوائل غير النيوتونية.</li><li>الجريان المخنوق والكهفية في الصمامات.</li><li>جودة الخلط، وزمن المكوث وحده ما يثبتها.</li><li>حركية التفاعل والتوازن الحراري.</li></ul>
 <p>وحّد الوحدات والحساب بيمشي لحاله.</p>'''))
+ARTICLES['industrial-engineering-calculations']=dict(tool='/industrial',
+en=dict(h1='What you calculate in industrial work, and how to check it',
+ title='Industrial Calculations: Conveyor Capacity, Takt Time, Silo Volume | EngiGrid',
+ desc='Three industrial numbers: conveyor belt capacity from width, speed and load factor, takt time from the available time and the demand, and silo volume with the cone, with hand checks.',
+ card='Conveyor capacity, takt time and silo volume, with hand checks.',
+ body='''<p>Industrial work turns a rate into a number a plant can act on: tonnes an hour on a belt, seconds a unit the line has to hold, and tonnes a silo really holds. All three come from a shape and a rate, which is why each one can be checked by hand.</p>
+<h2>What you calculate</h2>
+<ul><li>Conveyor capacity: the load cross-section on the belt from the width and the trough factor, then the volume per hour from the belt speed, then tonnes from the bulk density.</li><li>Takt time: the run time you have divided by the units the customer wants, in seconds per unit.</li><li>Silo volume: cylinder plus cone, then the usable volume at a fill factor, then tonnes at the bulk density.</li></ul>
+'''+F('A = k × B² (B in m)\nVolume per hour = 3600 × A × v\nTonnes per hour = volume × bulk density\nAvailable time (h) = minutes per shift × shifts ÷ 60\nTakt (s per unit) = available minutes × 60 ÷ demand\nArea = π × D² ÷ 4\nCylinder = A × h, cone = A × h(cone) ÷ 3\nUsable = (cylinder + cone) × fill\nTonnes = usable × bulk density')+'''
+<h2>Worked example</h2>
+<p>An 800 mm belt at 1.5 m/s with a trough factor of 0.09 carries 0.0576 m² of material, which is 311 m³/h, and at 1.6 t/m³ that is 498 t/h.</p>
+<p>Two shifts of 450 minutes give 900 minutes. For 1,800 units a day the takt is 30 seconds a unit, which is 120 units an hour.</p>
+<p>A silo of 3 m diameter with an 8 m cylinder and a 1.5 m cone holds 56.5 m³ in the cylinder and 3.5 m³ in the cone, so 60.1 m³ in total. At a 90% fill the usable volume is 54.1 m³, which at 0.75 t/m³ is 40.6 t.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the trough factor: about 0.067 flat, 0.078 at 20 degrees, 0.091 at 30 and 0.111 at 45.</li><li>Check the belt speed. One to two m/s is normal for bulk material, and above that the load spills and the wear climbs.</li><li>Check the tonnage against the lump size. A lump larger than a third of the belt width is a problem whatever the number says.</li><li>Check the takt against the slowest station. If one station takes longer than the takt, the line misses the demand no matter what the total adds up to.</li><li>Check the silo by hand: 7.07 m² × 8 m = 56.5 m³, plus a third of 7.07 × 1.5 = 3.5 m³.</li><li>Check the fill factor. 90% is usual for a free-flowing powder and 80% for a material that ratholes.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Incline, transition and surge. A level belt figure has to be cut for a slope, and designing at 80 to 90% of it is normal.</li><li>Breakdowns, changeovers and rejects, which cut the time you really have below the shift minutes.</li><li>Silo structure, discharge aids, bridging and the angle of repose of your material.</li><li>Bulk density that moves with moisture or compaction.</li></ul>
+<p>Use the number as a starting point, then check it against the equipment and the material you actually have.</p>'''),
+ar=dict(h1='شو بتحسب بالهندسة الصناعية وكيف تتحقق من النتيجة',
+ title='حسابات صناعية: سعة السير، وقت التاكت، حجم السايلو | EngiGrid',
+ desc='ثلاثة أرقام صناعية: سعة سير النقل من العرض والسرعة ومعامل الحمل، ووقت التاكت من الوقت المتاح والطلب، وحجم السايلو مع المخروط، مع فحوص يدوية.',
+ card='سعة السير ووقت التاكت وحجم السايلو، مع فحوص يدوية.',
+ body='''<p>الشغل الصناعي يحوّل معدّل إلى رقم يقدر المصنع يتصرف على أساسه: طن بالساعة على السير، وثواني للوحدة لازم يلتزم فيها الخط، وطن يستوعبها السايلو فعلاً. الثلاثة جايين من شكل هندسي ومعدّل، ولهذا كل واحد منهم سهل الفحص يدوياً.</p>
+<h2>شو بتحسب</h2>
+<ul><li>سعة السير: مقطع الحمل على السير من العرض ومعامل الأخدود، بعدها الحجم بالساعة من سرعة السير، وبعدها الأطنان من الكثافة الظاهرية.</li><li>وقت التاكت: وقت التشغيل المتاح مقسوماً على الوحدات اللي بدها العميل، بالثواني للوحدة.</li><li>حجم السايلو: الأسطوانة زائد المخروط، بعدها الحجم القابل للاستخدام عند نسبة تعبئة، وبعدها الأطنان بالكثافة الظاهرية.</li></ul>
+'''+F('A = k × B² (B بالمتر)\nالحجم بالساعة = 3600 × A × v\nالأطنان بالساعة = الحجم × الكثافة الظاهرية\nالوقت المتاح (ساعة) = دقائق الوردية × عدد الورديات ÷ 60\nالتاكت (ثانية/وحدة) = الدقائق المتاحة × 60 ÷ الطلب\nالمساحة = π × D² ÷ 4\nالأسطوانة = A × h، والمخروط = A × h(cone) ÷ 3\nالقابل للاستخدام = (الأسطوانة + المخروط) × نسبة التعبئة\nالأطنان = القابل للاستخدام × الكثافة الظاهرية')+'''
+<h2>مثال محلول</h2>
+<p>سير عرضه 800 مم بسرعة 1.5 م/ث ومعامل أخدود 0.09 يحمل مقطع 0.0576 م²، أي 311 م³/ساعة، وعند كثافة 1.6 طن/م³ تصير السعة 498 طن/ساعة.</p>
+<p>ورديتان مدة كل واحدة 450 دقيقة تعطيان 900 دقيقة. لطلب 1800 وحدة باليوم يكون التاكت 30 ثانية للوحدة، أي 120 وحدة بالساعة.</p>
+<p>سايلو قطره 3 م بأسطوانة 8 م ومخروط 1.5 م يستوعب 56.5 م³ بالأسطوانة و3.5 م³ بالمخروط، أي 60.1 م³ إجمالاً. عند تعبئة 90% يصير الحجم القابل للاستخدام 54.1 م³، وهو 40.6 طن عند 0.75 طن/م³.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>افحص معامل الأخدود: حوالي 0.067 للسير المسطح، و0.078 عند 20 درجة، و0.091 عند 30، و0.111 عند 45.</li><li>افحص سرعة السير. من 1 إلى 2 م/ث معتادة للمواد السائبة، وفوقها ينثر الحمل ويزيد الاستهلاك.</li><li>افحص الأطنان مقابل أكبر كتلة. كتلة أكبر من ثلث عرض السير مشكلة مهما قال الرقم.</li><li>افحص التاكت مقابل أبطأ محطة. إذا محطة واحدة أبطأ من التاكت، الخط بيخسر الطلب مهما كان المجموع مضبوط.</li><li>افحص السايلو يدوياً: 7.07 م² × 8 م = 56.5 م³، زائد ثلث 7.07 × 1.5 = 3.5 م³.</li><li>افحص نسبة التعبئة. 90% معتادة لمسحوق حر الجريان، و80% لمادة تعمل جسوراً.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الميل والانتقال والاندفاع. رقم السير الأفقي لازم ينقص عند الميل، والتصميم على 80 إلى 90% منه هو المعتاد.</li><li>الأعطال وتغيير الإنتاج والمرفوضات، وهي بتنقص الوقت الحقيقي عن دقائق الوردية.</li><li>تصميم السايلو الإنشائي ووسائل التفريغ والتعليق وزاوية استقرار المادة.</li><li>الكثافة الظاهرية اللي تتغير مع الرطوبة أو الرص.</li></ul>
+<p>استخدم الرقم كنقطة بداية، بعدها افحصه على المعدات والمادة اللي عندك فعلاً.</p>'''),
+)
