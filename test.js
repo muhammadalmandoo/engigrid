@@ -274,4 +274,24 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('lux rounds up', c.lighting(5, 4, 300, 3000, 0.6, 0.8, 36).n, 5);
   console.log('lux invalid null:', c.lighting(0, 8, 300, 3000, 0.6, 0.8, 36) === null && c.lighting(12, 8, 300, 3000, 1.5, 0.8, 36) === null); }
 
+
+// ---------- batch 2: mechanical ----------
+(function(){
+  var x=c.pumpTdh(50,4,20,6,70);
+  eq('tdh h', x.tdh, 30, 1e-9); eq('tdh lps', x.lps, 13.8889, 1e-4); eq('tdh hyd', x.hydKw, 4.0875, 1e-6); eq('tdh shaft', x.shaftKw, 5.8393, 1e-4);
+  var f=c.fanLaws(10000,500,2.2,1450,1740);
+  eq('fan ratio', f.ratio, 1.2, 1e-9); eq('fan q2', f.q2, 12000, 1e-6); eq('fan dp2', f.dp2, 720, 1e-6); eq('fan kw2', f.kw2, 3.8016, 1e-6);
+  var b=c.beltDrive(7.5,1.2,1450,580,600);
+  eq('belt design', b.design, 9, 1e-9); eq('belt ratio', b.ratio, 2.5, 1e-9); eq('belt d1', b.d1, 160, 1e-9); eq('belt d2', b.d2, 400, 1e-9);
+  eq('belt speed', b.speed, 12.1475, 1e-4); eq('belt len', b.length, 2103.646, 1e-3); eq('belt arc', b.arc, 156.926, 1e-3);
+  var ch=c.chainDrive(5.5,900,300,15.875);
+  eq('chain ratio', ch.ratio, 3, 1e-9); eq('chain z1', ch.z1, 19, 1e-9); eq('chain z2', ch.z2, 57, 1e-9); eq('chain speed', ch.speed, 4.524375, 1e-6);
+  eq('chain tension', ch.tension, 1215.638, 1e-3); eq('chain center', ch.centerMm, 635, 1e-9); eq('chain links', ch.links, 118, 1e-9);
+  var g=c.bearingL10(30,5,1500,20000);
+  eq('brg ratio', g.ratio, 6, 1e-9); eq('brg rev', g.revM, 216, 1e-9); eq('brg hours', g.hours, 2400, 1e-9); eq('brg needC', g.needC, 60.822, 1e-3);
+  var l1=c.lmtd(90,60,20,45,true), l2=c.lmtd(90,60,20,45,false);
+  eq('lmtd counter d1', l1.d1, 45, 1e-9); eq('lmtd counter d2', l1.d2, 40, 1e-9); eq('lmtd counter', l1.lmtd, 42.4509, 1e-4);
+  eq('lmtd parallel d1', l2.d1, 70, 1e-9); eq('lmtd parallel d2', l2.d2, 15, 1e-9); eq('lmtd parallel', l2.lmtd, 35.7040, 1e-4);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
