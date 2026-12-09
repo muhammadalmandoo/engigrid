@@ -65,7 +65,10 @@ window.UI = (function () {
     prn.appendChild(el('p', '', EKI.t('rep_date') + ': ' + new Date().toISOString().slice(0, 10) + '  |  ' + location.href));
     var pi = el('div', 'res'); pi.appendChild(el('strong', 'ph', EKI.t('rep_inputs')));
     cfg.inputs.forEach(function (x) { var d = el('div'); d.appendChild(el('span', '', x[0])); d.appendChild(el('strong', '', x[1])); pi.appendChild(d); });
-    prn.appendChild(pi); o.appendChild(prn);
+    prn.appendChild(pi);
+    var fo = document.querySelector('.formula');
+    if (fo && fo.textContent.trim()) { var pf = el('div', 'res'); pf.appendChild(el('strong', 'ph', EKI.t('rep_formula'))); var pd = el('div', '', fo.textContent.trim()); pd.style.whiteSpace = 'pre-line'; pf.appendChild(pd); prn.appendChild(pf); }
+    o.appendChild(prn);
     var r = el('div', 'res');
     cfg.rows.forEach(function (x) { var d = el('div'); d.appendChild(el('span', '', cfg.raw ? x[0] : EKI.t(x[0]))); d.appendChild(el('strong', '', x[1])); r.appendChild(d); });
     o.appendChild(r);
@@ -81,6 +84,8 @@ window.UI = (function () {
     var c = last[outId]; if (!c) return '';
     var L = [EKI.t('site_name') + ' - ' + EKI.t(c.title), EKI.t('rep_date') + ': ' + new Date().toISOString().slice(0, 10), '', EKI.t('rep_inputs') + ':'];
     c.inputs.forEach(function (x) { L.push('  ' + x[0] + ': ' + x[1]); });
+    var fo = document.querySelector('.formula');
+    if (fo && fo.textContent.trim()) { L.push('', EKI.t('rep_formula') + ':'); fo.textContent.trim().split('\n').forEach(function (x) { L.push('  ' + x.trim()); }); }
     L.push('', EKI.t('rep_results') + ':');
     c.rows.forEach(function (x) { L.push('  ' + (c.raw ? x[0] : EKI.t(x[0])) + ': ' + x[1]); });
     (c.warn || []).forEach(function (k) { L.push('  ! ' + EKI.t(k)); });
@@ -111,3 +116,31 @@ window.UI = (function () {
 })();
 // Remember a manual language choice on this device only (local storage, never sent anywhere), so the auto language redirect never fights the user.
 (function(){var b=document.getElementById('langBtn');if(b)b.addEventListener('click',function(){try{localStorage.setItem('eg-lang',b.getAttribute('hreflang')||'en')}catch(e){}})})();
+
+// Example button: puts the starting values of a calculator back and runs it. Added by script so a page without JavaScript stays clean.
+(function () {
+  [].slice.call(document.querySelectorAll('button[id^="go"]')).forEach(function (g) {
+    var card = g.closest ? g.closest('.card') : null; if (!card) return;
+    var fields = [].slice.call(card.querySelectorAll('input,select,textarea')), defs = fields.map(function (f) { return f.value; });
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec'; b.setAttribute('data-i18n', 'ex_btn'); b.textContent = EKI.t('ex_btn');
+    b.addEventListener('click', function () {
+      fields.forEach(function (f, i) { f.value = defs[i]; f.dispatchEvent(new Event(f.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); });
+      g.click();
+    });
+    g.parentNode.appendChild(document.createTextNode(' ')); g.parentNode.appendChild(b);
+  });
+})();
+// Home page search: hides the cards that do not match, and the group titles that end up empty.
+(function () {
+  var q = document.getElementById('q'); if (!q) return;
+  var none = document.getElementById('qn');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    [].slice.call(document.querySelectorAll('main .grid')).forEach(function (grid) {
+      var any = 0;
+      [].slice.call(grid.querySelectorAll('.card')).forEach(function (c) { var m = !v || c.textContent.toLowerCase().indexOf(v) !== -1; c.hidden = !m; if (m) any++; });
+      grid.hidden = !any; var h = grid.previousElementSibling; if (h && h.tagName === 'H2') h.hidden = !any; shown += any;
+    });
+    if (none) none.hidden = shown > 0;
+  });
+})();
