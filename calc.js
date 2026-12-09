@@ -289,12 +289,28 @@
     return { rows: out, sumBS: sBS, sumFS: sFS, diff: diff, net: net, endRL: end, ok: ok };
   }
 
+  // Spread a misclosure m (computed end RL - known closing RL) equally over the instrument setups.
+  // Returns one correction per row (add it to the RL). A change point keeps the correction of the foresight that made it.
+  function adjustLevels(rows, m) {
+    if (!rows || rows.length < 2 || typeof m !== 'number' || !isFinite(m)) return null;
+    var n = 0, i; for (i = 0; i < rows.length; i++) if (rows[i].t === 'BS') n++;
+    if (n < 1) return null;
+    var out = [], setup = 0, prev = 0;
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i], corr;
+      if (r.t === 'BS') { if (i === 0) { corr = 0; } else { corr = prev; } setup++; }
+      else corr = -m * setup / n;
+      out.push(corr); prev = corr;
+    }
+    return out;
+  }
+
   // ---------- Rebar weight ----------
   var STEEL_DENSITY = 7850; // kg/m3
   function rebar(dMm, len, count, wastePct) {
     if (bad([dMm, len, count, wastePct]) || dMm <= 0 || len <= 0 || count < 1 || Math.floor(count) !== count || wastePct < 0) return null;
     var areaMm2 = PI * dMm * dMm / 4, kgm = areaMm2 * 1e-6 * STEEL_DENSITY, totalLen = len * count, w = kgm * totalLen;
-    return { area: areaMm2, kgPerM: kgm, totalLength: totalLen, weight: w, weightWithWaste: w * (1 + wastePct / 100), tonnesWithWaste: w * (1 + wastePct / 100) / 1000 };
+    return { area: areaMm2, kgPerM: kgm, totalLength: totalLen, weight: w, weightWithWaste: w * (1 + wastePct / 100), tonnesWithWaste: w * (1 + wastePct / 100) / 1000, lengthWithWaste: totalLen * (1 + wastePct / 100) };
   }
 
   // ---------- Slope ----------
@@ -554,7 +570,7 @@
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
     line: line, forward: forward, polygon: polygon, parsePoints: parsePoints, parsePointsEx: parsePointsEx, normDigits: normDigits, selfIntersects: selfIntersects,
-    parseLevels: parseLevels, levels: levels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
+    parseLevels: parseLevels, levels: levels, adjustLevels: adjustLevels, rebar: rebar, slope: slope, parseSections: parseSections, earthwork: earthwork,
     toUTM: toUTM, fromUTM: fromUTM, utmZone: utmZone, geoPolygon: geoPolygon, parseGeo: parseGeo, pipeSlope: pipeSlope, manningFull: manningFull,
     voltageDrop: voltageDrop, minSection: minSection, elecFromKw: elecFromKw, elecFromCurrent: elecFromCurrent, STD_SECTIONS: STD_SECTIONS,
     pipeDrop: pipeDrop, pumpPower: pumpPower, motorTorque: motorTorque, syncSpeed: syncSpeed,
