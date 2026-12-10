@@ -819,3 +819,79 @@ ar=dict(h1='شو بتحسب بالهندسة الصناعية وكيف تتحق�
 <ul><li>الميل والانتقال والاندفاع. رقم السير الأفقي لازم ينقص عند الميل، والتصميم على 80 إلى 90% منه هو المعتاد.</li><li>الأعطال وتغيير الإنتاج والمرفوضات، وهي بتنقص الوقت الحقيقي عن دقائق الوردية.</li><li>تصميم السايلو الإنشائي ووسائل التفريغ والتعليق وزاوية استقرار المادة.</li><li>الكثافة الظاهرية اللي تتغير مع الرطوبة أو الرص.</li></ul>
 <p>استخدم الرقم كنقطة بداية، بعدها افحصه على المعدات والمادة اللي عندك فعلاً.</p>'''),
                                                     )
+ARTICLES['energy-engineering-calculations']=dict(tool='/energy',
+en=dict(h1='What you calculate in energy work, and how to check it',
+ title='Energy Calculations: PV Yield, Off-Grid Sizing, Wind Power, Boiler Fuel | EngiGrid',
+ desc='Four energy numbers: PV yield from kWp, sun hours and performance ratio, off-grid battery bank and array size, wind turbine power from the rotor and the wind, and boiler fuel from the steam load, with hand checks.',
+ card='PV yield, off-grid sizing, wind power and boiler fuel, with hand checks.',
+ body='''<p>Energy work answers one question in four different shapes: how much energy a source really delivers. A solar array, a battery bank, a wind rotor and a gas boiler all start from a rate and a factor, and all four can be checked on the back of a page.</p>
+<h2>What you calculate</h2>
+<ul><li>PV yield: the energy a system produces a day, a month and a year from its size, the peak sun hours and the performance ratio.</li><li>Off-grid sizing: the battery bank in kWh and amp hours for a daily load, an autonomy period and a depth of discharge, plus the array that refills it.</li><li>Wind power: the power in the wind through the swept area, and what the turbine takes out of it at its power coefficient.</li><li>Boiler fuel: the heat a steam load needs, the fuel energy behind it at the boiler efficiency, and the gas volume per hour.</li></ul>
+'''+F('PV daily kWh = kWp × peak sun hours × PR ÷ 100\nBattery bank kWh = daily kWh × autonomy days ÷ DoD\nBattery Ah = kWh × 1000 ÷ system volts\nArray kWp = daily kWh ÷ (peak sun hours × 0.75)\nSwept area A = π × D² ÷ 4\nPower in the wind = 0.5 × ρ × A × v³\nTurbine output = power in the wind × Cp\nHeat kW = steam kg/h ÷ 3600 × (steam enthalpy − 4.19 × feedwater C)\nFuel kW = heat ÷ efficiency\nGas m³/h = fuel kW × 3600 ÷ (calorific value in MJ/m³ × 1000)')+'''
+<h2>Worked example</h2>
+<p>A 5 kWp array with 5 peak sun hours and an 80% performance ratio gives 20 kWh a day, about 600 kWh a month and 7,300 kWh a year.</p>
+<p>A house that uses 10 kWh a day with 2 days of autonomy at 80% depth of discharge needs a 25 kWh bank. At 48 V that is 521 Ah, and with 5 peak sun hours the array has to be 2.67 kWp.</p>
+<p>A 10 m rotor has a swept area of 78.5 m². In 8 m/s wind at 1.225 kg/m³ the power in the wind is 24.6 kW, and at a power coefficient of 0.4 the turbine delivers 9.9 kW.</p>
+<p>A boiler making 1,000 kg/h of steam at 2,700 kJ/kg with feedwater at 20 C delivers 727 kW of heat. At 85% efficiency it burns 855 kW of fuel, which with gas at 35.5 MJ/m³ is 86.7 m³/h.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the daily yield against the array size: 4 to 5 kWh per kWp a day is a good day in a sunny climate, and 3 to 4 is typical over a year.</li><li>Check the performance ratio: 75 to 85% is normal once temperature, soiling and inverter losses are counted, and above 90% needs a reason.</li><li>Check the battery bank against the daily load: two days of autonomy at 80% depth of discharge is 2.5 times the daily load.</li><li>Check the wind figure against the cube law: doubling the wind speed multiplies the power by eight, which is why a small change in the wind assumption moves the answer so much.</li><li>Check the boiler by hand: 1,000 kg/h ÷ 3,600 × (2,700 − 84) = 727 kW, then divide by 0.85.</li><li>Check the fuel volume with the calorific value: 855 kW is 3,078 MJ/h, and at 35.5 MJ/m³ that is 86.7 m³/h.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Shading, orientation and tilt for PV, and the inverter clipping and cable losses behind the performance ratio.</li><li>Battery chemistry, cycle life, temperature derating and the inverter losses in an off-grid system.</li><li>Wind shear, turbulence, the Betz limit and the generator efficiency, which sit behind the power coefficient.</li><li>Boiler blowdown, stack losses, condensate return and the part-load efficiency of the burner.</li></ul>
+<p>Use the number as a design starting point, then check it against the equipment data sheet and the site conditions.</p>'''),
+ar=dict(h1='شو بتحسب بشغل الطاقة وكيف تتحقق من النتيجة',
+ title='حسابات الطاقة: إنتاج الشمس، نظام خارج الشبكة، طاقة الريح، وقود المرجل | EngiGrid',
+ desc='أربعة أرقام بالطاقة: إنتاج الشمس من القدرة وساعات الشمس ومعامل الأداء، وحجم البطاريات والمصفوفة لنظام خارج الشبكة، وطاقة توربين الريح، ووقود المرجل من حمل البخار، مع فحوص يدوية.',
+ card='إنتاج الشمس، نظام خارج الشبكة، طاقة الريح ووقود المرجل، مع فحوص يدوية.',
+ body='''<p>شغل الطاقة بيجاوب على سؤال واحد بأربع صور: قدّيش الطاقة اللي بيوصلها المصدر فعلاً. مصفوفة شمسية وبنك بطاريات وتوربين ريح ومرجل غاز كلهم يبدأون من معدّل ومعامل، وكلهم ينفحصون على ورقة.</p>
+<h2>شو بتحسب</h2>
+<ul><li>إنتاج الشمس: الطاقة اللي ينتجها النظام باليوم والشهر والسنة من قدرته وساعات الشمس ومعامل الأداء.</li><li>النظام خارج الشبكة: بنك البطاريات بالكيلوواط ساعة والأمبير ساعة لحمل يومي ومدة استقلالية وعمق تفريغ، زائد المصفوفة اللي بتعوّضه.</li><li>طاقة الريح: القدرة الموجودة بالريح عبر مساحة الدوران، وقدّيش يأخذ منها التوربين عند معامل قدرته.</li><li>وقود المرجل: الحرارة اللي يحتاجها حمل البخار، وطاقة الوقود وراها عند كفاءة المرجل، وحجم الغاز بالساعة.</li></ul>
+'''+F('إنتاج الشمس اليومي (kWh) = kWp × ساعات الشمس × معامل الأداء ÷ 100\nبنك البطاريات (kWh) = الحمل اليومي × أيام الاستقلالية ÷ عمق التفريغ\nسعة البطاريات (Ah) = kWh × 1000 ÷ فولت النظام\nقدرة المصفوفة (kWp) = الحمل اليومي ÷ (ساعات الشمس × 0.75)\nمساحة الدوران A = π × D² ÷ 4\nالقدرة بالريح = 0.5 × ρ × A × v³\nخروج التوربين = القدرة بالريح × معامل القدرة\nالحرارة (kW) = كغ/ساعة بخار ÷ 3600 × (إنثالبي البخار − 4.19 × حرارة ماء التغذية)\nطاقة الوقود (kW) = الحرارة ÷ الكفاءة\nالغاز (م³/ساعة) = طاقة الوقود × 3600 ÷ (القيمة الحرارية MJ/m³ × 1000)')+'''
+<h2>مثال محلول</h2>
+<p>مصفوفة 5 kWp مع 5 ساعات شمس ومعامل أداء 80% تعطي 20 kWh باليوم، أي حوالي 600 kWh بالشهر و7300 kWh بالسنة.</p>
+<p>بيت يستهلك 10 kWh باليوم مع يومين استقلالية وعمق تفريغ 80% يحتاج بنك 25 kWh. على 48 فولت هاد 521 أمبير ساعة، ومع 5 ساعات شمس لازم المصفوفة تكون 2.67 kWp.</p>
+<p>توربين قطره 10 م له مساحة دوران 78.5 م². بريح 8 م/ث وكثافة 1.225 كغ/م³ القدرة بالريح 24.6 kW، وعند معامل قدرة 0.4 يعطي التوربين 9.9 kW.</p>
+<p>مرجل ينتج 1000 كغ/ساعة بخار بإنثالبي 2700 kJ/kg وماء تغذية على 20 درجة يعطي 727 kW حرارة. عند كفاءة 85% يحرق 855 kW وقود، وهاد بغاز قيمته الحرارية 35.5 MJ/m³ يعني 86.7 م³/ساعة.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>افحص الإنتاج اليومي مقابل قدرة المصفوفة: من 4 إلى 5 kWh لكل kWp باليوم نهار جيد بمناخ مشمس، و3 إلى 4 هي المعتادة على مدار السنة.</li><li>افحص معامل الأداء: من 75 إلى 85% طبيعي بعد خسائر الحرارة والغبار والإنفرتر، وفوق 90% بدها سبب.</li><li>افحص بنك البطاريات مقابل الحمل اليومي: يومين استقلالية عند 80% تفريغ تعني 2.5 ضعف الحمل اليومي.</li><li>افحص رقم الريح بقانون التكعيب: مضاعفة سرعة الريح تضرب القدرة بثمانية، ولهذا أي تغيير صغير بفرضية الريح بيحرّك النتيجة كثير.</li><li>افحص المرجل يدوياً: 1000 ÷ 3600 × (2700 − 84) = 727 kW، بعدها اقسم على 0.85.</li><li>افحص حجم الغاز بالقيمة الحرارية: 855 kW تعني 3078 MJ/ساعة، وعلى 35.5 MJ/m³ تصير 86.7 م³/ساعة.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الظل والاتجاه والميل للمصفوفة الشمسية، وخسائر القطع بالإنفرتر والكابلات اللي ورا معامل الأداء.</li><li>نوع البطارية وعمر الدورات وتأثير الحرارة وخسائر الإنفرتر بالنظام خارج الشبكة.</li><li>تغيّر سرعة الريح مع الارتفاع والاضطراب وحد بيتز وكفاءة المولّد، وهي كلها ورا معامل القدرة.</li><li>التفريغ السفلي للمرجل وخسائر المدخنة ورجوع المكثّف وكفاءة الحارق عند الأحمال الجزئية.</li></ul>
+<p>استخدم الرقم كنقطة بداية، بعدها افحصه على ورقة بيانات المعدات وظروف الموقع.</p>'''),
+)
+ARTICLES['materials-engineering-calculations']=dict(tool='/materials',
+en=dict(h1='What you calculate in materials work, and how to check it',
+ title='Materials Calculations: Steel Weight, Thermal Expansion, Stress and Beam Deflection | EngiGrid',
+ desc='Four materials numbers: steel weight from the section area and the length, thermal expansion from the length and the temperature change, stress and factor of safety, and simply supported beam deflection, with hand checks.',
+ card='Steel weight, thermal expansion, stress and factor of safety, and beam deflection, with hand checks.',
+ body='''<p>Materials work is four checks on the same member: what it weighs, how much it grows when it heats up, how hard it is working against its yield, and how far it sags. Each one is a single formula, so a wrong answer is usually a wrong unit rather than a wrong method.</p>
+<h2>What you calculate</h2>
+<ul><li>Steel weight: the section area, the length and the density, for one piece and for the whole order.</li><li>Thermal expansion: how far a member moves for a temperature change, and its new length.</li><li>Stress and factor of safety: the stress a force puts on an area, how it compares with the yield strength, and the force that stays inside a factor of 1.5.</li><li>Beam deflection: how far a simply supported beam sags under a uniform load, the span to deflection ratio, and the maximum moment.</li></ul>
+'''+F('Area m² = cm² ÷ 10,000\nWeight kg = area m² × length m × density kg/m³\nTotal = weight × pieces\nExpansion mm = coefficient µm/m/°C × length m × ΔT ÷ 1,000\nStrain = expansion mm ÷ length m\nStress MPa = force kN × 1,000 ÷ area mm²\nFactor of safety = yield MPa ÷ stress MPa\nAllowable force kN = yield × area ÷ 1,000 ÷ 1.5\nDeflection mm = 5 × w × L⁴ ÷ (384 × E × I)\nMoment kNm = w × L² ÷ 8')+'''
+<h2>Worked example</h2>
+<p>A section of 50 cm² and 6 m long has an area of 0.005 m² and weighs 235.5 kg. Ten pieces weigh 2,355 kg, which is 2.36 t.</p>
+<p>A 20 m steel member with a 40 C change and a coefficient of 12 moves 9.6 mm, so it ends up 20.0096 m long, a strain of 0.00048.</p>
+<p>A force of 100 kN on 500 mm² gives a stress of 200 MPa. Against a yield of 250 MPa the factor of safety is 1.25, which is low for static design, and the force that stays inside 1.5 is 83.3 kN.</p>
+<p>A 6 m span carrying 10 kN/m with E of 200 GPa and I of 8,000 cm⁴ deflects 10.5 mm, which is span over 570. The maximum moment is 45 kNm.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the weight with a steel table: a 50 cm² section is 39.25 kg per metre, so 6 m is 235.5 kg.</li><li>Check the expansion with a rule of thumb: steel moves about 12 µm per metre per degree, so 20 m and 40 C is 9.6 mm.</li><li>Check the stress against the yield of the grade you actually specified, not a generic 250 MPa.</li><li>Check the deflection ratio against the limit for the member: span over 250 to 360 is usual for floors, and over 180 for roofs.</li><li>Check the moment by hand: 10 × 36 ÷ 8 = 45 kNm.</li><li>Check the units first. cm² and mm² mixed up is the most common error in these four.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Buckling, torsion, combined bending and axial load, and connection design.</li><li>Restraint against thermal movement, expansion joints and the stiffness of the frame around the member.</li><li>Fatigue, dynamic factors and the load combinations from your code.</li><li>Deflection under point loads, cantilevers and continuous beams, which need their own formulas.</li></ul>
+<p>Use the number as a first check, then confirm it with your code and the manufacturer data.</p>'''),
+ar=dict(h1='شو بتحسب بشغل المواد وكيف تتحقق من النتيجة',
+ title='حسابات المواد: وزن الحديد، التمدد الحراري، الإجهاد ومعامل الأمان، وترخيم الجسر | EngiGrid',
+ desc='أربعة أرقام بالمواد: وزن القطعة الحديدية من مساحة المقطع والطول، والتمدد الحراري من الطول وتغيّر الحرارة، والإجهاد ومعامل الأمان، وترخيم جسر بسيط الإسناد، مع فحوص يدوية.',
+ card='وزن الحديد والتمدد الحراري والإجهاد ومعامل الأمان وترخيم الجسر، مع فحوص يدوية.',
+ body='''<p>شغل المواد هو أربع فحوص على نفس العنصر: قدّيش وزنو، وقدّيش يتمدد لما يسخن، وقدّيش إجهادو مقابل حد الخضوع، وقدّيش يترخّم. كل واحد معادلة واحدة، فالجواب الغلط غالباً وحدة غلط مش طريقة غلط.</p>
+<h2>شو بتحسب</h2>
+<ul><li>وزن الحديد: مساحة المقطع والطول والكثافة، لقطعة واحدة وللطلب كامل.</li><li>التمدد الحراري: قدّيش يتحرك العنصر عند تغيّر الحرارة، وطوله الجديد.</li><li>الإجهاد ومعامل الأمان: الإجهاد اللي تفرضه قوة على مساحة، ومقارنته بحد الخضوع، والقوة اللي تضل داخل معامل 1.5.</li><li>ترخيم الجسر: قدّيش ينزل جسر بسيط الإسناد تحت حمل موزّع، ونسبة البحر للترخيم، والعزم الأقصى.</li></ul>
+'''+F('المساحة (م²) = سم² ÷ 10000\nالوزن (كغ) = المساحة × الطول × الكثافة\nالإجمالي = الوزن × العدد\nالتمدد (مم) = معامل التمدد (µm/m/°C) × الطول × ΔT ÷ 1000\nالانفعال = التمدد ÷ الطول\nالإجهاد (MPa) = القوة (kN) × 1000 ÷ المساحة (mm²)\nمعامل الأمان = حد الخضوع ÷ الإجهاد\nالقوة المسموحة (kN) = حد الخضوع × المساحة ÷ 1000 ÷ 1.5\nالترخيم (مم) = 5 × w × L⁴ ÷ (384 × E × I)\nالعزم (kNm) = w × L² ÷ 8')+'''
+<h2>مثال محلول</h2>
+<p>مقطع مساحته 50 سم² وطوله 6 م له مساحة 0.005 م² ووزنه 235.5 كغ. عشرة مقاطع تزن 2355 كغ، أي 2.36 طن.</p>
+<p>عنصر حديد طوله 20 م مع تغيّر حرارة 40 درجة ومعامل 12 يتحرك 9.6 مم، فيصير طوله 20.0096 م، أي انفعال 0.00048.</p>
+<p>قوة 100 kN على 500 مم² تعطي إجهاد 200 MPa. مقابل حد خضوع 250 MPa معامل الأمان 1.25، وهاد منخفض للتصميم الساكن، والقوة اللي تضل داخل 1.5 هي 83.3 kN.</p>
+<p>بحر 6 م بحمل 10 kN/m ومعامل مرونة 200 GPa وعزم عطالة 8000 سم⁴ يترخّم 10.5 مم، أي البحر على 570. العزم الأقصى 45 kNm.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>افحص الوزن بجدول حديد: مقطع 50 سم² يعطي 39.25 كغ للمتر، فـ6 م تساوي 235.5 كغ.</li><li>افحص التمدد بقاعدة سريعة: الحديد يتمدد حوالي 12 ميكرون للمتر لكل درجة، فـ20 م و40 درجة تعطي 9.6 مم.</li><li>افحص الإجهاد مقابل حد خضوع الدرجة اللي حددتها فعلاً، مش رقم عام 250 MPa.</li><li>افحص نسبة الترخيم مقابل الحد للعنصر: البحر على 250 إلى 360 معتادة للأرضيات، وفوق 180 للسقوف.</li><li>افحص العزم يدوياً: 10 × 36 ÷ 8 = 45 kNm.</li><li>افحص الوحدات أول شي. خلط سم² مع مم² هو أشهر خطأ بهالأربعة.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الانبعاج والفتل والبني والشد المحوري وتصميم الوصلات.</li><li>تقييد الحركة الحرارية وفواصل التمدد وصلابة الإطار حول العنصر.</li><li>الإجهاد المتكرر ومعاملات الحركة وتوليفات الأحمال حسب الكود.</li><li>الترخيم تحت أحمال مركزة والكوابيل والجسور المستمرة، وكلها بدها معادلاتها.</li></ul>
+<p>استخدم الرقم كفحص أول، بعدها أكّده بالكود وبيانات المُصنّع.</p>'''),
+                                                   )
