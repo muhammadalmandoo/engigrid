@@ -1827,6 +1827,14 @@ var T={
 "art_materials-engineering-calculations_c": "وزن الحديد والتمدد الحراري والإجهاد ومعامل الأمان وترخيم الجسر، مع فحوص يدوية.",
 "art_materials-engineering-calculations_title": "حسابات المواد: وزن الحديد، التمدد الحراري، الإجهاد ومعامل الأمان، وترخيم الجسر | EngiGrid",
 "art_materials-engineering-calculations_desc": "أربعة أرقام بالمواد: وزن القطعة الحديدية من مساحة المقطع والطول، والتمدد الحراري من الطول وتغيّر الحرارة، والإجهاد ومعامل الأمان، وترخيم جسر بسيط الإسناد، مع فحوص يدوية.",
+"art_environmental-engineering-calculations_h": "شو بتحسب بشغل البيئة وكيف تتحقق من النتيجة",
+"art_environmental-engineering-calculations_c": "حمل BOD والإزالة، حجم الجريان والتصريف الأعظمي، وتحويل ppm إلى mg/m3، مع فحوص يدوية.",
+"art_environmental-engineering-calculations_title": "حسابات بيئية: حمل BOD، حجم الجريان السطحي، وتحويل ppm إلى mg/m3 | EngiGrid",
+"art_environmental-engineering-calculations_desc": "ثلاثة أرقام بيئية: حمل BOD والإزالة من التصريف والتركيز، وحجم الجريان السطحي والتصريف الأعظمي من مساحة catchment وعاصفة، وتحويل تركيز غاز من ppm إلى mg/m3، مع فحوص يدوية.",
+"art_architectural-engineering-calculations_h": "شو بتحسب بالشغل المعماري وكيف تتحقق من النتيجة",
+"art_architectural-engineering-calculations_c": "معامل المساحة والتغطية، ميل المنحدر، زمن الرنين وكمية الدهان، مع فحوص يدوية.",
+"art_architectural-engineering-calculations_title": "حسابات معمارية: معامل المساحة، ميل المنحدر، زمن الرنين، والدهان | EngiGrid",
+"art_architectural-engineering-calculations_desc": "أربعة أرقام معمارية: معامل مساحة البناء ونسبة التغطية، وميل المنحدر مقابل قاعدة 1:12، وزمن الرنين بطريقة سابين، وكمية الدهان مع الهدر وعدد العلب، مع فحوص يدوية.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3655,6 +3663,14 @@ var T={
 "art_materials-engineering-calculations_c": "Steel weight, thermal expansion, stress and factor of safety, and beam deflection, with hand checks.",
 "art_materials-engineering-calculations_title": "Materials Calculations: Steel Weight, Thermal Expansion, Stress and Beam Deflection | EngiGrid",
 "art_materials-engineering-calculations_desc": "Four materials numbers: steel weight from the section area and the length, thermal expansion from the length and the temperature change, stress and factor of safety, and simply supported beam deflection, with hand checks.",
+"art_environmental-engineering-calculations_h": "What you calculate in environmental work, and how to check it",
+"art_environmental-engineering-calculations_c": "BOD load and removal, runoff volume and peak flow, and ppm to mg/m3, with hand checks.",
+"art_environmental-engineering-calculations_title": "Environmental Calculations: BOD Load, Runoff Volume, ppm to mg/m3 | EngiGrid",
+"art_environmental-engineering-calculations_desc": "Three environmental numbers: BOD load and removal from flow and concentration, runoff volume and peak flow from a catchment and a storm, and a gas concentration converted from ppm to mg/m3, with hand checks.",
+"art_architectural-engineering-calculations_h": "What you calculate in architectural work, and how to check it",
+"art_architectural-engineering-calculations_c": "Floor area ratio and coverage, ramp slope, reverberation time and paint quantity, with hand checks.",
+"art_architectural-engineering-calculations_title": "Architectural Calculations: FAR, Ramp Slope, Reverberation Time, Paint | EngiGrid",
+"art_architectural-engineering-calculations_desc": "Four architectural numbers: floor area ratio and site coverage, ramp slope against the 1:12 rule, reverberation time by Sabine, and paint quantity with waste and cans, with hand checks.",
 "site_name": "EngiGrid"
 }
 };
