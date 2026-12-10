@@ -895,3 +895,77 @@ ar=dict(h1='شو بتحسب بشغل المواد وكيف تتحقق من ال�
 <ul><li>الانبعاج والفتل والبني والشد المحوري وتصميم الوصلات.</li><li>تقييد الحركة الحرارية وفواصل التمدد وصلابة الإطار حول العنصر.</li><li>الإجهاد المتكرر ومعاملات الحركة وتوليفات الأحمال حسب الكود.</li><li>الترخيم تحت أحمال مركزة والكوابيل والجسور المستمرة، وكلها بدها معادلاتها.</li></ul>
 <p>استخدم الرقم كفحص أول، بعدها أكّده بالكود وبيانات المُصنّع.</p>'''),
                                                    )
+ARTICLES['environmental-engineering-calculations']=dict(tool='/environment',
+en=dict(h1='What you calculate in environmental work, and how to check it',
+ title='Environmental Calculations: BOD Load, Runoff Volume, ppm to mg/m3 | EngiGrid',
+ desc='Three environmental numbers: BOD load and removal from flow and concentration, runoff volume and peak flow from a catchment and a storm, and a gas concentration converted from ppm to mg/m3, with hand checks.',
+ card='BOD load and removal, runoff volume and peak flow, and ppm to mg/m3, with hand checks.',
+ body='''<p>Environmental numbers are the same three questions every time: how much pollution is in the water, how much water arrives at the site, and how much of a gas is in the air. Each one starts from a concentration or an area and turns it into a mass or a volume, which is why the unit is where most answers go wrong.</p>
+<h2>What you calculate</h2>
+<ul><li>BOD load: the kilograms a day arriving at a treatment plant, the kilograms leaving it, what is removed and the removal efficiency.</li><li>Runoff volume and peak flow: the volume a catchment delivers for a storm depth, and the peak flow for a storm duration.</li><li>ppm to mg/m3: a gas concentration in parts per million converted to milligrams per cubic metre at a stated temperature.</li></ul>
+'''+F('Load kg/d = flow m³/d × concentration mg/L ÷ 1,000\nRemoved = load in − load out\nEfficiency % = removed ÷ load in × 100\nRunoff m³ = coefficient × area ha × 10 × rainfall mm\nIntensity mm/h = rainfall mm ÷ duration h\nPeak m³/s = coefficient × intensity × area ha ÷ 360\nMolar volume at T = 22.414 × (273.15 + T) ÷ 273.15\nmg/m³ = ppm × molecular weight ÷ molar volume')+'''
+<h2>Worked example</h2>
+<p>A flow of 1,000 m³/d with 300 mg/L in and 30 mg/L out carries 300 kg/d in, 30 kg/d out and removes 270 kg/d, which is 90%.</p>
+<p>Two hectares with 30 mm of rain and a coefficient of 0.6 gives 360 m³ of runoff. In a one hour storm the intensity is 30 mm/h and the peak flow is 0.1 m³/s.</p>
+<p>100 ppm of SO2 at a molecular weight of 64 is 285.5 mg/m³ at 0 C and 261.6 mg/m³ at 25 C, because the molar volume grows with the temperature.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the load with the flow: 1,000 m³/d is 1,000,000 L a day, and 300 mg/L is 300 g per cubic metre, so 300 kg a day.</li><li>Check the efficiency against the plant type: 90% removal is normal for a conventional activated sludge plant, and above 95% needs tertiary treatment.</li><li>Check the runoff volume against the rainfall: 30 mm on 2 ha is 600 m³ of rain, and a 0.6 coefficient leaves 360 m³.</li><li>Check the coefficient against the surface: 0.9 for roofs and asphalt, 0.6 for mixed urban ground, 0.2 for open soil.</li><li>Check the ppm figure at 0 C first: 1 ppm of a gas of molecular weight 30 is about 1.34 mg/m³, so a heavier gas gives a bigger number in proportion.</li><li>Check the temperature: a reading without a temperature is incomplete, because the same ppm is a different mg/m³ at 25 C.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Treatment process design, sludge production, nutrients and the permit limits that apply to your discharge.</li><li>Time of concentration, hydrographs, routing and the design storm return period.</li><li>Gas mixtures, humidity, stack conditions and the correction to dry gas at a reference oxygen level.</li><li>Sampling, analysis and the uncertainty of the laboratory result behind any concentration.</li></ul>
+<p>Use the number as a first estimate, then check it against the permit, the catchment data and the laboratory sheet.</p>'''),
+ar=dict(h1='شو بتحسب بشغل البيئة وكيف تتحقق من النتيجة',
+ title='حسابات بيئية: حمل BOD، حجم الجريان السطحي، وتحويل ppm إلى mg/m3 | EngiGrid',
+ desc='ثلاثة أرقام بيئية: حمل BOD والإزالة من التصريف والتركيز، وحجم الجريان السطحي والتصريف الأعظمي من مساحة catchment وعاصفة، وتحويل تركيز غاز من ppm إلى mg/m3، مع فحوص يدوية.',
+ card='حمل BOD والإزالة، حجم الجريان والتصريف الأعظمي، وتحويل ppm إلى mg/m3، مع فحوص يدوية.',
+ body='''<p>الأرقام البيئية هي نفس الأسئلة الثلاثة كل مرة: قدّيش التلوث بالمياه، وقدّيش المياه توصل للموقع، وقدّيش الغاز بالهواء. كل واحد يبدأ من تركيز أو مساحة ويحوّلها إلى كتلة أو حجم، ولهذا الوحدة هي مكان أغلب الأخطاء.</p>
+<h2>شو بتحسب</h2>
+<ul><li>حمل BOD: الكيلوغرامات باليوم الواصلة لمحطة المعالجة، والكيلوغرامات الخارجة منها، وقدّيش ينزال وكفاءة الإزالة.</li><li>حجم الجريان والتصريف الأعظمي: الحجم اللي تعطيه مساحة catchment لعمق مطر، والتصريف الأعظمي لمدة عاصفة.</li><li>ppm إلى mg/m3: تركيز غاز بأجزاء المليون محوّل إلى مليغرام بالمتر المكعب عند حرارة محددة.</li></ul>
+'''+F('الحمل (كغ/يوم) = التصريف (م³/يوم) × التركيز (mg/L) ÷ 1000\nالمنزال = الحمل الداخل − الحمل الخارج\nالكفاءة % = المنزال ÷ الحمل الداخل × 100\nالجريان (م³) = المعامل × المساحة (هكتار) × 10 × المطر (مم)\nالشدة (مم/ساعة) = المطر ÷ المدة\nالتصريف الأعظمي (م³/ث) = المعامل × الشدة × المساحة ÷ 360\nالحجم المولي عند T = 22.414 × (273.15 + T) ÷ 273.15\nmg/m³ = ppm × الوزن الجزيئي ÷ الحجم المولي')+'''
+<h2>مثال محلول</h2>
+<p>تصريف 1000 م³/يوم بتركيز 300 mg/L داخل و30 mg/L خارج يحمل 300 كغ/يوم داخل و30 كغ/يوم خارج، وينزل 270 كغ/يوم، أي 90%.</p>
+<p>هكتارين مع 30 مم مطر ومعامل 0.6 تعطي 360 م³ جريان. بعاصفة مدتها ساعة الشدة 30 مم/ساعة والتصريف الأعظمي 0.1 م³/ث.</p>
+<p>100 ppm من ثاني أكسيد الكبريت بوزن جزيئي 64 تساوي 285.5 mg/m³ عند 0 درجة و261.6 mg/m³ عند 25 درجة، لأن الحجم المولي يكبر مع الحرارة.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>افحص الحمل بالتصريف: 1000 م³/يوم يعني مليون ليتر باليوم، و300 mg/L تعني 300 غرام بالمتر المكعب، فتصير 300 كغ باليوم.</li><li>افحص الكفاءة مقابل نوع المحطة: 90% إزالة معتادة لمحطة حمأة منشطة تقليدية، وفوق 95% بدها معالجة ثلاثية.</li><li>افحص حجم الجريان مقابل المطر: 30 مم على هكتارين تعني 600 م³ مطر، ومعامل 0.6 يترك 360 م³.</li><li>افحص المعامل مقابل السطح: 0.9 للأسطح والإسفلت، و0.6 لأرض حضرية مختلطة، و0.2 لتربة مكشوفة.</li><li>افحص رقم ppm عند 0 درجة أولاً: 1 ppm لغاز بوزن جزيئي 30 تساوي حوالي 1.34 mg/m³، فغاز أثقل يعطي رقماً أكبر بالنسبة نفسها.</li><li>افحص الحرارة: قراءة بدون حرارة ناقصة، لأن نفس الـppm تعطي mg/m³ مختلف عند 25 درجة.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>تصميم عملية المعالجة وإنتاج الحمأة والمغذيات وحدود التصريح اللي تنطبق على تصريفك.</li><li>زمن التركيز والهيدروغراف والتوجيه وفترة عودة العاصفة التصميمية.</li><li>خلائط الغازات والرطوبة وظروف المدخنة والتصحيح إلى غاز جاف عند مستوى أكسجين مرجعي.</li><li>أخذ العينات والتحليل وعدم يقين نتيجة المختبر ورا أي تركيز.</li></ul>
+<p>استخدم الرقم كتقدير أولي، بعدها افحصه على التصريح وبيانات الـcatchment وورقة المختبر.</p>'''),
+)
+ARTICLES['architectural-engineering-calculations']=dict(tool='/architecture',
+en=dict(h1='What you calculate in architectural work, and how to check it',
+ title='Architectural Calculations: FAR, Ramp Slope, Reverberation Time, Paint | EngiGrid',
+ desc='Four architectural numbers: floor area ratio and site coverage, ramp slope against the 1:12 rule, reverberation time by Sabine, and paint quantity with waste and cans, with hand checks.',
+ card='Floor area ratio and coverage, ramp slope, reverberation time and paint quantity, with hand checks.',
+ body='''<p>Architectural numbers decide how much you can build, how a ramp feels, how a room sounds and how much paint the store has to send. All four are short formulas, and three of them are checks against a rule rather than a single answer.</p>
+<h2>What you calculate</h2>
+<ul><li>Floor area ratio and coverage: the total floor area over the plot, the share of the plot the building covers, the open area left and the number of floors.</li><li>Ramp slope: the percentage, the 1 in n ratio and the angle, checked against the 1:12 accessibility rule.</li><li>Reverberation time: the Sabine RT60 from the room volume, its surface area and the absorption coefficient.</li><li>Paint quantity: litres for the coats you need, with a 10% waste allowance and the number of cans.</li></ul>
+'''+F('FAR = total floor area ÷ plot area\nCoverage % = footprint ÷ plot area × 100\nOpen area % = 100 − coverage\nFloors = total floor area ÷ footprint\nSlope % = rise ÷ run × 100\nRatio = run ÷ rise, and angle = atan(rise ÷ run)\nRT60 = 0.161 × volume ÷ (surface area × coefficient)\nPaint litres = area × coats ÷ coverage\nWith waste = litres × 1.1, cans = round up')+'''
+<h2>Worked example</h2>
+<p>A 1,000 m² plot with a 400 m² footprint and 1,600 m² of floor area gives a FAR of 1.6, 40% coverage, 60% open area and 4 floors.</p>
+<p>A rise of 500 mm over a run of 6,000 mm is 8.33%, a ratio of 1 in 12 and 4.76 degrees, which just passes the 1:12 rule.</p>
+<p>A room of 200 m³ with 250 m² of surface and a coefficient of 0.1 has 25 m² of absorption and an RT60 of 1.29 s, which is lively for speech.</p>
+<p>120 m² at a coverage of 10 m²/L and 2 coats needs 24 L. With 10% waste that is 26.4 L, so 2 cans of 20 L.</p>
+<h2>How to verify a result</h2>
+<ul><li>Check the FAR against the zoning limit for the plot, not against the design you already drew.</li><li>Check the coverage and the floors against each other: FAR divided by coverage is the number of floors, so 1.6 ÷ 0.4 is 4.</li><li>Check the ramp by the ratio, not the percentage: 1 in 12 is 8.33%, and 1 in 15 is 6.67%. A ramp that passes at exactly 1:12 leaves no room for construction tolerance.</li><li>Check the RT60 against the room use: 0.6 to 0.8 s suits speech, 1.0 to 1.5 s suits music, and above 2 s a hall needs treatment.</li><li>Check the paint by the area: two coats over 120 m² at 10 m²/L is 24 L before waste.</li><li>Check the coefficient you used. A bare plaster wall is near 0.02 and an acoustic panel is 0.8, so the same room can be twice as long or ten times shorter.</li></ul>
+<h2>What the calculators do not cover</h2>
+<ul><li>Setbacks, height limits, parking and the rest of the zoning envelope.</li><li>Landings, handrails, cross slope, drainage and the local accessibility code.</li><li>Frequency-dependent absorption, room shape, echoes and the actual acoustic design.</li><li>Primer, surface porosity, spray losses and the coverage the tin really gives on your wall.</li></ul>
+<p>Use the number as a first check, then confirm it with the zoning code, the accessibility standard and the manufacturer data.</p>'''),
+ar=dict(h1='شو بتحسب بالشغل المعماري وكيف تتحقق من النتيجة',
+ title='حسابات معمارية: معامل المساحة، ميل المنحدر، زمن الرنين، والدهان | EngiGrid',
+ desc='أربعة أرقام معمارية: معامل مساحة البناء ونسبة التغطية، وميل المنحدر مقابل قاعدة 1:12، وزمن الرنين بطريقة سابين، وكمية الدهان مع الهدر وعدد العلب، مع فحوص يدوية.',
+ card='معامل المساحة والتغطية، ميل المنحدر، زمن الرنين وكمية الدهان، مع فحوص يدوية.',
+ body='''<p>الأرقام المعمارية تحدد قدّيش تقدر تبني، وكيف بيحس المنحدر، وكيف بيسمع الصوت بالغرفة، وقدّيش دهان لازم يبعت المتجر. الأربعة معادلات قصيرة، وتلاتة منهم فحص مقابل قاعدة مش جواب واحد.</p>
+<h2>شو بتحسب</h2>
+<ul><li>معامل المساحة والتغطية: مجموع مساحة الطوابق على مساحة الأرض، ونسبة الأرض اللي يغطيها البناء، والمساحة المفتوحة الباقية، وعدد الطوابق.</li><li>ميل المنحدر: النسبة المئوية ونسبة 1 إلى n والزاوية، مع الفحص مقابل قاعدة 1:12 للوصول.</li><li>زمن الرنين: RT60 بطريقة سابين من حجم الغرفة ومساحة أسطحها ومعامل الامتصاص.</li><li>كمية الدهان: اللترات للوجات المطلوبة، مع 10% هدر وعدد العلب.</li></ul>
+'''+F('معامل المساحة = مجموع مساحة الطوابق ÷ مساحة الأرض\nالتغطية % = مسقط البناء ÷ مساحة الأرض × 100\nالمساحة المفتوحة % = 100 − التغطية\nعدد الطوابق = مجموع المساحة ÷ مسقط البناء\nالميل % = الارتفاع ÷ المسافة × 100\nالنسبة = المسافة ÷ الارتفاع، والزاوية = atan(الارتفاع ÷ المسافة)\nRT60 = 0.161 × الحجم ÷ (مساحة الأسطح × معامل الامتصاص)\nالدهان (لتر) = المساحة × الوجات ÷ التغطية\nمع الهدر = اللترات × 1.1، والعلب = تقريب للأعلى')+'''
+<h2>مثال محلول</h2>
+<p>أرض 1000 م² بمسقط بناء 400 م² ومساحة طوابق 1600 م² تعطي معامل 1.6، وتغطية 40%، ومساحة مفتوحة 60%، و4 طوابق.</p>
+<p>ارتفاع 500 مم على مسافة 6000 مم يعني 8.33%، أي نسبة 1 إلى 12 وزاوية 4.76 درجة، وهي بالضبط على حد قاعدة 1:12.</p>
+<p>غرفة حجمها 200 م³ بمساحة أسطح 250 م² ومعامل امتصاص 0.1 فيها 25 م² امتصاص وزمن رنين 1.29 ثانية، وهاد حيوي للكلام.</p>
+<p>120 م² بتغطية 10 م²/لتر ووجتين بدها 24 لتر. مع 10% هدر تصير 26.4 لتر، أي علبتين 20 لتر.</p>
+<h2>كيف تتحقق من النتيجة</h2>
+<ul><li>افحص معامل المساحة مقابل حد التنظيم للأرض، مش مقابل التصميم اللي رسمته.</li><li>افحص التغطية وعدد الطوابق مقابل بعضهم: معامل المساحة ÷ التغطية = عدد الطوابق، فـ1.6 ÷ 0.4 = 4.</li><li>افحص المنحدر بالنسبة مش بالنسبة المئوية: 1 إلى 12 هي 8.33%، و1 إلى 15 هي 6.67%. المنحدر اللي يمر بالضبط على 1:12 ما يترك مجال لتفاوت التنفيذ.</li><li>افحص زمن الرنين مقابل استخدام الغرفة: من 0.6 إلى 0.8 ثانية للكلام، ومن 1.0 إلى 1.5 للموسيقى، وفوق 2 ثانية القاعة بدها معالجة.</li><li>افحص الدهان بالمساحة: وجتان على 120 م² بتغطية 10 م²/لتر تعني 24 لتر قبل الهدر.</li><li>افحص معامل الامتصاص اللي استخدمته. الجدار الجبسي العادي قريب من 0.02 والبلاط الصوتي 0.8، فنفس الغرفة تكون الضعف أو عشرة أضعاف.</li></ul>
+<h2>شو ما بتغطيه الحاسبات</h2>
+<ul><li>الارتدادات وحدود الارتفاع والمواقف وباقي غلاف التنظيم.</li><li>البسطات والدرابزين والميل العرضي والتصريف وكود الوصول المحلي.</li><li>الامتصاص المتغير مع التردد وشكل الغرفة والصدى والتصميم الصوتي الفعلي.</li><li>البرايمر ومسامية السطح وخسائر الرش والتغطية الحقيقية على جدارك.</li></ul>
+<p>استخدم الرقم كفحص أول، بعدها أكّده بكود التنظيم ومعيار الوصول وبيانات المُصنّع.</p>'''),
+)
