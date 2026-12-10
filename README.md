@@ -58,6 +58,23 @@ Never commit passwords, tokens or keys. Nothing here needs any.
 
 Cloudflare Pages project `engigrid`, production branch `main`, no build command, output directory `/`. Pushing to `main` deploys.
 
+## Analytics (optional, off by default)
+
+The site ships with no tracking: no cookies and no analytics script. To see which calculators get used, the owner can enable Cloudflare Web Analytics, which is cookie-less and does not collect personal data. It needs no account change in the code beyond one token:
+
+1. In the Cloudflare dashboard, open the `engigrid` Pages project, go to **Web Analytics** (or **Analytics & Logs**), and create a site / copy its token. The token is a short string such as `1a2b3c...` — it is not a password, but keep it in the repo only as a build constant, never in a public issue.
+2. In `src/build.py`, set `ANALYTICS_TOKEN='...'` (near the top, next to `SITE`), then run `python3 src/build.py` and `node test.js`.
+3. Commit, merge and push to `main`. Cloudflare deploys the site with the beacon script; visits start appearing in the Cloudflare Web Analytics dashboard, usually within a few minutes.
+4. If analytics is enabled, update the Privacy page (`pv_p4` in `src/strings0.json`, currently "We currently use no analytics") to say Cloudflare Web Analytics is used and that it sets no cookies.
+
+To turn analytics off again, set `ANALYTICS_TOKEN=''` and rebuild.
+
+Google Search Console (for Google search traffic, indexing and errors) is a separate step the owner does in the browser — no code change needed, the verification file `google917d7d0c727f78ef.html` is already in the repo root:
+
+1. Go to Google Search Console, add the property `https://engigrid.pages.dev/`, choose the **HTML file** verification method, and confirm the file it asks for matches the one already deployed.
+2. In Search Console, submit the sitemap `https://engigrid.pages.dev/sitemap.xml` under **Sitemaps**.
+3. Wait a few days, then check **Pages** (indexed / not indexed) and **Search results** (queries, clicks) — that is where the first real traffic data comes from.
+
 ## Test report
 
 See [TESTING.md](TESTING.md) for the last recorded run (date, commands, counts) and the independent reference examples. Random cross-check against independent code: `node qa/crosscheck.js | python3 qa/crosscheck.py` (needs pyproj).

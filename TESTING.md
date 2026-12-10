@@ -1,5 +1,22 @@
 # Test report
 
+Run date: 10 December 2026 (P0 SEO fixes, uncommitted — see the git diff on top of 43f96b6).
+
+## What was run
+
+| Command | Result |
+|---|---|
+| `python3 src/build.py` | built 1864 keys, no errors |
+| `node test.js` | 532 checks passed, 0 failed (ALL PASSED) |
+| `python3 src/uitest.py` | NOT RUN — no Chrome installed in this environment (`google-chrome` not found; `src/cdp.py` launches it). Run it on a machine with Chrome before merging. |
+| Duplicate-key audit of `src/strings_new.py` + `src/strings0.json` | two real collisions found and fixed (stairs/stress `st_`, privacy/PV-yield `pv_`); remaining duplicates are intentional same-page title/description updates |
+| JSON-LD check, every generated page | 122 `application/ld+json` blocks, all parse as valid JSON, 0 invalid |
+| Internal-link check, every generated page | 18,495 page links checked, 0 missing targets |
+| Spot checks | `/stairs` and `/ar/stairs` show Stair Steps, `/stress-fos` shows Stress, `/privacy` shows Privacy Policy, `/pv-yield` shows Solar PV Yield, home lists Stairs once and Stress once in both languages |
+| Sitemap | 216 URLs with hreflang |
+
+Afternoon re-check, 10 December 2026 (P0+P1, still uncommitted, same diff on top of 43f96b6): `python3 src/build.py` built 1890 keys, `node test.js` ALL PASSED, and a static check of the generated pages passed 44/44 — home "Start here" section (8 tools, both languages), breadcrumbs Home > Category > Tool and related-tools sections on 6 sampled calculators in both languages, 5 new articles present in English and Arabic (34 articles total), sitemap parses with 226 URLs, JSON-LD valid on sampled pages, About owner section still a TODO placeholder with nothing invented, and Stairs/Stress each listed once per tool list in both languages. `python3 src/uitest.py` still cannot run in this environment: the only Chromium here (`/opt/meta-chromium/chrome`) refuses to start standalone ("Hatch WebGL domain policy is required for browser startup"), so the browser UI test needs a machine with Chrome, or a live check of the deployed pages after pushing.
+
 Run date: 9 December 2026 (batch 4). Code: the batch on top of the merged batch 3 and content batch 1 (see the git history for the exact commit).
 
 ## What was run
