@@ -969,3 +969,163 @@ ar=dict(h1='شو بتحسب بالشغل المعماري وكيف تتحقق م
 <ul><li>الارتدادات وحدود الارتفاع والمواقف وباقي غلاف التنظيم.</li><li>البسطات والدرابزين والميل العرضي والتصريف وكود الوصول المحلي.</li><li>الامتصاص المتغير مع التردد وشكل الغرفة والصدى والتصميم الصوتي الفعلي.</li><li>البرايمر ومسامية السطح وخسائر الرش والتغطية الحقيقية على جدارك.</li></ul>
 <p>استخدم الرقم كفحص أول، بعدها أكّده بكود التنظيم ومعيار الوصول وبيانات المُصنّع.</p>'''),
 )
+
+ARTICLES['concrete-mix-materials']=dict(tool='/concrete-mix',
+en=dict(h1='Concrete mix materials: cement, sand, gravel and water',
+ title='Concrete Mix Materials: Cement Bags, Sand, Gravel and Water | EngiGrid',
+ desc='How to work out cement bags, sand, gravel and water for a volume of concrete from a mix ratio such as 1:2:4, with two worked examples.',
+ card='Cement bags, sand, gravel and water for a mix ratio, with worked examples.',
+ body='''<p>You know the finished volume of concrete and the mix ratio, for example 1:2:4. The job is to turn that volume into bags of cement, cubic meters of sand and gravel, and liters of water.</p>
+<h2>The steps</h2>
+<ol><li>Dry volume = finished volume × 1.54. The dry loose materials take more space than the finished concrete.</li><li>Add the parts of the ratio together. For 1:2:4 the total is 7 parts.</li><li>Cement volume = dry volume × cement parts ÷ total parts. Cement mass = cement volume × 1440 kg/m³. Bags = cement mass ÷ 50 kg.</li><li>Sand and gravel volume = dry volume × their parts ÷ total parts.</li><li>Water = cement mass × water to cement ratio. A ratio of 0.5 means 0.5 liters per kilogram of cement.</li></ol>
+'''+F('Dry volume = finished volume × 1.54\nCement (kg) = dry volume × cement parts ÷ total parts × 1440\nBags = cement (kg) ÷ 50\nSand or gravel (m³) = dry volume × its parts ÷ total parts\nWater (L) = cement (kg) × water to cement ratio')+'''
+<h2>Worked example</h2>
+<p>1 m³ of 1:2:4 concrete, water to cement ratio 0.5, no waste.</p>
+<ul><li>Dry volume = 1 × 1.54 = 1.54 m³</li><li>Cement = 1.54 × 1 ÷ 7 = 0.22 m³ = 316.8 kg = 6.3 bags</li><li>Sand = 1.54 × 2 ÷ 7 = 0.44 m³</li><li>Gravel = 1.54 × 4 ÷ 7 = 0.88 m³</li><li>Water = 316.8 × 0.5 = 158.4 L</li></ul>
+<p>A second check, half a cubic meter of the same mix: dry volume 0.77 m³, cement 158.4 kg = 3.2 bags, sand 0.22 m³, gravel 0.44 m³, water 79.2 L.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using the finished volume as the dry volume. The 1.54 factor is the whole point: without it you order about a third too little.</li><li>Mixing by shovel. Parts are by volume, and a shovel is not a measure. Weighing or batching boxes give a far more consistent mix.</li><li>Adding water on site to make placing easier. The water to cement ratio drives strength, so extra water weakens the concrete.</li><li>Forgetting waste. Add it to the finished volume before you start, not to the bags afterwards.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='مواد خلطة الخرسانة: الإسمنت والرمل والحصى والماء',
+ title='مواد خلطة الخرسانة: أكياس الإسمنت والرمل والحصى والماء | EngiGrid',
+ desc='كيف تحسب أكياس الإسمنت والرمل والحصى والماء لحجم من الخرسانة من نسبة خلط مثل 1:2:4، مع مثالين محلولين.',
+ card='أكياس الإسمنت والرمل والحصى والماء لنسبة خلط، مع مثالين محلولين.',
+ body='''<p>تعرف الحجم النهائي للخرسانة ونسبة الخلط، مثلاً 1:2:4. والمطلوب تحويل هذا الحجم إلى أكياس إسمنت وأمتار مكعبة من الرمل والحصى ولترات من الماء.</p>
+<h2>الخطوات</h2>
+<ol><li>حجم المواد الجافة = الحجم النهائي × 1.54. المواد الجافة المفككة تأخذ مساحة أكبر من الخرسانة النهائية.</li><li>اجمع أجزاء النسبة. لنسبة 1:2:4 المجموع 7 أجزاء.</li><li>حجم الإسمنت = حجم المواد الجافة × أجزاء الإسمنت ÷ مجموع الأجزاء. كتلة الإسمنت = حجم الإسمنت × 1440 كغ/م³. الأكياس = كتلة الإسمنت ÷ 50 كغ.</li><li>حجم الرمل والحصى = حجم المواد الجافة × أجزاؤهما ÷ مجموع الأجزاء.</li><li>الماء = كتلة الإسمنت × نسبة الماء إلى الإسمنت. نسبة 0.5 تعني 0.5 لتر لكل كيلوغرام إسمنت.</li></ol>
+'''+F('Dry volume = finished volume × 1.54\nCement (kg) = dry volume × cement parts ÷ total parts × 1440\nBags = cement (kg) ÷ 50\nSand or gravel (m³) = dry volume × its parts ÷ total parts\nWater (L) = cement (kg) × water to cement ratio')+'''
+<h2>مثال محلول</h2>
+<p>1 م³ خرسانة بنسبة 1:2:4 ونسبة ماء إلى إسمنت 0.5، بدون هدر.</p>
+<ul><li>حجم المواد الجافة = 1 × 1.54 = 1.54 م³</li><li>الإسمنت = 1.54 × 1 ÷ 7 = 0.22 م³ = 316.8 كغ = 6.3 أكياس</li><li>الرمل = 1.54 × 2 ÷ 7 = 0.44 م³</li><li>الحصى = 1.54 × 4 ÷ 7 = 0.88 م³</li><li>الماء = 316.8 × 0.5 = 158.4 لتر</li></ul>
+<p>فحص ثانٍ، نصف متر مكعب من نفس الخلطة: حجم المواد الجافة 0.77 م³، الإسمنت 158.4 كغ = 3.2 أكياس، الرمل 0.22 م³، الحصى 0.44 م³، الماء 79.2 لتر.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>استخدام الحجم النهائي كحجم جاف. العامل 1.54 هو أساس الحساب: بدونه تطلب أقل بنحو الثلث.</li><li>الخلط بالمجرفة. الأجزاء بالحجم، والمجرفة ليست مقياساً. الوزن أو صناديق الخلط تعطي خلطة أثبت بكثير.</li><li>إضافة الماء في الموقع لتسهيل الصب. نسبة الماء إلى الإسمنت تحدد المقاومة، فالماء الزائد يضعف الخرسانة.</li><li>نسيان الهدر. أضفه إلى الحجم النهائي قبل أن تبدأ، لا إلى الأكياس بعدها.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['transformer-sizing-kva']=dict(tool='/transformer-sizing',
+en=dict(h1='How to size a transformer from the load',
+ title='How to Size a Transformer (kVA) from the Load | EngiGrid',
+ desc='From kW and power factor to kVA, demand factor, spare capacity and the next standard transformer size, with two worked examples.',
+ card='From kW to kVA, demand and spare, and the next standard size, with examples.',
+ body='''<p>A transformer is bought in kVA, but the load is usually given in kW. The job is to convert, allow for the fact that not everything runs at once, add spare capacity, and round up to a standard size.</p>
+<h2>The steps</h2>
+<ol><li>Load kVA = kW ÷ power factor. A 0.85 power factor turns 400 kW into about 471 kVA.</li><li>Apply the demand factor: load at demand = load kVA × demand ÷ 100.</li><li>Add spare: required kVA = load at demand × (1 + spare ÷ 100).</li><li>Pick the next standard rating at or above the requirement. Common IEC sizes run 15, 25, 50, 100, 160, 250, 315, 400, 500, 630, 800 and 1000 kVA.</li><li>Check the loading: load at demand ÷ chosen size. A transformer running near full load has no room to grow.</li></ol>
+'''+F('Load kVA = kW ÷ PF\nLoad at demand = load kVA × demand ÷ 100\nRequired kVA = load at demand × (1 + spare ÷ 100)\nSize = next standard rating above the requirement\nCurrent (A) = kVA × 1000 ÷ (√3 × V) for three phase')+'''
+<h2>Worked example</h2>
+<p>400 kW, power factor 0.85, demand 80%, spare 20%, 400 V secondary and 11 kV primary, three phase.</p>
+<ul><li>Load at demand = 400 ÷ 0.85 × 0.80 = 376.5 kVA</li><li>Required = 376.5 × 1.20 = 451.8 kVA</li><li>Next standard size = 500 kVA</li><li>Loading at demand = 376.5 ÷ 500 = 75.3%</li><li>Secondary current = 500 × 1000 ÷ (√3 × 400) = 721.7 A, primary current = 500 ÷ (√3 × 11) = 26.2 A</li></ul>
+<p>A second check, a small load: 100 kW, power factor 0.9, demand 100%, no spare. Load = 100 ÷ 0.9 = 111.1 kVA, so the next standard size is 125 kVA, loaded at 88.9%.</p>
+<h2>What this does not check</h2>
+<ul><li>Motor starting current, which is several times the running current and can dip the voltage.</li><li>Harmonics, altitude and temperature derating.</li><li>Future load growth beyond the spare you allowed. If the building will grow, size for it now.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='كيف تحجّم محولاً من الحمل',
+ title='كيف تحجّم محولاً (كيلوفولت أمبير) من الحمل | EngiGrid',
+ desc='من الكيلوواط ومعامل القدرة إلى الكيلوفولت أمبير ومعامل الطلب والاحتياط وأول قياس قياسي أعلى، مع مثالين محلولين.',
+ card='من الكيلوواط إلى الكيلوفولت أمبير والطلب والاحتياط وأول قياس قياسي، مع أمثلة.',
+ body='''<p>يُشترى المحول بالكيلوفولت أمبير، لكن الحمل يُعطى عادة بالكيلوواط. والمطلوب هو التحويل، ومراعاة أن كل شيء لا يعمل معاً، وإضافة احتياط، والتقريب لأعلى قياس قياسي.</p>
+<h2>الخطوات</h2>
+<ol><li>حمل الكيلوفولت أمبير = الكيلوواط ÷ معامل القدرة. معامل 0.85 يحوّل 400 كيلوواط إلى نحو 471 كيلوفولت أمبير.</li><li>طبّق معامل الطلب: الحمل عند الطلب = حمل الكيلوفولت أمبير × الطلب ÷ 100.</li><li>أضف الاحتياط: الكيلوفولت أمبير المطلوب = الحمل عند الطلب × (1 + الاحتياط ÷ 100).</li><li>اختر أول قياس قياسي يساوي المطلوب أو أعلى منه. القياسات الشائعة 15 و25 و50 و100 و160 و250 و315 و400 و500 و630 و800 و1000 كيلوفولت أمبير.</li><li>تحقق من نسبة التحميل: الحمل عند الطلب ÷ القياس المختار. المحول الذي يعمل قريباً من كامل حمولته لا يترك مجالاً للتوسع.</li></ol>
+'''+F('Load kVA = kW ÷ PF\nLoad at demand = load kVA × demand ÷ 100\nRequired kVA = load at demand × (1 + spare ÷ 100)\nSize = next standard rating above the requirement\nCurrent (A) = kVA × 1000 ÷ (√3 × V) for three phase')+'''
+<h2>مثال محلول</h2>
+<p>400 كيلوواط، معامل قدرة 0.85، طلب 80%، احتياط 20%، ثانوي 400 فولت وابتدائي 11 كيلوفولت، ثلاثي الطور.</p>
+<ul><li>الحمل عند الطلب = 400 ÷ 0.85 × 0.80 = 376.5 كيلوفولت أمبير</li><li>المطلوب = 376.5 × 1.20 = 451.8 كيلوفولت أمبير</li><li>أول قياس قياسي أعلى = 500 كيلوفولت أمبير</li><li>التحميل عند الطلب = 376.5 ÷ 500 = 75.3%</li><li>تيار الثانوي = 500 × 1000 ÷ (√3 × 400) = 721.7 أمبير، وتيار الابتدائي = 500 ÷ (√3 × 11) = 26.2 أمبير</li></ul>
+<p>فحص ثانٍ، حمل صغير: 100 كيلوواط، معامل قدرة 0.9، طلب 100%، بلا احتياط. الحمل = 100 ÷ 0.9 = 111.1 كيلوفولت أمبير، فأول قياس قياسي أعلى هو 125 كيلوفولت أمبير، محمّلاً بنسبة 88.9%.</p>
+<h2>ما لا يغطيه هذا الحساب</h2>
+<ul><li>تيار إقلاع المحركات، وهو أضعاف تيار التشغيل وقد يخفض الجهد.</li><li>الحمويات والارتفاع وتخفيض القدرة مع الحرارة.</li><li>نمو الحمل المستقبلي فوق الاحتياط الذي خصصته. إذا كان المبنى سيتوسع، حجّم له من الآن.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['cooling-load-room']=dict(tool='/cooling-load',
+en=dict(h1='Room cooling load: sensible, latent and the sensible heat ratio',
+ title='Room Cooling Load: Sensible, Latent and SHR Explained | EngiGrid',
+ desc='How a room cooling load is built up: heat through the fabric, people, lights, equipment and ventilation air, with two worked examples.',
+ card='Fabric, people, lights, equipment and ventilation, with worked examples.',
+ body='''<p>A cooling load is not one number from one formula. It is the sum of every heat source in the room, split into sensible heat, which raises the temperature, and latent heat, which comes with moisture.</p>
+<h2>The build-up</h2>
+<ol><li>Fabric gain = area × U-value × temperature difference. This is the heat through walls and roof.</li><li>People: 75 W sensible and 55 W latent each, for light office work.</li><li>Lights and equipment: their full wattage counts as sensible heat.</li><li>Ventilation: 1.2 × air flow in L/s × temperature difference, sensible only in this estimate.</li><li>Total = sensible + latent. Sensible heat ratio (SHR) = sensible ÷ total.</li></ol>
+'''+F('Fabric = area × U × ΔT\nSensible = fabric + 75 × persons + lighting + equipment + 1.2 × L/s × ΔT\nLatent = 55 × persons\nTotal = sensible + latent\nSHR = sensible ÷ total')+'''
+<h2>Worked example</h2>
+<p>A 100 m² room, U-value 1.5 W/m²K, 10 K difference, 10 people, 1000 W of lights, 2000 W of equipment, 50 L/s of outdoor air.</p>
+<ul><li>Fabric = 100 × 1.5 × 10 = 1500 W</li><li>People = 750 W sensible and 550 W latent</li><li>Ventilation = 1.2 × 50 × 10 = 600 W</li><li>Sensible = 1500 + 750 + 1000 + 2000 + 600 = 5850 W</li><li>Total = 5850 + 550 = 6400 W = 6.4 kW, SHR = 0.91</li></ul>
+<p>A second check, a small office: 20 m², U 1.0, 8 K, 2 people, 200 W of lights, 300 W of equipment, 10 L/s of air. Fabric 160 W, people 150 W sensible and 110 W latent, ventilation 96 W. Sensible 906 W, total 1016 W, about 1.0 kW, SHR 0.89.</p>
+<h2>Limits</h2>
+<ul><li>This is a first estimate. A real load calculation also takes the sun through glass, orientation, shading and the ventilation latent load.</li><li>The 75 W and 55 W per person suit light office work. A hall or a gym needs higher values.</li><li>The U-value is for the whole envelope, walls and roof together. Use the outside-facing area, not the floor area, when you know it.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='حمل تبريد الغرفة: المحسوس والكامن ونسبة الحرارة المحسوسة',
+ title='حمل تبريد الغرفة: المحسوس والكامن وSHR | EngiGrid',
+ desc='كيف يتكون حمل تبريد الغرفة: الحرارة عبر الغلاف والأشخاص والإنارة والمعدات وهواء التهوية، مع مثالين محلولين.',
+ card='الغلاف والأشخاص والإنارة والمعدات والتهوية، مع مثالين محلولين.',
+ body='''<p>حمل التبريد ليس رقماً واحداً من معادلة واحدة. إنه مجموع كل مصادر الحرارة في الغرفة، مقسوماً إلى حرارة محسوسة ترفع درجة الحرارة، وحرارة كامنة تأتي مع الرطوبة.</p>
+<h2>كيف يتكون</h2>
+<ol><li>حرارة الغلاف = المساحة × معامل U × فرق الحرارة. وهي الحرارة عبر الجدران والسقف.</li><li>الأشخاص: 75 واط محسوس و55 واط كامن لكل شخص، لعمل مكتبي خفيف.</li><li>الإنارة والمعدات: كامل قدرتها بالواط تُحسب حرارة محسوسة.</li><li>التهوية: 1.2 × تدفق الهواء (لتر/ث) × فرق الحرارة، محسوسة فقط في هذا التقدير.</li><li>الكلي = المحسوس + الكامن. نسبة الحرارة المحسوسة = المحسوس ÷ الكلي.</li></ol>
+'''+F('Fabric = area × U × ΔT\nSensible = fabric + 75 × persons + lighting + equipment + 1.2 × L/s × ΔT\nLatent = 55 × persons\nTotal = sensible + latent\nSHR = sensible ÷ total')+'''
+<h2>مثال محلول</h2>
+<p>غرفة 100 م²، معامل U يساوي 1.5 W/m²K، فرق حرارة 10 K، و10 أشخاص، و1000 واط إنارة، و2000 واط معدات، و50 لتر/ث هواء خارجي.</p>
+<ul><li>الغلاف = 100 × 1.5 × 10 = 1500 واط</li><li>الأشخاص = 750 واط محسوس و550 واط كامن</li><li>التهوية = 1.2 × 50 × 10 = 600 واط</li><li>المحسوس = 1500 + 750 + 1000 + 2000 + 600 = 5850 واط</li><li>الكلي = 5850 + 550 = 6400 واط = 6.4 كيلوواط، ونسبة الحرارة المحسوسة 0.91</li></ul>
+<p>فحص ثانٍ، مكتب صغير: 20 م²، معامل U يساوي 1.0، فرق 8 K، شخصان، 200 واط إنارة، 300 واط معدات، 10 لتر/ث هواء. الغلاف 160 واط، الأشخاص 150 واط محسوس و110 واط كامن، التهوية 96 واط. المحسوس 906 واط، والكلي 1016 واط، أي نحو 1.0 كيلوواط، ونسبة الحرارة المحسوسة 0.89.</p>
+<h2>الحدود</h2>
+<ul><li>هذا تقدير أولي. الحساب الحقيقي يشمل أيضاً الشمس عبر الزجاج والاتجاه والتظليل والحمل الكامن لهواء التهوية.</li><li>القيم 75 واط و55 واط لكل شخص تناسب عملاً مكتبياً خفيفاً. القاعات والصالات تحتاج قيماً أعلى.</li><li>معامل U للغلاف كله، الجدران والسقف معاً. استخدم المساحة المكشوفة للخارج لا مساحة الأرضية إذا كانت معروفة.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['steel-weight-members']=dict(tool='/steel-weight',
+en=dict(h1='Steel weight from section area and length',
+ title='Steel Weight from Section Area and Length | EngiGrid',
+ desc='How to get the weight of a steel member from its cross-section area and length, with a section table check and two worked examples.',
+ card='Weight from section area and length, with worked examples.',
+ body='''<p>Steel is sold by weight, but sections are listed by area. The job is to turn the area from the section table into kilograms, and then into tonnes for a batch.</p>
+<h2>The formula</h2>
+<p>Steel weighs 7850 kg/m³. Convert the area from cm² to m² first, then multiply by length and density.</p>
+'''+F('Area (m²) = area (cm²) ÷ 10,000\nWeight (kg) = area (m²) × length (m) × density (kg/m³)\nTotal = weight × pieces\nTonnes = total ÷ 1000')+'''
+<h2>Worked example</h2>
+<p>A section of 50 cm², 6 m long, steel at 7850 kg/m³, ten pieces.</p>
+<ul><li>Area = 50 ÷ 10,000 = 0.005 m²</li><li>One piece = 0.005 × 6 × 7850 = 235.5 kg</li><li>Ten pieces = 2355 kg = 2.36 t</li></ul>
+<p>A second check: a beam of 36 cm², 12 m long, one piece. Area 0.0036 m², weight 0.0036 × 12 × 7850 = 339.1 kg.</p>
+<h2>Things to watch</h2>
+<ul><li>Take the area from the section table, not from the outside dimensions. A 200 mm I-beam is about 28 to 60 cm² depending on its weight per metre.</li><li>Steel is 7850 kg/m³. Stainless is 7900 to 8000, aluminium is 2700, so the same section in aluminium weighs about a third.</li><li>This is the nominal weight. Mill tolerance and rolling allowance move a delivered load by 2 to 5%, which matters when you are near a crane or truck limit.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='وزن الفولاذ من مساحة المقطع والطول',
+ title='وزن الفولاذ من مساحة المقطع والطول | EngiGrid',
+ desc='كيف تحسب وزن قطعة فولاذية من مساحة مقطعها وطولها، مع فحص من جدول المقاطع ومثالين محلولين.',
+ card='الوزن من مساحة المقطع والطول، مع مثالين محلولين.',
+ body='''<p>يُباع الفولاذ بالوزن، لكن المقاطع تُدرج بالمساحة. والمطلوب هو تحويل المساحة من جدول المقاطع إلى كيلوغرامات، ثم إلى أطنان لدفعة كاملة.</p>
+<h2>الصيغة</h2>
+<p>يزن الفولاذ 7850 كغ/م³. حوّل المساحة من سم² إلى م² أولاً، ثم اضرب بالطول والكثافة.</p>
+'''+F('Area (m²) = area (cm²) ÷ 10,000\nWeight (kg) = area (m²) × length (m) × density (kg/m³)\nTotal = weight × pieces\nTonnes = total ÷ 1000')+'''
+<h2>مثال محلول</h2>
+<p>مقطع مساحته 50 سم²، طوله 6 م، فولاذ بكثافة 7850 كغ/م³، عشر قطع.</p>
+<ul><li>المساحة = 50 ÷ 10,000 = 0.005 م²</li><li>القطعة الواحدة = 0.005 × 6 × 7850 = 235.5 كغ</li><li>عشر قطع = 2355 كغ = 2.36 طن</li></ul>
+<p>فحص ثانٍ: جسر مساحته 36 سم²، طوله 12 م، قطعة واحدة. المساحة 0.0036 م²، والوزن 0.0036 × 12 × 7850 = 339.1 كغ.</p>
+<h2>انتبه إلى</h2>
+<ul><li>خذ المساحة من جدول المقاطع، لا من الأبعاد الخارجية. الجسر I بارتفاع 200 مم مساحته نحو 28 إلى 60 سم² حسب وزنه للمتر.</li><li>الفولاذ 7850 كغ/م³. الستانلس 7900 إلى 8000، والألمنيوم 2700، فالمقطع نفسه بالألمنيوم يزن نحو الثلث.</li><li>هذا الوزن الاسمي. تفاوت المصنع وسماحية الدرفلة تغيّر حمولة التسليم بنسبة 2 إلى 5%، وهذا مهم عندما تكون قريباً من حد رافعة أو شاحنة.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+ARTICLES['duct-size-velocity']=dict(tool='/duct-size',
+en=dict(h1='Duct size from air flow and velocity',
+ title='Duct Size from Air Flow and Velocity | EngiGrid',
+ desc='How to size a duct from the air flow and the velocity you want, and how to convert between a round and a rectangular duct, with two worked examples.',
+ card='Round and rectangular duct sizes from flow and velocity, with examples.',
+ body='''<p>A duct is sized from two numbers: how much air it must carry, and how fast that air may move. Fast air means a smaller duct but more noise and pressure loss. Slow air means a bigger, quieter duct.</p>
+<h2>The formulas</h2>
+'''+F('Area (m²) = flow (L/s) ÷ 1000 ÷ velocity (m/s)\nRound diameter = √(4 × area ÷ π)\nRectangular 2:1: width = √(2 × area), height = area ÷ width')+'''
+<p>Usual velocities: 3 to 5 m/s in a main duct, 2 to 3 m/s in a branch, and under 2 m/s near a diffuser to keep the noise down.</p>
+<h2>Worked example</h2>
+<p>A main duct carries 500 L/s at 5 m/s.</p>
+<ul><li>Area = 500 ÷ 1000 ÷ 5 = 0.1 m²</li><li>Round diameter = √(4 × 0.1 ÷ π) = 0.357 m = 357 mm</li><li>Rectangular 2:1: width = √(2 × 0.1) = 447 mm, height = 0.1 ÷ 0.447 = 224 mm</li></ul>
+<p>A second check, a branch at 120 L/s and 3 m/s: area 0.04 m², round diameter 226 mm, rectangular 283 × 141 mm.</p>
+<h2>Things to watch</h2>
+<ul><li>A round duct carries the same air with less pressure loss than a rectangular one. Use rectangular only where the space needs it.</li><li>The rectangular size is a 2:1 shape with the same area. Real duct sizes come in standard steps, so round up to the next size you can buy.</li><li>Do not size a duct from the fan alone. The flow comes from the cooling or ventilation load of the rooms it serves.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
+ar=dict(h1='تحجيم الدكت من تدفق الهواء والسرعة',
+ title='تحجيم الدكت من تدفق الهواء والسرعة | EngiGrid',
+ desc='كيف تحجّم دكتاً من تدفق الهواء والسرعة المطلوبة، وكيف تحوّل بين دكت دائري ومستطيل، مع مثالين محلولين.',
+ card='مقاسات الدكت الدائري والمستطيل من التدفق والسرعة، مع أمثلة.',
+ body='''<p>يُحجَّم الدكت من رقمين: كم هواء يجب أن ينقل، وبأي سرعة يسمح للهواء أن يتحرك. الهواء السريع يعني دكتاً أصغر لكن ضجيجاً وفقد ضغط أكبر. والهواء البطيء يعني دكتاً أكبر وأهدأ.</p>
+<h2>الصيغ</h2>
+'''+F('Area (m²) = flow (L/s) ÷ 1000 ÷ velocity (m/s)\nRound diameter = √(4 × area ÷ π)\nRectangular 2:1: width = √(2 × area), height = area ÷ width')+'''
+<p>السرعات المعتادة: 3 إلى 5 م/ث في الدكت الرئيسي، و2 إلى 3 م/ث في الفرعي، وأقل من 2 م/ث قرب الناشر لتقليل الضجيج.</p>
+<h2>مثال محلول</h2>
+<p>دكت رئيسي ينقل 500 لتر/ث عند 5 م/ث.</p>
+<ul><li>المساحة = 500 ÷ 1000 ÷ 5 = 0.1 م²</li><li>القطر الدائري = √(4 × 0.1 ÷ π) = 0.357 م = 357 مم</li><li>مستطيل 2:1: العرض = √(2 × 0.1) = 447 مم، والارتفاع = 0.1 ÷ 0.447 = 224 مم</li></ul>
+<p>فحص ثانٍ، فرع عند 120 لتر/ث و3 م/ث: المساحة 0.04 م²، والقطر الدائري 226 مم، والمستطيل 283 × 141 مم.</p>
+<h2>انتبه إلى</h2>
+<ul><li>الدكت الدائري ينقل نفس الهواء بفقد ضغط أقل من المستطيل. استخدم المستطيل فقط حيث تفرض المساحة ذلك.</li><li>المقاس المستطيل بنسبة 2:1 وبنفس المساحة. المقاسات الحقيقية تأتي بخطوات قياسية، فقرّب للأعلى للمقاس المتوفر.</li><li>لا تحجّم الدكت من المروحة وحدها. التدفق يأتي من حمل التبريد أو التهوية للغرف التي يخدمها.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
