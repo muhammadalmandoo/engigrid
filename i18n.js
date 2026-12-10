@@ -1819,6 +1819,14 @@ var T={
 "art_industrial-engineering-calculations_c": "سعة السير ووقت التاكت وحجم السايلو، مع فحوص يدوية.",
 "art_industrial-engineering-calculations_title": "حسابات صناعية: سعة السير، وقت التاكت، حجم السايلو | EngiGrid",
 "art_industrial-engineering-calculations_desc": "ثلاثة أرقام صناعية: سعة سير النقل من العرض والسرعة ومعامل الحمل، ووقت التاكت من الوقت المتاح والطلب، وحجم السايلو مع المخروط، مع فحوص يدوية.",
+"art_energy-engineering-calculations_h": "شو بتحسب بشغل الطاقة وكيف تتحقق من النتيجة",
+"art_energy-engineering-calculations_c": "إنتاج الشمس، نظام خارج الشبكة، طاقة الريح ووقود المرجل، مع فحوص يدوية.",
+"art_energy-engineering-calculations_title": "حسابات الطاقة: إنتاج الشمس، نظام خارج الشبكة، طاقة الريح، وقود المرجل | EngiGrid",
+"art_energy-engineering-calculations_desc": "أربعة أرقام بالطاقة: إنتاج الشمس من القدرة وساعات الشمس ومعامل الأداء، وحجم البطاريات والمصفوفة لنظام خارج الشبكة، وطاقة توربين الريح، ووقود المرجل من حمل البخار، مع فحوص يدوية.",
+"art_materials-engineering-calculations_h": "شو بتحسب بشغل المواد وكيف تتحقق من النتيجة",
+"art_materials-engineering-calculations_c": "وزن الحديد والتمدد الحراري والإجهاد ومعامل الأمان وترخيم الجسر، مع فحوص يدوية.",
+"art_materials-engineering-calculations_title": "حسابات المواد: وزن الحديد، التمدد الحراري، الإجهاد ومعامل الأمان، وترخيم الجسر | EngiGrid",
+"art_materials-engineering-calculations_desc": "أربعة أرقام بالمواد: وزن القطعة الحديدية من مساحة المقطع والطول، والتمدد الحراري من الطول وتغيّر الحرارة، والإجهاد ومعامل الأمان، وترخيم جسر بسيط الإسناد، مع فحوص يدوية.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3639,6 +3647,14 @@ var T={
 "art_industrial-engineering-calculations_c": "Conveyor capacity, takt time and silo volume, with hand checks.",
 "art_industrial-engineering-calculations_title": "Industrial Calculations: Conveyor Capacity, Takt Time, Silo Volume | EngiGrid",
 "art_industrial-engineering-calculations_desc": "Three industrial numbers: conveyor belt capacity from width, speed and load factor, takt time from the available time and the demand, and silo volume with the cone, with hand checks.",
+"art_energy-engineering-calculations_h": "What you calculate in energy work, and how to check it",
+"art_energy-engineering-calculations_c": "PV yield, off-grid sizing, wind power and boiler fuel, with hand checks.",
+"art_energy-engineering-calculations_title": "Energy Calculations: PV Yield, Off-Grid Sizing, Wind Power, Boiler Fuel | EngiGrid",
+"art_energy-engineering-calculations_desc": "Four energy numbers: PV yield from kWp, sun hours and performance ratio, off-grid battery bank and array size, wind turbine power from the rotor and the wind, and boiler fuel from the steam load, with hand checks.",
+"art_materials-engineering-calculations_h": "What you calculate in materials work, and how to check it",
+"art_materials-engineering-calculations_c": "Steel weight, thermal expansion, stress and factor of safety, and beam deflection, with hand checks.",
+"art_materials-engineering-calculations_title": "Materials Calculations: Steel Weight, Thermal Expansion, Stress and Beam Deflection | EngiGrid",
+"art_materials-engineering-calculations_desc": "Four materials numbers: steel weight from the section area and the length, thermal expansion from the length and the temperature change, stress and factor of safety, and simply supported beam deflection, with hand checks.",
 "site_name": "EngiGrid"
 }
 };
