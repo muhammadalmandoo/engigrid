@@ -967,6 +967,71 @@
     return { deflectionMm: d * 1000, ratio: (spanM * 1000) / (d * 1000), moment: loadKnm * spanM * spanM / 8 };
   }
 
+  // ---------- Environment: BOD load ----------
+  // flow m3/d, BOD in mg/L, BOD out mg/L
+  function bodLoad(flowM3d, bodIn, bodOut) {
+    if (bad([flowM3d, bodIn, bodOut])) return null;
+    if (flowM3d <= 0 || bodIn <= 0 || bodOut < 0) return null;
+    var li = flowM3d * bodIn / 1000, lo = flowM3d * bodOut / 1000;
+    return { loadIn: li, loadOut: lo, removed: li - lo, eff: li > 0 ? (li - lo) / li * 100 : 0 };
+  }
+
+  // ---------- Environment: runoff volume and peak flow ----------
+  // area ha, rainfall mm, coefficient 0-1, duration h
+  function runoffVolume(areaHa, rainMm, coef, durH) {
+    if (bad([areaHa, rainMm, coef, durH])) return null;
+    if (areaHa <= 0 || rainMm <= 0 || coef <= 0 || coef > 1 || durH <= 0) return null;
+    var v = coef * areaHa * 10 * rainMm, i = rainMm / durH;
+    return { volume: v, litres: v * 1000, intensity: i, peak: coef * i * areaHa / 360 };
+  }
+
+  // ---------- Environment: ppm to mg/m3 ----------
+  // ppm, molecular weight g/mol, temperature C
+  function ppmToMgm3(ppm, mw, tempC) {
+    if (bad([ppm, mw])) return null;
+    if (ppm <= 0 || mw <= 0) return null;
+    var t = (tempC === null || tempC === undefined || isNaN(tempC)) ? 0 : tempC;
+    var vm = 22.414 * (273.15 + t) / 273.15;
+    var mg = ppm * mw / vm;
+    return { mgm3: mg, vm: vm, back: mg * vm / mw };
+  }
+
+  // ---------- Architecture: FAR and coverage ----------
+  // plot m2, footprint m2, total floor area m2
+  function farCoverage(plot, footprint, floorArea) {
+    if (bad([plot, footprint, floorArea])) return null;
+    if (plot <= 0 || footprint <= 0 || floorArea <= 0) return null;
+    var cov = footprint / plot * 100;
+    return { far: floorArea / plot, coverage: cov, open: 100 - cov, floors: floorArea / footprint };
+  }
+
+  // ---------- Architecture: ramp slope ----------
+  // rise mm, run mm
+  function rampSlope(rise, run) {
+    if (bad([rise, run])) return null;
+    if (rise <= 0 || run <= 0) return null;
+    var r = run / rise;
+    return { percent: rise / run * 100, ratio: r, angle: Math.atan(rise / run) * 180 / Math.PI, passes: r >= 11.999 };
+  }
+
+  // ---------- Architecture: reverberation time (Sabine) ----------
+  // volume m3, surface area m2, absorption coefficient 0-1
+  function rt60(volume, area, alpha) {
+    if (bad([volume, area, alpha])) return null;
+    if (volume <= 0 || area <= 0 || alpha <= 0 || alpha > 1) return null;
+    var abs = area * alpha;
+    return { rt: 0.161 * volume / abs, absorption: abs };
+  }
+
+  // ---------- Architecture: paint quantity ----------
+  // area m2, coverage m2/L, coats, can size L
+  function paintQuantity(area, coverage, coats, canSize) {
+    if (bad([area, coverage, coats, canSize])) return null;
+    if (area <= 0 || coverage <= 0 || coats <= 0 || canSize <= 0) return null;
+    var l = area * coats / coverage, lw = l * 1.1;
+    return { litres: l, litresWaste: lw, cans: Math.ceil(lw / canSize) };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -981,6 +1046,7 @@
     conveyorCap: conveyorCap, taktTime: taktTime, siloVolume: siloVolume,
     pvYield: pvYield, offGrid: offGrid, windPower: windPower, boilerFuel: boilerFuel,
     steelWeight: steelWeight, thermalExpansion: thermalExpansion, stressFos: stressFos, beamDeflection: beamDeflection,
+    bodLoad: bodLoad, runoffVolume: runoffVolume, ppmToMgm3: ppmToMgm3, farCoverage: farCoverage, rampSlope: rampSlope, rt60: rt60, paintQuantity: paintQuantity,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
     convert: convert, UNITS: UNITS

@@ -359,4 +359,25 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('bd mm', b.deflectionMm, 10.546875, 1e-6); eq('bd ratio', b.ratio, 568.8888889, 1e-6); eq('bd moment', b.moment, 45, 1e-9);
 })();
 
+
+// ---------- batch 8: environment and architecture ----------
+(function(){
+  var b=c.bodLoad(1000,300,30);
+  eq('bl in', b.loadIn, 300, 1e-9); eq('bl out', b.loadOut, 30, 1e-9); eq('bl rm', b.removed, 270, 1e-9); eq('bl eff', b.eff, 90, 1e-9);
+  var ro=c.runoffVolume(2,30,0.6,1);
+  eq('ro vol', ro.volume, 360, 1e-9); eq('ro l', ro.litres, 360000, 1e-6); eq('ro i', ro.intensity, 30, 1e-9); eq('ro q', ro.peak, 0.1, 1e-9);
+  var pm=c.ppmToMgm3(100,64,0);
+  eq('pm mg', pm.mgm3, 285.5358, 1e-3); eq('pm vm', pm.vm, 22.414, 1e-9); eq('pm back', pm.back, 100, 1e-6);
+  var pm2=c.ppmToMgm3(100,64,25);
+  eq('pm mg 25C', pm2.mgm3, 261.588, 1e-2);
+  var f=c.farCoverage(1000,400,1600);
+  eq('fa far', f.far, 1.6, 1e-9); eq('fa cov', f.coverage, 40, 1e-9); eq('fa open', f.open, 60, 1e-9); eq('fa fl', f.floors, 4, 1e-9);
+  var rs=c.rampSlope(500,6000);
+  eq('rs pct', rs.percent, 8.333333333, 1e-6); eq('rs ratio', rs.ratio, 12, 1e-9); eq('rs deg', rs.angle, 4.7636417, 1e-5); eq('rs pass', rs.passes, true, 0);
+  var r=c.rt60(200,250,0.1);
+  eq('rt t', r.rt, 1.288, 1e-9); eq('rt abs', r.absorption, 25, 1e-9);
+  var p=c.paintQuantity(120,10,2,20);
+  eq('pt l', p.litres, 24, 1e-9); eq('pt lw', p.litresWaste, 26.4, 1e-9); eq('pt cans', p.cans, 2, 0);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
