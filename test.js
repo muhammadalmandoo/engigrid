@@ -380,4 +380,36 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('pt l', p.litres, 24, 1e-9); eq('pt lw', p.litresWaste, 26.4, 1e-9); eq('pt cans', p.cans, 2, 0);
 })();
 
+// ---------- batch 9: tile, plaster, generator (2026-12-11) ----------
+// Tile worked example: 5x4 m room, 60x60 cm tiles, 3 mm gap, 10 mm thick, 10% waste, 4/box.
+// Module 0.603x0.603=0.363609 m2, 2.7502/m2, net 55.004, with waste 60.505 -> 61 tiles, 16 boxes.
+// Adhesive 20x4=80 kg -> 4 bags of 25 kg. Grout 20 x (1-0.36/0.363609) x 0.01 x 1600 = 3.176 kg.
+(function(){
+  var t=c.tileQuantity(5,4,60,60,3,10,10,4);
+  eq('tl area', t.area, 20, 1e-9); eq('tl module', t.module, 0.363609, 1e-9); eq('tl per m2', t.perM2, 2.7502070, 1e-6);
+  eq('tl net', t.tilesNet, 55.0041391, 1e-6); eq('tl tiles', t.tiles, 61, 0); eq('tl boxes', t.boxes, 16, 0);
+  eq('tl adhesive kg', t.adhesiveKg, 80, 1e-9); eq('tl adhesive bags', t.adhesiveBags, 4, 0); eq('tl grout kg', t.groutKg, 3.1764, 1e-3);
+  var t0=c.tileQuantity(5,4,60,60,0,10,0,4);
+  eq('tl no-gap per m2', t0.perM2, 1/0.36, 1e-9); eq('tl no-gap grout 0', t0.groutKg, 0, 1e-9);
+  console.log('tile invalid null:', c.tileQuantity(0,4,60,60,3,10,10,4)===null && c.tileQuantity(5,4,60,60,-1,10,10,4)===null && c.tileQuantity(5,4,60,60,3,10,10,0)===null && c.tileQuantity(5,4,60,60,3,10,10,2.5)===null);
+  // Plaster worked example: 50 m2, 12 mm, 1:4, no waste -> wet 0.600, dry 0.798,
+  // cement 0.798/5x1440 = 229.824 kg = 4.596 bags, sand 0.6384 m3.
+  var p=c.plasterQuantity(50,12,1,4,0);
+  eq('pl wet', p.wetVolume, 0.6, 1e-9); eq('pl dry', p.dryVolume, 0.798, 1e-9);
+  eq('pl cement kg', p.cementKg, 229.824, 1e-6); eq('pl bags', p.bags, 4.59648, 1e-6); eq('pl sand', p.sandM3, 0.6384, 1e-9);
+  var pw=c.plasterQuantity(50,12,1,4,10);
+  eq('pl waste wet', pw.wetVolume, 0.66, 1e-9); eq('pl waste cement', pw.cementKg, 229.824*1.1, 1e-6);
+  var p3=c.plasterQuantity(10,20,1,3,0);
+  eq('pl 1:3 wet', p3.wetVolume, 0.2, 1e-9); eq('pl 1:3 cement', p3.cementKg, 0.2*1.33/4*1440, 1e-6); eq('pl 1:3 sand', p3.sandM3, 0.2*1.33*3/4, 1e-9);
+  console.log('plaster invalid null:', c.plasterQuantity(0,12,1,4,0)===null && c.plasterQuantity(50,0,1,4,0)===null && c.plasterQuantity(50,12,0,4,0)===null);
+  // Generator worked example: 80 kW, PF 0.8, demand 80%, margin 25% -> 64 kW, 80 kVA, 100 required, 100 size, 80% loading.
+  var g=c.generatorSize(80,0.8,80,25);
+  eq('gn demand kw', g.demandKw, 64, 1e-9); eq('gn load kva', g.loadKva, 80, 1e-9); eq('gn need', g.needKva, 100, 1e-9);
+  eq('gn size', g.size, 100, 0); eq('gn capacity kw', g.capacityKw, 80, 1e-9); eq('gn loading', g.loading, 80, 1e-9);
+  eq('gn next size up', c.generatorSize(30,0.8,100,0).size, 40, 0);
+  eq('gn exact size kept', c.generatorSize(40,0.8,100,0).size, 50, 0);
+  eq('gn above list rounds to 100', c.generatorSize(3000,0.8,100,0).size, 3800, 0);
+  console.log('generator invalid null:', c.generatorSize(0,0.8,80,25)===null && c.generatorSize(80,0,80,25)===null && c.generatorSize(80,1.2,80,25)===null && c.generatorSize(80,0.8,0,25)===null && c.generatorSize(80,0.8,101,25)===null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');

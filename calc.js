@@ -1032,6 +1032,54 @@
     return { litres: l, litresWaste: lw, cans: Math.ceil(lw / canSize) };
   }
 
+  // ---------- Civil: tile quantity ----------
+  // room length/width m, tile length/width cm, grout gap mm, tile thickness mm, waste %, tiles per box
+  // Adhesive assumes 4 kg/m2 of thin-bed adhesive; grout assumes 1600 kg/m3 in the joints.
+  var TILE_ADHESIVE_KG_M2 = 4, TILE_ADHESIVE_BAG_KG = 25, GROUT_KG_M3 = 1600;
+  function tileQuantity(len, wid, tileLcm, tileWcm, gapMm, thickMm, wastePct, perBox) {
+    if (bad([len, wid, tileLcm, tileWcm, gapMm, thickMm, wastePct, perBox])) return null;
+    if (len <= 0 || wid <= 0 || tileLcm <= 0 || tileWcm <= 0 || gapMm < 0 || thickMm <= 0 || wastePct < 0) return null;
+    if (perBox < 1 || Math.floor(perBox) !== perBox) return null;
+    var area = len * wid;
+    var module = (tileLcm + gapMm / 10) / 100 * ((tileWcm + gapMm / 10) / 100);
+    var perM2 = 1 / module, tilesNet = area * perM2;
+    var tiles = Math.ceil(tilesNet * (1 + wastePct / 100) - 1e-9);
+    var boxes = Math.ceil(tiles / perBox - 1e-9);
+    var adhesiveKg = area * TILE_ADHESIVE_KG_M2;
+    var jointFrac = 1 - (tileLcm * tileWcm / 10000) / module;
+    var groutKg = area * jointFrac * (thickMm / 1000) * GROUT_KG_M3;
+    return { area: area, module: module, perM2: perM2, tilesNet: tilesNet, tiles: tiles, boxes: boxes,
+      adhesiveKg: adhesiveKg, adhesiveBags: Math.ceil(adhesiveKg / TILE_ADHESIVE_BAG_KG - 1e-9), groutKg: groutKg };
+  }
+
+  // ---------- Civil: plaster quantity ----------
+  // wall area m2, total plaster thickness mm, cement:sand parts by volume, waste %
+  // Dry loose materials = wet mortar x 1.33 (same factor as block-wall mortar);
+  // cement 1440 kg/m3, 50 kg bags; sand is the loose dry volume share.
+  function plasterQuantity(area, thickMm, pc, ps, wastePct) {
+    if (bad([area, thickMm, pc, ps, wastePct])) return null;
+    if (area <= 0 || thickMm <= 0 || pc <= 0 || ps < 0 || wastePct < 0) return null;
+    var wet = area * thickMm / 1000 * (1 + wastePct / 100);
+    var dry = wet * MORTAR_DRY, sum = pc + ps;
+    var cementKg = dry * pc / sum * CEMENT_KG_M3;
+    return { wetVolume: wet, dryVolume: dry, cementKg: cementKg, bags: cementKg / BAG_KG, sandM3: dry * ps / sum };
+  }
+
+  // ---------- Electrical: generator sizing ----------
+  // connected load kW, power factor, demand factor %, safety margin %
+  var GEN_SIZES = [5, 7.5, 10, 12.5, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500, 625, 750, 1000, 1250, 1500, 2000];
+  function generatorSize(kw, pf, demandPct, marginPct) {
+    if (bad([kw, pf, demandPct, marginPct])) return null;
+    if (kw <= 0 || pf <= 0 || pf > 1 || demandPct <= 0 || demandPct > 100 || marginPct < 0) return null;
+    var demandKw = kw * demandPct / 100, loadKva = demandKw / pf;
+    var need = loadKva * (1 + marginPct / 100);
+    var size = null, i;
+    for (i = 0; i < GEN_SIZES.length; i++) { if (GEN_SIZES[i] >= need - 1e-9) { size = GEN_SIZES[i]; break; } }
+    if (size === null) size = Math.ceil(need / 100) * 100;
+    return { demandKw: demandKw, loadKva: loadKva, needKva: need, size: size,
+      loading: loadKva / size * 100, capacityKw: size * pf };
+  }
+
   var api = {
     num: num, check: check, asphalt: asphalt, asphaltWarnings: asphaltWarnings, concrete: concrete, concreteWarnings: concreteWarnings,
     toDeg: toDeg, fromDeg: fromDeg, parseDMS: parseDMS, toDMS: toDMS, fmtDMS: fmtDMS, normAz: normAz, azToDeg: azToDeg, angleAll: angleAll, bearing: bearing,
@@ -1049,6 +1097,7 @@
     bodLoad: bodLoad, runoffVolume: runoffVolume, ppmToMgm3: ppmToMgm3, farCoverage: farCoverage, rampSlope: rampSlope, rt60: rt60, paintQuantity: paintQuantity,
     coolingLoad: coolingLoad, ductSize: ductSize, airChanges: airChanges, chilledFlow: chilledFlow,
     pumpTdh: pumpTdh, fanLaws: fanLaws, beltDrive: beltDrive, chainDrive: chainDrive, bearingL10: bearingL10, lmtd: lmtd, STD_PULLEYS: STD_PULLEYS,
+    tileQuantity: tileQuantity, plasterQuantity: plasterQuantity, generatorSize: generatorSize, GEN_SIZES: GEN_SIZES,
     convert: convert, UNITS: UNITS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.EK = api;
