@@ -1981,6 +1981,10 @@ var T={
 "art_duct-size-velocity_c": "مقاسات الدكت الدائري والمستطيل من التدفق والسرعة، مع أمثلة.",
 "art_duct-size-velocity_title": "تحجيم الدكت من تدفق الهواء والسرعة | EngiGrid",
 "art_duct-size-velocity_desc": "كيف تحجّم دكتاً من تدفق الهواء والسرعة المطلوبة، وكيف تحوّل بين دكت دائري ومستطيل، مع مثالين محلولين.",
+"art_pump-total-dynamic-head_h": "الرفع الكلي للمضخة (TDH): السحب والدفع والفواقد",
+"art_pump-total-dynamic-head_c": "رفع السحب زائد ضاغط الدفع زائد فواقد الأنابيب، مع مثالين محلولين.",
+"art_pump-total-dynamic-head_title": "الرفع الكلي للمضخة (TDH): شرح ومثال محلول | EngiGrid",
+"art_pump-total-dynamic-head_desc": "كيف تحسب الرفع الكلي الديناميكي للمضخة من رفع السحب وضاغط الدفع الساكن وفواقد الأنابيب، ثم القدرة الهيدروليكية وقدرة العمود، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3963,6 +3967,10 @@ var T={
 "art_duct-size-velocity_c": "Round and rectangular duct sizes from flow and velocity, with examples.",
 "art_duct-size-velocity_title": "Duct Size from Air Flow and Velocity | EngiGrid",
 "art_duct-size-velocity_desc": "How to size a duct from the air flow and the velocity you want, and how to convert between a round and a rectangular duct, with two worked examples.",
+"art_pump-total-dynamic-head_h": "Pump total dynamic head (TDH): suction, discharge and losses",
+"art_pump-total-dynamic-head_c": "Suction lift plus discharge head plus pipe losses, with worked examples.",
+"art_pump-total-dynamic-head_title": "Pump Total Dynamic Head (TDH) Explained, with an Example | EngiGrid",
+"art_pump-total-dynamic-head_desc": "How to calculate a pump total dynamic head from suction lift, discharge static head and pipe losses, then the hydraulic and shaft power, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };

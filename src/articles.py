@@ -1129,3 +1129,36 @@ ar=dict(h1='تحجيم الدكت من تدفق الهواء والسرعة',
 <h2>انتبه إلى</h2>
 <ul><li>الدكت الدائري ينقل نفس الهواء بفقد ضغط أقل من المستطيل. استخدم المستطيل فقط حيث تفرض المساحة ذلك.</li><li>المقاس المستطيل بنسبة 2:1 وبنفس المساحة. المقاسات الحقيقية تأتي بخطوات قياسية، فقرّب للأعلى للمقاس المتوفر.</li><li>لا تحجّم الدكت من المروحة وحدها. التدفق يأتي من حمل التبريد أو التهوية للغرف التي يخدمها.</li></ul>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك.</p>'''))
+
+# ---- added 12 Dec 2026 (first autonomous daily session). Numbers computed with calc.js pumpTdh and hand-checked. ----
+ARTICLES['pump-total-dynamic-head']=dict(tool='/pump-tdh',
+en=dict(h1='Pump total dynamic head (TDH): suction, discharge and losses',
+ title='Pump Total Dynamic Head (TDH) Explained, with an Example | EngiGrid',
+ desc='How to calculate a pump total dynamic head from suction lift, discharge static head and pipe losses, then the hydraulic and shaft power, with two worked examples.',
+ card='Suction lift plus discharge head plus pipe losses, with worked examples.',
+ body='''<p>A pump does not only lift water from one level to another. It also pays for the friction in the pipes and fittings on the way. The total dynamic head, or TDH, is the sum of both, and it is the head you use to pick the pump from its curve.</p>
+<h2>The formula</h2>
+'''+F('TDH = suction lift + discharge static head + pipe and fitting losses\nFlow (L/s) = flow (m³/h) ÷ 3.6\nHydraulic power (kW) = 9.81 × flow (m³/s) × TDH\nShaft power = hydraulic power ÷ pump efficiency')+'''
+<p>Suction lift is measured from the water level in the suction tank to the pump. If the pump sits below the water level (flooded suction), the lift is zero in this calculator. Discharge static head is measured from the pump up to the discharge level. Pipe and fitting losses are the friction loss at your flow; get them from the pipe pressure drop calculator or from the pump supplier, and do not leave them out: they are often a third of the total head.</p>
+<h2>Worked example</h2>
+<p>A pump lifts water 4 m from a tank and discharges it 20 m above the pump. Pipe and fitting losses at the duty flow are 6 m. The flow is 50 m³/h and the pump efficiency is 70%.</p>
+<ul><li>TDH = 4 + 20 + 6 = 30 m</li><li>Flow = 50 ÷ 3.6 = 13.89 L/s</li><li>Hydraulic power = 9.81 × (50 ÷ 3600) × 30 = 4.09 kW</li><li>Shaft power = 4.09 ÷ 0.70 = 5.84 kW</li></ul>
+<p>A second check with flooded suction: no suction lift, 35 m discharge head, 8 m of losses, 72 m³/h (20 L/s) at 75% efficiency. TDH = 0 + 35 + 8 = 43 m, hydraulic power = 9.81 × 0.02 × 43 = 8.44 kW, and shaft power = 8.44 ÷ 0.75 = 11.25 kW.</p>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting the pipe losses and picking the pump on static head alone. The pump then delivers less flow than you planned.</li><li>Measuring suction lift from the pump instead of from the water level. The water level is what matters, and it moves as the tank empties.</li><li>Using the losses at a different flow. Friction grows fast with flow, so the loss must match your duty point.</li><li>Reading shaft power as motor size. The motor must be larger than the shaft power; use the pump power calculator for the motor size and its margin.</li><li>Mixing flow units: 50 m³/h is 13.89 L/s, not 50 L/s.</li></ul>
+<p>The numbers above come from the same code as the calculator, so you can check them there. Before you buy, match the duty point (flow and TDH together) against the pump curve and the supplier data.</p>'''),
+ar=dict(h1='الرفع الكلي للمضخة (TDH): السحب والدفع والفواقد',
+ title='الرفع الكلي للمضخة (TDH): شرح ومثال محلول | EngiGrid',
+ desc='كيف تحسب الرفع الكلي الديناميكي للمضخة من رفع السحب وضاغط الدفع الساكن وفواقد الأنابيب، ثم القدرة الهيدروليكية وقدرة العمود، مع مثالين محلولين.',
+ card='رفع السحب زائد ضاغط الدفع زائد فواقد الأنابيب، مع مثالين محلولين.',
+ body='''<p>المضخة لا ترفع الماء من منسوب إلى آخر فقط، بل تدفع أيضاً ثمن الاحتكاك في الأنابيب والوصلات على الطريق. الرفع الكلي الديناميكي، أو TDH، هو مجموع الاثنين، وهو الضاغط الذي تختار به المضخة من منحنى أدائها.</p>
+<h2>الصيغة</h2>
+'''+F('TDH = suction lift + discharge static head + pipe losses\nFlow (L/s) = flow (m³/h) ÷ 3.6\nHydraulic power (kW) = 9.81 × flow (m³/s) × TDH\nShaft power = hydraulic power ÷ pump efficiency')+'''
+<p>أي: الرفع الكلي = رفع السحب + ضاغط الدفع الساكن + فواقد الأنابيب والوصلات، والتدفق باللتر/ث يساوي التدفق بالم³/سا مقسوماً على 3.6، وقدرة العمود تساوي القدرة الهيدروليكية مقسومة على كفاءة المضخة. رفع السحب يُقاس من سطح الماء في خزان السحب إلى المضخة، وإذا كانت المضخة تحت سطح الماء (سحب مغمور) فالرفع صفر في هذه الحاسبة. وضاغط الدفع الساكن يُقاس من المضخة إلى منسوب التصريف. أما فواقد الأنابيب والوصلات فهي فقد الاحتكاك عند تدفقك؛ خذها من حاسبة هبوط ضغط الأنابيب أو من مورّد المضخة، ولا تتجاهلها: كثيراً ما تكون ثلث الضاغط الكلي.</p>
+<h2>مثال محلول</h2>
+<p>مضخة ترفع الماء 4 م من خزان وتدفعه 20 م فوق المضخة. فواقد الأنابيب والوصلات عند تدفق التشغيل 6 م، والتدفق 50 م³/سا وكفاءة المضخة 70%.</p>
+<ul><li>الرفع الكلي TDH = 4 + 20 + 6 = 30 م</li><li>التدفق = 50 ÷ 3.6 = 13.89 لتر/ث</li><li>القدرة الهيدروليكية = 9.81 × (50 ÷ 3600) × 30 = 4.09 kW</li><li>قدرة العمود = 4.09 ÷ 0.70 = 5.84 kW</li></ul>
+<p>فحص ثانٍ بسحب مغمور: بلا رفع سحب، ضاغط دفع 35 م، فواقد 8 م، تدفق 72 م³/سا (20 لتر/ث) وكفاءة 75%. الرفع الكلي = 0 + 35 + 8 = 43 م، والقدرة الهيدروليكية = 9.81 × 0.02 × 43 = 8.44 kW، وقدرة العمود = 8.44 ÷ 0.75 = 11.25 kW.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>نسيان فواقد الأنابيب واختيار المضخة على الضاغط الساكن وحده، فتعطي المضخة تدفقاً أقل مما خططت له.</li><li>قياس رفع السحب من المضخة بدل سطح الماء. سطح الماء هو المهم، وهو يتحرك كلما فرغ الخزان.</li><li>استخدام الفواقد عند تدفق مختلف. الاحتكاك يكبر بسرعة مع التدفق، فيجب أن تطابق الفواقد نقطة تشغيلك.</li><li>اعتبار قدرة العمود حجماً للمحرك. المحرك يجب أن يكون أكبر من قدرة العمود؛ استخدم حاسبة قدرة المضخة لحجم المحرك وهامشه.</li><li>خلط وحدات التدفق: 50 م³/سا تساوي 13.89 لتر/ث، لا 50 لتر/ث.</li></ul>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك. وقبل الشراء، طابِق نقطة التشغيل (التدفق والرفع الكلي معاً) مع منحنى المضخة وبيانات المورّد.</p>'''))
