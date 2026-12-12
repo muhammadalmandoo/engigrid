@@ -16,7 +16,10 @@
 <main>
 <p class="crumb"><a href="/" data-i18n="nav_home">Home</a> › <a href="/learn" data-i18n="nav_g_learn">Learn</a> › <span data-i18n="art_short-circuit-current_h">Short-circuit current at a transformer: impedance, fault kA and MVA</span></p><article class="art"><h1>Short-circuit current at a transformer: impedance, fault kA and MVA</h1><p>Before you choose a breaker or a panel, you need to know how much current would flow if a bolted three-phase fault happened at that point. That prospective short-circuit current is not the load current: on a 1000 kVA transformer the full-load current at 400 V is about 1,443 A, while the fault current at the terminals can be more than sixteen times larger. The breaker must be able to interrupt the fault value, not the load value.</p>
 <h2>The formula</h2>
-<div class="formula" dir="ltr" style="white-space:pre-line;text-align:left">Transformer impedance Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)\nTotal impedance Z = Zt + Zcable\nShort-circuit current Isc = V ÷ (√3 × Z)\nFault level (MVA) = √3 × V × Isc ÷ 1,000,000</div>
+<div class="formula" dir="ltr" style="white-space:pre-line;text-align:left">Transformer impedance Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)
+Total impedance Z = Zt + Zcable
+Short-circuit current Isc = V ÷ (√3 × Z)
+Fault level (MVA) = √3 × V × Isc ÷ 1,000,000</div>
 <p>Here S is the transformer rating in kVA, Z% is its impedance percent from the nameplate, V is the secondary line-to-line voltage in volts, and Zcable is the cable loop impedance to the fault point. In the calculator the cable impedance is entered in milliohms (mΩ), so 5 mΩ is 0.005 Ω. Set the cable impedance to 0 to get the fault current at the transformer terminals. A quick sanity check at the terminals is Isc = full-load current ÷ (Z% ÷ 100).</p>
 <h2>Worked example</h2>
 <p>A 1000 kVA transformer has 6% impedance and a 400 V secondary. The fault is first at the terminals, then at the end of a cable whose loop impedance is 5 mΩ.</p>

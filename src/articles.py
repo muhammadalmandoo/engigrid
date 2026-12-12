@@ -1170,7 +1170,7 @@ en=dict(h1='Short-circuit current at a transformer: impedance, fault kA and MVA'
  card='Transformer impedance to fault kA and MVA, at the terminals and after a cable.',
  body='''<p>Before you choose a breaker or a panel, you need to know how much current would flow if a bolted three-phase fault happened at that point. That prospective short-circuit current is not the load current: on a 1000 kVA transformer the full-load current at 400 V is about 1,443 A, while the fault current at the terminals can be more than sixteen times larger. The breaker must be able to interrupt the fault value, not the load value.</p>
 <h2>The formula</h2>
-'''+F('Transformer impedance Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)\\nTotal impedance Z = Zt + Zcable\\nShort-circuit current Isc = V ÷ (√3 × Z)\\nFault level (MVA) = √3 × V × Isc ÷ 1,000,000')+'''
+'''+F('Transformer impedance Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)\nTotal impedance Z = Zt + Zcable\nShort-circuit current Isc = V ÷ (√3 × Z)\nFault level (MVA) = √3 × V × Isc ÷ 1,000,000')+'''
 <p>Here S is the transformer rating in kVA, Z% is its impedance percent from the nameplate, V is the secondary line-to-line voltage in volts, and Zcable is the cable loop impedance to the fault point. In the calculator the cable impedance is entered in milliohms (mΩ), so 5 mΩ is 0.005 Ω. Set the cable impedance to 0 to get the fault current at the transformer terminals. A quick sanity check at the terminals is Isc = full-load current ÷ (Z% ÷ 100).</p>
 <h2>Worked example</h2>
 <p>A 1000 kVA transformer has 6% impedance and a 400 V secondary. The fault is first at the terminals, then at the end of a cable whose loop impedance is 5 mΩ.</p>
@@ -1191,7 +1191,7 @@ ar=dict(h1='تيار القصر عند المحول: المعاوقة وتيار
  card='من معاوقة المحول إلى تيار العطل kA ومستوى العطل MVA، عند الأطراف وبعد الكبل.',
  body='''<p>قبل اختيار قاطع أو لوحة، يجب أن تعرف كم سيكون التيار لو حدث عطل ثلاثي الطور مباشر عند تلك النقطة. هذا التيار المتوقع للعطل ليس تيار الحمل: محول 1000 kVA تيار حمله الكامل عند 400 فولت نحو 1,443 أمبير، بينما تيار العطل عند أطرافه قد يكون أكبر بأكثر من ستة عشر ضعفاً. القاطع يجب أن يقدر على قطع قيمة العطل، لا قيمة الحمل.</p>
 <h2>الصيغة</h2>
-'''+F('Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)\\nZ = Zt + Zcable\\nIsc = V ÷ (√3 × Z)\\nMVA = √3 × V × Isc ÷ 1,000,000')+'''
+'''+F('Zt (Ω) = (V² × Z% ÷ 100) ÷ (S × 1000)\nZ = Zt + Zcable\nIsc = V ÷ (√3 × Z)\nMVA = √3 × V × Isc ÷ 1,000,000')+'''
 <p>أي: معاوقة المحول Zt بالأوم تساوي مربع الفولت مضروباً في نسبة المعاوقة مقسوماً على قدرة المحول بالفولت أمبير، والمعاوقة الكلية هي معاوقة المحول زائد معاوقة حلقة الكبل حتى نقطة العطل، وتيار القصر يساوي الفولت مقسوماً على جذر 3 مضروباً في المعاوقة الكلية. هنا S قدرة المحول بـkVA، وZ% نسبة معاوقته من لوحة البيانات، وV فولت الثانوي بين خطين. في الحاسبة تُدخل معاوقة الكبل بالملي أوم (mΩ)، فالـ5 mΩ تساوي 0.005 أوم. اجعل معاوقة الكبل صفراً لتحصل على تيار العطل عند أطراف المحول. وفحص سريع عند الأطراف: تيار القصر يساوي تيار الحمل الكامل مقسوماً على نسبة المعاوقة ككسر.</p>
 <h2>مثال محلول</h2>
 <p>محول 1000 kVA بمعاوقة 6% وثانوي 400 فولت. العطل أولاً عند الأطراف، ثم عند نهاية كبل معاوقة حلقته 5 mΩ.</p>
