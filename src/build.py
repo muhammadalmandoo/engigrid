@@ -118,13 +118,13 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False, extra_head
 <meta name="description" content="{desc}">
 {extra_head}<link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="en" href="{alt_en}"><link rel="alternate" hreflang="ar" href="{alt_ar}"><link rel="alternate" hreflang="x-default" href="{alt_en}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:locale" content="{"ar_AR" if L=="ar" else "en_US"}"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/og.png">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/{"og-ar.png" if L=="ar" else "og.png"}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b5fff">
-{ld_html}<link rel="stylesheet" href="/style.css"></head>
+<meta name="theme-color" content="#0a2540">
+{ld_html}{'<link rel="preload" href="/fonts/ibm-plex-sans-arabic-regular.woff2" as="font" type="font/woff2" crossorigin>' if L=="ar" else ''}<link rel="stylesheet" href="/style.css"></head>
 <body data-title="{titlekey}" data-desc="{desckey}">
 <header><div class="bar"><a class="logo" href="{LP("/")}"><img src="/favicon.svg" width="34" height="34" alt="">{NAME_A}<b>{NAME_B}</b></a><nav id="nav">{n}</nav><a class="lang" id="langBtn" href="{other_url}" hreflang="{OTHER[L]}" lang="{OTHER[L]}">{ex(t("langBtn"))}</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i><span class="sr" data-i18n="nav_menu">{ex(t("nav_menu"))}</span></button></div></header>
 <main>
