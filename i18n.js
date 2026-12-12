@@ -1985,6 +1985,10 @@ var T={
 "art_pump-total-dynamic-head_c": "رفع السحب زائد ضاغط الدفع زائد فواقد الأنابيب، مع مثالين محلولين.",
 "art_pump-total-dynamic-head_title": "الرفع الكلي للمضخة (TDH): شرح ومثال محلول | EngiGrid",
 "art_pump-total-dynamic-head_desc": "كيف تحسب الرفع الكلي الديناميكي للمضخة من رفع السحب وضاغط الدفع الساكن وفواقد الأنابيب، ثم القدرة الهيدروليكية وقدرة العمود، مع مثالين محلولين.",
+"art_short-circuit-current_h": "تيار القصر عند المحول: المعاوقة وتيار العطل بالكيلو أمبير ومستوى العطل",
+"art_short-circuit-current_c": "من معاوقة المحول إلى تيار العطل kA ومستوى العطل MVA، عند الأطراف وبعد الكبل.",
+"art_short-circuit-current_title": "تيار القصر عند المحول: شرح المعاوقة وحساب kA وMVA | EngiGrid",
+"art_short-circuit-current_desc": "كيف تحسب تيار القصر ثلاثي الطور عند أطراف المحول وعند نهاية الكبل من القدرة kVA ونسبة المعاوقة ومعاوقة الكبل، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3971,6 +3975,10 @@ var T={
 "art_pump-total-dynamic-head_c": "Suction lift plus discharge head plus pipe losses, with worked examples.",
 "art_pump-total-dynamic-head_title": "Pump Total Dynamic Head (TDH) Explained, with an Example | EngiGrid",
 "art_pump-total-dynamic-head_desc": "How to calculate a pump total dynamic head from suction lift, discharge static head and pipe losses, then the hydraulic and shaft power, with two worked examples.",
+"art_short-circuit-current_h": "Short-circuit current at a transformer: impedance, fault kA and MVA",
+"art_short-circuit-current_c": "Transformer impedance to fault kA and MVA, at the terminals and after a cable.",
+"art_short-circuit-current_title": "Short-Circuit Current Explained: Transformer Impedance, kA and MVA | EngiGrid",
+"art_short-circuit-current_desc": "How to calculate three-phase short-circuit current at transformer terminals and at a cable end from kVA, impedance percent and cable impedance, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };
