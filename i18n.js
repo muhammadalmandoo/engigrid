@@ -1993,6 +1993,10 @@ var T={
 "art_beam-deflection-simply-supported_c": "انحراف الوسط ونسبة البحر وعزم القصور المطلوب لجسر بسيط الإسناد، مع مثالين متحقق منهما.",
 "art_beam-deflection-simply-supported_title": "شرح انحراف الجسر: صيغة 5wL⁴/384EI ونسبة البحر مع مثالين محلولين | EngiGrid",
 "art_beam-deflection-simply-supported_desc": "كيف تحسب انحراف وسط جسر بسيط الإسناد تحت حمل منتظم، وتتحقق من نسبة البحر إلى الانحراف، وتجد عزم القصور الذي يطلبه الحد، مع مثالين محلولين.",
+"art_pv-yield-peak-sun-hours_h": "إنتاجية الخلايا الشمسية: ساعات الشمس الفعلية ومعامل الأداء والتحجيم من الطاقة السنوية",
+"art_pv-yield-peak-sun-hours_c": "الطاقة الشمسية اليومية والسنوية من kWp وساعات الشمس ومعامل الأداء، مع مثال تحجيم.",
+"art_pv-yield-peak-sun-hours_title": "شرح إنتاجية الخلايا الشمسية: kWp × ساعات الشمس × معامل الأداء، مع مثالين محلولين | EngiGrid",
+"art_pv-yield-peak-sun-hours_desc": "كيف تقدّر الطاقة الشمسية اليومية والشهرية والسنوية من حجم النظام وساعات الشمس الفعلية ومعامل الأداء، وتحجّم نظاماً من هدف سنوي بالكيلوواط ساعي، وتتجنب خطأ ساعات النهار، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3987,6 +3991,10 @@ var T={
 "art_beam-deflection-simply-supported_c": "Mid-span deflection, span ratio and required inertia for a simply supported beam, with two checked examples.",
 "art_beam-deflection-simply-supported_title": "Beam Deflection Explained: 5wL⁴/384EI, Span Ratio and Worked Examples | EngiGrid",
 "art_beam-deflection-simply-supported_desc": "How to calculate mid-span deflection of a simply supported beam under a uniform load, check the span-to-deflection ratio, and find the moment of inertia a limit requires, with two worked examples.",
+"art_pv-yield-peak-sun-hours_h": "PV yield: peak sun hours, performance ratio and sizing from annual energy",
+"art_pv-yield-peak-sun-hours_c": "Daily and annual PV energy from kWp, peak sun hours and performance ratio, with a sizing example.",
+"art_pv-yield-peak-sun-hours_title": "PV Yield Explained: kWp × Peak Sun Hours × PR, with Worked Examples | EngiGrid",
+"art_pv-yield-peak-sun-hours_desc": "How to estimate daily, monthly and annual PV energy from system size, peak sun hours and performance ratio, size a system from an annual kWh target, and avoid the daylight-hours mistake, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };
