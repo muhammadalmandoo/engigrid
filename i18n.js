@@ -1989,6 +1989,10 @@ var T={
 "art_short-circuit-current_c": "من معاوقة المحول إلى تيار العطل kA ومستوى العطل MVA، عند الأطراف وبعد الكبل.",
 "art_short-circuit-current_title": "تيار القصر عند المحول: شرح المعاوقة وحساب kA وMVA | EngiGrid",
 "art_short-circuit-current_desc": "كيف تحسب تيار القصر ثلاثي الطور عند أطراف المحول وعند نهاية الكبل من القدرة kVA ونسبة المعاوقة ومعاوقة الكبل، مع مثالين محلولين.",
+"art_beam-deflection-simply-supported_h": "انحراف الجسر: جسر بسيط الإسناد تحت حمل منتظم",
+"art_beam-deflection-simply-supported_c": "انحراف الوسط ونسبة البحر وعزم القصور المطلوب لجسر بسيط الإسناد، مع مثالين متحقق منهما.",
+"art_beam-deflection-simply-supported_title": "شرح انحراف الجسر: صيغة 5wL⁴/384EI ونسبة البحر مع مثالين محلولين | EngiGrid",
+"art_beam-deflection-simply-supported_desc": "كيف تحسب انحراف وسط جسر بسيط الإسناد تحت حمل منتظم، وتتحقق من نسبة البحر إلى الانحراف، وتجد عزم القصور الذي يطلبه الحد، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3979,6 +3983,10 @@ var T={
 "art_short-circuit-current_c": "Transformer impedance to fault kA and MVA, at the terminals and after a cable.",
 "art_short-circuit-current_title": "Short-Circuit Current Explained: Transformer Impedance, kA and MVA | EngiGrid",
 "art_short-circuit-current_desc": "How to calculate three-phase short-circuit current at transformer terminals and at a cable end from kVA, impedance percent and cable impedance, with two worked examples.",
+"art_beam-deflection-simply-supported_h": "Beam deflection: simply supported beam under a uniform load",
+"art_beam-deflection-simply-supported_c": "Mid-span deflection, span ratio and required inertia for a simply supported beam, with two checked examples.",
+"art_beam-deflection-simply-supported_title": "Beam Deflection Explained: 5wL⁴/384EI, Span Ratio and Worked Examples | EngiGrid",
+"art_beam-deflection-simply-supported_desc": "How to calculate mid-span deflection of a simply supported beam under a uniform load, check the span-to-deflection ratio, and find the moment of inertia a limit requires, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };

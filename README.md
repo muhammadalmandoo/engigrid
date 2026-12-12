@@ -1,17 +1,28 @@
 # EngiGrid
 
-Free engineering calculators in Arabic and English, grouped by field. No login, no ads, no tracking. Plain HTML, CSS and JS that runs in the browser.
+Free engineering and surveying calculators in Arabic and English, grouped by field. No login, no ads. Plain HTML, CSS and JS that runs in the browser; every calculator shows its formula, assumptions and a worked example, and most have a matching worked-example guide in both languages.
 
-Live site: https://engigrid.pages.dev
+Live site: https://engigrid.pages.dev — Arabic version: https://engigrid.pages.dev/ar/
+
+![EngiGrid](og.png)
 
 ## Tools
 
-- Civil: [asphalt](https://engigrid.pages.dev/asphalt), [concrete volume](https://engigrid.pages.dev/concrete), [concrete mix](https://engigrid.pages.dev/concrete-mix), [block wall](https://engigrid.pages.dev/block), [stairs](https://engigrid.pages.dev/stairs), [column stirrups](https://engigrid.pages.dev/stirrups), [rebar weight](https://engigrid.pages.dev/rebar), [cut and fill](https://engigrid.pages.dev/earthwork), [slope](https://engigrid.pages.dev/slope), [pipe slope](https://engigrid.pages.dev/pipe-slope). Field page: `/civil`.
+- Civil: [asphalt quantity](https://engigrid.pages.dev/asphalt), [concrete volume](https://engigrid.pages.dev/concrete), [concrete mix materials](https://engigrid.pages.dev/concrete-mix), [block wall](https://engigrid.pages.dev/block), [tile quantity](https://engigrid.pages.dev/tile), [plaster materials](https://engigrid.pages.dev/plaster), [stairs](https://engigrid.pages.dev/stairs), [column stirrups](https://engigrid.pages.dev/stirrups), [rebar weight](https://engigrid.pages.dev/rebar), [cut and fill](https://engigrid.pages.dev/earthwork), [slope](https://engigrid.pages.dev/slope), [drain pipe slope](https://engigrid.pages.dev/pipe-slope). Field page: `/civil`.
 - Surveying: [survey](https://engigrid.pages.dev/survey) (inverse, forward, polygon area, angle converter), [leveling](https://engigrid.pages.dev/leveling) (height of instrument, rise and fall), [coordinates](https://engigrid.pages.dev/coordinates) (lat/lon and UTM), [GPS polygon area](https://engigrid.pages.dev/geo-area). Field page: `/surveying`.
-- Mechanical: [pipe pressure drop](https://engigrid.pages.dev/pipe-pressure-drop), [pump power](https://engigrid.pages.dev/pump-power), [motor torque and speed](https://engigrid.pages.dev/motor). Field page: `/mechanical`.
-- Electrical: [cable voltage drop and size](https://engigrid.pages.dev/voltage-drop), [power and current](https://engigrid.pages.dev/electrical-power). Field page: `/electrical`.
+- Mechanical: [pipe pressure drop](https://engigrid.pages.dev/pipe-pressure-drop), [pump power and motor size](https://engigrid.pages.dev/pump-power), [motor torque and speed](https://engigrid.pages.dev/motor), [pump total dynamic head](https://engigrid.pages.dev/pump-tdh), [fan laws](https://engigrid.pages.dev/fan-laws), [belt drive](https://engigrid.pages.dev/belt-drive), [chain drive](https://engigrid.pages.dev/chain-drive), [bearing life](https://engigrid.pages.dev/bearing-life), [LMTD](https://engigrid.pages.dev/lmtd). Field page: `/mechanical`.
+- Electrical: [cable voltage drop and size](https://engigrid.pages.dev/voltage-drop), [power and current](https://engigrid.pages.dev/electrical-power), [power factor correction](https://engigrid.pages.dev/pf-correction), [transformer sizing](https://engigrid.pages.dev/transformer-sizing), [generator sizing](https://engigrid.pages.dev/generator), [motor full-load current](https://engigrid.pages.dev/motor-current), [conduit fill](https://engigrid.pages.dev/conduit-fill), [earthing conductor](https://engigrid.pages.dev/earthing-conductor), [short-circuit current](https://engigrid.pages.dev/short-circuit), [lighting lux](https://engigrid.pages.dev/lighting-lux). Field page: `/electrical`.
+- HVAC: [cooling load](https://engigrid.pages.dev/cooling-load), [duct size](https://engigrid.pages.dev/duct-size), [air changes](https://engigrid.pages.dev/air-changes), [chilled water flow](https://engigrid.pages.dev/chilled-water). Field page: `/hvac`.
+- Chemical: [pipe Reynolds number](https://engigrid.pages.dev/pipe-reynolds), [valve Cv](https://engigrid.pages.dev/valve-cv), [residence time](https://engigrid.pages.dev/residence-time), [dilution](https://engigrid.pages.dev/dilution). Field page: `/chem`.
+- Industrial: [conveyor capacity](https://engigrid.pages.dev/conveyor-capacity), [takt time](https://engigrid.pages.dev/takt-time), [silo volume](https://engigrid.pages.dev/silo-volume). Field page: `/industrial`.
+- Energy: [PV yield](https://engigrid.pages.dev/pv-yield), [off-grid sizing](https://engigrid.pages.dev/off-grid), [wind power](https://engigrid.pages.dev/wind-power), [boiler fuel](https://engigrid.pages.dev/boiler-fuel). Field page: `/energy`.
+- Materials: [steel weight](https://engigrid.pages.dev/steel-weight), [thermal expansion](https://engigrid.pages.dev/thermal-expansion), [stress and factor of safety](https://engigrid.pages.dev/stress-fos), [beam deflection](https://engigrid.pages.dev/beam-deflection). Field page: `/materials`.
+- Environment: [BOD load](https://engigrid.pages.dev/bod-load), [storm runoff](https://engigrid.pages.dev/runoff), [ppm to mg/m³](https://engigrid.pages.dev/ppm-mg). Field page: `/environment`.
+- Architecture: [floor area ratio](https://engigrid.pages.dev/far), [ramp slope](https://engigrid.pages.dev/ramp-slope), [RT60 reverberation](https://engigrid.pages.dev/rt60), [paint quantity](https://engigrid.pages.dev/paint). Field page: `/architecture`.
 - General: [unit converter](https://engigrid.pages.dev/units).
-- Learn: [guides and articles](https://engigrid.pages.dev/learn) (five worked-example guides tied to the calculators) and [books](https://engigrid.pages.dev/books) (links to free, openly licensed books). Also [methodology](https://engigrid.pages.dev/methodology) and the [changelog](https://engigrid.pages.dev/changelog).
+- Learn: [guides and articles](https://engigrid.pages.dev/learn) (worked-example guides in English and Arabic tied to the calculators, each number checked against the calculator code) and [books](https://engigrid.pages.dev/books) (links to free, openly licensed books). Also [methodology](https://engigrid.pages.dev/methodology) and the [changelog](https://engigrid.pages.dev/changelog).
+
+Every page exists in Arabic under `/ar/` (for example https://engigrid.pages.dev/ar/beam-deflection).
 
 Results are estimates for planning, not a replacement for the specifications and an engineer's review. A polygon whose edges cross, touch or overlap gets an error, not an area.
 
