@@ -2005,6 +2005,10 @@ var T={
 "art_generator-sizing-kva_c": "حجم المولّد بالـkVA من الحمل بالكيلوواط وعامل القدرة والطلب والهامش، مع فحص نسبة التحميل.",
 "art_generator-sizing-kva_title": "شرح تحجيم المولّد: kW ÷ عامل القدرة، مع الطلب والهامش ومثالين محلولين | EngiGrid",
 "art_generator-sizing-kva_desc": "كيف تحجّم مولّداً بالـkVA من حمل بالكيلوواط: التحويل بعامل القدرة، ثم عامل الطلب والهامش، ثم التقريب لأقرب حجم قياسي أعلى، مع مثالين محلولين والأخطاء التي يجب تجنبها.",
+"art_tile-quantity-tiles-boxes_h": "كمية البلاط: عدد البلاطات والصناديق واللاصق والروبة لغرفة",
+"art_tile-quantity-tiles-boxes_c": "البلاطات والصناديق واللاصق والروبة من مساحة الغرفة ومقاس البلاطة والفاصل، مع مثالين متحقق منهما.",
+"art_tile-quantity-tiles-boxes_title": "شرح كمية البلاط: البلاطات لكل متر مربع والهالك والصناديق واللاصق والروبة | EngiGrid",
+"art_tile-quantity-tiles-boxes_desc": "كيف تحسب عدد البلاطات والصناديق التي تحتاجها غرفة من وحدة البلاطة مع الفاصل، وتضيف نسبة الهالك، وتقدّر اللاصق والروبة، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4011,6 +4015,10 @@ var T={
 "art_generator-sizing-kva_c": "Generator size in kVA from load kW, power factor, demand and margin, with the loading check.",
 "art_generator-sizing-kva_title": "Generator Sizing Explained: kW ÷ PF, Demand and Margin, with Worked Examples | EngiGrid",
 "art_generator-sizing-kva_desc": "How to size a generator in kVA from a load in kW: convert through power factor, apply demand and margin, then round up to a standard size, with two worked examples and the mistakes to avoid.",
+"art_tile-quantity-tiles-boxes_h": "Tile quantity: tiles, boxes, adhesive and grout for a room",
+"art_tile-quantity-tiles-boxes_c": "Tiles, boxes, adhesive and grout from room area, tile size and joint, with two checked examples.",
+"art_tile-quantity-tiles-boxes_title": "Tile Quantity Explained: Tiles per m², Waste, Boxes, Adhesive and Grout | EngiGrid",
+"art_tile-quantity-tiles-boxes_desc": "How to calculate how many tiles and boxes a room needs from the tile module (tile plus grout joint), add a waste allowance, and estimate adhesive and grout, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };
