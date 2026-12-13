@@ -244,7 +244,7 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
 // ---- batch 5: electrical part 1 ----
 { const x = c.pfCorrect(100, 0.8, 0.95, 400, 50, 3);
   eq('pf s1', x.s1, 125); eq('pf q1', x.q1, 75); eq('pf s2', x.s2, 105.26315789); eq('pf q2', x.q2, 32.8681, 1e-4);
-  eq('pf qc', x.qc, 42.1319, 1e-4); eq('pf cap uF', x.cap * 1e6, 838.2, 1e-3); eq('pf cap per phase', x.capPerPhase * 1e6, 279.4, 1e-3);
+  eq('pf qc', x.qc, 42.1319, 1e-4); eq('pf cap star uF', x.capStar * 1e6, 838.2, 1e-3); eq('pf cap delta uF', x.capDelta * 1e6, 279.4, 1e-3);
   eq('pf i1', x.i1, 180.4217, 1e-4); eq('pf i2', x.i2, 151.9345, 1e-4); eq('pf red', x.redPct, 15.7895, 1e-4);
   console.log('pf invalid null:', c.pfCorrect(100, 0.9, 0.8, 400, 50, 3) === null && c.pfCorrect(0, 0.8, 0.95, 400, 50, 3) === null && c.pfCorrect(100, 0.8, 1.2, 400, 50, 3) === null); }
 { const x = c.transformer(400, 0.85, 80, 20, 400, 11, 3);

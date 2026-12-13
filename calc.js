@@ -640,7 +640,10 @@
     var k = ph === 3 ? Math.sqrt(3) : 1;
     var i1 = p * 1000 / (k * v * pf1), i2 = p * 1000 / (k * v * pf2);
     var c = qc * 1000 / (2 * PI * f * v * v);
-    return { s1: s1, s2: s2, q1: q1, q2: q2, qc: qc, cap: c, capPerPhase: ph === 3 ? c / 3 : c,
+    // c is the per-phase capacitance of a star bank (each phase sees V/√3, so
+    // Qc = 3·ω·C·(V/√3)² = ω·C·V²). A delta phase sees the full line voltage,
+    // so the same kVAr needs one third of the star capacitance per phase.
+    return { s1: s1, s2: s2, q1: q1, q2: q2, qc: qc, capStar: c, capDelta: ph === 3 ? c / 3 : c,
       i1: i1, i2: i2, redPct: i1 > 0 ? (i1 - i2) / i1 * 100 : 0 };
   }
 
