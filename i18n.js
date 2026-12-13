@@ -2001,6 +2001,10 @@ var T={
 "art_chilled-water-flow_c": "تدفق الماء باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة، مع فحص فرق الحرارة المنخفض.",
 "art_chilled-water-flow_title": "شرح تدفق الماء المبرّد: kW ÷ (4.19 × ΔT)، مع مثالين محلولين | EngiGrid",
 "art_chilled-water-flow_desc": "كيف تحسب تدفق الماء المبرّد باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة بين الذهاب والعودة، ولماذا فرق الحرارة المنخفض ينصّف التبريد المسلَّم، والأخطاء التي يجب تجنبها، مع مثالين محلولين.",
+"art_generator-sizing-kva_h": "تحجيم المولّد: من الحمل بالكيلوواط إلى الحجم الصحيح بالـkVA",
+"art_generator-sizing-kva_c": "حجم المولّد بالـkVA من الحمل بالكيلوواط وعامل القدرة والطلب والهامش، مع فحص نسبة التحميل.",
+"art_generator-sizing-kva_title": "شرح تحجيم المولّد: kW ÷ عامل القدرة، مع الطلب والهامش ومثالين محلولين | EngiGrid",
+"art_generator-sizing-kva_desc": "كيف تحجّم مولّداً بالـkVA من حمل بالكيلوواط: التحويل بعامل القدرة، ثم عامل الطلب والهامش، ثم التقريب لأقرب حجم قياسي أعلى، مع مثالين محلولين والأخطاء التي يجب تجنبها.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4003,6 +4007,10 @@ var T={
 "art_chilled-water-flow_c": "Water flow in L/s and m³/h from cooling capacity and ΔT, with the low-ΔT check.",
 "art_chilled-water-flow_title": "Chilled Water Flow Explained: kW ÷ (4.19 × ΔT), with Worked Examples | EngiGrid",
 "art_chilled-water-flow_desc": "How to calculate chilled water flow in L/s and m³/h from cooling capacity and the supply-to-return temperature difference, why a low ΔT halves the delivered cooling, and the mistakes to avoid, with two worked examples.",
+"art_generator-sizing-kva_h": "Generator sizing: from load in kW to the right size in kVA",
+"art_generator-sizing-kva_c": "Generator size in kVA from load kW, power factor, demand and margin, with the loading check.",
+"art_generator-sizing-kva_title": "Generator Sizing Explained: kW ÷ PF, Demand and Margin, with Worked Examples | EngiGrid",
+"art_generator-sizing-kva_desc": "How to size a generator in kVA from a load in kW: convert through power factor, apply demand and margin, then round up to a standard size, with two worked examples and the mistakes to avoid.",
 "site_name": "EngiGrid"
 }
 };
