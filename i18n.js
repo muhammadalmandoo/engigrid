@@ -1997,6 +1997,10 @@ var T={
 "art_pv-yield-peak-sun-hours_c": "الطاقة الشمسية اليومية والسنوية من kWp وساعات الشمس ومعامل الأداء، مع مثال تحجيم.",
 "art_pv-yield-peak-sun-hours_title": "شرح إنتاجية الخلايا الشمسية: kWp × ساعات الشمس × معامل الأداء، مع مثالين محلولين | EngiGrid",
 "art_pv-yield-peak-sun-hours_desc": "كيف تقدّر الطاقة الشمسية اليومية والشهرية والسنوية من حجم النظام وساعات الشمس الفعلية ومعامل الأداء، وتحجّم نظاماً من هدف سنوي بالكيلوواط ساعي، وتتجنب خطأ ساعات النهار، مع مثالين محلولين.",
+"art_chilled-water-flow_h": "تدفق الماء المبرّد: من قدرة التبريد وفرق الحرارة",
+"art_chilled-water-flow_c": "تدفق الماء باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة، مع فحص فرق الحرارة المنخفض.",
+"art_chilled-water-flow_title": "شرح تدفق الماء المبرّد: kW ÷ (4.19 × ΔT)، مع مثالين محلولين | EngiGrid",
+"art_chilled-water-flow_desc": "كيف تحسب تدفق الماء المبرّد باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة بين الذهاب والعودة، ولماذا فرق الحرارة المنخفض ينصّف التبريد المسلَّم، والأخطاء التي يجب تجنبها، مع مثالين محلولين.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3995,6 +3999,10 @@ var T={
 "art_pv-yield-peak-sun-hours_c": "Daily and annual PV energy from kWp, peak sun hours and performance ratio, with a sizing example.",
 "art_pv-yield-peak-sun-hours_title": "PV Yield Explained: kWp × Peak Sun Hours × PR, with Worked Examples | EngiGrid",
 "art_pv-yield-peak-sun-hours_desc": "How to estimate daily, monthly and annual PV energy from system size, peak sun hours and performance ratio, size a system from an annual kWh target, and avoid the daylight-hours mistake, with two worked examples.",
+"art_chilled-water-flow_h": "Chilled water flow: from cooling capacity and temperature difference",
+"art_chilled-water-flow_c": "Water flow in L/s and m³/h from cooling capacity and ΔT, with the low-ΔT check.",
+"art_chilled-water-flow_title": "Chilled Water Flow Explained: kW ÷ (4.19 × ΔT), with Worked Examples | EngiGrid",
+"art_chilled-water-flow_desc": "How to calculate chilled water flow in L/s and m³/h from cooling capacity and the supply-to-return temperature difference, why a low ΔT halves the delivered cooling, and the mistakes to avoid, with two worked examples.",
 "site_name": "EngiGrid"
 }
 };
