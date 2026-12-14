@@ -2017,6 +2017,10 @@ var T={
 "art_plaster-quantity-cement-sand_c": "أكياس الإسمنت والرمل للياسة، وعامل الرطب إلى الجاف، وحساسية الخلطة، مع مثالين.",
 "art_plaster-quantity-cement-sand_title": "كيف تحسب كمية اللياسة: أكياس الإسمنت والرمل | EngiGrid",
 "art_plaster-quantity-cement-sand_desc": "كيف تحسب أكياس الإسمنت والرمل للياسة جدار من مساحته وسماكته الكلية وخلطته، مع مثالين محلولين وعامل 1.33 من الرطب إلى الجاف وحساسية الخلطة والسماكة.",
+"art_motor-full-load-current-amps_h": "تيار المحرك عند الحمل الكامل: من الكيلوواط إلى الأمبير",
+"art_motor-full-load-current-amps_c": "أمبير الحمل الكامل من قدرة العمود والجهد ومعامل القدرة والكفاءة، مع مثالين.",
+"art_motor-full-load-current-amps_title": "كيف تحسب تيار المحرك عند الحمل الكامل: من kW إلى أمبير | EngiGrid",
+"art_motor-full-load-current-amps_desc": "كيف تحسب تيار محرك عند الحمل الكامل بالأمبير من قدرة عموده بالكيلوواط والجهد ومعامل القدرة والكفاءة، مع مثالين محلولين وكلفة نسيان الكفاءة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4035,6 +4039,10 @@ var T={
 "art_plaster-quantity-cement-sand_c": "Cement bags and sand for plastering, the wet-to-dry factor, and mix sensitivity, with two examples.",
 "art_plaster-quantity-cement-sand_title": "How to Calculate Plaster Quantity: Cement Bags and Sand | EngiGrid",
 "art_plaster-quantity-cement-sand_desc": "How to calculate cement bags and sand for plastering a wall from its area, total thickness and mix ratio, with two worked examples, the 1.33 dry-volume factor, and mix and thickness sensitivity.",
+"art_motor-full-load-current-amps_h": "Motor full load current: from kW to amps",
+"art_motor-full-load-current-amps_c": "Full load amps from shaft kW, voltage, power factor and efficiency, with two examples.",
+"art_motor-full-load-current-amps_title": "How to Calculate Motor Full Load Current: kW to Amps | EngiGrid",
+"art_motor-full-load-current-amps_desc": "How to calculate a motor full load current in amps from its shaft kW, voltage, power factor and efficiency, with two worked examples and the cost of forgetting efficiency.",
 "site_name": "EngiGrid"
 }
 };

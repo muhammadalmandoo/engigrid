@@ -16,7 +16,11 @@
 <main>
 <p class="crumb"><a href="/" data-i18n="nav_home">Home</a> › <a href="/learn" data-i18n="nav_g_learn">Learn</a> › <span data-i18n="art_generator-sizing-kva_h">Generator sizing: from load in kW to the right size in kVA</span></p><article class="art"><h1>Generator sizing: from load in kW to the right size in kVA</h1><p>A generator is sold by its apparent power in kVA, but your loads consume real power in kW. The bridge between the two is the power factor: a set rated 100 kVA at a power factor of 0.8 delivers 80 kW of real power, not 100. Sizing therefore has four steps: take the connected load in kW, reduce it by the demand factor (not everything runs at once), convert the result to kVA through the power factor, and add a margin before rounding up to the next standard size. Skip any step and the set is either overloaded on the first hot day or oversized, under-loaded and burning fuel for nothing.</p>
 <h2>The formula</h2>
-<div class="formula" dir="ltr" style="white-space:pre-line;text-align:left">Demand load (kW) = connected load (kW) × demand %\nLoad (kVA) = demand load (kW) ÷ power factor\nRequired (kVA) = load (kVA) × (1 + margin %)\nChosen size = next standard kVA at or above required\nLoading % = load (kVA) ÷ chosen size × 100</div>
+<div class="formula" dir="ltr" style="white-space:pre-line;text-align:left">Demand load (kW) = connected load (kW) × demand %
+Load (kVA) = demand load (kW) ÷ power factor
+Required (kVA) = load (kVA) × (1 + margin %)
+Chosen size = next standard kVA at or above required
+Loading % = load (kVA) ÷ chosen size × 100</div>
 <p>The demand factor is the share of the connected load that can realistically run at the same time: a workshop where only some machines run together might use 70–80%, while a fully coincident load uses 100%. The margin covers load growth, starting transients and estimation error; 20–25% is a common working allowance. Standard sizes in the calculator run 5, 7.5, 10, 12.5, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150, 200, 250, 300, 400, 500 kVA and up. The loading percentage tells you where the set will actually work: a diesel set is happiest roughly between 60% and 85% load, so a result near 100% leaves no room for a hotter day or one more load, and a result under about 40% means you are paying for capacity that mostly idles.</p>
 <h2>Worked example</h2>
 <p>A small facility has a connected load of 80 kW. The load power factor is 0.8, the demand factor is 80%, and we allow a 25% margin.</p>
