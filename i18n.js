@@ -2013,6 +2013,10 @@ var T={
 "art_power-factor-correction-kvar_c": "كيلوفار وميكروفاراد المكثفات لرفع معامل القدرة والتيار الموفّر وفحص النجمة والدلتا، مع مثالين.",
 "art_power-factor-correction-kvar_title": "شرح تصحيح معامل القدرة: كيلوفار المكثفات والميكروفاراد والتيار الموفّر | EngiGrid",
 "art_power-factor-correction-kvar_desc": "كيف تحسب بنك المكثفات بالكيلوفار والميكروفاراد اللازم لرفع معامل القدرة، مع مثالين محلولين وفحص سعة النجمة والدلتا، ولماذا التصحيح بعد 0.95 لا يشتري إلا القليل.",
+"art_plaster-quantity-cement-sand_h": "كمية اللياسة: أكياس الإسمنت والرمل لجدار",
+"art_plaster-quantity-cement-sand_c": "أكياس الإسمنت والرمل للياسة، وعامل الرطب إلى الجاف، وحساسية الخلطة، مع مثالين.",
+"art_plaster-quantity-cement-sand_title": "كيف تحسب كمية اللياسة: أكياس الإسمنت والرمل | EngiGrid",
+"art_plaster-quantity-cement-sand_desc": "كيف تحسب أكياس الإسمنت والرمل للياسة جدار من مساحته وسماكته الكلية وخلطته، مع مثالين محلولين وعامل 1.33 من الرطب إلى الجاف وحساسية الخلطة والسماكة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4027,6 +4031,10 @@ var T={
 "art_power-factor-correction-kvar_c": "Capacitor kVAr and µF to raise power factor, current saved, and the star/delta check, with two examples.",
 "art_power-factor-correction-kvar_title": "Power Factor Correction Explained: Capacitor kVAr, µF and Current Saved | EngiGrid",
 "art_power-factor-correction-kvar_desc": "How to calculate the capacitor bank in kVAr and microfarads needed to raise power factor, with two worked examples, the star/delta capacitance check, and why correcting past 0.95 buys little.",
+"art_plaster-quantity-cement-sand_h": "Plaster quantity: cement bags and sand for a wall",
+"art_plaster-quantity-cement-sand_c": "Cement bags and sand for plastering, the wet-to-dry factor, and mix sensitivity, with two examples.",
+"art_plaster-quantity-cement-sand_title": "How to Calculate Plaster Quantity: Cement Bags and Sand | EngiGrid",
+"art_plaster-quantity-cement-sand_desc": "How to calculate cement bags and sand for plastering a wall from its area, total thickness and mix ratio, with two worked examples, the 1.33 dry-volume factor, and mix and thickness sensitivity.",
 "site_name": "EngiGrid"
 }
 };
