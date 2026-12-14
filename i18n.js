@@ -2025,6 +2025,10 @@ var T={
 "art_lighting-lux-lumen-method_c": "عدد وحدات الإضاءة لمستوى لوكس مستهدف، مع معاملَي الاستغلال والصيانة ومثالين.",
 "art_lighting-lux-lumen-method_title": "كيف تحسب الإضاءة: عدد الوحدات اللازم لمستوى لوكس مستهدف | EngiGrid",
 "art_lighting-lux-lumen-method_desc": "كيف تحسب عدد وحدات الإضاءة اللازم لغرفة عند مستوى لوكس مستهدف بطريقة اللومن — معاملا الاستغلال والصيانة، ومثالان محلولان، وخطأ نصف الإضاءة.",
+"art_fan-laws-speed-power_h": "قوانين المروحة: لماذا تكلّف زيادة السرعة 20% قدرةً أكثر بـ73%",
+"art_fan-laws-speed-power_c": "التدفق والضاغط والقدرة عند سرعة مروحة جديدة، مع قانون التكعيب ومثالين محلولين.",
+"art_fan-laws-speed-power_title": "قوانين المروحة: التدفق والضاغط والقدرة عند تغيير السرعة | EngiGrid",
+"art_fan-laws-speed-power_desc": "قوانين المروحة (قوانين التشابه) بمثالين محلولين: التدفق يتبع السرعة والضاغط مربعها والقدرة تكعيبها — مع فحص تحميل المحرك ومتى يبالغ قانون التكعيب بالتوفير.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4051,6 +4055,10 @@ var T={
 "art_lighting-lux-lumen-method_c": "Luminaires needed for a target lux, with utilisation and maintenance factors and two examples.",
 "art_lighting-lux-lumen-method_title": "How to Calculate Lighting: Luminaires Needed for a Target Lux | EngiGrid",
 "art_lighting-lux-lumen-method_desc": "How to calculate how many luminaires a room needs for a target lux level with the lumen method — utilisation and maintenance factors, two worked examples, and the half-light mistake.",
+"art_fan-laws-speed-power_h": "Fan laws: why 20% more speed costs 73% more power",
+"art_fan-laws-speed-power_c": "Flow, pressure and power at a new fan speed, with the cube law and two worked examples.",
+"art_fan-laws-speed-power_title": "Fan Laws: Flow, Pressure and Power When Fan Speed Changes | EngiGrid",
+"art_fan-laws-speed-power_desc": "The fan laws (affinity laws) with two worked examples: flow follows speed, pressure its square, power its cube — plus the motor-overload check and when the cube law overstates savings.",
 "site_name": "EngiGrid"
 }
 };
