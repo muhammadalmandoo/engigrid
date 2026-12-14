@@ -2021,6 +2021,10 @@ var T={
 "art_motor-full-load-current-amps_c": "أمبير الحمل الكامل من قدرة العمود والجهد ومعامل القدرة والكفاءة، مع مثالين.",
 "art_motor-full-load-current-amps_title": "كيف تحسب تيار المحرك عند الحمل الكامل: من kW إلى أمبير | EngiGrid",
 "art_motor-full-load-current-amps_desc": "كيف تحسب تيار محرك عند الحمل الكامل بالأمبير من قدرة عموده بالكيلوواط والجهد ومعامل القدرة والكفاءة، مع مثالين محلولين وكلفة نسيان الكفاءة.",
+"art_lighting-lux-lumen-method_h": "كم وحدة إضاءة تحتاج؟ الإضاءة بطريقة اللومن",
+"art_lighting-lux-lumen-method_c": "عدد وحدات الإضاءة لمستوى لوكس مستهدف، مع معاملَي الاستغلال والصيانة ومثالين.",
+"art_lighting-lux-lumen-method_title": "كيف تحسب الإضاءة: عدد الوحدات اللازم لمستوى لوكس مستهدف | EngiGrid",
+"art_lighting-lux-lumen-method_desc": "كيف تحسب عدد وحدات الإضاءة اللازم لغرفة عند مستوى لوكس مستهدف بطريقة اللومن — معاملا الاستغلال والصيانة، ومثالان محلولان، وخطأ نصف الإضاءة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4043,6 +4047,10 @@ var T={
 "art_motor-full-load-current-amps_c": "Full load amps from shaft kW, voltage, power factor and efficiency, with two examples.",
 "art_motor-full-load-current-amps_title": "How to Calculate Motor Full Load Current: kW to Amps | EngiGrid",
 "art_motor-full-load-current-amps_desc": "How to calculate a motor full load current in amps from its shaft kW, voltage, power factor and efficiency, with two worked examples and the cost of forgetting efficiency.",
+"art_lighting-lux-lumen-method_h": "How many luminaires? Lighting by the lumen method",
+"art_lighting-lux-lumen-method_c": "Luminaires needed for a target lux, with utilisation and maintenance factors and two examples.",
+"art_lighting-lux-lumen-method_title": "How to Calculate Lighting: Luminaires Needed for a Target Lux | EngiGrid",
+"art_lighting-lux-lumen-method_desc": "How to calculate how many luminaires a room needs for a target lux level with the lumen method — utilisation and maintenance factors, two worked examples, and the half-light mistake.",
 "site_name": "EngiGrid"
 }
 };
