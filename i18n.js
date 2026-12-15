@@ -2033,6 +2033,10 @@ var T={
 "art_conduit-fill-how-many-wires_c": "نسبة الامتلاء والعدد الأقصى للموصلات من القطر الداخلي وقطر السلك، مع مثالين.",
 "art_conduit-fill-how-many-wires_title": "دليل حساب امتلاء الماسورة الكهربائية: النسبة والعدد الأقصى للأسلاك | EngiGrid",
 "art_conduit-fill-how-many-wires_desc": "كيف تحسب نسبة امتلاء الماسورة الكهربائية من قطرها الداخلي وقطر الموصل المعزول، مع أمثلة محلولة تبين لماذا تتسع ماسورة 25 لستة أسلاك بسهولة بينما تقف عند الحد في ماسورة 20.",
+"art_earthing-conductor-size_h": "مقطع موصل التأريض: كم يجب أن يكون حجم الأرضي الواقي؟",
+"art_earthing-conductor-size_c": "جدول IEC بثلاثة نطاقات، والتقريب لمقاس قياسي، وفحص الأدياباتيك، مع أمثلة محلولة.",
+"art_earthing-conductor-size_title": "دليل مقطع موصل التأريض: جدول IEC 60364 وأمثلة محلولة | EngiGrid",
+"art_earthing-conductor-size_desc": "كيف تحسب مقطع موصل التأريض الواقي من مقطع موصل الطور بجدول IEC 60364-5-54، ولماذا يحتاج طور 95 مم² إلى أرضي 50 مم²، ومتى يلغي فحص الأدياباتيك الجدول.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4067,6 +4071,10 @@ var T={
 "art_conduit-fill-how-many-wires_c": "Fill percentage and maximum conductor count from internal diameter and wire diameter, with two examples.",
 "art_conduit-fill-how-many-wires_title": "Conduit Fill Calculator Guide: Fill Percentage and Maximum Wires | EngiGrid",
 "art_conduit-fill-how-many-wires_desc": "How to calculate conduit fill percentage from conduit internal diameter and insulated conductor diameter, with worked examples showing why six wires fit a 25 conduit easily but sit at the limit in a 20.",
+"art_earthing-conductor-size_h": "Earthing conductor size: how big must the protective earth be?",
+"art_earthing-conductor-size_c": "The IEC table in three bands, standard-size rounding, and the adiabatic check, with worked examples.",
+"art_earthing-conductor-size_title": "Earthing Conductor Size Guide: IEC 60364 Table and Worked Examples | EngiGrid",
+"art_earthing-conductor-size_desc": "How to size a protective earthing conductor from the phase conductor with the IEC 60364-5-54 table, why a 95 mm² phase needs a 50 mm² earth, and when the adiabatic fault check overrules the table.",
 "site_name": "EngiGrid"
 }
 };
