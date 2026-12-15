@@ -1743,3 +1743,51 @@ ar=dict(h1='مقطع موصل التأريض: كم يجب أن يكون حجم �
 <h2>ما لا يشمله هذا الحساب</h2>
 <p>هذا فحص مقطع موصل فقط. لا يتحقق أن معاوقة حلقة الأرضي منخفضة بما يكفي ليفصل جهاز الحماية في الزمن المطلوب — ذلك حساب حلقة العطل، وأرضي صحيح التحجيم على حلقة عالية المعاوقة يظل فاشلاً في الحماية. ولا يشمل أقطاب التأريض أو مقاومية التربة أو مقاومة منظومة التأريض نفسها؛ ولا يحجّم موصلات الربط أو موصلات نزول الحماية من الصواعق أو الأرضي لبنى الألمنيوم أو المدرّعة؛ وقيم k الأدياباتيكية وأزمنة الفصل والحدود الدنيا قيم كود تختلف بنوع العزل والتعديلات الوطنية — الأرقام هنا تتبع IEC 60364-5-54 كما يُجدول شائعاً، ومعيار مشروعك هو الحاكم.</p>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك. ثلاثة نطاقات، تقريب لأعلى لمقاس قياسي، ثم دع فحص الأدياباتيك يتكلم حيث العطل بطيء أو الأرضي يمشي وحده.</p>'''))
+
+ARTICLES['paint-quantity-litres-cans']=dict(tool='/paint',
+en=dict(h1='How to calculate paint quantity (litres and cans)',
+ title='How to Calculate Paint Quantity: Litres, Coats and Cans | EngiGrid',
+ desc='Wall area minus openings, coverage per coat, number of coats, waste and can rounding, with worked examples for a room and an apartment.',
+ card='Wall area, coverage per coat, waste and can rounding, with worked examples.',
+ body='''<p>Paint is sold by the litre and the can, but a room is usually described by its floor. The two numbers have almost nothing to do with each other: you paint walls, and in a typical room the walls are about two and a half times the floor.</p>
+<h2>The steps</h2>
+<ol><li>Wall area (m²) = perimeter × ceiling height. For a rectangular room: 2 × (length + width) × height. Add the ceiling area (length × width) if you are painting it.</li><li>Deduct the openings: doors and windows, each width × height.</li><li>Coverage (m²/L) is how much area one litre covers in one coat. Take it from the product data sheet; it is quoted for a smooth, sealed surface.</li><li>Litres = net area × number of coats ÷ coverage. Coverage is per coat, so two coats means twice the paint.</li><li>Add waste (the calculator adds 10%) for roller loading, edges and touch-ups, then round up to whole cans.</li></ol>
+'''+F('Net area = 2 x (L + W) x H - openings (+ ceiling L x W if painted)\nLitres = Net area x Coats / Coverage\nOrder = Litres x 1.10, rounded up to whole cans')+'''
+<h2>Worked example: one room</h2>
+<p>A room 5 × 4 m with a 3 m ceiling, a door 1.0 × 2.1 m and a window 1.5 × 1.2 m. Emulsion at 10 m²/L coverage, two coats, 10 L cans.</p>
+<ul><li>Wall area = 2 × (5 + 4) × 3 = 54 m²</li><li>Openings = 2.1 + 1.8 = 3.9 m², so net area = 50.1 m²</li><li>Litres = 50.1 × 2 ÷ 10 = 10.02 L</li><li>With 10% waste = 11.02 L, so 2 cans of 10 L</li></ul>
+<p>Now the classic mistake: using the floor area. The floor is 20 m², which gives 4.00 L, or 4.40 L with waste — one can, and the paint runs out before the second coat is half done. The net wall area here is 2.5 times the floor.</p>
+<h2>Coverage decides the cans</h2>
+<p>Keep the same room and change only the coverage. On a smooth, previously painted wall at 12 m²/L: 8.35 L, 9.19 L with waste — one 10 L can does the job. On rough or new plaster at 8 m²/L: 12.53 L, 13.78 L with waste — two cans. Between the two surfaces the paint needed rises 50%, and the can count doubles. Data-sheet coverage assumes a smooth sealed surface; new plaster and rough render drink more, which is exactly what a primer coat is for.</p>
+<h2>Third coat, primer and ceiling</h2>
+<ul><li>Changing colour (dark to light) often needs a third coat: 15.03 L, 16.53 L with waste.</li><li>Primer is a separate product with its own coverage: one coat at 12 m²/L needs 4.18 L, 4.59 L with waste — one 5 L can. Do not count primer as one of the paint coats.</li><li>Painting the ceiling adds 20 m²: net 70.1 m², 14.02 L, 15.42 L with waste — still 2 cans, but now the second can is mostly used.</li></ul>
+<h2>Worked example: an apartment</h2>
+<p>Net wall area 180 m² after deducting openings, coverage 10 m²/L, two coats, 18 L cans: 36.0 L, 39.6 L with waste, so 3 cans (54 L bought, 14.4 L spare). If the walls turn out rougher and real coverage is 8 m²/L, the need rises to 49.5 L — still 3 cans, but the spare shrinks to 4.5 L. Order by litres-with-waste; cans are just the rounding.</p>
+<h2>Common mistakes</h2>
+<ul><li>Using floor area instead of wall area. Walls are commonly 2 to 3 times the floor.</li><li>Forgetting that coverage is per coat. Two coats at 10 m²/L is an effective 5 m²/L of finished wall.</li><li>Not deducting openings. They are 7.2% of the wall area in the room above, and more in small rooms with big windows.</li><li>Applying data-sheet coverage to new plaster or rough render. Expect closer to 8 m²/L until the surface is sealed.</li><li>Buying the exact litres. The 10% waste and the round-up to whole cans are what keep the last wall the same colour as the first; a second trip for one more can rarely matches the batch.</li><li>Counting primer in the paint litres, or skipping it on new plaster and paying for it in extra paint coats.</li></ul>
+<h2>What this calculation does not cover</h2>
+<p>This is a quantity estimate for decorative paint. It does not judge hiding power: a deep colour over a light one, or the reverse, can need an extra coat that no area formula predicts. It does not include filler and surface-preparation materials, exterior exposure losses, or thinning. Protective and industrial coatings are specified by dry film thickness and volume solids, a different method — do not size them by coverage alone.</p>
+<p>The numbers above come from the same code as the calculator, so you can check them there. Measure the walls, deduct the openings, multiply by the coats, and let coverage — not the floor — set the litres.</p>'''),
+ar=dict(h1='كيف تحسب كمية الدهان (اللترات والعلب)',
+ title='كيف تحسب كمية الدهان: اللترات والأوجه والعلب | EngiGrid',
+ desc='مساحة الجدران ناقص الفتحات، التغطية لكل وجه، عدد الأوجه، الهدر وتقريب العلب، مع مثالين محلولين لغرفة وشقة.',
+ card='مساحة الجدران والتغطية لكل وجه والهدر وتقريب العلب، مع أمثلة محلولة.',
+ body='''<p>يُباع الدهان باللتر والعلبة، لكن الغرفة تُوصف عادةً بأرضيتها. والرقمان لا علاقة لهما تقريباً: أنت تدهن الجدران، وجدران غرفة معتادة تعادل نحو ضعفَي الأرضية ونصف.</p>
+<h2>الخطوات</h2>
+<ol><li>مساحة الجدران (م²) = المحيط × ارتفاع السقف. لغرفة مستطيلة: 2 × (الطول + العرض) × الارتفاع. أضف مساحة السقف (الطول × العرض) إن كنت ستدهنه.</li><li>اطرح الفتحات: الأبواب والنوافذ، كلٌّ منها العرض × الارتفاع.</li><li>التغطية (م²/لتر) هي المساحة التي يغطيها لتر واحد في وجه واحد. خذها من نشرة المنتج الفنية؛ فهي مقاسة على سطح أملس مغلق المسام.</li><li>اللترات = المساحة الصافية × عدد الأوجه ÷ التغطية. التغطية لكل وجه، فالوجهان يعنيان ضعف الدهان.</li><li>أضف الهدر (الحاسبة تضيف 10%) لتحميل الرول والحواف والرتوش، ثم قرّب لأعلى إلى علب كاملة.</li></ol>
+'''+F('Net area = 2 x (L + W) x H - openings (+ ceiling L x W if painted)\nLitres = Net area x Coats / Coverage\nOrder = Litres x 1.10, rounded up to whole cans')+'''
+<h2>مثال محلول: غرفة واحدة</h2>
+<p>غرفة 5 × 4 م بسقف 3 م، باب 1.0 × 2.1 م ونافذة 1.5 × 1.2 م. دهان بلاستيك بتغطية 10 م²/لتر، وجهان، علب 10 لتر.</p>
+<ul><li>مساحة الجدران = 2 × (5 + 4) × 3 = 54 م²</li><li>الفتحات = 2.1 + 1.8 = 3.9 م²، فالمساحة الصافية = 50.1 م²</li><li>اللترات = 50.1 × 2 ÷ 10 = 10.02 لتر</li><li>مع هدر 10% = 11.02 لتر، أي علبتان 10 لتر</li></ul>
+<p>والآن الخطأ الكلاسيكي: استخدام مساحة الأرضية. الأرضية 20 م² تعطي 4.00 لتر، أو 4.40 لتر مع الهدر — علبة واحدة، وينفد الدهان قبل أن يصل الوجه الثاني إلى نصفه. المساحة الصافية للجدران هنا 2.5 ضعف الأرضية.</p>
+<h2>التغطية تقرّر عدد العلب</h2>
+<p>أبقِ الغرفة نفسها وغيّر التغطية فقط. على جدار أملس مدهون سابقاً بتغطية 12 م²/لتر: 8.35 لتر، و9.19 لتر مع الهدر — علبة 10 لتر واحدة تكفي. على لياسة خشنة أو جديدة بتغطية 8 م²/لتر: 12.53 لتر، و13.78 لتر مع الهدر — علبتان. بين السطحين يرتفع الدهان اللازم 50% ويتضاعف عدد العلب. تغطية النشرة الفنية تفترض سطحاً أملس مغلقاً؛ اللياسة الجديدة والطينة الخشنة تشرب أكثر، وهذا بالضبط دور وجه الأساس.</p>
+<h2>الوجه الثالث والأساس والسقف</h2>
+<ul><li>تغيير اللون (من غامق إلى فاتح) يحتاج غالباً وجهاً ثالثاً: 15.03 لتر، و16.53 لتر مع الهدر.</li><li>الأساس منتج منفصل بتغطيته الخاصة: وجه واحد بتغطية 12 م²/لتر يحتاج 4.18 لتر، و4.59 لتر مع الهدر — علبة 5 لتر واحدة. لا تحسب الأساس واحداً من أوجه الدهان.</li><li>دهان السقف يضيف 20 م²: الصافي 70.1 م²، واللترات 14.02، ومع الهدر 15.42 لتر — ما تزال علبتين، لكن الثانية تُستهلك معظمها الآن.</li></ul>
+<h2>مثال محلول: شقة</h2>
+<p>مساحة جدران صافية 180 م² بعد طرح الفتحات، تغطية 10 م²/لتر، وجهان، علب 18 لتر: 36.0 لتر، و39.6 لتر مع الهدر، أي 3 علب (54 لتراً مشتراة، والفائض 14.4 لتر). فإذا تبيّن أن الجدران أخشن والتغطية الحقيقية 8 م²/لتر، يرتفع الاحتياج إلى 49.5 لتر — ما تزال 3 علب، لكن الفائض ينكمش إلى 4.5 لتر. اطلب بلترات ما بعد الهدر؛ العلب مجرد تقريب.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>استخدام مساحة الأرضية بدل مساحة الجدران. الجدران عادةً ضعفا الأرضية إلى ثلاثة أضعافها.</li><li>نسيان أن التغطية لكل وجه. وجهان بتغطية 10 م²/لتر يعنيان فعلياً 5 م²/لتر من الجدار المنتهي.</li><li>عدم طرح الفتحات. هي 7.2% من مساحة الجدران في الغرفة أعلاه، وأكثر في الغرف الصغيرة ذات النوافذ الكبيرة.</li><li>تطبيق تغطية النشرة الفنية على لياسة جديدة أو طينة خشنة. توقّع نحو 8 م²/لتر حتى يُغلق السطح.</li><li>شراء اللترات الدقيقة تماماً. هدر الـ10% والتقريب لأعلى لعلب كاملة هما ما يبقي الجدار الأخير بلون الأول؛ ورحلة ثانية لعلبة إضافية نادراً ما تطابق الدفعة.</li><li>حساب الأساس ضمن لترات الدهان، أو تخطّيه على اللياسة الجديدة ودفع ثمنه أوجه دهان إضافية.</li></ul>
+<h2>ما لا يشمله هذا الحساب</h2>
+<p>هذا تقدير كمية لدهان زخرفي. لا يحكم على قوة التغطية اللونية: لون عميق فوق فاتح أو العكس قد يحتاج وجهاً إضافياً لا تتنبأ به أي معادلة مساحة. ولا يشمل المعجون ومواد تحضير السطح، ولا خسائر التعرض الخارجي، ولا التخفيف. الدهانات الحمائية والصناعية تُحدَّد بسماكة الفيلم الجاف ونسبة المواد الصلبة حجماً، وهي طريقة مختلفة — لا تحجّمها بالتغطية وحدها.</p>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك. قِس الجدران، اطرح الفتحات، اضرب بالأوجه، ودع التغطية — لا الأرضية — تحدد اللترات.</p>'''))

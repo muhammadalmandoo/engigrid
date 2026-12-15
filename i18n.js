@@ -2037,6 +2037,10 @@ var T={
 "art_earthing-conductor-size_c": "جدول IEC بثلاثة نطاقات، والتقريب لمقاس قياسي، وفحص الأدياباتيك، مع أمثلة محلولة.",
 "art_earthing-conductor-size_title": "دليل مقطع موصل التأريض: جدول IEC 60364 وأمثلة محلولة | EngiGrid",
 "art_earthing-conductor-size_desc": "كيف تحسب مقطع موصل التأريض الواقي من مقطع موصل الطور بجدول IEC 60364-5-54، ولماذا يحتاج طور 95 مم² إلى أرضي 50 مم²، ومتى يلغي فحص الأدياباتيك الجدول.",
+"art_paint-quantity-litres-cans_h": "كيف تحسب كمية الدهان (اللترات والعلب)",
+"art_paint-quantity-litres-cans_c": "مساحة الجدران والتغطية لكل وجه والهدر وتقريب العلب، مع أمثلة محلولة.",
+"art_paint-quantity-litres-cans_title": "كيف تحسب كمية الدهان: اللترات والأوجه والعلب | EngiGrid",
+"art_paint-quantity-litres-cans_desc": "مساحة الجدران ناقص الفتحات، التغطية لكل وجه، عدد الأوجه، الهدر وتقريب العلب، مع مثالين محلولين لغرفة وشقة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4075,6 +4079,10 @@ var T={
 "art_earthing-conductor-size_c": "The IEC table in three bands, standard-size rounding, and the adiabatic check, with worked examples.",
 "art_earthing-conductor-size_title": "Earthing Conductor Size Guide: IEC 60364 Table and Worked Examples | EngiGrid",
 "art_earthing-conductor-size_desc": "How to size a protective earthing conductor from the phase conductor with the IEC 60364-5-54 table, why a 95 mm² phase needs a 50 mm² earth, and when the adiabatic fault check overrules the table.",
+"art_paint-quantity-litres-cans_h": "How to calculate paint quantity (litres and cans)",
+"art_paint-quantity-litres-cans_c": "Wall area, coverage per coat, waste and can rounding, with worked examples.",
+"art_paint-quantity-litres-cans_title": "How to Calculate Paint Quantity: Litres, Coats and Cans | EngiGrid",
+"art_paint-quantity-litres-cans_desc": "Wall area minus openings, coverage per coat, number of coats, waste and can rounding, with worked examples for a room and an apartment.",
 "site_name": "EngiGrid"
 }
 };
