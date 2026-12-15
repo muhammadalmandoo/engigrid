@@ -2029,6 +2029,10 @@ var T={
 "art_fan-laws-speed-power_c": "التدفق والضاغط والقدرة عند سرعة مروحة جديدة، مع قانون التكعيب ومثالين محلولين.",
 "art_fan-laws-speed-power_title": "قوانين المروحة: التدفق والضاغط والقدرة عند تغيير السرعة | EngiGrid",
 "art_fan-laws-speed-power_desc": "قوانين المروحة (قوانين التشابه) بمثالين محلولين: التدفق يتبع السرعة والضاغط مربعها والقدرة تكعيبها — مع فحص تحميل المحرك ومتى يبالغ قانون التكعيب بالتوفير.",
+"art_conduit-fill-how-many-wires_h": "امتلاء الماسورة: كم سلكاً تتسع، ومتى تصبح ممتلئة أكثر من اللازم؟",
+"art_conduit-fill-how-many-wires_c": "نسبة الامتلاء والعدد الأقصى للموصلات من القطر الداخلي وقطر السلك، مع مثالين.",
+"art_conduit-fill-how-many-wires_title": "دليل حساب امتلاء الماسورة الكهربائية: النسبة والعدد الأقصى للأسلاك | EngiGrid",
+"art_conduit-fill-how-many-wires_desc": "كيف تحسب نسبة امتلاء الماسورة الكهربائية من قطرها الداخلي وقطر الموصل المعزول، مع أمثلة محلولة تبين لماذا تتسع ماسورة 25 لستة أسلاك بسهولة بينما تقف عند الحد في ماسورة 20.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4059,6 +4063,10 @@ var T={
 "art_fan-laws-speed-power_c": "Flow, pressure and power at a new fan speed, with the cube law and two worked examples.",
 "art_fan-laws-speed-power_title": "Fan Laws: Flow, Pressure and Power When Fan Speed Changes | EngiGrid",
 "art_fan-laws-speed-power_desc": "The fan laws (affinity laws) with two worked examples: flow follows speed, pressure its square, power its cube — plus the motor-overload check and when the cube law overstates savings.",
+"art_conduit-fill-how-many-wires_h": "Conduit fill: how many wires fit, and how full is too full?",
+"art_conduit-fill-how-many-wires_c": "Fill percentage and maximum conductor count from internal diameter and wire diameter, with two examples.",
+"art_conduit-fill-how-many-wires_title": "Conduit Fill Calculator Guide: Fill Percentage and Maximum Wires | EngiGrid",
+"art_conduit-fill-how-many-wires_desc": "How to calculate conduit fill percentage from conduit internal diameter and insulated conductor diameter, with worked examples showing why six wires fit a 25 conduit easily but sit at the limit in a 20.",
 "site_name": "EngiGrid"
 }
 };
