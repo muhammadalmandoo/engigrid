@@ -1094,7 +1094,7 @@ var T={
 "brg_title": "حاسبة عمر الرولمان (L10): العمر الأساسي والسعة المطلوبة | EngiGrid",
 "brg_desc": "حاسبة مجانية لعمر الرولمان L10: العمر الأساسي بملايين الدورات وبالساعات من السعة الديناميكية والحمل، والسعة اللازمة لعمر مستهدف.",
 "brg_h1": "عمر الرولمان الأساسي (L10)",
-"brg_intro": "احسب العمر الأساسي لرولمان كروي أو أسطواني من سعته الديناميكية وحمله، والسعة التي تحتاجها لعمر مستهدف.",
+"brg_intro": "احسب العمر الأساسي لرولمان كرات من سعته الديناميكية وحمله، والسعة التي تحتاجها لعمر مستهدف. الحساب يستعمل أسّ رولمانات الكرات 3؛ رولمانات الأسطوانات تستعمل 10/3 وتعيش أطول عند نفس C ÷ P.",
 "brg_c": "السعة الديناميكية C، kN",
 "brg_p": "الحمل المكافئ P، kN",
 "brg_rpm": "السرعة، لفة/د",
@@ -2049,6 +2049,10 @@ var T={
 "art_air-changes-per-hour-ach_c": "حساب ACH من الحجم والتدفق، والتدفق الذي يحتاجه الهدف، ولماذا يخدم نفس الرقم إشغالاً مختلفاً جداً.",
 "art_air-changes-per-hour-ach_title": "تبديلات الهواء في الساعة ACH: التدفق والحجم وأمثلة محلولة | EngiGrid",
 "art_air-changes-per-hour-ach_desc": "حساب ACH من حجم الغرفة وتدفق الهواء، والتدفق الذي يحتاجه هدف معين، والدقائق لكل تبديل، ولماذا يخفي ACH عدد الأشخاص — مع أمثلة محلولة لمكتب ومطبخ وحمام.",
+"art_bearing-rating-life-l10_h": "كيف تحسب عمر الرولمان الأساسي L10",
+"art_bearing-rating-life-l10_c": "عمر L10 من C وP والسرعة، والسعة التي يحتاجها هدف 20,000 ساعة، وقانون التكعيب خلف حساسية الحمل.",
+"art_bearing-rating-life-l10_title": "عمر الرولمان L10: السعة والحمل والسرعة وأمثلة محلولة | EngiGrid",
+"art_bearing-rating-life-l10_desc": "حساب عمر الرولمان الأساسي L10 من السعة الديناميكية C والحمل المكافئ P والسرعة: ملايين الدورات والساعات، والسعة التي يحتاجها عمر مستهدف، ولماذا يكلّف حمل أكبر بـ10% ربع العمر.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3144,7 +3148,7 @@ var T={
 "brg_title": "Bearing Life Calculator (L10): Rating Life and Required Capacity | EngiGrid",
 "brg_desc": "Free bearing L10 calculator: basic rating life in million revolutions and in hours from dynamic capacity and load, plus the capacity needed for a target life.",
 "brg_h1": "Bearing Rating Life (L10)",
-"brg_intro": "Find the basic rating life of a ball or roller bearing from its dynamic capacity and load, and the capacity you need for a target life.",
+"brg_intro": "Find the basic rating life of a ball bearing from its dynamic capacity and load, and the capacity you need for a target life. The calculation uses the ball-bearing exponent 3; roller bearings use 10/3 and last longer at the same C ÷ P.",
 "brg_c": "Dynamic load rating C, kN",
 "brg_p": "Equivalent load P, kN",
 "brg_rpm": "Speed, rpm",
@@ -4099,6 +4103,10 @@ var T={
 "art_air-changes-per-hour-ach_c": "ACH from volume and flow, the flow a target needs, and why the same ACH can serve very different occupancy.",
 "art_air-changes-per-hour-ach_title": "Air Changes per Hour (ACH): Flow, Volume and Worked Examples | EngiGrid",
 "art_air-changes-per-hour-ach_desc": "ACH from room volume and air flow, the flow a target ACH needs, minutes per air change, and why ACH hides occupancy — with worked examples for an office, a kitchen and a bathroom.",
+"art_bearing-rating-life-l10_h": "How to calculate bearing rating life (L10)",
+"art_bearing-rating-life-l10_c": "L10 life from C, P and speed, the capacity a 20,000-hour target needs, and the cube law behind load sensitivity.",
+"art_bearing-rating-life-l10_title": "Bearing Rating Life L10: C, P, Speed and Worked Examples | EngiGrid",
+"art_bearing-rating-life-l10_desc": "Bearing L10 life from dynamic capacity C, equivalent load P and speed: million revolutions, hours, the capacity a target life needs, and why 10% more load costs 25% of the life.",
 "site_name": "EngiGrid"
 }
 };
