@@ -2045,6 +2045,10 @@ var T={
 "art_off-grid-solar-system-sizing_c": "بنك البطاريات بالكيلوواط ساعي والأمبير ساعة وحجم الألواح، مع أمثلة محلولة وفحص شتاء.",
 "art_off-grid-solar-system-sizing_title": "تحجيم نظام شمسي منفصل عن الشبكة: بنك البطاريات والألواح | EngiGrid",
 "art_off-grid-solar-system-sizing_desc": "من الاستهلاك اليومي وأيام الاستقلال وعمق التفريغ إلى بنك البطاريات بالكيلوواط ساعي والأمبير ساعة، ثم الألواح من ساعات الشمس الفعلية، مع مثالين محلولين وفحص شتاء.",
+"art_air-changes-per-hour-ach_h": "كيف تحسب تبديلات الهواء في الساعة (ACH) لغرفة",
+"art_air-changes-per-hour-ach_c": "حساب ACH من الحجم والتدفق، والتدفق الذي يحتاجه الهدف، ولماذا يخدم نفس الرقم إشغالاً مختلفاً جداً.",
+"art_air-changes-per-hour-ach_title": "تبديلات الهواء في الساعة ACH: التدفق والحجم وأمثلة محلولة | EngiGrid",
+"art_air-changes-per-hour-ach_desc": "حساب ACH من حجم الغرفة وتدفق الهواء، والتدفق الذي يحتاجه هدف معين، والدقائق لكل تبديل، ولماذا يخفي ACH عدد الأشخاص — مع أمثلة محلولة لمكتب ومطبخ وحمام.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4091,6 +4095,10 @@ var T={
 "art_off-grid-solar-system-sizing_c": "Battery bank in kWh and Ah plus PV array size, with worked examples and a winter check.",
 "art_off-grid-solar-system-sizing_title": "Off-Grid Solar System Sizing: Battery Bank and PV Array | EngiGrid",
 "art_off-grid-solar-system-sizing_desc": "Daily kWh, autonomy days and depth of discharge to battery kWh and Ah, then PV kWp from peak sun hours, with worked examples for a house and a winter check.",
+"art_air-changes-per-hour-ach_h": "How to calculate air changes per hour (ACH) for a room",
+"art_air-changes-per-hour-ach_c": "ACH from volume and flow, the flow a target needs, and why the same ACH can serve very different occupancy.",
+"art_air-changes-per-hour-ach_title": "Air Changes per Hour (ACH): Flow, Volume and Worked Examples | EngiGrid",
+"art_air-changes-per-hour-ach_desc": "ACH from room volume and air flow, the flow a target ACH needs, minutes per air change, and why ACH hides occupancy — with worked examples for an office, a kitchen and a bathroom.",
 "site_name": "EngiGrid"
 }
 };
