@@ -2053,6 +2053,10 @@ var T={
 "art_bearing-rating-life-l10_c": "عمر L10 من C وP والسرعة، والسعة التي يحتاجها هدف 20,000 ساعة، وقانون التكعيب خلف حساسية الحمل.",
 "art_bearing-rating-life-l10_title": "عمر الرولمان L10: السعة والحمل والسرعة وأمثلة محلولة | EngiGrid",
 "art_bearing-rating-life-l10_desc": "حساب عمر الرولمان الأساسي L10 من السعة الديناميكية C والحمل المكافئ P والسرعة: ملايين الدورات والساعات، والسعة التي يحتاجها عمر مستهدف، ولماذا يكلّف حمل أكبر بـ10% ربع العمر.",
+"art_wind-turbine-power-calculation_h": "كيف تحسب قدرة توربين الريح",
+"art_wind-turbine-power-calculation_c": "مساحة الدوّار والقدرة في الريح وخروج التوربين، ولماذا تتفوق 6 م/ث على 4.5 م/ث بـ2.37 ضعف، والقطر الذي يحتاجه هدف 5 kW.",
+"art_wind-turbine-power-calculation_title": "حساب قدرة توربين الريح: الدوّار وسرعة الريح ومعامل القدرة | EngiGrid",
+"art_wind-turbine-power-calculation_desc": "احسب خروج توربين الريح من قطر الدوّار وسرعة الريح وكثافة الهواء ومعامل القدرة: المساحة الممسوحة، القدرة في الريح، حساسية قانون التكعيب، حد بيتز، وقطر الدوّار اللازم لقدرة مستهدفة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4107,6 +4111,10 @@ var T={
 "art_bearing-rating-life-l10_c": "L10 life from C, P and speed, the capacity a 20,000-hour target needs, and the cube law behind load sensitivity.",
 "art_bearing-rating-life-l10_title": "Bearing Rating Life L10: C, P, Speed and Worked Examples | EngiGrid",
 "art_bearing-rating-life-l10_desc": "Bearing L10 life from dynamic capacity C, equivalent load P and speed: million revolutions, hours, the capacity a target life needs, and why 10% more load costs 25% of the life.",
+"art_wind-turbine-power-calculation_h": "How to calculate wind turbine power",
+"art_wind-turbine-power-calculation_c": "Rotor area, power in the wind and turbine output, why 6 m/s beats 4.5 m/s by 2.37×, and the diameter a 5 kW target needs.",
+"art_wind-turbine-power-calculation_title": "Wind Turbine Power Calculation: Rotor, Wind Speed and Cp | EngiGrid",
+"art_wind-turbine-power-calculation_desc": "Calculate wind turbine output from rotor diameter, wind speed, air density and power coefficient: swept area, power in the wind, cube-law sensitivity, the Betz limit and rotor size for a target kW.",
 "site_name": "EngiGrid"
 }
 };
