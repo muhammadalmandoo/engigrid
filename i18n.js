@@ -2041,6 +2041,10 @@ var T={
 "art_paint-quantity-litres-cans_c": "مساحة الجدران والتغطية لكل وجه والهدر وتقريب العلب، مع أمثلة محلولة.",
 "art_paint-quantity-litres-cans_title": "كيف تحسب كمية الدهان: اللترات والأوجه والعلب | EngiGrid",
 "art_paint-quantity-litres-cans_desc": "مساحة الجدران ناقص الفتحات، التغطية لكل وجه، عدد الأوجه، الهدر وتقريب العلب، مع مثالين محلولين لغرفة وشقة.",
+"art_off-grid-solar-system-sizing_h": "كيف تحجّم نظاماً شمسياً منفصلاً عن الشبكة (بنك البطاريات والألواح)",
+"art_off-grid-solar-system-sizing_c": "بنك البطاريات بالكيلوواط ساعي والأمبير ساعة وحجم الألواح، مع أمثلة محلولة وفحص شتاء.",
+"art_off-grid-solar-system-sizing_title": "تحجيم نظام شمسي منفصل عن الشبكة: بنك البطاريات والألواح | EngiGrid",
+"art_off-grid-solar-system-sizing_desc": "من الاستهلاك اليومي وأيام الاستقلال وعمق التفريغ إلى بنك البطاريات بالكيلوواط ساعي والأمبير ساعة، ثم الألواح من ساعات الشمس الفعلية، مع مثالين محلولين وفحص شتاء.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4083,6 +4087,10 @@ var T={
 "art_paint-quantity-litres-cans_c": "Wall area, coverage per coat, waste and can rounding, with worked examples.",
 "art_paint-quantity-litres-cans_title": "How to Calculate Paint Quantity: Litres, Coats and Cans | EngiGrid",
 "art_paint-quantity-litres-cans_desc": "Wall area minus openings, coverage per coat, number of coats, waste and can rounding, with worked examples for a room and an apartment.",
+"art_off-grid-solar-system-sizing_h": "How to size an off-grid solar system (battery bank and PV array)",
+"art_off-grid-solar-system-sizing_c": "Battery bank in kWh and Ah plus PV array size, with worked examples and a winter check.",
+"art_off-grid-solar-system-sizing_title": "Off-Grid Solar System Sizing: Battery Bank and PV Array | EngiGrid",
+"art_off-grid-solar-system-sizing_desc": "Daily kWh, autonomy days and depth of discharge to battery kWh and Ah, then PV kWp from peak sun hours, with worked examples for a house and a winter check.",
 "site_name": "EngiGrid"
 }
 };
