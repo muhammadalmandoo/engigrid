@@ -1067,7 +1067,7 @@ var T={
 "belt_o_len": "طول السير، مم",
 "belt_o_arc": "زاوية التلامس على البكرة الصغيرة، °",
 "belt_f": "قدرة التصميم = قدرة المحرك × معامل الخدمة\nنسبة السرعة = سرعة القائد ÷ سرعة المدفوع\nسرعة السير = π × d × n ÷ 60 000\nطول السير = 2C + π(D + d) ÷ 2 + (D − d)² ÷ 4C",
-"belt_w": "لا يوجد زوج بكرات قياسي يناسب هذه النسبة بسرعة سير أقل من 25 م/ث. غيّر النسبة أو استخدم نقل بمرحلتين.",
+"belt_w": "لا يوجد زوج بكرات قياسي يناسب هذه النسبة بسرعة سير أقل من 25 م/ث عند هذه المسافة المركزية (المسافة يجب أن تتجاوز نصف مجموع قطري البكرتين). كبّر المسافة المركزية، أو غيّر النسبة، أو استخدم نقلاً بمرحلتين.",
 "belt_n3": "أقطار البكرات هي المقاسات القياسية في القائمة. البكرة الكبيرة تُقرَّب لأقرب مقاس قياسي، لذلك قد تختلف النسبة الحقيقية قليلاً عن المطلوبة.",
 "belt_about": "استخدم هذه الأداة لاختيار بكرات نقل حركة بسير، وللحصول على سرعة السير وطوله عند مسافة مركزية. تعمل بمقاسات البكرات القياسية وتبقي سرعة السير في المدى المعتاد.",
 "belt_ex": "محرك 7.5 kW عند 1450 لفة/د يدير آلة عند 580 لفة/د عبر سير بمسافة مركزية 600 مم. بمعامل خدمة 1.2 تكون قدرة التصميم 9.0 kW. النسبة 2.5، فالبكرات 160 مم و400 مم. سرعة السير 12.15 م/ث، وطول السير 2103.6 مم، وزاوية التلامس 157°.",
@@ -2061,6 +2061,10 @@ var T={
 "art_boiler-fuel-consumption_c": "بخار 1,000 كغ/سا يحتاج 86.7 m³/سا غاز عند كفاءة 85% — وإرجاع المكثفات ساخنة يخفّضه 9.6%.",
 "art_boiler-fuel-consumption_title": "استهلاك وقود المرجل: تدفق البخار والإنثالبي والكفاءة | EngiGrid",
 "art_boiler-fuel-consumption_desc": "احسب القدرة الحرارية للمرجل وتدفق وقود الغاز أو الديزل من تدفق البخار وحرارة ماء التغذية وإنثالبي البخار والكفاءة: أمثلة محلولة، وحساسية الكفاءة وإرجاع المكثفات، والفحص العكسي من الوقود إلى البخار.",
+"art_belt-drive-pulleys-belt-length_h": "كيف تحسب نقل الحركة بالسيور: البكرات وسرعة السير وطوله",
+"art_belt-drive-pulleys-belt-length_c": "محرك 7.5 kW من 1450 إلى 580 لفة/د يحتاج بكرات 160/400 مم وسيراً طوله 2,103.6 مم — لكن تقريب البكرات القياسية قد يحرّك سرعة المدفوع 3%.",
+"art_belt-drive-pulleys-belt-length_title": "حساب نقل الحركة بالسيور: نسبة البكرات وسرعة السير وطوله | EngiGrid",
+"art_belt-drive-pulleys-belt-length_desc": "صمّم نقل حركة بسير V خطوة بخطوة: قدرة التصميم مع معامل الخدمة، أقطار البكرات القياسية، السرعة الفعلية للمدفوع بعد تقريب المقاسات القياسية، سرعة السير وطوله وزاوية التلامس — مع أمثلة محلولة وحساسية المسافة المركزية والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3129,7 +3133,7 @@ var T={
 "belt_o_len": "Belt length, mm",
 "belt_o_arc": "Arc of contact on the small pulley, °",
 "belt_f": "Design power = motor power × service factor\nSpeed ratio = driver speed ÷ driven speed\nBelt speed = π × d × n ÷ 60 000\nBelt length = 2C + π(D + d) ÷ 2 + (D − d)² ÷ 4C",
-"belt_w": "No standard pulley pair fits this ratio at a belt speed under 25 m/s. Change the ratio or use a two-stage drive.",
+"belt_w": "No standard pulley pair fits this ratio at a belt speed under 25 m/s with this centre distance (the centre must exceed half the sum of the two pulley diameters). Increase the centre distance, change the ratio, or use a two-stage drive.",
 "belt_n3": "Pulley diameters are the standard sizes in the list. The large pulley is rounded to the nearest standard size, so the real ratio can differ a little from the wanted one.",
 "belt_about": "Use this tool to pick pulleys for a v-belt drive, and to get the belt speed and the belt length for a centre distance. It works with standard pulley sizes and keeps the belt speed in the usual range.",
 "belt_ex": "A 7.5 kW motor at 1450 rpm drives a machine at 580 rpm through a v-belt drive with a 600 mm centre distance. With a service factor of 1.2 the design power is 9.0 kW. The ratio is 2.5, so the pulleys are 160 mm and 400 mm. The belt speed is 12.15 m/s, the belt length 2103.6 mm and the arc of contact 157°.",
@@ -4123,6 +4127,10 @@ var T={
 "art_boiler-fuel-consumption_c": "1,000 kg/h of steam needs 86.7 m³/h of gas at 85% efficiency — and hot condensate return cuts that by 9.6%.",
 "art_boiler-fuel-consumption_title": "Boiler Fuel Consumption: Steam Flow, Enthalpy and Efficiency | EngiGrid",
 "art_boiler-fuel-consumption_desc": "Calculate boiler heat output and gas or diesel fuel flow from steam flow, feedwater temperature, steam enthalpy and efficiency: worked examples, efficiency and condensate-return sensitivity, and the reverse check from fuel to steam.",
+"art_belt-drive-pulleys-belt-length_h": "How to calculate a V-belt drive: pulleys, belt speed and belt length",
+"art_belt-drive-pulleys-belt-length_c": "7.5 kW at 1450 to 580 rpm needs 160/400 mm pulleys and a 2,103.6 mm belt — but standard pulley rounding can move your driven speed by 3%.",
+"art_belt-drive-pulleys-belt-length_title": "V-Belt Drive Calculation: Pulley Ratio, Belt Speed and Length | EngiGrid",
+"art_belt-drive-pulleys-belt-length_desc": "Size a V-belt drive step by step: design power with the service factor, standard pulley diameters, the actual driven speed after standard rounding, belt speed, belt length and arc of contact — with worked examples, centre-distance sensitivity and common mistakes.",
 "site_name": "EngiGrid"
 }
 };

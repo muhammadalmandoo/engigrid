@@ -745,7 +745,9 @@
       var dd1 = STD_PULLEYS[i], want = dd1 * ratio, best = null, j;
       for (j = 0; j < STD_PULLEYS.length; j++) if (best === null || Math.abs(STD_PULLEYS[j] - want) < Math.abs(best - want)) best = STD_PULLEYS[j];
       var vv = Math.PI * dd1 * n1 / 60000;
-      if (Math.abs(best / dd1 - ratio) / ratio <= 0.03 && vv <= 25) { d1 = dd1; d2 = best; v = vv; break; }
+      // The centre distance must clear both pulley radii, otherwise the pulleys overlap
+      // (and the arc formula has no real angle). A shorter centre falls through to a smaller pair.
+      if (Math.abs(best / dd1 - ratio) / ratio <= 0.03 && vv <= 25 && center > (dd1 + best) / 2) { d1 = dd1; d2 = best; v = vv; break; }
     }
     if (d1 === null) return null;
     var L = 2 * center + Math.PI * (d2 + d1) / 2 + (d2 - d1) * (d2 - d1) / (4 * center);

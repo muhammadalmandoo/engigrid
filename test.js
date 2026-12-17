@@ -284,6 +284,16 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   var b=c.beltDrive(7.5,1.2,1450,580,600);
   eq('belt design', b.design, 9, 1e-9); eq('belt ratio', b.ratio, 2.5, 1e-9); eq('belt d1', b.d1, 160, 1e-9); eq('belt d2', b.d2, 400, 1e-9);
   eq('belt speed', b.speed, 12.1475, 1e-4); eq('belt len', b.length, 2103.646, 1e-3); eq('belt arc', b.arc, 156.926, 1e-3);
+  // Short centre: 160/400 needs C > 280, so C=200 falls to 112/280 (hand: v=pi*112*1450/60000=8.5032, L=400+pi*392/2+168^2/800=1051.032, arc=180-2*asin(168/400)=130.331); C=100 fits no pair (smallest 63/160 needs C>111.5) -> null, never a NaN arc.
+  var bs=c.beltDrive(7.5,1.2,1450,580,200);
+  eq('belt short-C d1', bs.d1, 112, 1e-9); eq('belt short-C d2', bs.d2, 280, 1e-9); eq('belt short-C speed', bs.speed, 8.5032, 1e-4);
+  eq('belt short-C len', bs.length, 1051.032, 1e-3); eq('belt short-C arc', bs.arc, 130.331, 1e-3);
+  console.log('belt impossible centre null:', c.beltDrive(7.5,1.2,1450,580,100) === null);
+  // Standard rounding: wanted 600 rpm (ratio 2.4167) -> 90/224 (actual 2.4889, 582.6 rpm); ratio 3.0 has no pair within 3% -> null.
+  var br=c.beltDrive(7.5,1.2,1450,600,600);
+  eq('belt round d1', br.d1, 90, 1e-9); eq('belt round d2', br.d2, 224, 1e-9); eq('belt round actual', br.actual, 2.4889, 1e-4);
+  eq('belt round speed', br.speed, 6.8330, 1e-4); eq('belt round len', br.length, 1700.712, 1e-3);
+  console.log('belt ratio-3 null:', c.beltDrive(7.5,1.2,1450,483,600) === null);
   var ch=c.chainDrive(5.5,900,300,15.875);
   eq('chain ratio', ch.ratio, 3, 1e-9); eq('chain z1', ch.z1, 19, 1e-9); eq('chain z2', ch.z2, 57, 1e-9); eq('chain speed', ch.speed, 4.524375, 1e-6);
   eq('chain tension', ch.tension, 1215.638, 1e-3); eq('chain center', ch.centerMm, 635, 1e-9); eq('chain links', ch.links, 118, 1e-9);
