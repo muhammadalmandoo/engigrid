@@ -2057,6 +2057,10 @@ var T={
 "art_wind-turbine-power-calculation_c": "مساحة الدوّار والقدرة في الريح وخروج التوربين، ولماذا تتفوق 6 م/ث على 4.5 م/ث بـ2.37 ضعف، والقطر الذي يحتاجه هدف 5 kW.",
 "art_wind-turbine-power-calculation_title": "حساب قدرة توربين الريح: الدوّار وسرعة الريح ومعامل القدرة | EngiGrid",
 "art_wind-turbine-power-calculation_desc": "احسب خروج توربين الريح من قطر الدوّار وسرعة الريح وكثافة الهواء ومعامل القدرة: المساحة الممسوحة، القدرة في الريح، حساسية قانون التكعيب، حد بيتز، وقطر الدوّار اللازم لقدرة مستهدفة.",
+"art_boiler-fuel-consumption_h": "كيف تحسب استهلاك وقود المرجل من تدفق البخار",
+"art_boiler-fuel-consumption_c": "بخار 1,000 كغ/سا يحتاج 86.7 m³/سا غاز عند كفاءة 85% — وإرجاع المكثفات ساخنة يخفّضه 9.6%.",
+"art_boiler-fuel-consumption_title": "استهلاك وقود المرجل: تدفق البخار والإنثالبي والكفاءة | EngiGrid",
+"art_boiler-fuel-consumption_desc": "احسب القدرة الحرارية للمرجل وتدفق وقود الغاز أو الديزل من تدفق البخار وحرارة ماء التغذية وإنثالبي البخار والكفاءة: أمثلة محلولة، وحساسية الكفاءة وإرجاع المكثفات، والفحص العكسي من الوقود إلى البخار.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4115,6 +4119,10 @@ var T={
 "art_wind-turbine-power-calculation_c": "Rotor area, power in the wind and turbine output, why 6 m/s beats 4.5 m/s by 2.37×, and the diameter a 5 kW target needs.",
 "art_wind-turbine-power-calculation_title": "Wind Turbine Power Calculation: Rotor, Wind Speed and Cp | EngiGrid",
 "art_wind-turbine-power-calculation_desc": "Calculate wind turbine output from rotor diameter, wind speed, air density and power coefficient: swept area, power in the wind, cube-law sensitivity, the Betz limit and rotor size for a target kW.",
+"art_boiler-fuel-consumption_h": "How to calculate boiler fuel consumption from steam flow",
+"art_boiler-fuel-consumption_c": "1,000 kg/h of steam needs 86.7 m³/h of gas at 85% efficiency — and hot condensate return cuts that by 9.6%.",
+"art_boiler-fuel-consumption_title": "Boiler Fuel Consumption: Steam Flow, Enthalpy and Efficiency | EngiGrid",
+"art_boiler-fuel-consumption_desc": "Calculate boiler heat output and gas or diesel fuel flow from steam flow, feedwater temperature, steam enthalpy and efficiency: worked examples, efficiency and condensate-return sensitivity, and the reverse check from fuel to steam.",
 "site_name": "EngiGrid"
 }
 };
