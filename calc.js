@@ -762,7 +762,9 @@
     var speed = pitch * z1 * n1 / 60000;
     var cp = 40;
     var links = 2 * cp + (z1 + z2) / 2 + Math.pow((z2 - z1) / (2 * Math.PI), 2) / cp;
-    links = Math.round(links / 2) * 2;
+    links = Math.ceil(links / 2) * 2; // round UP to an even count: rounding down leaves the chain too short for the centre
+    var a = links - (z1 + z2) / 2, b = Math.pow((z2 - z1) / (2 * Math.PI), 2);
+    cp = 0.25 * (a + Math.sqrt(a * a - 8 * b)); // actual centre (pitches) that fits the rounded chain
     return { ratio: ratio, z1: z1, z2: z2, actual: z2 / z1, speed: speed, tension: 1000 * kw / speed, centerMm: cp * pitch, links: links };
   }
 
