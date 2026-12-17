@@ -2069,6 +2069,10 @@ var T={
 "art_chain-drive-sprockets-chain-length_c": "محرك 5.5 kW من 900 إلى 300 لفة/د بسلسلة 15.875 مم يحتاج تروس 19/57 و120 وصلة عند مسافة مركزية 644 مم — وتقريب الوصلات للأسفل يجعل السلسلة أقصر من أن تركب.",
 "art_chain-drive-sprockets-chain-length_title": "حساب نقل الحركة بالسلسلة: أسنان التروس وسرعة السلسلة وطولها | EngiGrid",
 "art_chain-drive-sprockets-chain-length_desc": "صمّم نقل حركة بسلسلة أسطوانية خطوة بخطوة: نسبة السرعة، أسنان التروس، السرعة الفعلية للمدفوع بعد تقريب الأسنان، سرعة السلسلة وشدها، عدد الوصلات والمسافة المركزية المناسبة — مع أمثلة محلولة ومقارنة الخطوات والأخطاء الشائعة.",
+"art_lmtd-heat-exchanger_h": "كيف تحسب LMTD: فرق الحرارة الوسطي اللوغاريتمي لمبادلات الحرارة",
+"art_lmtd-heat-exchanger_c": "ساخن 90←60 °C مقابل بارد 20←45 °C: التيار المعاكس يعطي LMTD قدره 42.45 K والمتوازي 35.70 K فقط — مساحة أكبر بـ18.9% لنفس الحمل. والمتوسط الحسابي (42.5 K) يخفي الفرق.",
+"art_lmtd-heat-exchanger_title": "حساب LMTD: فرق الحرارة الوسطي اللوغاريتمي، التيار المعاكس مقابل المتوازي | EngiGrid",
+"art_lmtd-heat-exchanger_desc": "احسب فرق الحرارة الوسطي اللوغاريتمي خطوة بخطوة: فروق الأطراف للتيار المعاكس والمتوازي، أمثلة محلولة مع فحص التوازن الحراري والمساحة، فخ المتوسط الحسابي، عبور الحرارة، والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4139,6 +4143,10 @@ var T={
 "art_chain-drive-sprockets-chain-length_c": "5.5 kW at 900 to 300 rpm with a 15.875 mm chain needs 19/57 sprockets and 120 links at a 644 mm centre — and rounding the links down would leave the chain too short.",
 "art_chain-drive-sprockets-chain-length_title": "Roller Chain Drive Calculation: Sprocket Teeth, Chain Speed and Length | EngiGrid",
 "art_chain-drive-sprockets-chain-length_desc": "Size a roller chain drive step by step: speed ratio, sprocket teeth, the actual driven speed after tooth rounding, chain speed, chain pull, link count and the centre distance that fits — with worked examples, pitch comparison and common mistakes.",
+"art_lmtd-heat-exchanger_h": "How to calculate LMTD: log mean temperature difference for heat exchangers",
+"art_lmtd-heat-exchanger_c": "Hot 90→60 °C against cold 20→45 °C: counter flow gives an LMTD of 42.45 K, parallel only 35.70 K — 18.9% more area for the same duty. The arithmetic mean (42.5 K) hides the difference.",
+"art_lmtd-heat-exchanger_title": "LMTD Calculation: Log Mean Temperature Difference, Counter vs Parallel Flow | EngiGrid",
+"art_lmtd-heat-exchanger_desc": "Calculate the log mean temperature difference step by step: counter-flow and parallel-flow end differences, worked examples with a heat-balance and area check, the arithmetic-mean trap, temperature cross, and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
