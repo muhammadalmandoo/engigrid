@@ -2085,6 +2085,10 @@ var T={
 "art_valve-flow-coefficient-cv-kv_c": "تدفق 20 م³/سا ماء بهبوط 1 bar يحتاج Kv يساوي 20.0 — أي Cv يساوي 23.1 لا 20. اطلب الرقم الخاطئ فيمرر الصمام 17.3 م³/سا فقط. والجذر التربيعي يقرر الباقي: أربعة أضعاف هبوط الضغط تنصّف Kv المطلوب فقط.",
 "art_valve-flow-coefficient-cv-kv_title": "حساب Cv وKv للصمام: تحجيم الصمام من التدفق وهبوط الضغط | EngiGrid",
 "art_valve-flow-coefficient-cv-kv_desc": "احسب معامل الصمام Cv وKv خطوة بخطوة من التدفق والكثافة النوعية وهبوط الضغط، مع أمثلة محلولة وتحويل Cv–Kv والفحص العكسي للتدفق وفخاخ التحجيم الزائد والأخطاء الشائعة.",
+"art_residence-time-tank-volume-flow_h": "زمن المكوث: كم يبقى السائل في الخزان، من الحجم والتدفق",
+"art_residence-time-tank-volume-flow_c": "خزان 50 م³ عند 100 م³/سا يمسك السائل 30 دقيقة — على الورق. استعمل الحجم الكلي 60 م³ بدل العامل فتدّعي 36؛ ودع القصر الدائري يهدر 30% من الخزان فيصير الزمن الحقيقي 21. وعند ثلاثة أضعاف التدفق يعطي نفس الخزان 10 دقائق.",
+"art_residence-time-tank-volume-flow_title": "حساب زمن المكوث: حجم الخزان والتدفق وزمن الملامسة | EngiGrid",
+"art_residence-time-tank-volume-flow_desc": "احسب زمن المكوث خطوة بخطوة من حجم الخزان والتدفق، مع أمثلة محلولة والتحجيم العكسي لزمن ملامسة مستهدف وفخ تدفق الذروة والحجم العامل مقابل الكلي والقصر الدائري والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4171,6 +4175,10 @@ var T={
 "art_valve-flow-coefficient-cv-kv_c": "20 m³/h of water at a 1 bar drop needs Kv 20.0 — which is Cv 23.1, not 20. Order the wrong one and the valve passes only 17.3 m³/h. The square root decides everything else: four times the pressure drop only halves the required Kv.",
 "art_valve-flow-coefficient-cv-kv_title": "Valve Cv and Kv Calculation: Size a Valve from Flow and Pressure Drop | EngiGrid",
 "art_valve-flow-coefficient-cv-kv_desc": "Calculate valve Cv and Kv step by step from flow, specific gravity and pressure drop, with worked examples, the Cv–Kv conversion, the reverse flow check, oversizing traps and common mistakes.",
+"art_residence-time-tank-volume-flow_h": "Residence time: how long liquid stays in a tank, from volume and flow",
+"art_residence-time-tank-volume-flow_c": "A 50 m³ tank at 100 m³/h holds liquid for 30 minutes — on paper. Use the total 60 m³ instead of the working volume and you claim 36; let short-circuiting waste 30% of the tank and the real time is 21. And at triple flow the same tank gives 10 minutes.",
+"art_residence-time-tank-volume-flow_title": "Residence Time Calculation: Tank Volume, Flow and Contact Time | EngiGrid",
+"art_residence-time-tank-volume-flow_desc": "Calculate residence time step by step from tank volume and flow, with worked examples, the reverse sizing for a target contact time, the peak-flow trap, working versus total volume, short-circuiting and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
