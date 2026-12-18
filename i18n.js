@@ -2073,6 +2073,10 @@ var T={
 "art_lmtd-heat-exchanger_c": "ساخن 90←60 °C مقابل بارد 20←45 °C: التيار المعاكس يعطي LMTD قدره 42.45 K والمتوازي 35.70 K فقط — مساحة أكبر بـ18.9% لنفس الحمل. والمتوسط الحسابي (42.5 K) يخفي الفرق.",
 "art_lmtd-heat-exchanger_title": "حساب LMTD: فرق الحرارة الوسطي اللوغاريتمي، التيار المعاكس مقابل المتوازي | EngiGrid",
 "art_lmtd-heat-exchanger_desc": "احسب فرق الحرارة الوسطي اللوغاريتمي خطوة بخطوة: فروق الأطراف للتيار المعاكس والمتوازي، أمثلة محلولة مع فحص التوازن الحراري والمساحة، فخ المتوسط الحسابي، عبور الحرارة، والأخطاء الشائعة.",
+"art_thermal-expansion-length-change_h": "التمدد الحراري: كم يطول العنصر مع الحرارة",
+"art_thermal-expansion-length-change_c": "عنصر فولاذي 20 م عند ΔT ‏40 °C يتحرك 9.60 مم؛ ونفس الطول بالألمنيوم يتحرك 18.40 مم. تحجيم الوصلة من رقم الفولاذ وحده يترك الألمنيوم ناقصاً 8.80 مم.",
+"art_thermal-expansion-length-change_title": "حساب التمدد الحراري: تغير الطول والوصلات وإجهاد التقييد | EngiGrid",
+"art_thermal-expansion-length-change_desc": "احسب التمدد الحراري خطوة بخطوة: تغير الطول من الطول وتغير الحرارة والمعامل، مع أمثلة محلولة للفولاذ والألمنيوم والخرسانة، والحركة التفاضلية، وحرارة التركيب، والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4147,6 +4151,10 @@ var T={
 "art_lmtd-heat-exchanger_c": "Hot 90→60 °C against cold 20→45 °C: counter flow gives an LMTD of 42.45 K, parallel only 35.70 K — 18.9% more area for the same duty. The arithmetic mean (42.5 K) hides the difference.",
 "art_lmtd-heat-exchanger_title": "LMTD Calculation: Log Mean Temperature Difference, Counter vs Parallel Flow | EngiGrid",
 "art_lmtd-heat-exchanger_desc": "Calculate the log mean temperature difference step by step: counter-flow and parallel-flow end differences, worked examples with a heat-balance and area check, the arithmetic-mean trap, temperature cross, and common mistakes.",
+"art_thermal-expansion-length-change_h": "Thermal expansion: how much a member grows with temperature",
+"art_thermal-expansion-length-change_c": "A 20 m steel member at ΔT 40 °C moves 9.60 mm; the same length in aluminium moves 18.40 mm. Sizing the joint from the steel number alone leaves the aluminium 8.80 mm short.",
+"art_thermal-expansion-length-change_title": "Thermal Expansion Calculation: Length Change, Joints and Restrained Stress | EngiGrid",
+"art_thermal-expansion-length-change_desc": "Calculate thermal expansion step by step: change in length from length, temperature change and coefficient, with worked examples for steel, aluminium and concrete, differential movement, installation temperature, and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
