@@ -843,8 +843,8 @@
   function valveCv(flowM3h, sg, dpBar) {
     if (bad([flowM3h, sg, dpBar])) return null;
     if (flowM3h <= 0 || sg <= 0 || dpBar <= 0) return null;
-    var cv = flowM3h * Math.sqrt(sg / dpBar);
-    return { cv: cv, kv: cv * 0.865, flow: flowM3h };
+    var kv = flowM3h * Math.sqrt(sg / dpBar);
+    return { cv: kv / 0.865, kv: kv, flow: flowM3h };
   }
 
   // ---------- Chemical: residence time ----------
