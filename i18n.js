@@ -2077,6 +2077,10 @@ var T={
 "art_thermal-expansion-length-change_c": "عنصر فولاذي 20 م عند ΔT ‏40 °C يتحرك 9.60 مم؛ ونفس الطول بالألمنيوم يتحرك 18.40 مم. تحجيم الوصلة من رقم الفولاذ وحده يترك الألمنيوم ناقصاً 8.80 مم.",
 "art_thermal-expansion-length-change_title": "حساب التمدد الحراري: تغير الطول والوصلات وإجهاد التقييد | EngiGrid",
 "art_thermal-expansion-length-change_desc": "احسب التمدد الحراري خطوة بخطوة: تغير الطول من الطول وتغير الحرارة والمعامل، مع أمثلة محلولة للفولاذ والألمنيوم والخرسانة، والحركة التفاضلية، وحرارة التركيب، والأخطاء الشائعة.",
+"art_runoff-volume-peak-flow_h": "حجم الجريان والتصريف الأقصى: الطريقة العقلانية خطوة بخطوة",
+"art_runoff-volume-peak-flow_c": "نفس مطر 30 مم على 2 هكتار يعطي 360 م³ جرياناً في الحالتين — لكن التصريف الأقصى يتضاعف من 0.100 إلى 0.200 م³/ث إذا دامت العاصفة 30 دقيقة بدل ساعة. الحجم يحجّم الخزان، والذروة تحجّم الأنبوب.",
+"art_runoff-volume-peak-flow_title": "حساب الجريان السطحي: الحجم والتصريف الأقصى من المساحة والمطر والمعامل | EngiGrid",
+"art_runoff-volume-peak-flow_desc": "احسب الجريان السطحي خطوة بخطوة: حجم الجريان والتصريف الأقصى من مساحة حوض التصريف وعمق المطر ومدته ومعامل الجريان، مع أمثلة محلولة وجدول معاملات وأثر المدة والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4155,6 +4159,10 @@ var T={
 "art_thermal-expansion-length-change_c": "A 20 m steel member at ΔT 40 °C moves 9.60 mm; the same length in aluminium moves 18.40 mm. Sizing the joint from the steel number alone leaves the aluminium 8.80 mm short.",
 "art_thermal-expansion-length-change_title": "Thermal Expansion Calculation: Length Change, Joints and Restrained Stress | EngiGrid",
 "art_thermal-expansion-length-change_desc": "Calculate thermal expansion step by step: change in length from length, temperature change and coefficient, with worked examples for steel, aluminium and concrete, differential movement, installation temperature, and common mistakes.",
+"art_runoff-volume-peak-flow_h": "Runoff volume and peak flow: the rational method, step by step",
+"art_runoff-volume-peak-flow_c": "The same 30 mm of rain on 2 ha gives 360 m³ of runoff either way — but the peak flow doubles from 0.100 to 0.200 m³/s when the storm lasts 30 minutes instead of an hour. Volume sizes the tank; peak sizes the pipe.",
+"art_runoff-volume-peak-flow_title": "Runoff Calculation: Volume and Peak Flow from Area, Rainfall and Coefficient | EngiGrid",
+"art_runoff-volume-peak-flow_desc": "Calculate runoff step by step: runoff volume and peak flow from catchment area, rainfall depth, duration and runoff coefficient, with worked examples, a coefficient table, the duration effect, and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
