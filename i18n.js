@@ -2097,6 +2097,10 @@ var T={
 "art_reynolds-number-pipe-flow_c": "ماء عند 10 لتر/ث في أنبوب 100 مم يجري بسرعة 1.27 م/ث وعدد رينولدز 127,324 — مضطرب. نصّف القطر فتتضاعف السرعة أربع مرات بينما يتضاعف Re مرتين فقط؛ ونفس الأنبوب يبقى صفحياً تحت 0.18 لتر/ث.",
 "art_reynolds-number-pipe-flow_title": "عدد رينولدز في الأنبوب: السرعة ونظام التدفق | EngiGrid",
 "art_reynolds-number-pipe-flow_desc": "احسب سرعة الأنبوب وعدد رينولدز من التدفق والقطر الداخلي والكثافة واللزوجة، مع أمثلة محلولة للماء المضطرب وتدفقات الانتقال والماء الساخن وسائل لزج صفحي، والأخطاء الشائعة.",
+"art_axial-stress-factor-of-safety_h": "الإجهاد المحوري ومعامل الأمان، مع أمثلة محلولة",
+"art_axial-stress-factor-of-safety_c": "الإجهاد ومعامل الأمان ضد الخضوع والمساحة التي يحتاجها هامش مستهدف.",
+"art_axial-stress-factor-of-safety_title": "الإجهاد المحوري ومعامل الأمان: شرح وأمثلة | EngiGrid",
+"art_axial-stress-factor-of-safety_desc": "الإجهاد من القوة والمساحة، ومعامل الأمان ضد الخضوع، والمساحة اللازمة لهامش مستهدف، ولماذا تحتاج المقاطع الصافية والانبعاج والانحناء فحوصاً منفصلة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4195,6 +4199,10 @@ var T={
 "art_reynolds-number-pipe-flow_c": "Water at 10 L/s in a 100 mm pipe runs at 1.27 m/s with Re 127,324 — turbulent. Halve the diameter and the velocity quadruples while Re only doubles; the same pipe stays laminar below 0.18 L/s.",
 "art_reynolds-number-pipe-flow_title": "Reynolds Number in a Pipe: Velocity and Flow Regime | EngiGrid",
 "art_reynolds-number-pipe-flow_desc": "Calculate pipe velocity and the Reynolds number from flow, internal diameter, density and viscosity, with worked examples for turbulent water, the transition flows, hot water and a laminar viscous liquid, plus common mistakes.",
+"art_axial-stress-factor-of-safety_h": "Axial stress and factor of safety, with worked examples",
+"art_axial-stress-factor-of-safety_c": "Stress, factor of safety against yield, and the area a target margin needs.",
+"art_axial-stress-factor-of-safety_title": "Axial Stress and Factor of Safety Explained, with Examples | EngiGrid",
+"art_axial-stress-factor-of-safety_desc": "Stress from force and area, factor of safety against yield, the area needed for a target margin, and why net sections, buckling and bending need separate checks.",
 "site_name": "EngiGrid"
 }
 };
