@@ -2093,6 +2093,10 @@ var T={
 "art_dilution-ratio-clean-water_c": "إنزال 500 مغ/ل إلى 50 يحتاج نسبة تخفيف 10 — ‏900 م³/يوم ماء نظيف على مجرى صرف 100 م³/يوم، والـ50 كغ/يوم من الملوث ما تزال كلها هناك. وإذا كان ماء التخفيف نفسه يحمل 20 مغ/ل، فالجواب الساذج يسلّم 68 مغ/ل لا 50.",
 "art_dilution-ratio-clean-water_title": "حساب التخفيف: نسبة التخفيف والماء النظيف والتدفق الكلي | EngiGrid",
 "art_dilution-ratio-clean-water_desc": "احسب نسبة التخفيف والماء النظيف اللازم والتدفق الكلي بعد الخلط، مع أمثلة محلولة والفحص العكسي عند محدودية الماء النظيف وفخ تدفق الذروة والتركيز الخلفي في ماء التخفيف والأخطاء الشائعة.",
+"art_reynolds-number-pipe-flow_h": "عدد رينولدز في الأنبوب: السرعة ونظام التدفق وفخ القطر",
+"art_reynolds-number-pipe-flow_c": "ماء عند 10 لتر/ث في أنبوب 100 مم يجري بسرعة 1.27 م/ث وعدد رينولدز 127,324 — مضطرب. نصّف القطر فتتضاعف السرعة أربع مرات بينما يتضاعف Re مرتين فقط؛ ونفس الأنبوب يبقى صفحياً تحت 0.18 لتر/ث.",
+"art_reynolds-number-pipe-flow_title": "عدد رينولدز في الأنبوب: السرعة ونظام التدفق | EngiGrid",
+"art_reynolds-number-pipe-flow_desc": "احسب سرعة الأنبوب وعدد رينولدز من التدفق والقطر الداخلي والكثافة واللزوجة، مع أمثلة محلولة للماء المضطرب وتدفقات الانتقال والماء الساخن وسائل لزج صفحي، والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4187,6 +4191,10 @@ var T={
 "art_dilution-ratio-clean-water_c": "Bringing 500 mg/L down to 50 takes a dilution ratio of 10 — 900 m³/d of clean water on a 100 m³/d waste stream, and the 50 kg/d of pollutant is still all there. If the dilution water itself carries 20 mg/L, the naive answer delivers 68 mg/L, not 50.",
 "art_dilution-ratio-clean-water_title": "Dilution Calculation: Dilution Ratio, Clean Water and Total Flow | EngiGrid",
 "art_dilution-ratio-clean-water_desc": "Calculate the dilution ratio, the clean water needed and the total flow after mixing, with worked examples, the reverse check for limited clean water, the peak-flow trap, background concentration in the dilution water and common mistakes.",
+"art_reynolds-number-pipe-flow_h": "Reynolds number in a pipe: velocity, flow regime and the diameter trap",
+"art_reynolds-number-pipe-flow_c": "Water at 10 L/s in a 100 mm pipe runs at 1.27 m/s with Re 127,324 — turbulent. Halve the diameter and the velocity quadruples while Re only doubles; the same pipe stays laminar below 0.18 L/s.",
+"art_reynolds-number-pipe-flow_title": "Reynolds Number in a Pipe: Velocity and Flow Regime | EngiGrid",
+"art_reynolds-number-pipe-flow_desc": "Calculate pipe velocity and the Reynolds number from flow, internal diameter, density and viscosity, with worked examples for turbulent water, the transition flows, hot water and a laminar viscous liquid, plus common mistakes.",
 "site_name": "EngiGrid"
 }
 };

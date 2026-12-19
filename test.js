@@ -326,6 +326,15 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
 (function(){
   var x=c.pipeRe(10,100,1000,0.001);
   eq('re area', x.area, 0.0078540, 1e-7); eq('re v', x.velocity, 1.2732, 1e-4); eq('re re', x.re, 127324.0, 1e-1); eq('re regime', x.regime==='turbulent'?1:0, 1, 0);
+  var x50=c.pipeRe(10,50,1000,0.001); // halving D: v x4, Re x2
+  eq('re 50 v', x50.velocity, 5.092958178940651, 1e-12); eq('re 50 re', x50.re, 254647.90894703253, 1e-9);
+  var xl=c.pipeRe(2,50,900,0.05); // viscous liquid: laminar
+  eq('re lam re', xl.re, 916.7324722093173, 1e-9); eq('re lam regime', xl.regime==='laminar'?1:0, 1, 0);
+  var xt=c.pipeRe(0.25,100,1000,0.001); // inside the 2300-4000 band
+  eq('re trans re', xt.re, 3183.098861837907, 1e-9); eq('re trans regime', xt.regime==='transitional'?1:0, 1, 0);
+  var xh=c.pipeRe(10,100,1000,0.00047); // hot-water viscosity
+  eq('re hot re', xh.re, 270902.03079471545, 1e-9);
+  eq('re flow0 null', c.pipeRe(0,100,1000,0.001), null, 0); eq('re mu0 null', c.pipeRe(10,100,1000,0), null, 0);
   var v=c.valveCv(20,1,1);
   eq('cv kv', v.kv, 20, 1e-9); eq('cv cv', v.cv, 23.12138728323699, 1e-9);
   var v2=c.valveCv(50,1,0.5);
