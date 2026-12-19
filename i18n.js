@@ -2089,6 +2089,10 @@ var T={
 "art_residence-time-tank-volume-flow_c": "خزان 50 م³ عند 100 م³/سا يمسك السائل 30 دقيقة — على الورق. استعمل الحجم الكلي 60 م³ بدل العامل فتدّعي 36؛ ودع القصر الدائري يهدر 30% من الخزان فيصير الزمن الحقيقي 21. وعند ثلاثة أضعاف التدفق يعطي نفس الخزان 10 دقائق.",
 "art_residence-time-tank-volume-flow_title": "حساب زمن المكوث: حجم الخزان والتدفق وزمن الملامسة | EngiGrid",
 "art_residence-time-tank-volume-flow_desc": "احسب زمن المكوث خطوة بخطوة من حجم الخزان والتدفق، مع أمثلة محلولة والتحجيم العكسي لزمن ملامسة مستهدف وفخ تدفق الذروة والحجم العامل مقابل الكلي والقصر الدائري والأخطاء الشائعة.",
+"art_dilution-ratio-clean-water_h": "نسبة التخفيف: كم ماءً نظيفاً يصل بمجرى الصرف إلى الهدف",
+"art_dilution-ratio-clean-water_c": "إنزال 500 مغ/ل إلى 50 يحتاج نسبة تخفيف 10 — ‏900 م³/يوم ماء نظيف على مجرى صرف 100 م³/يوم، والـ50 كغ/يوم من الملوث ما تزال كلها هناك. وإذا كان ماء التخفيف نفسه يحمل 20 مغ/ل، فالجواب الساذج يسلّم 68 مغ/ل لا 50.",
+"art_dilution-ratio-clean-water_title": "حساب التخفيف: نسبة التخفيف والماء النظيف والتدفق الكلي | EngiGrid",
+"art_dilution-ratio-clean-water_desc": "احسب نسبة التخفيف والماء النظيف اللازم والتدفق الكلي بعد الخلط، مع أمثلة محلولة والفحص العكسي عند محدودية الماء النظيف وفخ تدفق الذروة والتركيز الخلفي في ماء التخفيف والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4179,6 +4183,10 @@ var T={
 "art_residence-time-tank-volume-flow_c": "A 50 m³ tank at 100 m³/h holds liquid for 30 minutes — on paper. Use the total 60 m³ instead of the working volume and you claim 36; let short-circuiting waste 30% of the tank and the real time is 21. And at triple flow the same tank gives 10 minutes.",
 "art_residence-time-tank-volume-flow_title": "Residence Time Calculation: Tank Volume, Flow and Contact Time | EngiGrid",
 "art_residence-time-tank-volume-flow_desc": "Calculate residence time step by step from tank volume and flow, with worked examples, the reverse sizing for a target contact time, the peak-flow trap, working versus total volume, short-circuiting and common mistakes.",
+"art_dilution-ratio-clean-water_h": "Dilution ratio: how much clean water brings a waste stream to target",
+"art_dilution-ratio-clean-water_c": "Bringing 500 mg/L down to 50 takes a dilution ratio of 10 — 900 m³/d of clean water on a 100 m³/d waste stream, and the 50 kg/d of pollutant is still all there. If the dilution water itself carries 20 mg/L, the naive answer delivers 68 mg/L, not 50.",
+"art_dilution-ratio-clean-water_title": "Dilution Calculation: Dilution Ratio, Clean Water and Total Flow | EngiGrid",
+"art_dilution-ratio-clean-water_desc": "Calculate the dilution ratio, the clean water needed and the total flow after mixing, with worked examples, the reverse check for limited clean water, the peak-flow trap, background concentration in the dilution water and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
