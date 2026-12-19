@@ -2802,3 +2802,60 @@ ar=dict(h1='الإجهاد المحوري ومعامل الأمان، مع أم�
 <h2>ما لا يشمله هذا الحساب</h2>
 <p>تعيد الحاسبة الإجهاد ومعامل الأمان ضد الخضوع الذي تدخله والقوة المسموحة عند معامل أمان 1.5، لعنصر منتظم المقطع تحت قوة محورية ساكنة بإجهاد منتظم. وهي لا تفحص الانبعاج، ولا الانحناء أو الأفعال المركبة، ولا تركيزات الإجهاد عند الثقوب والشقوق، ولا مقاومة الوصلات، ولا الكلال أو الصدمات أو التضخيم الديناميكي، ولا أثر الحرارة على الخضوع، ولا صلاحية الخدمة من ترخيم واهتزاز. استعملها غربالاً أولاً — هل متوسط الإجهاد دون الخضوع براحة، وكم مساحة يحتاج هامشي المستهدف — ثم شغّل الفحوص التي تحكم عنصرك: <a href="/ar/articles/beam-deflection-simply-supported">دليل ترخيم العوارض</a> للترخيم، و<a href="/ar/articles/steel-weight-members">دليل وزن الفولاذ</a> لوزن المقطع المختار، و<a href="/ar/articles/materials-engineering-calculations">دليل المواد</a> لكيف تتناسق فحوص المواد الأربعة معاً.</p>
 <p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك. حوّل القوة، واستعمل أصغر مقطع، وقارن ضد الخضوع — بهذا الترتيب يعني معامل الأمان ما يقوله.</p>'''))
+
+
+ARTICLES['plot-area-from-latitude-longitude']=dict(tool='/geo-area',
+en=dict(h1='Land area from latitude and longitude, with worked examples',
+ title='Calculate Land Area from Latitude and Longitude (GPS Points) | EngiGrid',
+ desc='How to get the area and perimeter of a plot from GPS corner points: why degrees are not meters, the WGS84 method, three worked examples, and how much phone GPS error moves the answer.',
+ card='Plot area and perimeter from GPS corners, with worked examples and GPS error limits.',
+ body='''<p>A phone gives you corner points as latitude and longitude, but a deed or a price needs square meters. Turning degrees into an area is not a unit conversion like centimeters to meters: a degree of longitude is a different length at every latitude, and the Earth is not flat. Done properly, though, four GPS corners are enough for a good area.</p>
+<h2>Why you cannot just multiply the degrees</h2>
+<p>One degree of latitude is about 111 km almost everywhere. One degree of longitude is about 111 km only at the equator; it shrinks with the cosine of latitude as the meridians converge toward the poles. The same 0.001° × 0.001° box measures very differently depending on where it sits:</p>
+<table class="art"><tr><th>Box 0.001° × 0.001° at</th><th>East–west side</th><th>Area</th></tr><tr><td>Equator (0°)</td><td>111.32 m</td><td>12,309.07 m²</td></tr><tr><td>Damascus (33.5° N)</td><td>92.92 m</td><td>10,306.30 m²</td></tr><tr><td>60° N</td><td>55.80 m</td><td>6,216.71 m²</td></tr></table>
+<p>Treating both sides as 111.32 m at Damascus gives 12,392 m² — about 20% too much land. That single shortcut is the most common error in phone-app areas that work on a flat grid of degrees.</p>
+<h2>The method</h2>
+'''+F('Area: computed on the WGS84 ellipsoid (equal-area / authalic sphere method)\nPerimeter = sum of geodesic distances between consecutive corners (Vincenty)\n1 hectare = 10,000 m² · 1 dunum = 1,000 m² · 1 acre = 4,046.856 m² · 1 feddan = 4,200 m²')+'''
+<p>List the corners in order around the plot, clockwise or counterclockwise; both directions give the same area. Edges are treated as straight lines in latitude and longitude, which is accurate for plots up to a few kilometers across. Because the area is computed on the ellipsoid, no UTM zone is needed — the same points give the same answer anywhere on Earth.</p>
+<h2>Worked example: a plot near Damascus</h2>
+<p>Corners: 33.5000, 36.3000 / 33.5000, 36.3010 / 33.5010, 36.3010 / 33.5010, 36.3000 — a box 0.001° tall and 0.001° wide.</p>
+<ul><li>North–south side: 0.001° of latitude ≈ 110.91 m</li><li>East–west side: 0.001° of longitude at 33.5° N ≈ 92.92 m</li><li>Area = 10,306.30 m² = 1.0306 hectares = 10.31 dunums = 2.5467 acres</li><li>Perimeter = 407.67 m</li></ul>
+<p>Check it by hand: 110.91 × 92.92 = 10,306.3 m², and 2 × (110.91 + 92.92) = 407.67 m. For a rectangle the ellipsoid result and the local side lengths agree to the last digit shown; for irregular plots the calculator does the full ellipsoid sum corner by corner.</p>
+<h2>Second example: an irregular five-corner plot</h2>
+<p>Corners: 33.5000, 36.3000 / 33.5000, 36.3020 / 33.5015, 36.3025 / 33.5025, 36.3010 / 33.5018, 36.2998.</p>
+<ul><li>Area = 51,788.78 m² = 5.1789 hectares = 51.79 dunums = 12.7973 acres</li><li>Perimeter = 873.09 m</li></ul>
+<p>Any number of corners works the same way — three corners make a triangle. The right triangle 33.5000, 36.3000 / 33.5000, 36.3020 / 33.5020, 36.3000 has legs of 185.84 m and 221.82 m, a hypotenuse of 289.40 m, an area of 20,612.47 m² and a perimeter of 697.06 m: half the 185.84 × 221.82 rectangle, as it should be.</p>
+<h2>How much phone GPS error moves the answer</h2>
+<p>The calculation is exact for the points you give it; the points themselves are the weak link. A phone GPS fix is typically accurate to a few meters. Move one corner of the Damascus plot 3 m east and the area falls from 10,306.30 m² to 10,139.85 m² — 166 m² (1.6%) gone from one corner. On a small plot the same 3 m error bites harder: a plot of about 20 × 20 m (398.86 m²) drops to 368.89 m², a 7.5% change. The smaller the plot, the more each meter of corner error costs, so phone points suit estimates, fencing quantities and early pricing — not legal boundaries, which need surveyed points.</p>
+<h2>Common mistakes</h2>
+<ul><li>Swapping latitude and longitude. Latitude first, always; swapped points land in a different place and the area is meaningless.</li><li>Listing corners out of order. Jumping across the plot (a "bowtie") makes the edges cross; the calculator rejects crossing edges instead of reporting a wrong area. Walk the boundary in order.</li><li>Using one meters-per-degree value for both axes — the 20% error shown above.</li><li>Repeating the first point at the end is harmless here (the calculator drops the duplicate), but leaving out a real corner cuts a triangle off the plot.</li><li>Reading a phone area to two decimals as if it were exact. The decimals describe the points, not the ground.</li></ul>
+<h2>When to use plane coordinates instead</h2>
+<p>If your points come from a total station or a CAD drawing as X/Y meters, the plane shoelace method is the right tool — see the <a href="/articles/land-area-from-coordinates">land area from coordinates guide</a>. If you need to convert between latitude/longitude and UTM first, the <a href="/articles/latlon-to-utm">lat/lon to UTM guide</a> covers it. For GPS corners used as they are, the ellipsoid method above is the correct one.</p>
+<p>The numbers above come from the same code as the calculator, so you can check them there. Order the corners, let the ellipsoid handle the degrees, and keep phone accuracy in mind before you price the land.</p>'''),
+ar=dict(h1='مساحة الأرض من خطوط الطول والعرض، مع أمثلة محلولة',
+ title='حساب مساحة الأرض من خطوط الطول والعرض (نقاط GPS) | EngiGrid',
+ desc='كيف تحصل على مساحة قطعة أرض ومحيطها من نقاط زواياها بالـGPS: لماذا الدرجات ليست أمتاراً، وطريقة WGS84، وثلاثة أمثلة محلولة، ومقدار تأثير خطأ GPS الهاتف في النتيجة.',
+ card='مساحة القطعة ومحيطها من زوايا GPS، مع أمثلة محلولة وحدود خطأ الهاتف.',
+ body='''<p>يعطيك الهاتف نقاط الزوايا بخطوط الطول والعرض، لكن السند أو السعر يحتاج أمتاراً مربعة. تحويل الدرجات إلى مساحة ليس تحويل وحدات كالسنتيمتر إلى المتر: درجة خط الطول طولها مختلف عند كل خط عرض، والأرض ليست مستوية. لكن إذا أُجري الحساب صح، تكفي أربع زوايا من الـGPS لمساحة جيدة.</p>
+<h2>لماذا لا يصح ضرب الدرجات مباشرة</h2>
+<p>درجة خط العرض الواحدة نحو 111 كم في أغلب الأماكن. أما درجة خط الطول فهي نحو 111 كم عند خط الاستواء فقط، وتنكمش مع جيب تمام خط العرض كلما تقاربت خطوط الطول نحو القطبين. والمربع نفسه 0.001° × 0.001° يختلف قياسه كثيراً بحسب موقعه:</p>
+<table class="art"><tr><th>مربع 0.001° × 0.001° عند</th><th>الضلع شرق–غرب</th><th>المساحة</th></tr><tr><td>خط الاستواء (0°)</td><td>111.32 م</td><td>12,309.07 م²</td></tr><tr><td>دمشق (33.5° شمالاً)</td><td>92.92 م</td><td>10,306.30 م²</td></tr><tr><td>60° شمالاً</td><td>55.80 م</td><td>6,216.71 م²</td></tr></table>
+<p>معاملة الضلعين على أنهما 111.32 م عند دمشق تعطي 12,392 م² — أي نحو 20% أرضاً زائدة. هذا الاختصار الواحد هو الخطأ الأشيع في تطبيقات الهاتف التي تعمل على شبكة مستوية من الدرجات.</p>
+<h2>الطريقة</h2>
+'''+F('Area on the WGS84 ellipsoid (equal-area / authalic sphere)\nPerimeter = sum of geodesic distances (Vincenty)\n1 ha = 10,000 m² · 1 dunum = 1,000 m² · 1 acre = 4,046.856 m² · 1 feddan = 4,200 m²')+'''
+<p>حيث تُحسب المساحة على المجسّم WGS84 بطريقة الكرة متساوية المساحة، والمحيط مجموع المسافات الجيوديسية بين الزوايا المتتالية. اكتب الزوايا بالترتيب حول القطعة، مع عقارب الساعة أو عكسها؛ الاتجاهان يعطيان المساحة نفسها. تُعامل الأضلاع كخطوط مستقيمة في خطوط الطول والعرض، وهذا دقيق لقطع حتى بضعة كيلومترات. ولأن المساحة تُحسب على المجسّم، لا حاجة إلى نطاق UTM — النقاط نفسها تعطي الجواب نفسه في أي مكان على الأرض.</p>
+<h2>مثال محلول: قطعة قرب دمشق</h2>
+<p>الزوايا: 33.5000, 36.3000 / 33.5000, 36.3010 / 33.5010, 36.3010 / 33.5010, 36.3000 — مربع ارتفاعه 0.001° وعرضه 0.001°.</p>
+<ul><li>الضلع شمال–جنوب: 0.001° من خط العرض ≈ 110.91 م</li><li>الضلع شرق–غرب: 0.001° من خط الطول عند 33.5° شمالاً ≈ 92.92 م</li><li>المساحة = 10,306.30 م² = 1.0306 هكتار = 10.31 دونم = 2.5467 acre</li><li>المحيط = 407.67 م</li></ul>
+<p>تحقق يدوياً: 110.91 × 92.92 = 10,306.3 م²، و2 × (110.91 + 92.92) = 407.67 م. في المستطيل تتطابق نتيجة المجسّم مع أطوال الأضلاع المحلية حتى آخر رقم معروض؛ وفي القطع غير المنتظمة تجري الحاسبة مجموع المجسّم كاملاً زاويةً زاوية.</p>
+<h2>مثال ثانٍ: قطعة غير منتظمة بخمس زوايا</h2>
+<p>الزوايا: 33.5000, 36.3000 / 33.5000, 36.3020 / 33.5015, 36.3025 / 33.5025, 36.3010 / 33.5018, 36.2998.</p>
+<ul><li>المساحة = 51,788.78 م² = 5.1789 هكتار = 51.79 دونم = 12.7973 acre</li><li>المحيط = 873.09 م</li></ul>
+<p>أي عدد من الزوايا يعمل بالطريقة نفسها — ثلاث زوايا تصنع مثلثاً. المثلث القائم 33.5000, 36.3000 / 33.5000, 36.3020 / 33.5020, 36.3000 ضلعاه 185.84 م و221.82 م ووتره 289.40 م ومساحته 20,612.47 م² ومحيطه 697.06 م: نصف مستطيل 185.84 × 221.82 كما يجب.</p>
+<h2>مقدار تأثير خطأ GPS الهاتف في النتيجة</h2>
+<p>الحساب دقيق للنقاط التي تعطيه إياها؛ النقاط نفسها هي الحلقة الضعيفة. دقة GPS الهاتف عادة بضعة أمتار. حرّك زاوية واحدة من قطعة دمشق 3 أمتار شرقاً فتنخفض المساحة من 10,306.30 م² إلى 10,139.85 م² — 166 م² (1.6%) ضاعت من زاوية واحدة. وفي القطع الصغيرة يعضّ الخطأ نفسه أشد: قطعة نحو 20 × 20 م (398.86 م²) تنخفض إلى 368.89 م²، أي تغيّر 7.5%. كلما صغرت القطعة غلا ثمن كل متر من خطأ الزوايا، فنقاط الهاتف تناسب التقديرات وكميات الأسوار والتسعير الأولي — لا الحدود القانونية التي تحتاج نقاطاً مرفوعة مساحياً.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>خلط خط العرض وخط الطول. خط العرض أولاً دائماً؛ النقاط المبدّلة تقع في مكان آخر والمساحة بلا معنى.</li><li>كتابة الزوايا بغير ترتيب. القفز عبر القطعة يجعل الأضلاع تتقاطع؛ الحاسبة ترفض الأضلاع المتقاطعة بدل إعطاء مساحة خاطئة. امشِ على الحد بالترتيب.</li><li>استخدام قيمة واحدة للأمتار لكل درجة في المحورين — خطأ الـ20% المبين أعلاه.</li><li>تكرار النقطة الأولى في النهاية لا ضرر فيه هنا (الحاسبة تحذف التكرار)، لكن إسقاط زاوية حقيقية يقطع مثلثاً من القطعة.</li><li>قراءة مساحة الهاتف برقمين عشريين كأنها دقيقة. الأرقام العشرية تصف النقاط لا الأرض.</li></ul>
+<h2>متى تستخدم الإحداثيات المستوية بدلاً من ذلك</h2>
+<p>إذا جاءت نقاطك من محطة شاملة أو مخطط CAD بأمتار X/Y، فطريقة المضلع المستوي (Shoelace) هي الأداة الصحيحة — انظر <a href="/ar/articles/land-area-from-coordinates">دليل مساحة الأرض من الإحداثيات</a>. وإذا احتجت التحويل بين خطوط الطول والعرض وUTM أولاً، يغطيه <a href="/ar/articles/latlon-to-utm">دليل التحويل إلى UTM</a>. أما لزوايا GPS كما هي، فطريقة المجسّم أعلاه هي الصحيحة.</p>
+<p>الأرقام أعلاه مأخوذة من نفس كود الحاسبة، فيمكنك التحقق منها هناك. رتّب الزوايا، ودع المجسّم يعالج الدرجات، وانتبه لدقة الهاتف قبل تسعير الأرض.</p>'''))

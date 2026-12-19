@@ -2101,6 +2101,10 @@ var T={
 "art_axial-stress-factor-of-safety_c": "الإجهاد ومعامل الأمان ضد الخضوع والمساحة التي يحتاجها هامش مستهدف.",
 "art_axial-stress-factor-of-safety_title": "الإجهاد المحوري ومعامل الأمان: شرح وأمثلة | EngiGrid",
 "art_axial-stress-factor-of-safety_desc": "الإجهاد من القوة والمساحة، ومعامل الأمان ضد الخضوع، والمساحة اللازمة لهامش مستهدف، ولماذا تحتاج المقاطع الصافية والانبعاج والانحناء فحوصاً منفصلة.",
+"art_plot-area-from-latitude-longitude_h": "مساحة الأرض من خطوط الطول والعرض، مع أمثلة محلولة",
+"art_plot-area-from-latitude-longitude_c": "مساحة القطعة ومحيطها من زوايا GPS، مع أمثلة محلولة وحدود خطأ الهاتف.",
+"art_plot-area-from-latitude-longitude_title": "حساب مساحة الأرض من خطوط الطول والعرض (نقاط GPS) | EngiGrid",
+"art_plot-area-from-latitude-longitude_desc": "كيف تحصل على مساحة قطعة أرض ومحيطها من نقاط زواياها بالـGPS: لماذا الدرجات ليست أمتاراً، وطريقة WGS84، وثلاثة أمثلة محلولة، ومقدار تأثير خطأ GPS الهاتف في النتيجة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4203,6 +4207,10 @@ var T={
 "art_axial-stress-factor-of-safety_c": "Stress, factor of safety against yield, and the area a target margin needs.",
 "art_axial-stress-factor-of-safety_title": "Axial Stress and Factor of Safety Explained, with Examples | EngiGrid",
 "art_axial-stress-factor-of-safety_desc": "Stress from force and area, factor of safety against yield, the area needed for a target margin, and why net sections, buckling and bending need separate checks.",
+"art_plot-area-from-latitude-longitude_h": "Land area from latitude and longitude, with worked examples",
+"art_plot-area-from-latitude-longitude_c": "Plot area and perimeter from GPS corners, with worked examples and GPS error limits.",
+"art_plot-area-from-latitude-longitude_title": "Calculate Land Area from Latitude and Longitude (GPS Points) | EngiGrid",
+"art_plot-area-from-latitude-longitude_desc": "How to get the area and perimeter of a plot from GPS corner points: why degrees are not meters, the WGS84 method, three worked examples, and how much phone GPS error moves the answer.",
 "site_name": "EngiGrid"
 }
 };

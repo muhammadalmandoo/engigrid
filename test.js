@@ -453,4 +453,21 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('generator invalid null:', c.generatorSize(0,0.8,80,25)===null && c.generatorSize(80,0,80,25)===null && c.generatorSize(80,1.2,80,25)===null && c.generatorSize(80,0.8,0,25)===null && c.generatorSize(80,0.8,101,25)===null);
 })();
 
+
+// Geo-area article examples (2026-12-20): Damascus box, pentagon, triangle,
+// latitude effect, GPS corner-shift sensitivity, bowtie.
+(function(){
+  var d=c.geoPolygon([[33.5,36.3],[33.5,36.301],[33.501,36.301],[33.501,36.3]]);
+  eq('ga damascus area', d.area, 10306.30, 0.01); eq('ga damascus per', d.perimeter, 407.67, 0.01);
+  var p=c.geoPolygon([[33.5,36.3],[33.5,36.302],[33.5015,36.3025],[33.5025,36.301],[33.5018,36.2998]]);
+  eq('ga pentagon area', p.area, 51788.78, 0.01); eq('ga pentagon per', p.perimeter, 873.09, 0.01);
+  var tr=c.geoPolygon([[33.5,36.3],[33.5,36.302],[33.502,36.3]]);
+  eq('ga triangle area', tr.area, 20612.47, 0.01); eq('ga triangle per', tr.perimeter, 697.06, 0.01);
+  eq('ga equator box', c.geoPolygon([[0,0],[0,0.001],[0.001,0.001],[0.001,0]]).area, 12309.07, 0.01);
+  eq('ga 60N box', c.geoPolygon([[60,0],[60,0.001],[60.001,0.001],[60.001,0]]).area, 6216.71, 0.01);
+  eq('ga corner shift 3m', c.geoPolygon([[33.5,36.3000323],[33.5,36.301],[33.501,36.301],[33.501,36.3]]).area, 10139.85, 0.01);
+  eq('ga pentagon reversed', c.geoPolygon([[33.5018,36.2998],[33.5025,36.301],[33.5015,36.3025],[33.5,36.302],[33.5,36.3]]).area, p.area, 1e-6);
+  console.log('ga bowtie zero area:', Math.abs(c.geoPolygon([[33.5,36.3],[33.501,36.301],[33.5,36.301],[33.501,36.3]]).area) < 1e-6);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
