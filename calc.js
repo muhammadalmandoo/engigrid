@@ -1008,6 +1008,7 @@
   function farCoverage(plot, footprint, floorArea) {
     if (bad([plot, footprint, floorArea])) return null;
     if (plot <= 0 || footprint <= 0 || floorArea <= 0) return null;
+    if (footprint > plot || floorArea < footprint) return null; // impossible: footprint cannot exceed the plot, total floor area cannot be less than the footprint
     var cov = footprint / plot * 100;
     return { far: floorArea / plot, coverage: cov, open: 100 - cov, floors: floorArea / footprint };
   }

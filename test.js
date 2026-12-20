@@ -508,4 +508,27 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('rt invalid null:', c.rt60(200,250,1.2) === null && c.rt60(200,250,0) === null && c.rt60(0,250,0.1) === null && c.rt60(200,0,0.1) === null && c.rt60(NaN,250,0.1) === null);
 })();
 
+// ---------- FAR article (2026-12-20) ----------
+// FAR = floor/plot; coverage = footprint/plot*100; floors = floor/footprint; FAR = coverage(frac)*floors.
+(function(){
+  var a=c.farCoverage(1000,400,1600);
+  eq('far 1.6', a.far, 1.6, 1e-9); eq('far cov 40', a.coverage, 40, 1e-9); eq('far open 60', a.open, 60, 1e-9); eq('far floors 4', a.floors, 4, 1e-9);
+  eq('far identity', a.coverage/100*a.floors, a.far, 1e-9);
+  var b=c.farCoverage(800,320,1280);
+  eq('far 800 fail-case', b.far, 1.6, 1e-9); eq('far 800 cov', b.coverage, 40, 1e-9);
+  eq('far 800 3fl', c.farCoverage(800,320,960).far, 1.2, 1e-9);
+  eq('far 800 240x4 cov', c.farCoverage(800,240,960).coverage, 30, 1e-9);
+  eq('far 800 480x2 cov', c.farCoverage(800,480,960).coverage, 60, 1e-9);
+  eq('far 800 160x6 fl', c.farCoverage(800,160,960).floors, 6, 1e-9);
+  eq('far 800 maxfoot floors', c.farCoverage(800,360,960).floors, 2.666666667, 1e-9);
+  var d=c.farCoverage(300,150,450);
+  eq('far 300', d.far, 1.5, 1e-9); eq('far 300 cov', d.coverage, 50, 1e-9); eq('far 300 open m2', d.open/100*300, 150, 1e-9);
+  eq('far 300 +1 floor', c.farCoverage(300,150,600).far, 2, 1e-9);
+  eq('far half floor', c.farCoverage(1000,400,1800).floors, 4.5, 1e-9);
+  eq('far per-floor trap', c.farCoverage(1000,400,400).far, 0.4, 1e-9);
+  eq('far 600', c.farCoverage(600,250,1000).far, 1.666666667, 1e-9);
+  eq('far 1200', c.farCoverage(1200,300,1500).far, 1.25, 1e-9);
+  console.log('far invalid null:', c.farCoverage(1000,1200,1600) === null && c.farCoverage(1000,400,300) === null && c.farCoverage(0,400,1600) === null && c.farCoverage(1000,0,1600) === null && c.farCoverage(1000,400,0) === null && c.farCoverage(NaN,400,1600) === null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
