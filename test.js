@@ -487,4 +487,25 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('ramp invalid null:', c.rampSlope(0,6000) === null && c.rampSlope(500,0) === null && c.rampSlope(-100,6000) === null && c.rampSlope(NaN,6000) === null);
 })();
 
+// ---------- RT60 article (2026-12-20) ----------
+// Sabine RT = 0.161*V/(S*alpha). 200/250 sweep; classroom 153.6/185.6; hall 1440/864.
+(function(){
+  eq('rt 0.02', c.rt60(200,250,0.02).rt, 6.44, 1e-9);
+  eq('rt 0.05', c.rt60(200,250,0.05).rt, 2.576, 1e-9);
+  eq('rt 0.2', c.rt60(200,250,0.2).rt, 0.644, 1e-9);
+  eq('rt 0.3', c.rt60(200,250,0.3).rt, 0.4293333333, 1e-9);
+  eq('rt 0.5', c.rt60(200,250,0.5).rt, 0.2576, 1e-9);
+  var cl=c.rt60(153.6,185.6,0.08);
+  eq('rt class bare A', cl.absorption, 14.848, 1e-9); eq('rt class bare', cl.rt, 1.665517241, 1e-9);
+  var mix=c.rt60(153.6,185.6,49.792/185.6);
+  eq('rt class mixed A', mix.absorption, 49.792, 1e-9); eq('rt class mixed', mix.rt, 0.4966580977, 1e-9);
+  eq('rt class 0.6 target', c.rt60(153.6,185.6,41.216/185.6).rt, 0.6, 1e-9);
+  eq('rt hall 0.1', c.rt60(1440,864,0.1).rt, 2.683333333, 1e-9);
+  eq('rt hall 0.25', c.rt60(1440,864,0.25).rt, 1.073333333, 1e-9);
+  eq('rt hall 1.2 target', c.rt60(1440,864,193.2/864).rt, 1.2, 1e-9);
+  eq('rt class 0.15', c.rt60(153.6,185.6,0.15).rt, 0.8882758621, 1e-9);
+  eq('rt hall 0.15', c.rt60(1440,864,0.15).rt, 1.788888889, 1e-9);
+  console.log('rt invalid null:', c.rt60(200,250,1.2) === null && c.rt60(200,250,0) === null && c.rt60(0,250,0.1) === null && c.rt60(200,0,0.1) === null && c.rt60(NaN,250,0.1) === null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');

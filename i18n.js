@@ -2109,6 +2109,10 @@ var T={
 "art_ramp-slope-percent-ratio_c": "ميل الرامب بالنسبة المئوية والنسبة والدرجات، ومسافة 1:12، مع أمثلة محلولة.",
 "art_ramp-slope-percent-ratio_title": "دليل حاسبة ميل الرامب: 1:12 والنسبة والدرجات | EngiGrid",
 "art_ramp-slope-percent-ratio_desc": "كيف تحسب ميل الرامب من الارتفاع والمسافة: النسبة المئوية ونسبة 1:x والدرجات، والمسافة التي يحتاجها رامب 1:12، مع أمثلة محلولة وأخطاء شائعة.",
+"art_rt60-reverberation-time-sabine_h": "زمن الرنين RT60: صيغة سابين مع أمثلة محلولة",
+"art_rt60-reverberation-time-sabine_c": "RT60 بطريقة سابين: الامتصاص والمعامل المرجّح وفحص الهدف، مع أمثلة محلولة.",
+"art_rt60-reverberation-time-sabine_title": "دليل حاسبة RT60: زمن الرنين بطريقة سابين | EngiGrid",
+"art_rt60-reverberation-time-sabine_desc": "كيف تحسب RT60 بصيغة سابين: الامتصاص بالسابين، والمعامل المرجّح بالمساحة، والامتصاص الذي يحتاجه زمن هدف، مع أمثلة محلولة وأخطاء شائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4219,6 +4223,10 @@ var T={
 "art_ramp-slope-percent-ratio_c": "Ramp slope in percent, ratio and degrees, the 1:12 run, with worked examples.",
 "art_ramp-slope-percent-ratio_title": "Ramp Slope Calculator Guide: 1:12, Percent and Degrees | EngiGrid",
 "art_ramp-slope-percent-ratio_desc": "How to calculate ramp slope from rise and run: percent, 1:x ratio and degrees, the run a 1:12 accessible ramp needs, worked examples and common mistakes.",
+"art_rt60-reverberation-time-sabine_h": "RT60 reverberation time: the Sabine formula with worked examples",
+"art_rt60-reverberation-time-sabine_c": "RT60 by Sabine: absorption, weighted coefficients and target checks, with worked examples.",
+"art_rt60-reverberation-time-sabine_title": "RT60 Calculator Guide: Sabine Reverberation Time | EngiGrid",
+"art_rt60-reverberation-time-sabine_desc": "How to calculate RT60 with the Sabine formula: absorption in sabins, area-weighted coefficients, the absorption a target time needs, worked examples and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
