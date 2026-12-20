@@ -2125,6 +2125,10 @@ var T={
 "art_far-floor-area-ratio-coverage_c": "معامل المساحة والتغطية والطوابق المكافئة، مع فحص حدود التنظيم وأمثلة محلولة.",
 "art_far-floor-area-ratio-coverage_title": "دليل حاسبة FAR: معامل المساحة والتغطية | EngiGrid",
 "art_far-floor-area-ratio-coverage_desc": "كيف تحسب معامل المساحة FAR والتغطية الأرضية والطوابق المكافئة من مساحة الأرض والبصمة ومساحة البناء الكلية، مع فحص حدود التنظيم وأمثلة محلولة.",
+"art_ppm-to-mgm3-gas-concentration_h": "كيف تحوّل ppm إلى mg/m3 لغاز، مع أمثلة محلولة",
+"art_ppm-to-mgm3-gas-concentration_c": "ppm وmg/m3 بالوزن الجزيئي والحرارة، مع أمثلة محلولة.",
+"art_ppm-to-mgm3-gas-concentration_title": "دليل تحويل ppm إلى mg/m3: تركيز الغاز | EngiGrid",
+"art_ppm-to-mgm3-gas-concentration_desc": "حوّل تركيز الغاز بين ppm وmg/m3 بالوزن الجزيئي والحرارة: الحجم المولي، وأمثلة محلولة لـSO2 وCO وH2S وNO2، والأخطاء الشائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4251,6 +4255,10 @@ var T={
 "art_far-floor-area-ratio-coverage_c": "FAR, coverage and equivalent floors, with zoning-limit checks and worked examples.",
 "art_far-floor-area-ratio-coverage_title": "FAR Calculator Guide: Floor Area Ratio and Coverage | EngiGrid",
 "art_far-floor-area-ratio-coverage_desc": "How to calculate floor area ratio (FAR), ground coverage and equivalent floors from plot, footprint and total floor area, with zoning-limit checks and worked examples.",
+"art_ppm-to-mgm3-gas-concentration_h": "How to convert ppm to mg/m3 for a gas, with worked examples",
+"art_ppm-to-mgm3-gas-concentration_c": "ppm and mg/m3 with molecular weight and temperature, with worked examples.",
+"art_ppm-to-mgm3-gas-concentration_title": "ppm to mg/m3 Conversion Guide: Gas Concentration | EngiGrid",
+"art_ppm-to-mgm3-gas-concentration_desc": "Convert gas concentration between ppm and mg/m3 with molecular weight and temperature: molar volume, worked examples for SO2, CO, H2S and NO2, and common mistakes.",
 "site_name": "EngiGrid"
 }
 };

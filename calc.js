@@ -998,6 +998,7 @@
     if (bad([ppm, mw])) return null;
     if (ppm <= 0 || mw <= 0) return null;
     var t = (tempC === null || tempC === undefined || isNaN(tempC)) ? 0 : tempC;
+    if (t <= -273.15) return null; // at/below absolute zero the molar volume is zero or negative
     var vm = 22.414 * (273.15 + t) / 273.15;
     var mg = ppm * mw / vm;
     return { mgm3: mg, vm: vm, back: mg * vm / mw };
