@@ -470,4 +470,21 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('ga bowtie zero area:', Math.abs(c.geoPolygon([[33.5,36.3],[33.501,36.301],[33.5,36.301],[33.501,36.3]]).area) < 1e-6);
 })();
 
+// ---------- ramp slope article (2026-12-20) ----------
+// 900/10800 = 8.333% 1:12 4.7636 deg passes; 900/6000 = 15% 1:6.6667 8.5308 deg fails.
+// 300/2400 = 12.5% 1:8 7.125 deg fails; 500/5999 ratio 11.998 fails (just under 12).
+(function(){
+  var a=c.rampSlope(900,10800);
+  eq('rs900 pct', a.percent, 8.333333333, 1e-6); eq('rs900 ratio', a.ratio, 12, 1e-9); eq('rs900 deg', a.angle, 4.7636417, 1e-5); eq('rs900 pass', a.passes, true, 0);
+  var b=c.rampSlope(900,6000);
+  eq('rs900/6 pct', b.percent, 15, 1e-9); eq('rs900/6 ratio', b.ratio, 6.6666667, 1e-6); eq('rs900/6 deg', b.angle, 8.5307656, 1e-5); eq('rs900/6 pass', b.passes, false, 0);
+  var d=c.rampSlope(300,2400);
+  eq('rs300 pct', d.percent, 12.5, 1e-9); eq('rs300 ratio', d.ratio, 8, 1e-9); eq('rs300 deg', d.angle, 7.1250163, 1e-5); eq('rs300 pass', d.passes, false, 0);
+  var e=c.rampSlope(900,18000);
+  eq('rs900/18 pct', e.percent, 5, 1e-9); eq('rs900/18 ratio', e.ratio, 20, 1e-9); eq('rs900/18 deg', e.angle, 2.8624052, 1e-5); eq('rs900/18 pass', e.passes, true, 0);
+  var f=c.rampSlope(500,5999);
+  eq('rs edge ratio', f.ratio, 11.998, 1e-9); eq('rs edge pass', f.passes, false, 0);
+  console.log('ramp invalid null:', c.rampSlope(0,6000) === null && c.rampSlope(500,0) === null && c.rampSlope(-100,6000) === null && c.rampSlope(NaN,6000) === null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');

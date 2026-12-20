@@ -2105,6 +2105,10 @@ var T={
 "art_plot-area-from-latitude-longitude_c": "مساحة القطعة ومحيطها من زوايا GPS، مع أمثلة محلولة وحدود خطأ الهاتف.",
 "art_plot-area-from-latitude-longitude_title": "حساب مساحة الأرض من خطوط الطول والعرض (نقاط GPS) | EngiGrid",
 "art_plot-area-from-latitude-longitude_desc": "كيف تحصل على مساحة قطعة أرض ومحيطها من نقاط زواياها بالـGPS: لماذا الدرجات ليست أمتاراً، وطريقة WGS84، وثلاثة أمثلة محلولة، ومقدار تأثير خطأ GPS الهاتف في النتيجة.",
+"art_ramp-slope-percent-ratio_h": "ميل الرامب: النسبة المئوية والنسبة والدرجات، مع فحص 1:12",
+"art_ramp-slope-percent-ratio_c": "ميل الرامب بالنسبة المئوية والنسبة والدرجات، ومسافة 1:12، مع أمثلة محلولة.",
+"art_ramp-slope-percent-ratio_title": "دليل حاسبة ميل الرامب: 1:12 والنسبة والدرجات | EngiGrid",
+"art_ramp-slope-percent-ratio_desc": "كيف تحسب ميل الرامب من الارتفاع والمسافة: النسبة المئوية ونسبة 1:x والدرجات، والمسافة التي يحتاجها رامب 1:12، مع أمثلة محلولة وأخطاء شائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4211,6 +4215,10 @@ var T={
 "art_plot-area-from-latitude-longitude_c": "Plot area and perimeter from GPS corners, with worked examples and GPS error limits.",
 "art_plot-area-from-latitude-longitude_title": "Calculate Land Area from Latitude and Longitude (GPS Points) | EngiGrid",
 "art_plot-area-from-latitude-longitude_desc": "How to get the area and perimeter of a plot from GPS corner points: why degrees are not meters, the WGS84 method, three worked examples, and how much phone GPS error moves the answer.",
+"art_ramp-slope-percent-ratio_h": "Ramp slope: percent, ratio and degrees, with the 1:12 check",
+"art_ramp-slope-percent-ratio_c": "Ramp slope in percent, ratio and degrees, the 1:12 run, with worked examples.",
+"art_ramp-slope-percent-ratio_title": "Ramp Slope Calculator Guide: 1:12, Percent and Degrees | EngiGrid",
+"art_ramp-slope-percent-ratio_desc": "How to calculate ramp slope from rise and run: percent, 1:x ratio and degrees, the run a 1:12 accessible ramp needs, worked examples and common mistakes.",
 "site_name": "EngiGrid"
 }
 };
