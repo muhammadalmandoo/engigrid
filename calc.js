@@ -887,12 +887,11 @@
   // ---------- Industrial: silo volume ----------
   // dia m, cylinder height m, cone height m, bulk density t/m3, fill percent
   function siloVolume(diaM, cylH, coneH, density, fillPct) {
-    if (bad([diaM, cylH, density])) return null;
-    if (diaM <= 0 || cylH <= 0 || density <= 0) return null;
+    if (bad([diaM, cylH, coneH, density, fillPct])) return null;
+    if (diaM <= 0 || cylH <= 0 || coneH < 0 || density <= 0 || fillPct <= 0 || fillPct > 100) return null;
     var a = Math.PI * diaM * diaM / 4;
-    var vc = a * cylH, vk = a * (coneH > 0 ? coneH : 0) / 3;
-    var total = vc + vk, fill = (fillPct > 0 ? fillPct : 100) / 100;
-    if (fill > 1) fill = 1;
+    var vc = a * cylH, vk = a * coneH / 3;
+    var total = vc + vk, fill = fillPct / 100;
     var usable = total * fill;
     return { area: a, cylinder: vc, cone: vk, total: total, usable: usable, tonnes: usable * density };
   }

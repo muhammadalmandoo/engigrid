@@ -1373,7 +1373,7 @@ var T={
 "sv_o_vu": "الحجم الصافي، م³",
 "sv_o_t": "السعة، طن",
 "sv_f": "المساحة = π × D² ÷ 4\nالأسطوانة = المساحة × H\nالمخروط = المساحة × h ÷ 3\nالصافي = الكلي × معامل التعبئة\nالسعة (طن) = الصافي × الكثافة الظاهرية",
-"sv_n1": "معامل التعبئة يغطي المساحة الحرة والفراغ الذي تتركه زاوية السكون تحت المدخل. المسحوق الناعم يمتلئ أعلى من الركام الخشن.",
+"sv_n1": "معامل التعبئة يغطي المساحة الحرة والفراغ الذي تتركه زاوية السكون تحت المدخل. المسحوق الناعم يمتلئ أعلى من الركام الخشن. معاملات التعبئة فوق 100% وارتفاعات المخروط السالبة مرفوضة: لا صومعة تحمل أكثر من حجمها الكلي.",
 "sv_n2": "الكثافة الظاهرية ليست كثافة المادة الصلبة. الإسمنت حوالي 1.0 إلى 1.4 طن/م³ سائباً، والرمل 1.5 إلى 1.7، ونفس المادة تستقر 10 إلى 20% بعد أسبوع بالصومعة.",
 "sv_n3": "راجع المخروط مقابل المخرج والمادة. المخروط الضحل يحمل أكثر لكنه قد لا يفرغ، والصومعة التي تتقوّس تفقد سعتها الحيّة ولو بقي الحجم كما هو.",
 "sv_about": "استخدم هذه الأداة لتحجيم صومعة لمخزون، أو لفحص كم طناً تحمل صومعة قائمة قبل تخطيط دفعة توريد.",
@@ -2137,6 +2137,10 @@ var T={
 "art_conveyor-belt-capacity-tonnes-per-hour_c": "سعة السير بالطن بالساعة من العرض والسرعة ومعامل التقوّس والكثافة، مع أمثلة محلولة.",
 "art_conveyor-belt-capacity-tonnes-per-hour_title": "حساب سعة الناقل الحزامي بالطن بالساعة | EngiGrid",
 "art_conveyor-belt-capacity-tonnes-per-hour_desc": "كيف تحسب سعة الناقل الحزامي بالطن بالساعة: مقطع الحمل من عرض السير ومعامل التقوّس، والتدفق الحجمي من سرعة السير، والأطنان من الكثافة الظاهرية، مع أمثلة محلولة.",
+"art_silo-volume-capacity-tonnes_h": "حجم الصومعة وسعتها: متر مكعب وطن من القطر والارتفاع",
+"art_silo-volume-capacity-tonnes_c": "حجم الصومعة بالمتر المكعب وسعتها بالطن من القطر والارتفاعات ومعامل التعبئة والكثافة الظاهرية، مع أمثلة محلولة.",
+"art_silo-volume-capacity-tonnes_title": "حساب حجم الصومعة وسعتها بالمتر المكعب والطن | EngiGrid",
+"art_silo-volume-capacity-tonnes_desc": "كيف تحسب حجم الصومعة وسعتها: حجم الأسطوانة والمخروط من القطر والارتفاعات، والحجم القابل للاستعمال من معامل التعبئة، والأطنان من الكثافة الظاهرية، مع أمثلة محلولة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3511,7 +3515,7 @@ var T={
 "sv_o_vu": "Usable volume, m3",
 "sv_o_t": "Capacity, t",
 "sv_f": "Area = pi x D^2 / 4\nCylinder = area x H\nCone = area x h / 3\nUsable = total x fill %\nCapacity (t) = usable x bulk density",
-"sv_n1": "The fill factor covers the freeboard and the empty wedge the angle of repose leaves under the inlet. A fine powder fills closer to the top than a coarse aggregate.",
+"sv_n1": "The fill factor covers the freeboard and the empty wedge the angle of repose leaves under the inlet. A fine powder fills closer to the top than a coarse aggregate. Fill factors above 100% and negative cone heights are rejected: no silo holds more than its total volume.",
 "sv_n2": "Bulk density is not the solid density. Cement is about 1.0 to 1.4 t/m3 loose, sand 1.5 to 1.7, and the same material settles 10 to 20% after a week in the silo.",
 "sv_n3": "Check the cone against the outlet and the material. A shallow cone holds more but may not empty, and a silo that bridges loses its live capacity even when the volume says otherwise.",
 "sv_about": "Use this tool to size a silo for a stock, or to check how many tonnes an existing silo holds before you plan a delivery.",
@@ -4275,6 +4279,10 @@ var T={
 "art_conveyor-belt-capacity-tonnes-per-hour_c": "Belt capacity in tonnes per hour from width, speed, trough factor and density, with worked examples.",
 "art_conveyor-belt-capacity-tonnes-per-hour_title": "Conveyor Belt Capacity Calculator Guide: Tonnes per Hour | EngiGrid",
 "art_conveyor-belt-capacity-tonnes-per-hour_desc": "How to calculate belt conveyor capacity in tonnes per hour: load cross-section from belt width and trough factor, volume flow from belt speed, and tonnes from bulk density, with worked examples.",
+"art_silo-volume-capacity-tonnes_h": "Silo volume and capacity: cubic metres and tonnes from diameter and height",
+"art_silo-volume-capacity-tonnes_c": "Silo volume in m3 and capacity in tonnes from diameter, heights, fill factor and bulk density, with worked examples.",
+"art_silo-volume-capacity-tonnes_title": "Silo Volume and Capacity Calculator Guide: m3 and Tonnes | EngiGrid",
+"art_silo-volume-capacity-tonnes_desc": "How to calculate silo volume and capacity: cylinder plus cone volume from diameter and heights, usable volume from the fill factor, and tonnes from bulk density, with worked examples.",
 "site_name": "EngiGrid"
 }
 };

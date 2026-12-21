@@ -383,6 +383,49 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   var sv=c.siloVolume(3,8,1.5,0.75,90);
   eq('sv area', sv.area, 7.068583, 1e-5); eq('sv cyl', sv.cylinder, 56.54867, 1e-4); eq('sv cone', sv.cone, 3.53429, 1e-4);
   eq('sv total', sv.total, 60.08296, 1e-4); eq('sv usable', sv.usable, 54.07467, 1e-4); eq('sv t', sv.tonnes, 40.55600, 1e-4);
+  // silo article worked examples
+  var sv100=c.siloVolume(3,8,1.5,0.75,100);
+  eq('sv fill100 usable', sv100.usable, 60.08296, 1e-4); eq('sv fill100 t', sv100.tonnes, 45.06222, 1e-4);
+  var sv85=c.siloVolume(3,8,1.5,0.75,85);
+  eq('sv fill85 usable', sv85.usable, 51.07052, 1e-4); eq('sv fill85 t', sv85.tonnes, 38.30289, 1e-4);
+  var sv80=c.siloVolume(3,8,1.5,0.75,80);
+  eq('sv fill80 usable', sv80.usable, 48.06637, 1e-4); eq('sv fill80 t', sv80.tonnes, 36.04978, 1e-4);
+  eq('sv cone share pct', sv.cone/sv.total*100, 5.882, 0.005);
+  var svnc=c.siloVolume(3,8,0,0.75,90);
+  eq('sv no-cone t', svnc.tonnes, 38.17035, 1e-4);
+  var svc3=c.siloVolume(3,8,3,0.75,90);
+  eq('sv cone3 total', svc3.total, 63.61725, 1e-4); eq('sv cone3 t', svc3.tonnes, 42.94164, 1e-4);
+  var svd4=c.siloVolume(4,8,1.5,0.75,90);
+  eq('sv d4 total', svd4.total, 106.81415, 1e-4); eq('sv d4 usable', svd4.usable, 96.13274, 1e-4); eq('sv d4 t', svd4.tonnes, 72.09955, 1e-4);
+  eq('sv d4 pct', (svd4.tonnes/sv.tonnes-1)*100, 77.78, 0.05);
+  var svd25=c.siloVolume(2.5,8,1.5,0.75,90);
+  eq('sv d2.5 t', svd25.tonnes, 28.16389, 1e-4);
+  var svh9=c.siloVolume(3,9,1.5,0.75,90);
+  eq('sv h+1 t', svh9.tonnes, 45.32729, 1e-4); eq('sv per-metre t', svh9.tonnes-sv.tonnes, 4.77129, 1e-4);
+  var svcem=c.siloVolume(3,8,1.5,1.3,90);
+  eq('sv cement t', svcem.tonnes, 70.29706, 1e-4);
+  var svsand=c.siloVolume(3,8,1.5,1.6,90);
+  eq('sv sand t', svsand.tonnes, 86.51946, 1e-4);
+  var svsolid=c.siloVolume(3,8,1.5,2.65,90);
+  eq('sv solid-trap t', svsolid.tonnes, 143.29786, 1e-4);
+  var svset=c.siloVolume(3,8,1.5,0.86,90);
+  eq('sv settled t', svset.tonnes, 46.50421, 1e-4);
+  // reverse sizing: 50 t on D3 needs H=9.979; 100 t on D4 needs H=11.289
+  var svr50=c.siloVolume(3,9.9793378,1.5,0.75,90);
+  eq('sv reverse 50t', svr50.tonnes, 50, 1e-4);
+  var svr100=c.siloVolume(4,11.2892550,1.5,0.75,90);
+  eq('sv reverse 100t d4', svr100.tonnes, 100, 1e-4);
+  eq('sv reverse 100t cyl', svr100.cylinder, 141.86496, 1e-4);
+  // radius entered as diameter quarters the volume
+  var svrad=c.siloVolume(1.5,8,1.5,0.75,90);
+  eq('sv radius-trap total', svrad.total, 15.02074, 1e-4);
+  // impossible inputs are rejected, not clamped
+  eq('sv fill>100 null', c.siloVolume(3,8,1.5,0.75,120), null, 0);
+  eq('sv fill0 null', c.siloVolume(3,8,1.5,0.75,0), null, 0);
+  eq('sv cone<0 null', c.siloVolume(3,8,-1,0.75,90), null, 0);
+  eq('sv rho0 null', c.siloVolume(3,8,1.5,0,90), null, 0);
+  eq('sv dia0 null', c.siloVolume(0,8,1.5,0.75,90), null, 0);
+  eq('sv h0 null', c.siloVolume(3,0,1.5,0.75,90), null, 0);
 })();
 
 
