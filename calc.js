@@ -978,7 +978,7 @@
   // flow m3/d, BOD in mg/L, BOD out mg/L
   function bodLoad(flowM3d, bodIn, bodOut) {
     if (bad([flowM3d, bodIn, bodOut])) return null;
-    if (flowM3d <= 0 || bodIn <= 0 || bodOut < 0) return null;
+    if (flowM3d <= 0 || bodIn <= 0 || bodOut < 0 || bodOut > bodIn) return null;
     var li = flowM3d * bodIn / 1000, lo = flowM3d * bodOut / 1000;
     return { loadIn: li, loadOut: lo, removed: li - lo, eff: li > 0 ? (li - lo) / li * 100 : 0 };
   }

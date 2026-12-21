@@ -2129,6 +2129,10 @@ var T={
 "art_ppm-to-mgm3-gas-concentration_c": "ppm وmg/m3 بالوزن الجزيئي والحرارة، مع أمثلة محلولة.",
 "art_ppm-to-mgm3-gas-concentration_title": "دليل تحويل ppm إلى mg/m3: تركيز الغاز | EngiGrid",
 "art_ppm-to-mgm3-gas-concentration_desc": "حوّل تركيز الغاز بين ppm وmg/m3 بالوزن الجزيئي والحرارة: الحجم المولي، وأمثلة محلولة لـSO2 وCO وH2S وNO2، والأخطاء الشائعة.",
+"art_bod-load-kg-per-day-removal_h": "كيف تحسب حمل BOD بالكيلوغرام في اليوم، مع أمثلة محلولة",
+"art_bod-load-kg-per-day-removal_c": "حمل BOD والإزالة والكفاءة والمكافئ السكاني، مع أمثلة محلولة.",
+"art_bod-load-kg-per-day-removal_title": "دليل حمل BOD: كيلوغرام باليوم والإزالة والكفاءة | EngiGrid",
+"art_bod-load-kg-per-day-removal_desc": "احسب حمل BOD بالكيلوغرام في اليوم من التصريف والتركيز: الحمل الداخل والخارج والمُزال وكفاءة الإزالة والمكافئ السكاني، مع أمثلة محلولة وأخطاء شائعة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4259,6 +4263,10 @@ var T={
 "art_ppm-to-mgm3-gas-concentration_c": "ppm and mg/m3 with molecular weight and temperature, with worked examples.",
 "art_ppm-to-mgm3-gas-concentration_title": "ppm to mg/m3 Conversion Guide: Gas Concentration | EngiGrid",
 "art_ppm-to-mgm3-gas-concentration_desc": "Convert gas concentration between ppm and mg/m3 with molecular weight and temperature: molar volume, worked examples for SO2, CO, H2S and NO2, and common mistakes.",
+"art_bod-load-kg-per-day-removal_h": "How to calculate BOD load in kg per day, with worked examples",
+"art_bod-load-kg-per-day-removal_c": "BOD load, removal, efficiency and population equivalent, with worked examples.",
+"art_bod-load-kg-per-day-removal_title": "BOD Load Guide: kg per Day, Removal and Efficiency | EngiGrid",
+"art_bod-load-kg-per-day-removal_desc": "Calculate BOD load in kg per day from flow and concentration: load in, load out, removed load, removal efficiency and population equivalent, with worked examples.",
 "site_name": "EngiGrid"
 }
 };
