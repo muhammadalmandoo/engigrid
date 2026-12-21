@@ -869,7 +869,7 @@
   // speed m/s, belt width mm, bulk density t/m3, load section factor
   function conveyorCap(speed, widthMm, density, k) {
     if (bad([speed, widthMm, density, k])) return null;
-    if (speed <= 0 || widthMm <= 0 || density <= 0 || k <= 0) return null;
+    if (speed <= 0 || widthMm <= 0 || density <= 0 || k <= 0 || k > 0.5) return null;
     var bw = widthMm / 1000, a = k * bw * bw;
     var q = 3600 * a * speed;
     return { area: a, volumePerHour: q, tonnesPerHour: q * density };

@@ -1335,7 +1335,7 @@ var T={
 "cvc_o_q": "التدفق الحجمي، م³/سا",
 "cvc_o_t": "السعة، طن/سا",
 "cvc_f": "المقطع A = k × B² (B بالمتر)\nالحجم = 3600 × A × v\nالسعة (طن/سا) = الحجم × الكثافة الظاهرية",
-"cvc_n1": "المعامل k من جدول الشركة المصنّعة حسب زاوية التقوّس: حوالي 0.067 لسير مسطح، و0.078 لـ20 درجة، و0.091 لـ30، و0.111 لـ45.",
+"cvc_n1": "المعامل k من جدول الشركة المصنّعة حسب زاوية التقوّس: حوالي 0.067 لسير مسطح، و0.078 لـ20 درجة، و0.091 لـ30، و0.111 لـ45. القيم فوق 0.5 مرفوضة: لا يوجد مقطع حمل سير بهذا العمق.",
 "cvc_n2": "هذه سعة سير مستقيم أفقي بحمل منتظم. الميل وانتقال قصير وتغذية غير متساوية تنقصها، فصمّم على 80 إلى 90% من الرقم.",
 "cvc_n3": "راجع حجم الكتل مقابل العرض. كتلة أكبر من ثلث عرض السير تتلف السير والبكرات مهما كان الرقم.",
 "cvc_about": "استخدم هذه الأداة لتحجيم سير ناقل لحمولة، أو لفحص ما يستطيع سير قائم حمله قبل رفع معدل التغذية.",
@@ -2133,6 +2133,10 @@ var T={
 "art_bod-load-kg-per-day-removal_c": "حمل BOD والإزالة والكفاءة والمكافئ السكاني، مع أمثلة محلولة.",
 "art_bod-load-kg-per-day-removal_title": "دليل حمل BOD: كيلوغرام باليوم والإزالة والكفاءة | EngiGrid",
 "art_bod-load-kg-per-day-removal_desc": "احسب حمل BOD بالكيلوغرام في اليوم من التصريف والتركيز: الحمل الداخل والخارج والمُزال وكفاءة الإزالة والمكافئ السكاني، مع أمثلة محلولة وأخطاء شائعة.",
+"art_conveyor-belt-capacity-tonnes-per-hour_h": "سعة الناقل الحزامي: طن بالساعة من العرض والسرعة والكثافة",
+"art_conveyor-belt-capacity-tonnes-per-hour_c": "سعة السير بالطن بالساعة من العرض والسرعة ومعامل التقوّس والكثافة، مع أمثلة محلولة.",
+"art_conveyor-belt-capacity-tonnes-per-hour_title": "حساب سعة الناقل الحزامي بالطن بالساعة | EngiGrid",
+"art_conveyor-belt-capacity-tonnes-per-hour_desc": "كيف تحسب سعة الناقل الحزامي بالطن بالساعة: مقطع الحمل من عرض السير ومعامل التقوّس، والتدفق الحجمي من سرعة السير، والأطنان من الكثافة الظاهرية، مع أمثلة محلولة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -3469,7 +3473,7 @@ var T={
 "cvc_o_q": "Volume flow, m3/h",
 "cvc_o_t": "Capacity, t/h",
 "cvc_f": "Cross-section A = k x B^2 (B in m)\nVolume = 3600 x A x v\nCapacity (t/h) = volume x bulk density",
-"cvc_n1": "The factor k comes from the belt maker table for the trough angle: about 0.067 for a flat belt, 0.078 for 20 degrees, 0.091 for 30 and 0.111 for 45.",
+"cvc_n1": "The factor k comes from the belt maker table for the trough angle: about 0.067 for a flat belt, 0.078 for 20 degrees, 0.091 for 30 and 0.111 for 45. Values above 0.5 are rejected: no belt load section is that deep.",
 "cvc_n2": "This is the capacity of a straight, level belt with a uniform load. An incline, a short transition or an uneven feed cuts it, so design at 80 to 90% of the figure.",
 "cvc_n3": "Check the lump size against the width. A lump larger than a third of the belt width damages the belt and the idlers, whatever the tonnage says.",
 "cvc_about": "Use this tool to size a belt conveyor for a tonnage, or to check what an existing belt can carry before you raise the feed rate.",
@@ -4267,6 +4271,10 @@ var T={
 "art_bod-load-kg-per-day-removal_c": "BOD load, removal, efficiency and population equivalent, with worked examples.",
 "art_bod-load-kg-per-day-removal_title": "BOD Load Guide: kg per Day, Removal and Efficiency | EngiGrid",
 "art_bod-load-kg-per-day-removal_desc": "Calculate BOD load in kg per day from flow and concentration: load in, load out, removed load, removal efficiency and population equivalent, with worked examples.",
+"art_conveyor-belt-capacity-tonnes-per-hour_h": "Conveyor belt capacity: tonnes per hour from width, speed and density",
+"art_conveyor-belt-capacity-tonnes-per-hour_c": "Belt capacity in tonnes per hour from width, speed, trough factor and density, with worked examples.",
+"art_conveyor-belt-capacity-tonnes-per-hour_title": "Conveyor Belt Capacity Calculator Guide: Tonnes per Hour | EngiGrid",
+"art_conveyor-belt-capacity-tonnes-per-hour_desc": "How to calculate belt conveyor capacity in tonnes per hour: load cross-section from belt width and trough factor, volume flow from belt speed, and tonnes from bulk density, with worked examples.",
 "site_name": "EngiGrid"
 }
 };
