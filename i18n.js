@@ -2141,6 +2141,10 @@ var T={
 "art_silo-volume-capacity-tonnes_c": "حجم الصومعة بالمتر المكعب وسعتها بالطن من القطر والارتفاعات ومعامل التعبئة والكثافة الظاهرية، مع أمثلة محلولة.",
 "art_silo-volume-capacity-tonnes_title": "حساب حجم الصومعة وسعتها بالمتر المكعب والطن | EngiGrid",
 "art_silo-volume-capacity-tonnes_desc": "كيف تحسب حجم الصومعة وسعتها: حجم الأسطوانة والمخروط من القطر والارتفاعات، والحجم القابل للاستعمال من معامل التعبئة، والأطنان من الكثافة الظاهرية، مع أمثلة محلولة.",
+"art_takt-time-seconds-per-unit_h": "زمن التاكت: الثواني لكل وحدة من الوقت المتاح والطلب",
+"art_takt-time-seconds-per-unit_c": "زمن التاكت بالثواني لكل وحدة ومعدل الإنتاج من الوقت المتاح الصافي والورديات والطلب، مع أمثلة محلولة.",
+"art_takt-time-seconds-per-unit_title": "دليل حاسبة زمن التاكت: الثواني لكل وحدة من الطلب | EngiGrid",
+"art_takt-time-seconds-per-unit_desc": "طريقة حساب زمن التاكت: الوقت المتاح الصافي مقسوماً على طلب العميل، الثواني لكل وحدة والوحدات بالساعة، مع فحص عنق الزجاجة وعدد المشغّلين والخردة وأمثلة محلولة.",
 "site_name": "EngiGrid"
 },
 "en": {
@@ -4283,6 +4287,10 @@ var T={
 "art_silo-volume-capacity-tonnes_c": "Silo volume in m3 and capacity in tonnes from diameter, heights, fill factor and bulk density, with worked examples.",
 "art_silo-volume-capacity-tonnes_title": "Silo Volume and Capacity Calculator Guide: m3 and Tonnes | EngiGrid",
 "art_silo-volume-capacity-tonnes_desc": "How to calculate silo volume and capacity: cylinder plus cone volume from diameter and heights, usable volume from the fill factor, and tonnes from bulk density, with worked examples.",
+"art_takt-time-seconds-per-unit_h": "Takt time: seconds per unit from available time and demand",
+"art_takt-time-seconds-per-unit_c": "Takt time in seconds per unit and the output rate from net available time, shifts and demand, with worked examples.",
+"art_takt-time-seconds-per-unit_title": "Takt Time Calculator Guide: Seconds per Unit from Demand | EngiGrid",
+"art_takt-time-seconds-per-unit_desc": "How to calculate takt time: net available time divided by customer demand, seconds per unit and units per hour, with bottleneck, operator and scrap checks and worked examples.",
 "site_name": "EngiGrid"
 }
 };
