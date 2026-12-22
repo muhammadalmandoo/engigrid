@@ -113,6 +113,16 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False, extra_head
     if path.startswith('/articles/') and path[len('/articles/'):] in ARTICLE_LD:
         _slug=path[len('/articles/'):]
         _lds.append({"@context":"https://schema.org","@type":"Article","headline":t('art_'+_slug+'_h'),"description":t(desckey),"inLanguage":L,"url":canon,"mainEntityOfPage":{"@type":"WebPage","@id":canon},"image":SITE+('/og-ar.png' if L=='ar' else '/og.png'),"datePublished":ARTICLE_LD[_slug],"author":{"@type":"Organization","name":NAME,"url":SITE},"publisher":{"@type":"Organization","name":NAME,"url":SITE,"logo":{"@type":"ImageObject","url":SITE+'/icon-512.png'}}})
+    # BreadcrumbList mirroring the visible crumb (articles: Home > Learn > guide; tools: Home > group > tool).
+    _crumbs=None
+    if path.startswith('/articles/'):
+        _s=path[len('/articles/'):]
+        _crumbs=[(t('nav_home'),SITE+LP('/')),(t('nav_g_learn'),SITE+LP('/learn')),(t('art_'+_s+'_h'),canon)]
+    elif path in GROUP_OF and GROUP_OF[path][1] and path in TOOLCARD:
+        _g,_l=GROUP_OF[path]
+        _crumbs=[(t('nav_home'),SITE+LP('/')),(t(_g),SITE+LP(_l)),(t(TOOLCARD[path][0]),canon)]
+    if _crumbs:
+        _lds.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":_i+1,"name":_n,"item":_u} for _i,(_n,_u) in enumerate(_crumbs)]})
     if faq:
         _lds.append({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":t(q),"acceptedAnswer":{"@type":"Answer","text":t(a)}} for q,a in faq]})
     ld_html=''.join(_ld(o) for o in _lds)
