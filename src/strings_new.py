@@ -2510,6 +2510,7 @@ EN.update({
 'start_p':'A curated starter set of everyday tools — the ones engineers reach for first. Every tool on this site is free.',
 'jump_l':'Jump to a field:',
 'rel_h':'Related tools',
+'rel_art_h':'Related guides',
 'cl_h_1210c':'10 December 2026 (P1: homepage, breadcrumbs, related tools, guides)',
 'cl_1210c':'Homepage now has a curated starter set of eight everyday tools and quick jump links to each field. Tool pages show Home > field > tool breadcrumbs, article pages show Home > Learn > article, and every calculator page lists the related tools in its field. Five new worked-example guides: concrete mix materials, transformer sizing, room cooling load, steel weight, and duct sizing.',
 })
@@ -2518,6 +2519,7 @@ AR.update({
 'start_p':'مجموعة بداية مختارة من الأدوات اليومية — الأدوات التي يلجأ إليها المهندسون أولاً. كل أدوات الموقع مجانية.',
 'jump_l':'انتقل إلى تخصص:',
 'rel_h':'أدوات ذات صلة',
+'rel_art_h':'أدلة ذات صلة',
 'cl_h_1210c':'10 ديسمبر 2026 (P1: الصفحة الرئيسية، مسار التنقل، أدوات ذات صلة، أدلة)',
 'cl_1210c':'صارت الصفحة الرئيسية فيها مجموعة بداية مختارة من ثماني أدوات يومية وروابط سريعة لكل تخصص. صفحات الأدوات تعرض مسار الرئيسية > التخصص > الأداة، وصفحات المقالات تعرض الرئيسية > تعلّم > المقال، وكل صفحة حاسبة تعرض الأدوات ذات الصلة في تخصصها. خمسة أدلة جديدة بأمثلة محلولة: مواد خلطة الخرسانة، تحجيم المحول، حمل تبريد الغرفة، وزن الفولاذ، وتحجيم الدكت.',
 })

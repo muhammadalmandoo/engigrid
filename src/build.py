@@ -69,7 +69,7 @@ for _s0,_a0 in ARTICLES.items(): TOOL_ART.setdefault(_a0['tool'],_s0)   # first 
 ARTICLE_LD={'air-changes-per-hour-ach':'2026-12-16','architectural-engineering-calculations':'2026-12-10','asphalt-quantity':'2026-12-08','axial-stress-factor-of-safety':'2026-12-19','azimuth-and-back-azimuth':'2026-12-09','beam-deflection-simply-supported':'2026-12-12','bearing-rating-life-l10':'2026-12-16','belt-drive-pulleys-belt-length':'2026-12-17','block-wall-quantity':'2026-12-09','bod-load-kg-per-day-removal':'2026-12-21','boiler-fuel-consumption':'2026-12-17','chain-drive-sprockets-chain-length':'2026-12-17','chemical-engineering-calculations':'2026-12-10','chilled-water-flow':'2026-12-13','column-stirrups':'2026-12-09','concrete-footings-volume':'2026-12-09','concrete-mix-materials':'2026-12-10','concrete-slab-volume':'2026-12-09','conduit-fill-how-many-wires':'2026-12-15','conveyor-belt-capacity-tonnes-per-hour':'2026-12-21','cooling-load-room':'2026-12-10','cut-and-fill':'2026-12-08','dilution-ratio-clean-water':'2026-12-19','drain-pipe-slope-manning':'2026-12-09','duct-size-velocity':'2026-12-10','earthing-conductor-size':'2026-12-15','electrical-engineering-calculations':'2026-12-09','energy-engineering-calculations':'2026-12-10','environmental-engineering-calculations':'2026-12-10','fan-laws-speed-power':'2026-12-15','far-floor-area-ratio-coverage':'2026-12-20','generator-sizing-kva':'2026-12-13','hi-leveling':'2026-12-09','hi-vs-rise-fall':'2026-12-09','hvac-engineering-calculations':'2026-12-10','industrial-engineering-calculations':'2026-12-10','kw-to-amps':'2026-12-09','land-area-from-coordinates':'2026-12-09','latlon-to-utm':'2026-12-09','lighting-lux-lumen-method':'2026-12-14','lmtd-heat-exchanger':'2026-12-18','materials-engineering-calculations':'2026-12-10','mechanical-engineering-calculations':'2026-12-09','motor-full-load-current-amps':'2026-12-14','motor-torque-kw-rpm':'2026-12-09','off-grid-solar-system-sizing':'2026-12-16','paint-quantity-litres-cans':'2026-12-16','pipe-pressure-drop':'2026-12-09','plaster-quantity-cement-sand':'2026-12-14','plot-area-from-latitude-longitude':'2026-12-20','power-factor-correction-kvar':'2026-12-14','ppm-to-mgm3-gas-concentration':'2026-12-21','pump-power-motor-size':'2026-12-08','pump-total-dynamic-head':'2026-12-12','pv-yield-peak-sun-hours':'2026-12-13','ramp-slope-percent-ratio':'2026-12-20','rebar-weight':'2026-12-08','residence-time-tank-volume-flow':'2026-12-19','reynolds-number-pipe-flow':'2026-12-19','rt60-reverberation-time-sabine':'2026-12-20','runoff-volume-peak-flow':'2026-12-18','short-circuit-current':'2026-12-12','silo-volume-capacity-tonnes':'2026-12-21','slope-percent-gradient':'2026-12-09','stair-steps':'2026-12-09','steel-weight-members':'2026-12-10','takt-time-seconds-per-unit':'2026-12-22','thermal-expansion-length-change':'2026-12-18','tile-quantity-tiles-boxes':'2026-12-13','transformer-sizing-kva':'2026-12-10','valve-flow-coefficient-cv-kv':'2026-12-18','voltage-drop-cable-size':'2026-12-08','wind-turbine-power-calculation':'2026-12-17'}
 def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False, extra_head='', faq=None):
     # faq: list of (question_key, answer_key) rendered on the page; emitted as FAQPage JSON-LD. Add a pair here only when the page really shows that Q&A.
-    canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+LP.__call__(path) if False else SITE+('/ar/' if path=='/' else '/ar'+path)
+    canon=SITE+LP(path); alt_en=SITE+path; alt_ar=SITE+('/ar/' if path in ('/','/404') else '/ar'+path)  # no Arabic 404 page exists; point its alternate at the Arabic home
     other_url=(alt_ar if L=='en' else alt_en)[len(SITE):]
     AUTOLANG=('<script>(function(){try{if(localStorage.getItem("eg-lang"))return;var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";if(/^ar/i.test(l))location.replace("'+other_url+'"+location.search+location.hash)}catch(e){}})()</script>') if L=='en' else ''
     def na(h,cls=''):
@@ -173,8 +173,24 @@ def btns(go='go',clr='clr'):
     return f'<p><button class="btn" id="{go}" type="button" data-i18n="calc">{ex(t("calc"))}</button> <button class="btn sec" id="{clr}" type="button" data-i18n="reset">{ex(t("reset"))}</button></p>'
 def out(i): return f'<div class="out" id="{i}" aria-live="polite"></div>'
 
+def art_card(s):
+    return f'<div class="card tool"><h3 data-i18n="art_{s}_h">{ex(t("art_"+s+"_h"))}</h3><p data-i18n="art_{s}_c">{ex(t("art_"+s+"_c"))}</p><a class="btn" href="{LP("/articles/"+s)}" data-i18n="read">{ex(t("read"))}</a></div>'
 def art_cards():
-    return ''.join(f'<div class="card tool"><h3 data-i18n="art_{s}_h">{ex(t("art_"+s+"_h"))}</h3><p data-i18n="art_{s}_c">{ex(t("art_"+s+"_c"))}</p><a class="btn" href="{LP("/articles/"+s)}" data-i18n="read">{ex(t("read"))}</a></div>' for s in ARTICLES)
+    return ''.join(art_card(s) for s in ARTICLES)
+def related_articles(slug):
+    # Same-tool guides first, then guides for other tools in the same field (or, for a
+    # field-overview guide whose tool is the field landing page, that field's guides).
+    tool=ARTICLES[slug]['tool']
+    if tool in GROUP_OF:
+        landing=GROUP_OF[tool][1]
+        group_tools=next(hs for _g,_l,hs in NAVG if tool in hs)
+    else:
+        landing=tool
+        group_tools=next((hs for _g,_l,hs in NAVG if _l==tool),[])
+    same=[s for s,a in ARTICLES.items() if s!=slug and a['tool']==tool]
+    overview=[s for s,a in ARTICLES.items() if s!=slug and landing and a['tool']==landing]
+    field=[s for s,a in ARTICLES.items() if s!=slug and a['tool']!=tool and a['tool'] in group_tools]
+    return (same+overview+field)[:4]
 def learn_cards():
     return (f'<div class="card tool"><h3 data-i18n="learn_art_h">{ex(t("learn_art_h"))}</h3><p data-i18n="learn_card_a">{ex(t("learn_card_a"))}</p><a class="btn" href="{LP("/learn")}" data-i18n="read">{ex(t("read"))}</a></div>'
             f'<div class="card tool"><h3 data-i18n="nav_books">{ex(t("nav_books"))}</h3><p data-i18n="learn_card_b">{ex(t("learn_card_b"))}</p><a class="btn" href="{LP("/books")}" data-i18n="read">{ex(t("read"))}</a></div>')
@@ -481,7 +497,9 @@ for L in ('en','ar'):
     page('/learn','learn_title','learn_desc',el('h1','learn_h1')+el('p','learn_intro')+'<div class=grid>'+art_cards()+'</div>'+f'<p><a class="btn sec" href="{LP("/books")}" data-i18n="nav_books">{ex(t("nav_books"))}</a></p>')
     page('/books','books_title','books_desc',el('h1','books_h1')+el('p','books_intro')+''.join(f'<div class="card"><h3 data-i18n="{k}_t">{ex(t(k+"_t"))}</h3><p data-i18n="{k}_d">{ex(t(k+"_d"))}</p><p><a class="btn" href="{u}" rel="noopener" data-i18n="books_open">{ex(t("books_open"))}</a></p></div>' for k,u in BOOKS)+'<div class="card soon"><h3 data-i18n="books_own_t">'+ex(t('books_own_t'))+'</h3><p data-i18n="books_own_d">'+ex(t('books_own_d'))+'</p></div>'+el('p','books_note'))
     for _s,_a in ARTICLES.items():
-        page('/articles/'+_s,'art_'+_s+'_title','art_'+_s+'_desc','<article class="art"><h1>'+ex(_a[L]['h1'])+'</h1>'+_a[L]['body']+f'<p><a class="btn" href="{LP(_a["tool"])}" data-i18n="{NAVK[_a["tool"]]}">{ex(t(NAVK[_a["tool"]]))}</a></p></article>')
+        _rel=related_articles(_s)
+        _rel_html=(el('h2','rel_art_h')+'<div class="grid">'+''.join(art_card(_r) for _r in _rel)+'</div>') if _rel else ''
+        page('/articles/'+_s,'art_'+_s+'_title','art_'+_s+'_desc','<article class="art"><h1>'+ex(_a[L]['h1'])+'</h1>'+_a[L]['body']+f'<p><a class="btn" href="{LP(_a["tool"])}" data-i18n="{NAVK[_a["tool"]]}">{ex(t(NAVK[_a["tool"]]))}</a></p></article>'+_rel_html)
     page('/about','ab_title','ab_desc',el('h1','ab_h1')+''.join(el('p',f'ab_p{i}') for i in range(1,6))
         +el('h2','ab_h_what')+el('p','ab_p6')
         +el('h2','ab_h_who')+el('p','ab_p7')
