@@ -35,7 +35,7 @@ English pages are at the root (`/asphalt`), Arabic pages are standalone under `/
 - `*.html`, `ar/*.html`, `articles/*.html`, `ar/articles/*.html`: generated pages (English at the root, Arabic under `/ar/`). Do not edit by hand, the build overwrites them.
 - `calc.js`: calculation functions and input parsing (pure, tested). One function, `normDigits`, turns Arabic-Indic and Persian digits into plain digits for every parser.
 - One script per tool (`asphalt.js`, `survey.js`, `leveling.js`, `voltagedrop.js`, and so on) wires the page. `ui.js` is the shared UI. `style.css` is the styles.
-- `i18n.js`: all text in both languages (generated).
+- `i18n-en.js` / `i18n-ar.js`: all text, one file per language (generated).
 - `sitemap.xml`, `robots.txt`, `favicon.svg`: generated. Page dates in the sitemap come from the `LASTMOD` table in `src/build.py`: update an entry only when that page's content really changes.
 - `test.js`: calculation tests.
 - `src/`: build and test sources (see below). Text lives in `src/strings0.json`, `src/strings_new.py`, `src/learn_strings.py`, and article bodies in `src/articles.py`.

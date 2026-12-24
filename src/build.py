@@ -39,8 +39,10 @@ window.EKI={t:function(k){return T[lang][k]||k},lang:function(){return lang}};
 document.addEventListener('DOMContentLoaded',function(){apply()});
 })();
 '''
-js='(function(){\n\'use strict\';\nvar T='+json.dumps(T,ensure_ascii=False,indent=0)+';'+RUNTIME
-open('i18n.js','w',encoding='utf-8').write(js)
+for _lg in ('en','ar'):
+    js='(function(){\n\'use strict\';\nvar T='+json.dumps({_lg:T[_lg]},ensure_ascii=False,indent=0)+';'+RUNTIME
+    open(f'i18n-{_lg}.js','w',encoding='utf-8').write(js)
+if os.path.exists('i18n.js'): os.remove('i18n.js')
 
 # ---- pages ----
 L='en'
@@ -99,7 +101,7 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False, extra_head
     guide=''
     if path in TOOL_ART:
         _s=TOOL_ART[path]; guide=f'<p class="rep"><span data-i18n="guide_l">{ex(t("guide_l"))}</span> <a href="{LP("/articles/"+_s)}" data-i18n="art_{_s}_h">{ex(t("art_"+_s+"_h"))}</a></p>'
-    scripts='<script src="/i18n.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
+    scripts=f'<script src="/i18n-{L}.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
     if ANALYTICS_TOKEN:
         scripts+=f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={json.dumps({"token":ANALYTICS_TOKEN},ensure_ascii=False)}></script>'
     title=ex(t(titlekey)); desc=ex(t(desckey))
