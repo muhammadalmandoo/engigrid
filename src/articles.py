@@ -718,7 +718,7 @@ ar=dict(h1='شو بتحسب بالميكانيك وكيف تتحقق من الن
 ARTICLES['hvac-engineering-calculations']=dict(tool='/hvac',
 en=dict(h1='What you calculate in HVAC work, and how to check it',
  title='HVAC Calculations: Cooling Load, Duct Size, Air Changes | EngiGrid',
- desc='The core HVAC numbers: cooling load from the fabric and the internal gains, duct size from flow and velocity, air changes per hour and chilled water flow, with hand checks.',
+ desc='Core HVAC numbers: cooling load, duct size from flow and velocity, air changes per hour and chilled water flow, with hand checks.',
  card='Cooling load, duct size, air changes and chilled water flow, with hand checks.',
  body='''<p>An HVAC design answers four questions in order: how much heat the space gains, how much air must move to carry it away, how big the duct is, and how much chilled water feeds the coil. Each answer is the input to the next.</p>
 <h2>What you calculate</h2>
@@ -786,7 +786,7 @@ ar=dict(h1='شو بتحسب بالهندسة الكيميائية وكيف تت�
 ARTICLES['industrial-engineering-calculations']=dict(tool='/industrial',
 en=dict(h1='What you calculate in industrial work, and how to check it',
  title='Industrial Calculations: Conveyor Capacity, Takt Time, Silo Volume | EngiGrid',
- desc='Three industrial numbers: conveyor belt capacity from width, speed and load factor, takt time from the available time and the demand, and silo volume with the cone, with hand checks.',
+ desc='Three industrial numbers: conveyor belt capacity, takt time from available time and demand, and silo volume with cone, with hand checks.',
  card='Conveyor capacity, takt time and silo volume, with hand checks.',
  body='''<p>Industrial work turns a rate into a number a plant can act on: tonnes an hour on a belt, seconds a unit the line has to hold, and tonnes a silo really holds. All three come from a shape and a rate, which is why each one can be checked by hand.</p>
 <h2>What you calculate</h2>
@@ -822,7 +822,7 @@ ar=dict(h1='شو بتحسب بالهندسة الصناعية وكيف تتحق�
 ARTICLES['energy-engineering-calculations']=dict(tool='/energy',
 en=dict(h1='What you calculate in energy work, and how to check it',
  title='Energy Calculations: PV Yield, Off-Grid Sizing, Wind Power, Boiler Fuel | EngiGrid',
- desc='Four energy numbers: PV yield from kWp, sun hours and performance ratio, off-grid battery bank and array size, wind turbine power from the rotor and the wind, and boiler fuel from the steam load, with hand checks.',
+ desc='Four energy numbers: PV yield, off-grid battery and array size, wind turbine power, and boiler fuel from steam load, with hand checks.',
  card='PV yield, off-grid sizing, wind power and boiler fuel, with hand checks.',
  body='''<p>Energy work answers one question in four different shapes: how much energy a source really delivers. A solar array, a battery bank, a wind rotor and a gas boiler all start from a rate and a factor, and all four can be checked on the back of a page.</p>
 <h2>What you calculate</h2>
@@ -840,7 +840,7 @@ en=dict(h1='What you calculate in energy work, and how to check it',
 <p>Use the number as a design starting point, then check it against the equipment data sheet and the site conditions.</p>'''),
 ar=dict(h1='شو بتحسب بشغل الطاقة وكيف تتحقق من النتيجة',
  title='حسابات الطاقة: إنتاج الشمس، نظام خارج الشبكة، طاقة الريح، وقود المرجل | EngiGrid',
- desc='أربعة أرقام بالطاقة: إنتاج الشمس من القدرة وساعات الشمس ومعامل الأداء، وحجم البطاريات والمصفوفة لنظام خارج الشبكة، وطاقة توربين الريح، ووقود المرجل من حمل البخار، مع فحوص يدوية.',
+ desc='أربعة أرقام بالطاقة: إنتاج الشمس، بطاريات ومصفوفة نظام خارج الشبكة، طاقة توربين الريح، ووقود المرجل من حمل البخار، مع فحوص يدوية.',
  card='إنتاج الشمس، نظام خارج الشبكة، طاقة الريح ووقود المرجل، مع فحوص يدوية.',
  body='''<p>شغل الطاقة بيجاوب على سؤال واحد بأربع صور: قدّيش الطاقة اللي بيوصلها المصدر فعلاً. مصفوفة شمسية وبنك بطاريات وتوربين ريح ومرجل غاز كلهم يبدأون من معدّل ومعامل، وكلهم ينفحصون على ورقة.</p>
 <h2>شو بتحسب</h2>
@@ -860,7 +860,7 @@ ar=dict(h1='شو بتحسب بشغل الطاقة وكيف تتحقق من ال�
 ARTICLES['materials-engineering-calculations']=dict(tool='/materials',
 en=dict(h1='What you calculate in materials work, and how to check it',
  title='Materials Calculations: Steel Weight, Thermal Expansion, Stress and Beam Deflection | EngiGrid',
- desc='Four materials numbers: steel weight from the section area and the length, thermal expansion from the length and the temperature change, stress and factor of safety, and simply supported beam deflection, with hand checks.',
+ desc='Four materials numbers: steel weight, thermal expansion, stress and factor of safety, and simply supported beam deflection, with hand checks.',
  card='Steel weight, thermal expansion, stress and factor of safety, and beam deflection, with hand checks.',
  body='''<p>Materials work is four checks on the same member: what it weighs, how much it grows when it heats up, how hard it is working against its yield, and how far it sags. Each one is a single formula, so a wrong answer is usually a wrong unit rather than a wrong method.</p>
 <h2>What you calculate</h2>
@@ -898,7 +898,7 @@ ar=dict(h1='شو بتحسب بشغل المواد وكيف تتحقق من ال�
 ARTICLES['environmental-engineering-calculations']=dict(tool='/environment',
 en=dict(h1='What you calculate in environmental work, and how to check it',
  title='Environmental Calculations: BOD Load, Runoff Volume, ppm to mg/m3 | EngiGrid',
- desc='Three environmental numbers: BOD load and removal from flow and concentration, runoff volume and peak flow from a catchment and a storm, and a gas concentration converted from ppm to mg/m3, with hand checks.',
+ desc='Three environmental numbers: BOD load and removal, runoff volume and peak flow, and ppm to mg/m3 gas concentration, with hand checks.',
  card='BOD load and removal, runoff volume and peak flow, and ppm to mg/m3, with hand checks.',
  body='''<p>Environmental numbers are the same three questions every time: how much pollution is in the water, how much water arrives at the site, and how much of a gas is in the air. Each one starts from a concentration or an area and turns it into a mass or a volume, which is why the unit is where most answers go wrong.</p>
 <h2>What you calculate</h2>
@@ -934,7 +934,7 @@ ar=dict(h1='شو بتحسب بشغل البيئة وكيف تتحقق من ال�
 ARTICLES['architectural-engineering-calculations']=dict(tool='/architecture',
 en=dict(h1='What you calculate in architectural work, and how to check it',
  title='Architectural Calculations: FAR, Ramp Slope, Reverberation Time, Paint | EngiGrid',
- desc='Four architectural numbers: floor area ratio and site coverage, ramp slope against the 1:12 rule, reverberation time by Sabine, and paint quantity with waste and cans, with hand checks.',
+ desc='Four architectural numbers: floor area ratio and coverage, ramp slope vs the 1:12 rule, Sabine reverberation time, and paint quantity, with hand checks.',
  card='Floor area ratio and coverage, ramp slope, reverberation time and paint quantity, with hand checks.',
  body='''<p>Architectural numbers decide how much you can build, how a ramp feels, how a room sounds and how much paint the store has to send. All four are short formulas, and three of them are checks against a rule rather than a single answer.</p>
 <h2>What you calculate</h2>
@@ -1210,7 +1210,7 @@ ar=dict(h1='تيار القصر عند المحول: المعاوقة وتيار
 ARTICLES['beam-deflection-simply-supported']=dict(tool='/beam-deflection',
 en=dict(h1='Beam deflection: simply supported beam under a uniform load',
  title='Beam Deflection Explained: 5wL⁴/384EI, Span Ratio and Worked Examples | EngiGrid',
- desc='How to calculate mid-span deflection of a simply supported beam under a uniform load, check the span-to-deflection ratio, and find the moment of inertia a limit requires, with two worked examples.',
+ desc='Calculate mid-span deflection of a simply supported beam under uniform load, span-to-deflection ratio and required moment of inertia, with examples.',
  card='Mid-span deflection, span ratio and required inertia for a simply supported beam, with two checked examples.',
  body='''<p>A beam can be strong enough and still feel wrong: floors bounce, doors bind, and finishes crack when a beam bends too much under everyday loads. That bending is deflection, and for a simply supported beam carrying a uniform load over its full span it has a closed-form formula. The check is usually written as a span-to-deflection ratio such as L/360: the span divided by the deflection. A bigger denominator means a stiffer beam.</p>
 <h2>The formula</h2>
@@ -1258,7 +1258,7 @@ ar=dict(h1='انحراف الجسر: جسر بسيط الإسناد تحت حم�
 ARTICLES['pv-yield-peak-sun-hours']=dict(tool='/pv-yield',
 en=dict(h1='PV yield: peak sun hours, performance ratio and sizing from annual energy',
  title='PV Yield Explained: kWp × Peak Sun Hours × PR, with Worked Examples | EngiGrid',
- desc='How to estimate daily, monthly and annual PV energy from system size, peak sun hours and performance ratio, size a system from an annual kWh target, and avoid the daylight-hours mistake, with two worked examples.',
+ desc='Estimate daily, monthly and annual PV energy from system size, peak sun hours and performance ratio, with two worked examples and common mistakes.',
  card='Daily and annual PV energy from kWp, peak sun hours and performance ratio, with a sizing example.',
  body='''<p>A solar panel is rated in kilowatt-peak (kWp): the power it makes under standard test conditions of 1,000 W/m² of sunlight. Your roof almost never sits at exactly that level, so the rating alone does not tell you the energy you will harvest. The bridge between the nameplate and the electricity bill is the peak sun hour: one peak sun hour is the energy of one hour at 1,000 W/m², which is 1 kWh/m² of irradiation. A day with 5 peak sun hours delivers the same total sunlight energy as five hours of full standard sun, however the real sunshine was spread across the day. Multiply by the performance ratio — the share of that ideal energy that survives heat, dust, wiring and inverter losses — and you have a realistic daily yield.</p>
 <h2>The formula</h2>
@@ -1281,7 +1281,7 @@ en=dict(h1='PV yield: peak sun hours, performance ratio and sizing from annual e
 <p>The numbers above come from the same code as the calculator, so you can check them there. Use the worst-month run before committing to a battery size, and keep the PR honest — it is where optimistic estimates hide.</p>'''),
 ar=dict(h1='إنتاجية الخلايا الشمسية: ساعات الشمس الفعلية ومعامل الأداء والتحجيم من الطاقة السنوية',
  title='شرح إنتاجية الخلايا الشمسية: kWp × ساعات الشمس × معامل الأداء، مع مثالين محلولين | EngiGrid',
- desc='كيف تقدّر الطاقة الشمسية اليومية والشهرية والسنوية من حجم النظام وساعات الشمس الفعلية ومعامل الأداء، وتحجّم نظاماً من هدف سنوي بالكيلوواط ساعي، وتتجنب خطأ ساعات النهار، مع مثالين محلولين.',
+ desc='قدّر الطاقة الشمسية اليومية والشهرية والسنوية من حجم النظام وساعات الشمس الفعلية ومعامل الأداء، مع مثالين محلولين وخطأ ساعات النهار.',
  card='الطاقة الشمسية اليومية والسنوية من kWp وساعات الشمس ومعامل الأداء، مع مثال تحجيم.',
  body='''<p>تُقاس قدرة اللوح الشمسي بالكيلوواط ذروة (kWp): القدرة التي ينتجها عند شروط الاختبار القياسية، أي إشعاع 1,000 واط/م². سطحك نادراً ما يبقى عند هذا المستوى بالضبط، فالقدرة الاسمية وحدها لا تخبرك بالطاقة التي ستحصدها. الجسر بين الاسم وفاتورة الكهرباء هو ساعة الشمس الفعلية: ساعة شمس فعلية واحدة هي طاقة ساعة كاملة عند 1,000 واط/م²، أي 1 كيلوواط ساعي/م² من الإشعاع. اليوم الذي فيه 5 ساعات شمس فعلية يعطي طاقة شمسية كلية تساوي خمس ساعات من الشمس القياسية الكاملة، مهما توزعت الشمس الحقيقية على النهار. اضرب بمعامل الأداء — حصة هذه الطاقة المثالية التي تنجو من الحرارة والغبار وخسائر الكابلات والعاكس — فتحصل على إنتاج يومي واقعي.</p>
 <h2>الصيغة</h2>
@@ -1306,7 +1306,7 @@ ar=dict(h1='إنتاجية الخلايا الشمسية: ساعات الشمس 
 ARTICLES['chilled-water-flow']=dict(tool='/chilled-water',
 en=dict(h1='Chilled water flow: from cooling capacity and temperature difference',
  title='Chilled Water Flow Explained: kW ÷ (4.19 × ΔT), with Worked Examples | EngiGrid',
- desc='How to calculate chilled water flow in L/s and m³/h from cooling capacity and the supply-to-return temperature difference, why a low ΔT halves the delivered cooling, and the mistakes to avoid, with two worked examples.',
+ desc='Calculate chilled water flow in L/s and m³/h from cooling capacity and ΔT, why low ΔT halves delivered cooling, with two worked examples.',
  card='Water flow in L/s and m³/h from cooling capacity and ΔT, with the low-ΔT check.',
  body='''<p>A cooling coil does not care how much water you push through it; it cares how much heat the water carries away. That heat is the product of three things: the mass of water per second, its specific heat, and how much warmer it leaves than it arrived. Chilled water typically enters a coil at about 7 °C and leaves at about 13 °C, a temperature difference (ΔT) of 6 K. Because one litre of water has a mass of about one kilogram, the flow in litres per second and the mass flow in kilograms per second are numerically almost the same, which is what makes this calculation so short.</p>
 <h2>The formula</h2>
@@ -1329,7 +1329,7 @@ en=dict(h1='Chilled water flow: from cooling capacity and temperature difference
 <p>The numbers above come from the same code as the calculator, so you can check them there. If a measured coil will not reach its design ΔT, find out why before raising the flow — the arithmetic above shows what that shortcut costs.</p>'''),
 ar=dict(h1='تدفق الماء المبرّد: من قدرة التبريد وفرق الحرارة',
  title='شرح تدفق الماء المبرّد: kW ÷ (4.19 × ΔT)، مع مثالين محلولين | EngiGrid',
- desc='كيف تحسب تدفق الماء المبرّد باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة بين الذهاب والعودة، ولماذا فرق الحرارة المنخفض ينصّف التبريد المسلَّم، والأخطاء التي يجب تجنبها، مع مثالين محلولين.',
+ desc='احسب تدفق الماء المبرّد باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة، ولماذا ينصّف فرق الحرارة المنخفض التبريد المسلَّم، مع مثالين محلولين.',
  card='تدفق الماء باللتر/ث والم³/سا من قدرة التبريد وفرق الحرارة، مع فحص فرق الحرارة المنخفض.',
  body='''<p>ملف التبريد لا يهمّه كم ماءً تدفع عبره، بل كم حرارة يحملها الماء بعيداً. هذه الحرارة حاصل ضرب ثلاثة أشياء: كتلة الماء في الثانية، وحرارته النوعية، وكم درجة يخرج أدفأ مما دخل. الماء المبرّد يدخل الملف عادة عند نحو 7 درجات مئوية ويخرج عند نحو 13، أي فرق حرارة (ΔT) قدره 6 كلفن. ولأن لتر الماء كتلته نحو كيلوغرام واحد، فالتدفق باللتر/ث والتدفق الكتلي بالكيلوغرام/ث متساويان عددياً تقريباً، وهذا ما يجعل هذا الحساب قصيراً.</p>
 <h2>الصيغة</h2>
@@ -1354,7 +1354,7 @@ ar=dict(h1='تدفق الماء المبرّد: من قدرة التبريد و�
 ARTICLES['generator-sizing-kva']=dict(tool='/generator',
 en=dict(h1='Generator sizing: from load in kW to the right size in kVA',
  title='Generator Sizing Explained: kW ÷ PF, Demand and Margin, with Worked Examples | EngiGrid',
- desc='How to size a generator in kVA from a load in kW: convert through power factor, apply demand and margin, then round up to a standard size, with two worked examples and the mistakes to avoid.',
+ desc='Size a generator in kVA from a load in kW: power factor, demand and margin, then round up to a standard size, with two worked examples.',
  card='Generator size in kVA from load kW, power factor, demand and margin, with the loading check.',
  body='''<p>A generator is sold by its apparent power in kVA, but your loads consume real power in kW. The bridge between the two is the power factor: a set rated 100 kVA at a power factor of 0.8 delivers 80 kW of real power, not 100. Sizing therefore has four steps: take the connected load in kW, reduce it by the demand factor (not everything runs at once), convert the result to kVA through the power factor, and add a margin before rounding up to the next standard size. Skip any step and the set is either overloaded on the first hot day or oversized, under-loaded and burning fuel for nothing.</p>
 <h2>The formula</h2>
@@ -1402,7 +1402,7 @@ ar=dict(h1='تحجيم المولّد: من الحمل بالكيلوواط إل
 ARTICLES['tile-quantity-tiles-boxes']=dict(tool='/tile',
 en=dict(h1='Tile quantity: tiles, boxes, adhesive and grout for a room',
  title='Tile Quantity Explained: Tiles per m², Waste, Boxes, Adhesive and Grout | EngiGrid',
- desc='How to calculate how many tiles and boxes a room needs from the tile module (tile plus grout joint), add a waste allowance, and estimate adhesive and grout, with two worked examples.',
+ desc='Calculate tiles and boxes for a room from the tile module (tile plus grout joint), waste allowance, adhesive and grout, with two worked examples.',
  card='Tiles, boxes, adhesive and grout from room area, tile size and joint, with two checked examples.',
  body='''<p>Ordering tiles by dividing the room area by the tile area gets you close, but it misses three things that decide the real order: the grout joint, the waste from cuts and breakage, and the box rounding. Tiles are not laid edge to edge; each tile plus one joint occupies a module slightly larger than the tile itself, so the count per square metre is a little lower than the naive division. Then the layout forces cuts at the walls, some tiles break, and a few spares should stay in the cupboard for future repairs — that is the waste allowance. Finally tiles are sold by the box, so the order rounds up again. This guide works through each step with the same numbers the calculator uses.</p>
 <h2>The formula</h2>
@@ -1450,7 +1450,7 @@ ar=dict(h1='كمية البلاط: عدد البلاطات والصناديق و
 ARTICLES['power-factor-correction-kvar']=dict(tool='/pf-correction',
 en=dict(h1='Power factor correction: capacitor kVAr and current reduction',
  title='Power Factor Correction Explained: Capacitor kVAr, µF and Current Saved | EngiGrid',
- desc='How to calculate the capacitor bank in kVAr and microfarads needed to raise power factor, with two worked examples, the star/delta capacitance check, and why correcting past 0.95 buys little.',
+ desc='Calculate the capacitor bank in kVAr and microfarads to raise power factor, with two worked examples and why correcting past 0.95 buys little.',
  card='Capacitor kVAr and µF to raise power factor, current saved, and the star/delta check, with two examples.',
  body='''<p>A motor does not only draw the power that turns the shaft. It also draws reactive power to build its magnetic field, and that reactive part travels through the transformer, the cables and the switchboard without doing useful work. The ratio between the useful power (kW) and the total the supply must carry (kVA) is the power factor. A low power factor means bigger currents for the same work: more voltage drop, more I²R heating, a transformer that fills up sooner, and on many tariffs a penalty or a demand charge based on kVA. A capacitor bank supplies the reactive power locally, so the supply only carries what is left. This guide sizes that bank with the same numbers the calculator uses.</p>
 <h2>The formula</h2>
@@ -1498,7 +1498,7 @@ ar=dict(h1='تصحيح معامل القدرة: كيلوفار المكثفات 
 ARTICLES['plaster-quantity-cement-sand']=dict(tool='/plaster',
 en=dict(h1='Plaster quantity: cement bags and sand for a wall',
  title='How to Calculate Plaster Quantity: Cement Bags and Sand | EngiGrid',
- desc='How to calculate cement bags and sand for plastering a wall from its area, total thickness and mix ratio, with two worked examples, the 1.33 dry-volume factor, and mix and thickness sensitivity.',
+ desc='Calculate cement bags and sand for plaster from wall area, thickness and mix ratio, with two worked examples and the 1.33 dry-volume factor.',
  card='Cement bags and sand for plastering, the wet-to-dry factor, and mix sensitivity, with two examples.',
  body='''<p>Plaster is ordered as cement bags and loose sand, but the wall gives you an area and a thickness. Between the two sits one step that causes most shortages: the mortar on the wall is wet and compacted, while the materials you buy are dry and loose, and the dry materials take about a third more volume than the wet mortar they make. Skip that step and every order comes up short by roughly a quarter. This guide runs the full chain — wet volume, dry materials, cement, bags, sand — with the same numbers the calculator uses, so you can check each line there.</p>
 <h2>The formula</h2>
@@ -1553,7 +1553,7 @@ ar=dict(h1='كمية اللياسة: أكياس الإسمنت والرمل لج
 ARTICLES['motor-full-load-current-amps']=dict(tool='/motor-current',
 en=dict(h1='Motor full load current: from kW to amps',
  title='How to Calculate Motor Full Load Current: kW to Amps | EngiGrid',
- desc='How to calculate a motor full load current in amps from its shaft kW, voltage, power factor and efficiency, with two worked examples and the cost of forgetting efficiency.',
+ desc='Calculate motor full load current in amps from shaft kW, voltage, power factor and efficiency, with two worked examples.',
  card='Full load amps from shaft kW, voltage, power factor and efficiency, with two examples.',
  body='''<p>A motor nameplate rates the shaft: 15 kW is the mechanical power the motor delivers, not the electrical power it draws. Between the shaft and the supply sit two losses of arithmetic that decide the current. First the motor is not perfectly efficient, so it draws more kW than it delivers. Then it draws reactive current to build its magnetic field, so the supply carries more kVA than kW. Skip either step and the amps you calculate are too small — and cables, breakers and overloads chosen from that number are chosen too small as well. This guide runs the full chain with the same numbers the calculator uses.</p>\n<h2>The formula</h2>\n'''+F('Input power = shaft kW ÷ efficiency   (kW)\nApparent power = input power ÷ power factor   (kVA)\nThree-phase current = input kW × 1000 ÷ (√3 × V × PF)   (A)\nSingle-phase current = input kW × 1000 ÷ (V × PF)   (A)\nLosses = input power − shaft power   (kW)')+'''\n<p>The shaft power is the rated output on the nameplate, in kW. If the nameplate gives horsepower instead, convert first: 1 hp = 0.746 kW, so a 20 hp motor is about 15 kW of shaft power. Efficiency is the nameplate full-load efficiency as a percentage; dividing by it inflates the shaft power to the electrical input, and the difference is the heat the motor rejects. The power factor is also the nameplate full-load value. Voltage is the line voltage for a three-phase motor — 400 V in most of the world — and the √3 belongs there because the three phases share the power. For a single-phase motor there is no √3 and the voltage is the phase voltage, typically 230 V.</p>\n<h2>Worked example</h2>\n<p>A three-phase motor rated 15 kW at 400 V, power factor 0.86, efficiency 91% — the calculator's default example.</p>\n<ul><li>Input power = 15 ÷ 0.91 = 16.48 kW</li><li>Apparent power = 16.48 ÷ 0.86 = 19.17 kVA</li><li>Current = 16.48 × 1000 ÷ (1.732 × 400 × 0.86) = 27.67 A</li><li>Losses = 16.48 − 15 = 1.48 kW of heat</li><li>Shaft power in horsepower = 15 ÷ 0.746 ≈ 20.1 hp</li></ul>\n<p>That is about 1.84 A per shaft kW at this voltage, power factor and efficiency — which is where the workshop rule of roughly 2 A per kW for a 400 V three-phase motor comes from. The rule is only as good as the power factor and efficiency behind it, so treat it as a sanity check on the calculation, not a substitute for it.</p>\n<h2>Second check: a larger motor, and a single-phase one</h2>\n<p>A 55 kW three-phase motor at 400 V, power factor 0.88, efficiency 94%:</p>\n<ul><li>Input power = 55 ÷ 0.94 = 58.51 kW</li><li>Apparent power = 58.51 ÷ 0.88 = 66.49 kVA</li><li>Current = 58.51 × 1000 ÷ (1.732 × 400 × 0.88) = 95.97 A</li><li>Losses = 58.51 − 55 = 3.51 kW</li></ul>\n<p>The bigger motor is more efficient, so each shaft kW costs less current: 95.97 ÷ 55 ≈ 1.74 A/kW, against 1.84 A/kW for the 15 kW motor. Efficiency generally rises with motor size, which is why a single amps-per-kW rule across all sizes misleads at both ends.</p>\n<p>Single-phase removes the √3. A 2.2 kW motor at 230 V, power factor 0.85, efficiency 85%: input = 2.2 ÷ 0.85 = 2.59 kW, and current = 2.59 × 1000 ÷ (230 × 0.85) = 13.24 A. The same 2.2 kW as a three-phase 400 V motor would draw roughly a third of that per line — one reason large motors are three-phase.</p>\n<h2>What efficiency, power factor and voltage change</h2>\n<p>Hold the first example fixed — 15 kW, 400 V — and forget the efficiency, as many quick calculations do: the current comes out 25.18 A instead of 27.67 A. The 2.49 A gap is exactly the 9% the efficiency accounts for, and it is the difference between a cable that runs warm and one that runs hot. Forgetting the power factor is worse: at PF = 1 the same motor appears to draw 23.79 A, nearly 4 A light.</p>\n<p>Vary one input at a time from the base case. Power factor 0.80 instead of 0.86: 29.74 A. Power factor 0.90: 26.44 A. Efficiency 85% instead of 91%: 29.62 A; efficiency 95%: 26.50 A. And if the supply is 380 V rather than 400 V, the same shaft power at the same power factor and efficiency needs 29.12 A — about 5% more, in inverse proportion to the voltage. That last line is why a motor on a sagging supply runs hotter: it pulls more current to do the same work.</p>\n<h2>How to use the result</h2>\n<p>Read the nameplate: shaft kW (or hp), rated voltage, full-load power factor and efficiency. Enter them and read the full load current, the input kW and kVA, and the losses. Use the current as the starting point for cable sizing — then check voltage drop along the run and the installation method, because current alone does not size a cable. Where the nameplate itself prints a full load current, that printed value is the manufacturer's figure for that exact motor; use it for protection settings where your code asks for nameplate current, and use this calculation to check it, to estimate a motor whose plate is unreadable, or to compare candidates before purchase. If your calculated value and the nameplate disagree by more than a few percent, re-check whether you entered shaft kW or input kW, hp or kW, and line or phase voltage.</p>\n<h2>Common mistakes</h2>\n<ul><li>Forgetting efficiency. Shaft kW divided straight into amps understates the current by exactly the efficiency gap — 9% in the first example.</li><li>Entering horsepower as kW. A 20 hp motor is 15 kW at the shaft; entering 20 as kW inflates the current by a third, to about 36.9 A in the first example.</li><li>Using PF = 1. No induction motor runs at unity power factor; the reactive current is real current in the cable.</li><li>Mixing single- and three-phase formulas. The √3 is worth 73% of the answer; check which system the motor is on before choosing the formula.</li><li>Using phase voltage in the three-phase formula. The three-phase formula takes line voltage (400 V), not 230 V.</li><li>Confusing full load current with starting current. Starting current is several times the running current and matters for protection and voltage dip, but it is not what this calculation gives.</li><li>Assuming current scales with load. At half shaft load the current does not halve, because the magnetising current that builds the field is drawn regardless; this calculation is for the full-load point.</li></ul>\n<h2>What this calculation does not cover</h2>\n<p>This is the steady full-load current from nameplate kW, voltage, power factor and efficiency. It does not give starting or locked-rotor current, inrush, or the voltage dip during starting — those come from the motor data sheet and the starting method. It does not set overload or short-circuit protection, which follow your local code and the nameplate current. It does not size the cable: ampacity tables, grouping, ambient temperature and voltage drop still apply. Motors on variable-speed drives draw distorted current and are usually rated by the drive's input current instead. Service factor, altitude and temperature derating, and unbalanced supply all move the real current away from the nameplate arithmetic.</p>\n<p>The numbers above come from the same code as the calculator, so you can check them there. Shaft kW first, divide by efficiency, divide by power factor, mind the √3 — the amps follow.</p>'''),
 ar=dict(h1='تيار المحرك عند الحمل الكامل: من الكيلوواط إلى الأمبير',
@@ -1565,7 +1565,7 @@ ar=dict(h1='تيار المحرك عند الحمل الكامل: من الكي�
 ARTICLES['lighting-lux-lumen-method']=dict(tool='/lighting-lux',
 en=dict(h1='How many luminaires? Lighting by the lumen method',
  title='How to Calculate Lighting: Luminaires Needed for a Target Lux | EngiGrid',
- desc='How to calculate how many luminaires a room needs for a target lux level with the lumen method — utilisation and maintenance factors, two worked examples, and the half-light mistake.',
+ desc='Calculate how many luminaires a room needs for a target lux with the lumen method: utilisation and maintenance factors, two worked examples.',
  card='Luminaires needed for a target lux, with utilisation and maintenance factors and two examples.',
  body='''<p>Counting luminaires by dividing the room area by a rule of thumb, or by watts per square metre, answers the wrong question. Light is bought in lumens and judged in lux — lumens landing on each square metre of the working plane. Between the lumens printed on the box and the lux on the desk sit two factors that quietly halve the result: only part of the light ever reaches the working plane, and the installation gets dirtier and dimmer with time. The lumen method accounts for both. This guide runs it with the same numbers the calculator uses.</p>\n<h2>The formula</h2>\n'''+F('Lumens needed on the plane = target lux × area   (lm)\nUseful lumens per luminaire = luminaire lumens × UF × MF   (lm)\nNumber of luminaires N = lux × area ÷ (lumens × UF × MF), rounded UP\nActual maintained lux = N × lumens × UF × MF ÷ area   (lx)\nPower density = N × watts ÷ area   (W/m²)')+'''\n<p>One lux is one lumen per square metre, so the target lux times the area is the lumens that must arrive on the working plane — the desk height, typically 0.8 m, not the floor. The luminaire's rated lumens are what leaves the fitting, not what arrives. The utilisation factor (UF) is the fraction that reaches the working plane, directly and by reflection; it comes from the manufacturer's table for the room index and the ceiling/wall/floor reflectances, and for ordinary rooms it sits roughly between 0.4 and 0.8. The maintenance factor (MF) is the fraction still there at the end of the maintenance cycle, after lamp lumen depreciation and dirt on the fitting and room surfaces; 0.8 is a common planning value for a clean indoor space, lower where dust is heavy. Multiply the two and a 3,000 lm fitting at UF 0.6 and MF 0.8 delivers 1,440 useful lumens — less than half its label. That is why the count is rounded up, never to the nearest: rounding down leaves the room below target from day one.</p>\n<p>Commonly used maintained targets to start from — always confirm against your local standard: corridors and circulation about 100 lx, storage and warehouses 150–200 lx, classrooms and general offices 300–500 lx, detailed drawing and inspection work 750 lx and up. The target is a maintained value: the average the room must still hold just before relamping or cleaning, not the brighter value it shows on the first day.</p>\n<h2>Worked example</h2>\n<p>A hall 12 m × 8 m lit to 300 lx with 3,000 lm luminaires of 36 W each, UF 0.6, MF 0.8 — the calculator's default example.</p>\n<ul><li>Area = 12 × 8 = 96 m²</li><li>Lumens needed on the plane = 300 × 96 = 28,800 lm</li><li>Useful lumens per luminaire = 3,000 × 0.6 × 0.8 = 1,440 lm</li><li>N = 28,800 ÷ 1,440 = 20 luminaires exactly</li><li>Actual maintained lux = 20 × 1,440 ÷ 96 = 300 lx</li><li>Power density = 20 × 36 ÷ 96 = 7.5 W/m², total load 720 W</li></ul>\n<p>On the first day, before any depreciation, the same 20 fittings give 20 × 3,000 × 0.6 ÷ 96 = 375 lx. The drop from 375 to the maintained 300 is exactly the maintenance factor at work — the room is designed to still meet its target when it is dirty and the lamps have aged, and it will look brighter than target when new. The fitting's efficacy is 3,000 ÷ 36 ≈ 83 lm/W; the same 3,000 lm from a 24 W fitting (125 lm/W) keeps the count at 20 but drops the density to 5.0 W/m² and the load to 480 W — at 2,000 operating hours a year that is 960 kWh instead of 1,440 kWh, a third saved by efficacy alone.</p>\n<h2>Second check: an office, and the layout rounding</h2>\n<p>An office 6 m × 4 m at 500 lx, luminaires of 3,600 lm and 30 W, UF 0.65, MF 0.8:</p>\n<ul><li>Area = 24 m²; lumens needed = 500 × 24 = 12,000 lm</li><li>Useful lumens per luminaire = 3,600 × 0.65 × 0.8 = 1,872 lm</li><li>N = 12,000 ÷ 1,872 = 6.41 → 7 luminaires</li><li>Actual maintained lux = 7 × 1,872 ÷ 24 = 546 lx</li><li>Power density = 7 × 30 ÷ 24 = 8.75 W/m², total 210 W</li></ul>\n<p>Seven fittings do not lay out on a ceiling grid. A regular 2 × 4 arrangement takes 8, and the room then holds 8 × 1,872 ÷ 24 = 624 lx at 10.0 W/m². That step — calculate the minimum, then round to a symmetric layout and re-check the actual lux — is part of the method, not an afterthought: the lumen method gives an average, and an even grid is what makes the average believable across the room. When you round the layout up, re-run the numbers with the installed count, because the actual lux and the energy bill both move.</p>\n<h2>What UF, MF and the target change</h2>\n<p>Hold the hall fixed — 96 m², 300 lx, 3,000 lm fittings — and vary one input at a time. A dirtier space at MF 0.7: each fitting delivers 1,260 useful lumens, so N rises to 23 and the density to 8.63 W/m². A darker room or a narrower-beam fitting at UF 0.5: N = 24, density 9.0 W/m². A brighter room at UF 0.7: N falls to 18, the actual lux is 315, density 6.75 W/m². Raising the target to 500 lx in the same hall: N = 34, actual 510 lx, density 12.75 W/m² — two thirds more light costs two thirds more fittings, because lux is linear in lumens.</p>\n<p>The expensive mistake is ignoring the two factors altogether. Divide the lumens needed by the box lumens — 28,800 ÷ 3,000 = 9.6 → 10 fittings — and the room actually holds 10 × 1,440 ÷ 96 = 150 lx maintained: half the target, with the fittings already bought and wired. UF and MF together removed 52% of the light before it ever reached a desk. Any method that skips them is not approximate; it is wrong by a factor of two.</p>\n<h2>How to use the result</h2>\n<p>Measure the room, choose the maintained target for the task, and take the luminaire's rated lumens and watts from its data sheet. Get UF from the manufacturer's utilisation table using the room index, RI = L × W ÷ (Hm × (L + W)), where Hm is the mounting height above the working plane — for the 12 × 8 m hall with fittings 2.2 m above the desks, RI = 96 ÷ (2.2 × 20) ≈ 2.18 — together with the surface reflectances. Choose MF for the environment and cleaning regime. Enter them, read the count, then arrange that count (or the next symmetric number) on a grid, keeping the spacing within the fitting's spacing-to-height limit from its data sheet, and re-check the actual lux and W/m² with the installed count. The W/m² figure is your sanity check against energy expectations for the building type, and the total watts feed the lighting load on the distribution board.</p>\n<h2>Common mistakes</h2>\n<ul><li>Dividing by box lumens only. Skipping UF × MF halves the delivered light — 150 lx instead of 300 in the worked example.</li><li>Designing to initial lux. The target is maintained; a room that measures 300 lx on day one falls below it as lamps age and dirt builds.</li><li>Using watts as a proxy for light. Two 36 W fittings can differ by 50% in lumens; the lumen method works in lumens, and watts only enter the density and energy check.</li><li>Rounding the count down or to the nearest. The formula gives a minimum; rounding down guarantees a room below target.</li><li>Guessing UF without the room index and reflectances. UF is a property of the fitting in this room, not of the fitting alone; dark walls and a tall narrow room pull it down.</li><li>Forgetting the layout step. An odd calculated count becomes the next symmetric grid, and the actual lux must be re-checked with the installed number.</li><li>Treating the average as the whole story. The lumen method gives average illuminance only; uniformity, glare and shadows depend on spacing, beam and layout.</li></ul>\n<h2>What this calculation does not cover</h2>\n<p>The lumen method gives the average maintained illuminance over the working plane for a regular array in a rectangular room. It does not give uniformity (the min-to-average ratio), glare ratings, vertical illuminance on walls or racking, daylight contribution, or emergency-lighting levels — those need the fitting's photometric file and a point-by-point or software calculation, and your local standard's limits. It assumes the UF table matches the actual reflectances and that fittings are mounted as the table assumes; indirect, wall-washing and very high-bay schemes need their own treatment. Street and area lighting is a different discipline again, judged on road luminance and spacing rather than room lux. Within its scope, though, the method is exact arithmetic: target times area, divided by what each fitting truly delivers.</p>\n<p>The numbers above come from the same code as the calculator, so you can check them there. Lumens needed, useful lumens per fitting, round up, then check the layout — the lux follows.</p>'''),
 ar=dict(h1='كم وحدة إضاءة تحتاج؟ الإضاءة بطريقة اللومن',
@@ -1577,7 +1577,7 @@ ar=dict(h1='كم وحدة إضاءة تحتاج؟ الإضاءة بطريقة ا
 ARTICLES['fan-laws-speed-power']=dict(tool='/fan-laws',
 en=dict(h1='Fan laws: why 20% more speed costs 73% more power',
  title='Fan Laws: Flow, Pressure and Power When Fan Speed Changes | EngiGrid',
- desc='The fan laws (affinity laws) with two worked examples: flow follows speed, pressure its square, power its cube — plus the motor-overload check and when the cube law overstates savings.',
+ desc='The fan laws (affinity laws) with two worked examples: flow follows speed, pressure its square, power its cube, plus the motor-overload check.',
  card='Flow, pressure and power at a new fan speed, with the cube law and two worked examples.',
  body='''<p>Change a fan's speed by a fifth and its power does not change by a fifth — it changes by almost three quarters. That single fact explains both why variable-speed drives save so much energy and why a casually changed pulley can overload a motor. The fan laws (affinity laws) predict the new operating point of the same fan at a new speed, and this guide runs them with the same numbers the calculator uses.</p>
 <h2>The formula</h2>
@@ -1633,7 +1633,7 @@ ar=dict(h1='قوانين المروحة: لماذا تكلّف زيادة الس
 ARTICLES['conduit-fill-how-many-wires']=dict(tool='/conduit-fill',
 en=dict(h1='Conduit fill: how many wires fit, and how full is too full?',
  title='Conduit Fill Calculator Guide: Fill Percentage and Maximum Wires | EngiGrid',
- desc='How to calculate conduit fill percentage from conduit internal diameter and insulated conductor diameter, with worked examples showing why six wires fit a 25 conduit easily but sit at the limit in a 20.',
+ desc='Calculate conduit fill percentage from conduit and conductor diameters: why six wires fit a 25 conduit easily but sit at the limit in a 20.',
  card='Fill percentage and maximum conductor count from internal diameter and wire diameter, with two examples.',
  body='''<p>Conduit fill is an area ratio, not a diameter ratio. A conduit size is a nominal outside size; what decides how many wires fit is the internal diameter, and what each wire takes is the area of its insulated outside diameter — insulation included. Compare diameters and you understate the crowding; compare the copper cross-section printed on the cable and you understate it fivefold. This guide runs the area method with the same numbers the calculator uses.</p>
 <h2>The formula</h2>
@@ -1660,7 +1660,7 @@ en=dict(h1='Conduit fill: how many wires fit, and how full is too full?',
 <p>The numbers above come from the same code as the calculator, so you can check them there. Internal diameter squared, insulated diameter squared, areas compared, maximum rounded down — the fit follows.</p>'''),
 ar=dict(h1='امتلاء الماسورة: كم سلكاً تتسع، ومتى تصبح ممتلئة أكثر من اللازم؟',
  title='دليل حساب امتلاء الماسورة الكهربائية: النسبة والعدد الأقصى للأسلاك | EngiGrid',
- desc='كيف تحسب نسبة امتلاء الماسورة الكهربائية من قطرها الداخلي وقطر الموصل المعزول، مع أمثلة محلولة تبين لماذا تتسع ماسورة 25 لستة أسلاك بسهولة بينما تقف عند الحد في ماسورة 20.',
+ desc='احسب نسبة امتلاء الماسورة الكهربائية من قطرها الداخلي وقطر الموصل المعزول: لماذا تتسع ماسورة 25 لستة أسلاك بينما تقف عند الحد في 20.',
  card='نسبة الامتلاء والعدد الأقصى للموصلات من القطر الداخلي وقطر السلك، مع مثالين.',
  body='''<p>امتلاء الماسورة نسبة مساحات، لا نسبة أقطار. مقاس الماسورة مقاس خارجي اسمي؛ وما يقرر كم سلكاً تتسع هو قطرها الداخلي، وما يأخذه كل سلك هو مساحة قطره الخارجي المعزول — العزل مشمولاً. قارن الأقطار وستقلل الازدحام؛ وقارن مقطع النحاس المطبوع على الكابل وستقلله خمسة أضعاف. هذا الدليل يمشي بطريقة المساحات بنفس أرقام الحاسبة.</p>
 <h2>المعادلة</h2>
@@ -1689,7 +1689,7 @@ ar=dict(h1='امتلاء الماسورة: كم سلكاً تتسع، ومتى �
 ARTICLES['earthing-conductor-size']=dict(tool='/earthing-conductor',
 en=dict(h1='Earthing conductor size: how big must the protective earth be?',
  title='Earthing Conductor Size Guide: IEC 60364 Table and Worked Examples | EngiGrid',
- desc='How to size a protective earthing conductor from the phase conductor with the IEC 60364-5-54 table, why a 95 mm² phase needs a 50 mm² earth, and when the adiabatic fault check overrules the table.',
+ desc='Size a protective earthing conductor with the IEC 60364-5-54 table: why a 95 mm² phase needs a 50 mm² earth, and the adiabatic fault check.',
  card='The IEC table in three bands, standard-size rounding, and the adiabatic check, with worked examples.',
  body='''<p>The protective earth conductor carries current only when something has already gone wrong — but in that moment it carries the full fault current, and it must survive until the protective device disconnects. Sizing it "about half the phase" is right only in one band. IEC 60364-5-54 gives a three-band table for copper conductors of the same material and insulation as the phase, and this guide runs it with the same numbers the calculator uses, then shows the second check that can overrule it.</p>
 <h2>The table</h2>
@@ -1861,7 +1861,7 @@ ar=dict(h1='كيف تحجّم نظاماً شمسياً منفصلاً عن ال
 ARTICLES['air-changes-per-hour-ach']=dict(tool='/air-changes',
 en=dict(h1='How to calculate air changes per hour (ACH) for a room',
  title='Air Changes per Hour (ACH): Flow, Volume and Worked Examples | EngiGrid',
- desc='ACH from room volume and air flow, the flow a target ACH needs, minutes per air change, and why ACH hides occupancy — with worked examples for an office, a kitchen and a bathroom.',
+ desc='ACH from room volume and air flow, flow for a target ACH, minutes per air change, and why ACH hides occupancy, with worked examples.',
  card='ACH from volume and flow, the flow a target needs, and why the same ACH can serve very different occupancy.',
  body='''<p>Air changes per hour answers one narrow question: how many times per hour does the ventilation flow pass a volume equal to the room volume? It is a ratio of flow to volume, nothing more. Used that way it is exact and useful. Used as a comfort or fresh-air guarantee, it misleads — the examples below show both sides, with the same formulas the calculator uses.</p>
 <h2>The steps</h2>
@@ -1923,7 +1923,7 @@ ar=dict(h1='كيف تحسب تبديلات الهواء في الساعة (ACH) 
 ARTICLES['bearing-rating-life-l10']=dict(tool='/bearing-life',
 en=dict(h1='How to calculate bearing rating life (L10)',
  title='Bearing Rating Life L10: C, P, Speed and Worked Examples | EngiGrid',
- desc='Bearing L10 life from dynamic capacity C, equivalent load P and speed: million revolutions, hours, the capacity a target life needs, and why 10% more load costs 25% of the life.',
+ desc='Bearing L10 life from dynamic capacity C, equivalent load P and speed: million revolutions, hours, and why 10% more load costs 25% of life.',
  card='L10 life from C, P and speed, the capacity a 20,000-hour target needs, and the cube law behind load sensitivity.',
  body='''<p>Bearing rating life L10 answers a statistical question: how long will a bearing run before fatigue failure becomes likely? L10 is the life that 90% of a large group of identical bearings reach or exceed under the same conditions — which also means 10% are expected to fail before it. It is not a guarantee and not an average. What makes the calculation unforgiving is the cube law: life depends on the cube of the capacity-to-load ratio, so small load changes move the answer a long way. The examples below use the same formulas as the calculator.</p>
 <h2>The steps</h2>
@@ -1954,7 +1954,7 @@ C needed = P x (60 x n x h / 10^6)^(1/3)   kN""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. C sets the ceiling, P spends it by the cube, and speed decides how fast the hours run out.</p>'''),
 ar=dict(h1='كيف تحسب عمر الرولمان الأساسي L10',
  title='عمر الرولمان L10: السعة والحمل والسرعة وأمثلة محلولة | EngiGrid',
- desc='حساب عمر الرولمان الأساسي L10 من السعة الديناميكية C والحمل المكافئ P والسرعة: ملايين الدورات والساعات، والسعة التي يحتاجها عمر مستهدف، ولماذا يكلّف حمل أكبر بـ10% ربع العمر.',
+ desc='عمر الرولمان الأساسي L10 من السعة الديناميكية C والحمل المكافئ P والسرعة: ملايين الدورات والساعات، ولماذا حمل أكبر بـ10% يكلّف ربع العمر.',
  card='عمر L10 من C وP والسرعة، والسعة التي يحتاجها هدف 20,000 ساعة، وقانون التكعيب خلف حساسية الحمل.',
  body='''<p>عمر الرولمان الأساسي L10 يجيب عن سؤال إحصائي: كم يعمل الرولمان (المحمل) قبل أن يصبح فشل التعب مرجحاً؟ L10 هو العمر الذي تصل إليه أو تتجاوزه 90% من مجموعة كبيرة من الرولمانات المتطابقة في نفس الظروف — ما يعني أيضاً أن 10% يُتوقع أن تفشل قبله. هو ليس ضماناً وليس متوسطاً. وما يجعل الحساب قاسياً هو قانون التكعيب: العمر يعتمد على مكعب نسبة السعة إلى الحمل، فتغييرات صغيرة في الحمل تحرّك الجواب كثيراً. والأمثلة أدناه بنفس معادلات الحاسبة.</p>
 <h2>الخطوات</h2>
@@ -1987,7 +1987,7 @@ C needed = P x (60 x n x h / 10^6)^(1/3)   kN""")+'''
 ARTICLES['wind-turbine-power-calculation']=dict(tool='/wind-power',
 en=dict(h1='How to calculate wind turbine power',
  title='Wind Turbine Power Calculation: Rotor, Wind Speed and Cp | EngiGrid',
- desc='Calculate wind turbine output from rotor diameter, wind speed, air density and power coefficient: swept area, power in the wind, cube-law sensitivity, the Betz limit and rotor size for a target kW.',
+ desc='Calculate wind turbine output from rotor diameter, wind speed, air density and power coefficient: swept area, cube law, Betz limit and rotor sizing.',
  card='Rotor area, power in the wind and turbine output, why 6 m/s beats 4.5 m/s by 2.37×, and the diameter a 5 kW target needs.',
  body='''<p>A wind turbine does not deliver its nameplate power in every wind. At a stated wind speed, the output is set by four things: the rotor diameter, the wind speed at hub height, the air density, and the power coefficient Cp — the fraction of the wind's power the rotor actually captures. The wind speed dominates because power rises with its cube, while the rotor diameter works through the swept area, so it rises with the square. The examples below use the same formula as the calculator.</p>
 <h2>The steps</h2>
@@ -2021,7 +2021,7 @@ D needed = sqrt(4 x A / pi)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Area sets the stage, Cp takes its fraction, and the wind speed — cubed — decides the result.</p>'''),
 ar=dict(h1='كيف تحسب قدرة توربين الريح',
  title='حساب قدرة توربين الريح: الدوّار وسرعة الريح ومعامل القدرة | EngiGrid',
- desc='احسب خروج توربين الريح من قطر الدوّار وسرعة الريح وكثافة الهواء ومعامل القدرة: المساحة الممسوحة، القدرة في الريح، حساسية قانون التكعيب، حد بيتز، وقطر الدوّار اللازم لقدرة مستهدفة.',
+ desc='احسب خروج توربين الريح من قطر الدوّار وسرعة الريح وكثافة الهواء ومعامل القدرة: المساحة الممسوحة وقانون التكعيب وحد بيتز وقطر الدوّار لقدرة مستهدفة.',
  card='مساحة الدوّار والقدرة في الريح وخروج التوربين، ولماذا تتفوق 6 م/ث على 4.5 م/ث بـ2.37 ضعف، والقطر الذي يحتاجه هدف 5 kW.',
  body='''<p>توربين الريح لا يعطي قدرته الاسمية في كل ريح. عند سرعة ريح محددة يتحدد الخروج بأربعة أشياء: قطر الدوّار، وسرعة الريح عند ارتفاع المحور، وكثافة الهواء، ومعامل القدرة Cp — أي كسر قدرة الريح الذي يلتقطه الدوّار فعلاً. وسرعة الريح هي المهيمنة لأن القدرة ترتفع بمكعبها، بينما يعمل قطر الدوّار عبر المساحة الممسوحة فيرتفع بمربعه. والأمثلة أدناه بنفس معادلة الحاسبة.</p>
 <h2>الخطوات</h2>
@@ -2057,7 +2057,7 @@ D needed = sqrt(4 x A / pi)""")+'''
 ARTICLES['boiler-fuel-consumption']=dict(tool='/boiler-fuel',
 en=dict(h1='How to calculate boiler fuel consumption from steam flow',
  title='Boiler Fuel Consumption: Steam Flow, Enthalpy and Efficiency | EngiGrid',
- desc='Calculate boiler heat output and gas or diesel fuel flow from steam flow, feedwater temperature, steam enthalpy and efficiency: worked examples, efficiency and condensate-return sensitivity, and the reverse check from fuel to steam.',
+ desc='Calculate boiler heat output and gas or diesel fuel flow from steam flow, feedwater temperature, enthalpy and efficiency, with worked examples.',
  card='1,000 kg/h of steam needs 86.7 m³/h of gas at 85% efficiency — and hot condensate return cuts that by 9.6%.',
  body='''<p>A boiler does not burn fuel to make steam from nothing. It burns fuel to raise feedwater from the temperature it arrives at to steam at the boiler pressure, and it loses a fraction of that fuel energy up the stack and through the casing on the way. Boiler fuel consumption is therefore set by three things: how much steam you make, how much enthalpy each kilogram of that steam carries above the feedwater, and how efficiently the boiler turns fuel into that enthalpy rise. The examples below use the same formula as the calculator.</p>
 <h2>The steps</h2>
@@ -2089,7 +2089,7 @@ Fuel (m3/h) = Fuel (kW) x 3600 / calorific value (kJ/m3)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Steam flow sets the size, the enthalpy rise sets the heat, and efficiency decides how much of your fuel bill was ever steam at all.</p>'''),
 ar=dict(h1='كيف تحسب استهلاك وقود المرجل من تدفق البخار',
  title='استهلاك وقود المرجل: تدفق البخار والإنثالبي والكفاءة | EngiGrid',
- desc='احسب القدرة الحرارية للمرجل وتدفق وقود الغاز أو الديزل من تدفق البخار وحرارة ماء التغذية وإنثالبي البخار والكفاءة: أمثلة محلولة، وحساسية الكفاءة وإرجاع المكثفات، والفحص العكسي من الوقود إلى البخار.',
+ desc='احسب القدرة الحرارية للمرجل وتدفق وقود الغاز أو الديزل من تدفق البخار وحرارة ماء التغذية والإنثالبي والكفاءة، مع أمثلة محلولة.',
  card='بخار 1,000 كغ/سا يحتاج 86.7 m³/سا غاز عند كفاءة 85% — وإرجاع المكثفات ساخنة يخفّضه 9.6%.',
  body='''<p>المرجل لا يحرق الوقود ليصنع البخار من لا شيء. إنه يحرق الوقود ليرفع ماء التغذية من الحرارة التي يصل بها إلى بخار عند ضغط المرجل، ويخسر كسراً من طاقة ذلك الوقود عبر المدخنة والغلاف في الطريق. لذلك يتحدد استهلاك وقود المرجل بثلاثة أشياء: كم بخاراً تصنع، وكم إنثالبي يحمل كل كيلوغرام من ذلك البخار فوق ماء التغذية، وبأي كفاءة يحوّل المرجل الوقود إلى ذلك الارتفاع في الإنثالبي. والأمثلة أدناه بنفس معادلة الحاسبة.</p>
 <h2>الخطوات</h2>
@@ -2123,7 +2123,7 @@ Fuel (m3/h) = Fuel (kW) x 3600 / calorific value (kJ/m3)""")+'''
 ARTICLES['belt-drive-pulleys-belt-length']=dict(tool='/belt-drive',
 en=dict(h1='How to calculate a V-belt drive: pulleys, belt speed and belt length',
  title='V-Belt Drive Calculation: Pulley Ratio, Belt Speed and Length | EngiGrid',
- desc='Size a V-belt drive step by step: design power with the service factor, standard pulley diameters, the actual driven speed after standard rounding, belt speed, belt length and arc of contact — with worked examples, centre-distance sensitivity and common mistakes.',
+ desc='Size a V-belt drive: design power with service factor, standard pulleys, actual driven speed, belt speed, length and arc of contact, with worked examples.',
  card='7.5 kW at 1450 to 580 rpm needs 160/400 mm pulleys and a 2,103.6 mm belt — but standard pulley rounding can move your driven speed by 3%.',
  body='''<p>A V-belt drive is sized in two passes. First the geometry: the speed ratio fixes the pulley diameters, the small pulley and the driver speed fix the belt speed, and the centre distance fixes the belt length and the arc of contact. Then the power pass: the motor power, inflated by a service factor for the driven machine, is checked against the belt maker's rating tables. The calculator does the geometry pass and returns the design power for the rating pass. The examples below use the same code as the calculator, so every number can be checked there.</p>
 <h2>The steps</h2>
@@ -2158,7 +2158,7 @@ Belt pull F (N) = 1000 x P (kW) / v (m/s)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. The ratio sets the pulleys, the standard sizes set the true speed, and the centre distance sets the belt you order.</p>'''),
 ar=dict(h1='كيف تحسب نقل الحركة بالسيور: البكرات وسرعة السير وطوله',
  title='حساب نقل الحركة بالسيور: نسبة البكرات وسرعة السير وطوله | EngiGrid',
- desc='صمّم نقل حركة بسير V خطوة بخطوة: قدرة التصميم مع معامل الخدمة، أقطار البكرات القياسية، السرعة الفعلية للمدفوع بعد تقريب المقاسات القياسية، سرعة السير وطوله وزاوية التلامس — مع أمثلة محلولة وحساسية المسافة المركزية والأخطاء الشائعة.',
+ desc='صمّم نقل حركة بسير V: قدرة التصميم مع معامل الخدمة، البكرات القياسية، السرعة الفعلية، سرعة السير وطوله وزاوية التلامس، مع أمثلة محلولة.',
  card='محرك 7.5 kW من 1450 إلى 580 لفة/د يحتاج بكرات 160/400 مم وسيراً طوله 2,103.6 مم — لكن تقريب البكرات القياسية قد يحرّك سرعة المدفوع 3%.',
  body='''<p>يُحسب نقل الحركة بالسير على مرحلتين. أولاً الهندسة: نسبة السرعة تثبّت أقطار البكرات، والبكرة الصغيرة مع سرعة القائد تثبّتان سرعة السير، والمسافة المركزية تثبّت طول السير وزاوية التلامس. ثم مرحلة القدرة: قدرة المحرك مضخّمة بمعامل خدمة للآلة المدفوعة، وتُفحص مقابل جداول تصنيف صانع السيور. الحاسبة تنفّذ مرحلة الهندسة وتعيد قدرة التصميم لمرحلة التصنيف. الأمثلة التالية تستعمل نفس كود الحاسبة، فكل رقم يمكن التحقق منه هناك.</p>
 <h2>الخطوات</h2>
@@ -2195,7 +2195,7 @@ Belt pull F (N) = 1000 x P (kW) / v (m/s)""")+'''
 ARTICLES['chain-drive-sprockets-chain-length']=dict(tool='/chain-drive',
 en=dict(h1='How to calculate a roller chain drive: sprockets, chain speed and links',
  title='Roller Chain Drive Calculation: Sprocket Teeth, Chain Speed and Length | EngiGrid',
- desc='Size a roller chain drive step by step: speed ratio, sprocket teeth, the actual driven speed after tooth rounding, chain speed, chain pull, link count and the centre distance that fits — with worked examples, pitch comparison and common mistakes.',
+ desc='Size a roller chain drive: speed ratio, sprocket teeth, actual driven speed, chain speed and pull, link count and centre distance, with worked examples.',
  card='5.5 kW at 900 to 300 rpm with a 15.875 mm chain needs 19/57 sprockets and 120 links at a 644 mm centre — and rounding the links down would leave the chain too short.',
  body='''<p>A roller chain drive is sized in two passes, like a belt drive. First the geometry: the speed ratio fixes the sprocket teeth, the driver teeth and speed fix the chain speed, and the centre distance fixes the number of links. Then the rating pass: the chain pull, checked against the chain maker's power rating tables with a service factor, decides the chain size. The calculator does the geometry pass and returns the pull for the rating pass. One difference from a belt matters throughout: a chain engages positively, so there is no slip and the average ratio is exactly the teeth ratio — but the teeth count is an integer, so rounding the driven teeth moves the driven speed a little, and the chain's speed rises and falls slightly as each link seats. The examples below use the same code as the calculator, so every number can be checked there.</p>
 <h2>The steps</h2>
@@ -2234,7 +2234,7 @@ Chordal speed variation = 1 - cos(180 deg / z1)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. The teeth set the ratio, the rounding sets the true speed, and the links — rounded up — set the centre you build.</p>'''),
 ar=dict(h1='كيف تحسب نقل الحركة بالسلسلة: التروس وسرعة السلسلة وعدد الوصلات',
  title='حساب نقل الحركة بالسلسلة: أسنان التروس وسرعة السلسلة وطولها | EngiGrid',
- desc='صمّم نقل حركة بسلسلة أسطوانية خطوة بخطوة: نسبة السرعة، أسنان التروس، السرعة الفعلية للمدفوع بعد تقريب الأسنان، سرعة السلسلة وشدها، عدد الوصلات والمسافة المركزية المناسبة — مع أمثلة محلولة ومقارنة الخطوات والأخطاء الشائعة.',
+ desc='صمّم نقل حركة بسلسلة أسطوانية: نسبة السرعة، أسنان التروس، السرعة الفعلية، سرعة السلسلة وشدها، عدد الوصلات والمسافة المركزية، مع أمثلة محلولة.',
  card='محرك 5.5 kW من 900 إلى 300 لفة/د بسلسلة 15.875 مم يحتاج تروس 19/57 و120 وصلة عند مسافة مركزية 644 مم — وتقريب الوصلات للأسفل يجعل السلسلة أقصر من أن تركب.',
  body='''<p>يُحسب نقل الحركة بالسلسلة على مرحلتين، مثل النقل بالسير. أولاً الهندسة: نسبة السرعة تثبّت أسنان التروس، وأسنان القائد مع سرعته تثبّتان سرعة السلسلة، والمسافة المركزية تثبّت عدد الوصلات. ثم مرحلة التصنيف: شد السلسلة، مفحوصاً مقابل جداول قدرة صانع السلاسل مع معامل خدمة، يقرر مقاس السلسلة. الحاسبة تنفّذ مرحلة الهندسة وتعيد الشد لمرحلة التصنيف. وفرق واحد عن السير يهم طوال الطريق: السلسلة تعشّق إيجابياً، فلا انزلاق والنسبة المتوسطة هي نسبة الأسنان تماماً — لكن عدد الأسنان عدد صحيح، فتقريب أسنان المدفوع يحرّك سرعته قليلاً، وسرعة السلسلة ترتفع وتنخفض قليلاً مع استقرار كل وصلة. الأمثلة التالية تستعمل نفس كود الحاسبة، فكل رقم يمكن التحقق منه هناك.</p>
 <h2>الخطوات</h2>
@@ -2275,7 +2275,7 @@ Chordal speed variation = 1 - cos(180 deg / z1)""")+'''
 ARTICLES['lmtd-heat-exchanger']=dict(tool='/lmtd',
 en=dict(h1='How to calculate LMTD: log mean temperature difference for heat exchangers',
  title='LMTD Calculation: Log Mean Temperature Difference, Counter vs Parallel Flow | EngiGrid',
- desc='Calculate the log mean temperature difference step by step: counter-flow and parallel-flow end differences, worked examples with a heat-balance and area check, the arithmetic-mean trap, temperature cross, and common mistakes.',
+ desc='Calculate log mean temperature difference (LMTD) for counter-flow and parallel-flow exchangers, with worked examples, temperature cross and common mistakes.',
  card='Hot 90→60 °C against cold 20→45 °C: counter flow gives an LMTD of 42.45 K, parallel only 35.70 K — 18.9% more area for the same duty. The arithmetic mean (42.5 K) hides the difference.',
  body='''<p>Every heat exchanger calculation starts from Q = U × A × F × LMTD. The duty Q comes from the process, the overall coefficient U from the fluids and geometry, F corrects for the flow arrangement — and the LMTD, the log mean temperature difference, is the average temperature gap that actually drives the heat across the wall. It is not the arithmetic average of the two end differences: the gap between the streams changes along the exchanger, and heat transfer follows the logarithmic mean. Using the arithmetic mean overstates the driving force and undersizes the exchanger, sometimes by a fifth. The examples below use the same code as the calculator, so every number can be checked there.</p>
 <h2>The steps</h2>
@@ -2308,7 +2308,7 @@ Area: A = Q / (U x F x LMTD)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Pair the ends by the arrangement, take the logarithm, and the mean difference you design with is the one the exchanger will actually feel.</p>'''),
 ar=dict(h1='كيف تحسب LMTD: فرق الحرارة الوسطي اللوغاريتمي لمبادلات الحرارة',
  title='حساب LMTD: فرق الحرارة الوسطي اللوغاريتمي، التيار المعاكس مقابل المتوازي | EngiGrid',
- desc='احسب فرق الحرارة الوسطي اللوغاريتمي خطوة بخطوة: فروق الأطراف للتيار المعاكس والمتوازي، أمثلة محلولة مع فحص التوازن الحراري والمساحة، فخ المتوسط الحسابي، عبور الحرارة، والأخطاء الشائعة.',
+ desc='احسب فرق الحرارة الوسطي اللوغاريتمي للتيار المعاكس والمتوازي، مع أمثلة محلولة وفحص التوازن الحراري وفخ المتوسط الحسابي وعبور الحرارة.',
  card='ساخن 90←60 °C مقابل بارد 20←45 °C: التيار المعاكس يعطي LMTD قدره 42.45 K والمتوازي 35.70 K فقط — مساحة أكبر بـ18.9% لنفس الحمل. والمتوسط الحسابي (42.5 K) يخفي الفرق.',
  body='''<p>كل حساب لمبادل حراري يبدأ من Q = U × A × F × LMTD. الحمل Q يأتي من العملية، ومعامل الانتقال الكلي U من الموائع والهندسة، وF يصحّح لترتيب التيار — وLMTD، فرق الحرارة الوسطي اللوغاريتمي، هو متوسط فجوة الحرارة الذي يقود الحرارة فعلاً عبر الجدار. هو ليس المتوسط الحسابي لفرقي الطرفين: الفجوة بين التيارين تتغير على طول المبادل، وانتقال الحرارة يتبع الوسط اللوغاريتمي. استعمال المتوسط الحسابي يبالغ في القوة القائدة ويصغّر المبادل، أحياناً بمقدار الخمس. الأمثلة التالية تستعمل نفس كود الحاسبة، فكل رقم يمكن التحقق منه هناك.</p>
 <h2>الخطوات</h2>
@@ -2343,7 +2343,7 @@ Area: A = Q / (U x F x LMTD)""")+'''
 ARTICLES['thermal-expansion-length-change']=dict(tool='/thermal-expansion',
 en=dict(h1='Thermal expansion: how much a member grows with temperature',
  title='Thermal Expansion Calculation: Length Change, Joints and Restrained Stress | EngiGrid',
- desc='Calculate thermal expansion step by step: change in length from length, temperature change and coefficient, with worked examples for steel, aluminium and concrete, differential movement, installation temperature, and common mistakes.',
+ desc='Calculate thermal expansion: length change from length, temperature change and coefficient, with steel, aluminium and concrete examples and common mistakes.',
  card='A 20 m steel member at ΔT 40 °C moves 9.60 mm; the same length in aluminium moves 18.40 mm. Sizing the joint from the steel number alone leaves the aluminium 8.80 mm short.',
  body='''<p>A member does not need to be loaded to move. Warm it and it grows; cool it and it shrinks — by millimetres that are small on paper and large enough to crack a fixing, bow a panel or close a joint that was sized by eye. Thermal expansion is one of the simplest calculations in engineering, and one of the most often skipped: three numbers multiplied together. The work is not the multiplication; it is choosing the right temperature change, the right coefficient, and the right reference point — the temperature at which the member was installed. The examples below use the same code as the calculator, so every number can be checked there.</p>
 <h2>The steps</h2>
@@ -2384,7 +2384,7 @@ Fully restrained stress (hand check only): sigma = E x alpha x dT""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Multiply α × L × ΔT, do it for the coldest case as well as the hottest, and give the millimetres somewhere deliberate to go.</p>'''),
 ar=dict(h1='التمدد الحراري: كم يطول العنصر مع الحرارة',
  title='حساب التمدد الحراري: تغير الطول والوصلات وإجهاد التقييد | EngiGrid',
- desc='احسب التمدد الحراري خطوة بخطوة: تغير الطول من الطول وتغير الحرارة والمعامل، مع أمثلة محلولة للفولاذ والألمنيوم والخرسانة، والحركة التفاضلية، وحرارة التركيب، والأخطاء الشائعة.',
+ desc='احسب التمدد الحراري: تغير الطول من الطول وتغير الحرارة والمعامل، مع أمثلة للفولاذ والألمنيوم والخرسانة والحركة التفاضلية والأخطاء الشائعة.',
  card='عنصر فولاذي 20 م عند ΔT ‏40 °C يتحرك 9.60 مم؛ ونفس الطول بالألمنيوم يتحرك 18.40 مم. تحجيم الوصلة من رقم الفولاذ وحده يترك الألمنيوم ناقصاً 8.80 مم.',
  body='''<p>لا يحتاج العنصر إلى حمل كي يتحرك. سخّنه فيطول، وبرّده فيقصر — بمليمترات صغيرة على الورق وكبيرة بما يكفي لتشقيق تثبيت أو تقويس لوح أو إغلاق وصلة حُجّمت بالنظر. التمدد الحراري من أبسط الحسابات الهندسية، ومن أكثرها تخطياً: ثلاثة أرقام تُضرب ببعضها. العمل ليس في الضرب، بل في اختيار تغير الحرارة الصحيح، والمعامل الصحيح، ونقطة المرجع الصحيحة — حرارة تركيب العنصر. الأمثلة التالية تستعمل نفس كود الحاسبة، فكل رقم يمكن التحقق منه هناك.</p>
 <h2>الخطوات</h2>
@@ -2427,7 +2427,7 @@ Fully restrained stress (hand check only): sigma = E x alpha x dT""")+'''
 ARTICLES['runoff-volume-peak-flow']=dict(tool='/runoff',
 en=dict(h1='Runoff volume and peak flow: the rational method, step by step',
  title='Runoff Calculation: Volume and Peak Flow from Area, Rainfall and Coefficient | EngiGrid',
- desc='Calculate runoff step by step: runoff volume and peak flow from catchment area, rainfall depth, duration and runoff coefficient, with worked examples, a coefficient table, the duration effect, and common mistakes.',
+ desc='Calculate runoff volume and peak flow from catchment area, rainfall depth, duration and runoff coefficient, with worked examples and a coefficient table.',
  card='The same 30 mm of rain on 2 ha gives 360 m³ of runoff either way — but the peak flow doubles from 0.100 to 0.200 m³/s when the storm lasts 30 minutes instead of an hour. Volume sizes the tank; peak sizes the pipe.',
  body='''<p>Rain falling on a site asks two different questions, and mixing them up is how drains flood and detention tanks come out the wrong size. The first question is <em>how much water</em> — the runoff volume, in cubic metres, which sizes a soakaway, a detention tank or a pond. The second is <em>how fast</em> — the peak flow, in cubic metres per second, which sizes the pipe, channel or culvert that has to carry the worst minute of the storm. The rational method answers both from four inputs: the catchment area, the rainfall depth, the storm duration, and the runoff coefficient of the surface. The examples below use the same code as the calculator, so every number can be checked there.</p>
 <h2>The steps</h2>
@@ -2456,7 +2456,7 @@ Weighted C = (C1 x A1 + C2 x A2 + ...) / total area""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Fix the area, the storm and the surface honestly, and read the volume for storage and the peak for conveyance — never one in place of the other.</p>'''),
 ar=dict(h1='حجم الجريان والتصريف الأقصى: الطريقة العقلانية خطوة بخطوة',
  title='حساب الجريان السطحي: الحجم والتصريف الأقصى من المساحة والمطر والمعامل | EngiGrid',
- desc='احسب الجريان السطحي خطوة بخطوة: حجم الجريان والتصريف الأقصى من مساحة حوض التصريف وعمق المطر ومدته ومعامل الجريان، مع أمثلة محلولة وجدول معاملات وأثر المدة والأخطاء الشائعة.',
+ desc='احسب الجريان السطحي: حجم الجريان والتصريف الأقصى من مساحة الحوض وعمق المطر ومدته ومعامل الجريان، مع أمثلة محلولة وجدول معاملات.',
  card='نفس مطر 30 مم على 2 هكتار يعطي 360 م³ جرياناً في الحالتين — لكن التصريف الأقصى يتضاعف من 0.100 إلى 0.200 م³/ث إذا دامت العاصفة 30 دقيقة بدل ساعة. الحجم يحجّم الخزان، والذروة تحجّم الأنبوب.',
  body='''<p>المطر الهاطل على موقع يطرح سؤالين مختلفين، والخلط بينهما هو ما يُغرق المصارف ويُخطئ تحجيم خزانات الاحتجاز. السؤال الأول: <em>كمية الماء</em> — حجم الجريان بالمتر المكعب، وهو ما يحجّم حفرة التسريب أو خزان الاحتجاز أو البركة. والسؤال الثاني: <em>السرعة</em> — التصريف الأقصى بالمتر المكعب في الثانية، وهو ما يحجّم الأنبوب أو القناة أو العبّارة التي يجب أن تمرّر أسوأ دقيقة في العاصفة. الطريقة العقلانية تجيب عن السؤالين من أربعة مدخلات: مساحة حوض التصريف، وعمق المطر، ومدة العاصفة، ومعامل جريان السطح. الأمثلة التالية تستعمل نفس كود الحاسبة، فكل رقم يمكن التحقق منه هناك.</p>
 <h2>الخطوات</h2>
@@ -2487,7 +2487,7 @@ Weighted C = (C1 x A1 + C2 x A2 + ...) / total area""")+'''
 ARTICLES['valve-flow-coefficient-cv-kv']=dict(tool='/valve-cv',
 en=dict(h1='Valve flow coefficient Cv and Kv: sizing from flow and pressure drop',
  title='Valve Cv and Kv Calculation: Size a Valve from Flow and Pressure Drop | EngiGrid',
- desc='Calculate valve Cv and Kv step by step from flow, specific gravity and pressure drop, with worked examples, the Cv–Kv conversion, the reverse flow check, oversizing traps and common mistakes.',
+ desc='Calculate valve Cv and Kv from flow, specific gravity and pressure drop, with worked examples, Cv–Kv conversion and oversizing traps.',
  card='20 m³/h of water at a 1 bar drop needs Kv 20.0 — which is Cv 23.1, not 20. Order the wrong one and the valve passes only 17.3 m³/h. The square root decides everything else: four times the pressure drop only halves the required Kv.',
  body='''<p>A valve's Cv or Kv is not its size in inches and not a quality score. It is a measured flow capacity: how much liquid the valve passes for a given pressure drop across it. Kv is the metric form — the flow of water in m³/h through the valve with a 1 bar pressure drop. Cv is the same idea in US units — US gallons per minute of water at 60 °F with a 1 psi drop. Because the two definitions use different units, the numbers differ by a fixed factor: Cv = Kv ÷ 0.865, or about 1.156 × Kv. Mixing the two up is the classic ordering mistake, and the worked examples below — all run on the same code as the calculator — show exactly what it costs.</p>
 <h2>The steps</h2>
@@ -2541,7 +2541,7 @@ Reverse: Q = Kv x sqrt(dP / SG) = 0.865 x Cv x sqrt(dP / SG)""")+'''
 ARTICLES['residence-time-tank-volume-flow']=dict(tool='/residence-time',
 en=dict(h1='Residence time: how long liquid stays in a tank, from volume and flow',
  title='Residence Time Calculation: Tank Volume, Flow and Contact Time | EngiGrid',
- desc='Calculate residence time step by step from tank volume and flow, with worked examples, the reverse sizing for a target contact time, the peak-flow trap, working versus total volume, short-circuiting and common mistakes.',
+ desc='Calculate residence time from tank volume and flow, with worked examples, reverse sizing, peak-flow trap, working volume and common mistakes.',
  card='A 50 m³ tank at 100 m³/h holds liquid for 30 minutes — on paper. Use the total 60 m³ instead of the working volume and you claim 36; let short-circuiting waste 30% of the tank and the real time is 21. And at triple flow the same tank gives 10 minutes.',
  body='''<p>Residence time — also called retention time or contact time — is the average time a parcel of liquid spends inside a tank before leaving. It is the number behind sedimentation, disinfection contact, equalisation and most tank-based treatment: the process needs the liquid to stay long enough, and this one division says whether it does. The catch is that the division is only as honest as its two inputs. The worked examples below, all run on the same code as the calculator, show how the working volume, the peak flow and short-circuiting move the answer.</p>
 <h2>The steps</h2>
@@ -2569,7 +2569,7 @@ Flow per day (m3/d) = Flow (m3/h) x 24""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Fix the working volume honestly, run the division at the peak flow as well as the average, and remember the answer is a mean that baffling and layout have to defend.</p>'''),
 ar=dict(h1='زمن المكوث: كم يبقى السائل في الخزان، من الحجم والتدفق',
  title='حساب زمن المكوث: حجم الخزان والتدفق وزمن الملامسة | EngiGrid',
- desc='احسب زمن المكوث خطوة بخطوة من حجم الخزان والتدفق، مع أمثلة محلولة والتحجيم العكسي لزمن ملامسة مستهدف وفخ تدفق الذروة والحجم العامل مقابل الكلي والقصر الدائري والأخطاء الشائعة.',
+ desc='احسب زمن المكوث من حجم الخزان والتدفق، مع أمثلة محلولة والتحجيم العكسي وفخ تدفق الذروة والحجم العامل مقابل الكلي والأخطاء الشائعة.',
  card='خزان 50 م³ عند 100 م³/سا يمسك السائل 30 دقيقة — على الورق. استعمل الحجم الكلي 60 م³ بدل العامل فتدّعي 36؛ ودع القصر الدائري يهدر 30% من الخزان فيصير الزمن الحقيقي 21. وعند ثلاثة أضعاف التدفق يعطي نفس الخزان 10 دقائق.',
  body='''<p>زمن المكوث — ويُسمى أيضاً زمن الاحتجاز أو زمن الملامسة — هو متوسط الزمن الذي يقضيه جزء من السائل داخل الخزان قبل أن يخرج. هو الرقم الكامن خلف الترسيب وملامسة التطهير والمعادلة وأغلب المعالجة بالخزانات: العملية تحتاج أن يبقى السائل مدة كافية، وهذه القسمة الواحدة تقول إن كان يفعل. والمأزق أن القسمة لا تصدق إلا بقدر صدق مدخليها. والأمثلة المحلولة التالية، كلها مشغّلة على نفس كود الحاسبة، تُظهر كيف يحرّك الحجم العامل وتدفق الذروة والقصر الدائري الجواب.</p>
 <h2>الخطوات</h2>
@@ -2600,7 +2600,7 @@ Flow per day (m3/d) = Flow (m3/h) x 24""")+'''
 ARTICLES['dilution-ratio-clean-water']=dict(tool='/dilution',
 en=dict(h1='Dilution ratio: how much clean water brings a waste stream to target',
  title='Dilution Calculation: Dilution Ratio, Clean Water and Total Flow | EngiGrid',
- desc='Calculate the dilution ratio, the clean water needed and the total flow after mixing, with worked examples, the reverse check for limited clean water, the peak-flow trap, background concentration in the dilution water and common mistakes.',
+ desc='Calculate dilution ratio, clean water needed and total flow after mixing, with worked examples, peak-flow trap, background concentration and common mistakes.',
  card='Bringing 500 mg/L down to 50 takes a dilution ratio of 10 — 900 m³/d of clean water on a 100 m³/d waste stream, and the 50 kg/d of pollutant is still all there. If the dilution water itself carries 20 mg/L, the naive answer delivers 68 mg/L, not 50.',
  body='''<p>Dilution is the arithmetic of mixing a concentrated stream with clean water until the mixture meets a target concentration. It appears in wastewater discharge, chemical dosing, sample preparation and anywhere a concentration must come down by adding volume. The calculation is one division and one multiplication, but it hides three traps: the clean water you must actually supply, the flow the downstream pipes must then carry, and the fact that the pollutant mass does not move at all. The worked examples below, all run on the same code as the calculator, show each trap with numbers.</p>
 <h2>The steps</h2>
@@ -2631,7 +2631,7 @@ Mass check: Inlet x Waste flow = Target x Total flow""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Fix both concentrations in one unit, size the clean water at the peak waste flow, subtract any background the dilution water carries, and keep the mass line in sight: dilution moves water, not pollutant.</p>'''),
 ar=dict(h1='نسبة التخفيف: كم ماءً نظيفاً يصل بمجرى الصرف إلى الهدف',
  title='حساب التخفيف: نسبة التخفيف والماء النظيف والتدفق الكلي | EngiGrid',
- desc='احسب نسبة التخفيف والماء النظيف اللازم والتدفق الكلي بعد الخلط، مع أمثلة محلولة والفحص العكسي عند محدودية الماء النظيف وفخ تدفق الذروة والتركيز الخلفي في ماء التخفيف والأخطاء الشائعة.',
+ desc='احسب نسبة التخفيف والماء النظيف اللازم والتدفق الكلي بعد الخلط، مع أمثلة محلولة وفخ تدفق الذروة والتركيز الخلفي والأخطاء الشائعة.',
  card='إنزال 500 مغ/ل إلى 50 يحتاج نسبة تخفيف 10 — ‏900 م³/يوم ماء نظيف على مجرى صرف 100 م³/يوم، والـ50 كغ/يوم من الملوث ما تزال كلها هناك. وإذا كان ماء التخفيف نفسه يحمل 20 مغ/ل، فالجواب الساذج يسلّم 68 مغ/ل لا 50.',
  body='''<p>التخفيف هو حساب خلط مجرى مركّز بماء نظيف حتى يبلغ الخليط تركيزاً مستهدفاً. يظهر في تصريف مياه الصرف وجرعات الكيماويات وتحضير العينات وأينما وجب إنزال تركيز بإضافة حجم. والحساب قسمة واحدة وضربة واحدة، لكنه يخفي ثلاثة فخاخ: الماء النظيف الذي يجب أن توفره فعلاً، والتدفق الذي يجب أن تحمله الأنابيب التالية، وحقيقة أن كتلة الملوث لا تتحرك أبداً. والأمثلة المحلولة التالية، كلها مشغّلة على نفس كود الحاسبة، تُظهر كل فخ بالأرقام.</p>
 <h2>الخطوات</h2>
@@ -2664,7 +2664,7 @@ Mass check: Inlet x Waste flow = Target x Total flow""")+'''
 ARTICLES['reynolds-number-pipe-flow']=dict(tool='/pipe-reynolds',
 en=dict(h1='Reynolds number in a pipe: velocity, flow regime and the diameter trap',
  title='Reynolds Number in a Pipe: Velocity and Flow Regime | EngiGrid',
- desc='Calculate pipe velocity and the Reynolds number from flow, internal diameter, density and viscosity, with worked examples for turbulent water, the transition flows, hot water and a laminar viscous liquid, plus common mistakes.',
+ desc='Calculate pipe velocity and Reynolds number from flow, diameter, density and viscosity, with turbulent, transition, hot-water and laminar examples.',
  card='Water at 10 L/s in a 100 mm pipe runs at 1.27 m/s with Re 127,324 — turbulent. Halve the diameter and the velocity quadruples while Re only doubles; the same pipe stays laminar below 0.18 L/s.',
  body='''<p>The Reynolds number is the ratio of inertial forces to viscous forces in a flow, and in a pipe it answers the first question of every hydraulic calculation: is the flow laminar, transitional or turbulent? The answer decides which friction-factor method you may use, how pressure drop scales with flow, and how the fluid mixes and transfers heat. Re itself is dimensionless — the units cancel — so the same number means the same regime in a 25 mm tube and a 1 m main. The worked examples below, all run on the same code as the calculator, show the calculation, the scaling traps and the points where the number stops being enough.</p>
 <h2>The steps</h2>
@@ -2807,7 +2807,7 @@ ar=dict(h1='الإجهاد المحوري ومعامل الأمان، مع أم�
 ARTICLES['plot-area-from-latitude-longitude']=dict(tool='/geo-area',
 en=dict(h1='Land area from latitude and longitude, with worked examples',
  title='Calculate Land Area from Latitude and Longitude (GPS Points) | EngiGrid',
- desc='How to get the area and perimeter of a plot from GPS corner points: why degrees are not meters, the WGS84 method, three worked examples, and how much phone GPS error moves the answer.',
+ desc='Get plot area and perimeter from GPS corner points: why degrees are not meters, the WGS84 method, three worked examples and phone GPS error.',
  card='Plot area and perimeter from GPS corners, with worked examples and GPS error limits.',
  body='''<p>A phone gives you corner points as latitude and longitude, but a deed or a price needs square meters. Turning degrees into an area is not a unit conversion like centimeters to meters: a degree of longitude is a different length at every latitude, and the Earth is not flat. Done properly, though, four GPS corners are enough for a good area.</p>
 <h2>Why you cannot just multiply the degrees</h2>
@@ -3123,7 +3123,7 @@ ar=dict(h1='كيف تحسب حمل BOD بالكيلوغرام في اليوم، 
 ARTICLES['conveyor-belt-capacity-tonnes-per-hour']=dict(tool='/conveyor-capacity',
 en=dict(h1='Conveyor belt capacity: tonnes per hour from width, speed and density',
  title='Conveyor Belt Capacity Calculator Guide: Tonnes per Hour | EngiGrid',
- desc='How to calculate belt conveyor capacity in tonnes per hour: load cross-section from belt width and trough factor, volume flow from belt speed, and tonnes from bulk density, with worked examples.',
+ desc='Calculate belt conveyor capacity in tonnes per hour from belt width, trough factor, belt speed and bulk density, with worked examples.',
  card='Belt capacity in tonnes per hour from width, speed, trough factor and density, with worked examples.',
  body='''<p>A belt conveyor is sized by tonnes per hour, but the belt itself only knows three things: how wide it is, how fast it runs, and how deep the material sits on it. Capacity is those three multiplied together, then weighed with the bulk density of the material.</p>
 <h2>The formula</h2>
@@ -3175,7 +3175,7 @@ ar=dict(h1='سعة الناقل الحزامي: طن بالساعة من الع�
 ARTICLES['silo-volume-capacity-tonnes']=dict(tool='/silo-volume',
 en=dict(h1='Silo volume and capacity: cubic metres and tonnes from diameter and height',
  title='Silo Volume and Capacity Calculator Guide: m3 and Tonnes | EngiGrid',
- desc='How to calculate silo volume and capacity: cylinder plus cone volume from diameter and heights, usable volume from the fill factor, and tonnes from bulk density, with worked examples.',
+ desc='Calculate silo volume and capacity: cylinder plus cone, usable volume from fill factor, and tonnes from bulk density, with worked examples.',
  card='Silo volume in m3 and capacity in tonnes from diameter, heights, fill factor and bulk density, with worked examples.',
  body='''<p>A silo is bought and filled by the tonne, but its drawing gives you a diameter and two heights. Turning one into the other takes three steps: the geometric volume, the usable volume after the fill factor, and the tonnes that volume holds at the bulk density of the material. Skip any step and the tonnage is wrong by that step's whole share.</p>
 <h2>The formula</h2>
@@ -3227,7 +3227,7 @@ ar=dict(h1='حجم الصومعة وسعتها: متر مكعب وطن من ال
 ARTICLES['takt-time-seconds-per-unit']=dict(tool='/takt-time',
 en=dict(h1='Takt time: seconds per unit from available time and demand',
  title='Takt Time Calculator Guide: Seconds per Unit from Demand | EngiGrid',
- desc='How to calculate takt time: net available time divided by customer demand, seconds per unit and units per hour, with bottleneck, operator and scrap checks and worked examples.',
+ desc='Calculate takt time: net available time divided by customer demand, seconds per unit and units per hour, with bottleneck and scrap checks.',
  card='Takt time in seconds per unit and the output rate from net available time, shifts and demand, with worked examples.',
  body='''<p>Takt time is the pace the customer sets: to ship the demand on time, one finished unit must leave the line every takt seconds. It is not a property of the line — it comes only from the time you have and the units you must ship. The line then has to be balanced so that no station takes longer than the takt. This guide works through the calculation, the net-time trap that distorts it, and the bottleneck and staffing checks that follow, with the same numbers the calculator uses.</p>
 <h2>The formula</h2>

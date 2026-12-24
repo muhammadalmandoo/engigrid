@@ -1,6 +1,6 @@
 LEARN_EN={
 'nav_g_learn':'Learn','nav_books':'Books','read':'Read','guide_l':'Read the full guide:',
-'learn_title':'Engineering Guides and Articles | EngiGrid','learn_desc':'Short, practical engineering guides with worked examples: asphalt quantity, rebar weight, cut and fill, voltage drop and cable size, pump power. Free, in English and Arabic.',
+'learn_title':'Engineering Guides and Articles | EngiGrid','learn_desc':'Short, practical engineering guides with worked examples: asphalt, rebar weight, cut and fill, voltage drop, pump power. Free, English and Arabic.',
 'learn_h1':'Guides and articles','learn_intro':'Short guides with worked examples. Each one matches a calculator on this site, and the numbers come from the same tested code.',
 'learn_art_h':'Articles','learn_card_a':'Short guides with worked examples, one for each main calculator.','learn_card_b':'Free books and course material, linked from the publisher.',
 'books_title':'Free Engineering Books and Course Material | EngiGrid','books_desc':'A short list of free engineering books and course material with open or public-release licenses, linked from the publisher.',
