@@ -469,6 +469,20 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('wp area', w.area, 78.5398163, 1e-6); eq('wp wind', w.windKw, 24.6300864, 1e-5); eq('wp out', w.outputKw, 9.8520346, 1e-5);
   var b=c.boilerFuel(1000,20,2700,85,35.5);
   eq('bf heat', b.heatKw, 726.7222222, 1e-5); eq('bf fuel', b.fuelKw, 854.9673202, 1e-5); eq('bf m3', b.fuelM3h, 86.7009113, 1e-5);
+  // physical bounds: at the limit accepted, above it rejected
+  eq('pv PR100 ok', c.pvYield(5,5,100).daily, 25, 1e-9);
+  eq('pv PR>100 null', c.pvYield(5,5,150), null, 0);
+  eq('pv PSH24 ok', c.pvYield(5,24,80).daily, 96, 1e-9);
+  eq('pv PSH>24 null', c.pvYield(5,25,80), null, 0);
+  eq('og DoD100 ok', c.offGrid(10,2,100,48,5).bankKwh, 20, 1e-9);
+  eq('og DoD>100 null', c.offGrid(10,2,150,48,5), null, 0);
+  eq('og PSH>24 null', c.offGrid(10,2,80,48,25), null, 0);
+  eq('wp Cp Betz ok', c.windPower(10,8,1.225,0.593).outputKw, 14.6056412, 1e-6);
+  eq('wp Cp>Betz null', c.windPower(10,8,1.225,0.9), null, 0);
+  eq('bf eff100 ok', c.boilerFuel(1000,20,2700,100,35.5).fuelKw, 726.7222222, 1e-5);
+  eq('bf eff>100 null', c.boilerFuel(1000,20,2700,150,35.5), null, 0);
+  eq('bf fw enthalpy>=steam null', c.boilerFuel(1000,700,2700,85,35.5), null, 0);
+  eq('bf fw<0 null', c.boilerFuel(1000,-5,2700,85,35.5), null, 0);
 })();
 
 

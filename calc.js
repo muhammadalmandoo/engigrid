@@ -900,7 +900,7 @@
   // kWp, peak sun hours per day, performance ratio percent
   function pvYield(kwp, psh, prPct) {
     if (bad([kwp, psh, prPct])) return null;
-    if (kwp <= 0 || psh <= 0 || prPct <= 0) return null;
+    if (kwp <= 0 || psh <= 0 || psh > 24 || prPct <= 0 || prPct > 100) return null; // PSH is hours in a day; PR cannot exceed 100%
     var day = kwp * psh * prPct / 100;
     return { daily: day, monthly: day * 30, yearly: day * 365 };
   }
@@ -909,7 +909,7 @@
   // daily kWh, autonomy days, depth of discharge percent, system volts, peak sun hours
   function offGrid(dailyKwh, days, dodPct, volts, psh) {
     if (bad([dailyKwh, days, dodPct, volts, psh])) return null;
-    if (dailyKwh <= 0 || days <= 0 || dodPct <= 0 || volts <= 0 || psh <= 0) return null;
+    if (dailyKwh <= 0 || days <= 0 || dodPct <= 0 || dodPct > 100 || volts <= 0 || psh <= 0 || psh > 24) return null; // DoD cannot exceed the whole bank; PSH is hours in a day
     var bank = dailyKwh * days / (dodPct / 100);
     return { bankKwh: bank, bankAh: bank * 1000 / volts, pvKwp: dailyKwh / (psh * 0.75) };
   }
@@ -918,7 +918,7 @@
   // rotor diameter m, wind speed m/s, air density, power coefficient
   function windPower(diaM, windMs, density, cp) {
     if (bad([diaM, windMs, density, cp])) return null;
-    if (diaM <= 0 || windMs <= 0 || density <= 0 || cp <= 0) return null;
+    if (diaM <= 0 || windMs <= 0 || density <= 0 || cp <= 0 || cp > 0.593) return null; // Betz limit: no bare rotor extracts more than 59.3% of wind power
     var a = Math.PI * diaM * diaM / 4;
     var p = 0.5 * density * a * windMs * windMs * windMs;
     return { area: a, windKw: p / 1000, outputKw: p * cp / 1000 };
@@ -928,8 +928,9 @@
   // steam kg/h, feedwater C, steam enthalpy kJ/kg, efficiency percent, fuel MJ/m3
   function boilerFuel(steamKgh, feedC, steamH, effPct, cvMjM3) {
     if (bad([steamKgh, feedC, steamH, effPct, cvMjM3])) return null;
-    if (steamKgh <= 0 || steamH <= 0 || effPct <= 0 || cvMjM3 <= 0) return null;
+    if (steamKgh <= 0 || feedC < 0 || steamH <= 0 || effPct <= 0 || effPct > 100 || cvMjM3 <= 0) return null;
     var hfw = 4.19 * feedC;
+    if (steamH <= hfw) return null; // feedwater already carries the steam enthalpy: no heat to add, fuel would be zero or negative
     var q = steamKgh / 3600 * (steamH - hfw);
     var fuel = q / (effPct / 100);
     return { heatKw: q, fuelKw: fuel, fuelM3h: fuel * 3600 / (cvMjM3 * 1000) };
