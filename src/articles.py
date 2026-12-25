@@ -878,7 +878,7 @@ en=dict(h1='What you calculate in materials work, and how to check it',
 <p>Use the number as a first check, then confirm it with your code and the manufacturer data.</p>'''),
 ar=dict(h1='شو بتحسب بشغل المواد وكيف تتحقق من النتيجة',
  title='حسابات المواد: وزن الحديد، التمدد الحراري، الإجهاد ومعامل الأمان، وترخيم الجسر | EngiGrid',
- desc='أربعة أرقام بالمواد: وزن القطعة الحديدية من مساحة المقطع والطول، والتمدد الحراري من الطول وتغيّر الحرارة، والإجهاد ومعامل الأمان، وترخيم جسر بسيط الإسناد، مع فحوص يدوية.',
+ desc='أرقام بالمواد: وزن القطعة الحديدية من مساحة المقطع والطول، والتمدد الحراري من الطول وتغيّر الحرارة، والإجهاد ومعامل الأمان، وترخيم جسر بسيط، مع فحوص يدوية.',
  card='وزن الحديد والتمدد الحراري والإجهاد ومعامل الأمان وترخيم الجسر، مع فحوص يدوية.',
  body='''<p>شغل المواد هو أربع فحوص على نفس العنصر: قدّيش وزنو، وقدّيش يتمدد لما يسخن، وقدّيش إجهادو مقابل حد الخضوع، وقدّيش يترخّم. كل واحد معادلة واحدة، فالجواب الغلط غالباً وحدة غلط مش طريقة غلط.</p>
 <h2>شو بتحسب</h2>
@@ -915,7 +915,7 @@ en=dict(h1='What you calculate in environmental work, and how to check it',
 <p>Use the number as a first estimate, then check it against the permit, the catchment data and the laboratory sheet.</p>'''),
 ar=dict(h1='شو بتحسب بشغل البيئة وكيف تتحقق من النتيجة',
  title='حسابات بيئية: حمل BOD، حجم الجريان السطحي، وتحويل ppm إلى mg/m3 | EngiGrid',
- desc='ثلاثة أرقام بيئية: حمل BOD والإزالة من التصريف والتركيز، وحجم الجريان السطحي والتصريف الأعظمي من مساحة catchment وعاصفة، وتحويل تركيز غاز من ppm إلى mg/m3، مع فحوص يدوية.',
+ desc='أرقام بيئية: حمل BOD والإزالة من التصريف والتركيز، وحجم الجريان والتصريف الأعظمي من مساحة catchment وعاصفة، وتحويل تركيز غاز من ppm إلى mg/m3، مع فحوص يدوية.',
  card='حمل BOD والإزالة، حجم الجريان والتصريف الأعظمي، وتحويل ppm إلى mg/m3، مع فحوص يدوية.',
  body='''<p>الأرقام البيئية هي نفس الأسئلة الثلاثة كل مرة: قدّيش التلوث بالمياه، وقدّيش المياه توصل للموقع، وقدّيش الغاز بالهواء. كل واحد يبدأ من تركيز أو مساحة ويحوّلها إلى كتلة أو حجم، ولهذا الوحدة هي مكان أغلب الأخطاء.</p>
 <h2>شو بتحسب</h2>
@@ -1134,7 +1134,7 @@ ar=dict(h1='تحجيم الدكت من تدفق الهواء والسرعة',
 ARTICLES['pump-total-dynamic-head']=dict(tool='/pump-tdh',
 en=dict(h1='Pump total dynamic head (TDH): suction, discharge and losses',
  title='Pump Total Dynamic Head (TDH) Explained, with an Example | EngiGrid',
- desc='How to calculate a pump total dynamic head from suction lift, discharge static head and pipe losses, then the hydraulic and shaft power, with two worked examples.',
+ desc='How to calculate a pump total dynamic head from suction lift, discharge static head and pipe losses, then hydraulic and shaft power, with two worked examples.',
  card='Suction lift plus discharge head plus pipe losses, with worked examples.',
  body='''<p>A pump does not only lift water from one level to another. It also pays for the friction in the pipes and fittings on the way. The total dynamic head, or TDH, is the sum of both, and it is the head you use to pick the pump from its curve.</p>
 <h2>The formula</h2>
@@ -1166,7 +1166,7 @@ ar=dict(h1='الرفع الكلي للمضخة (TDH): السحب والدفع و
 ARTICLES['short-circuit-current']=dict(tool='/short-circuit',
 en=dict(h1='Short-circuit current at a transformer: impedance, fault kA and MVA',
  title='Short-Circuit Current Explained: Transformer Impedance, kA and MVA | EngiGrid',
- desc='How to calculate three-phase short-circuit current at transformer terminals and at a cable end from kVA, impedance percent and cable impedance, with two worked examples.',
+ desc='Calculate three-phase short-circuit current at transformer terminals and at a cable end from kVA, impedance and cable impedance, with two worked examples.',
  card='Transformer impedance to fault kA and MVA, at the terminals and after a cable.',
  body='''<p>Before you choose a breaker or a panel, you need to know how much current would flow if a bolted three-phase fault happened at that point. That prospective short-circuit current is not the load current: on a 1000 kVA transformer the full-load current at 400 V is about 1,443 A, while the fault current at the terminals can be more than sixteen times larger. The breaker must be able to interrupt the fault value, not the load value.</p>
 <h2>The formula</h2>
@@ -1377,7 +1377,7 @@ en=dict(h1='Generator sizing: from load in kW to the right size in kVA',
 <p>The numbers above come from the same code as the calculator, so you can check them there. If the chosen size lands within a few percent of a step boundary, say so in your report and show both options — the honest answer is the arithmetic, not the rounded catalogue number.</p>'''),
 ar=dict(h1='تحجيم المولّد: من الحمل بالكيلوواط إلى الحجم الصحيح بالـkVA',
  title='شرح تحجيم المولّد: kW ÷ عامل القدرة، مع الطلب والهامش ومثالين محلولين | EngiGrid',
- desc='كيف تحجّم مولّداً بالـkVA من حمل بالكيلوواط: التحويل بعامل القدرة، ثم عامل الطلب والهامش، ثم التقريب لأقرب حجم قياسي أعلى، مع مثالين محلولين والأخطاء التي يجب تجنبها.',
+ desc='كيف تحجّم مولّداً بالـkVA من حمل بالكيلوواط: التحويل بعامل القدرة، ثم عامل الطلب والهامش، ثم التقريب لأقرب حجم قياسي أعلى، مع مثالين محلولين وأخطاء شائعة.',
  card='حجم المولّد بالـkVA من الحمل بالكيلوواط وعامل القدرة والطلب والهامش، مع فحص نسبة التحميل.',
  body='''<p>المولّد يُباع بقدرته الظاهرة بالـkVA، لكن أحمالك تستهلك قدرة حقيقية بالكيلوواط. الجسر بين الاثنين هو عامل القدرة: مولّد 100 kVA عند عامل قدرة 0.8 يسلّم 80 كيلوواط حقيقية، لا 100. فالتحجيم أربع خطوات: خذ الحمل الموصول بالكيلوواط، خفّضه بعامل الطلب (ليس كل شيء يعمل معاً)، حوّل النتيجة إلى kVA بعامل القدرة، ثم أضف هامشاً قبل التقريب لأقرب حجم قياسي أعلى. تخطَّ أي خطوة فيكون المولّد محمّلاً فوق طاقته في أول يوم حار، أو أكبر من اللازم يعمل بحمل خفيف ويحرق وقوداً بلا فائدة.</p>
 <h2>الصيغة</h2>
@@ -1827,7 +1827,7 @@ en=dict(h1='How to size an off-grid solar system (battery bank and PV array)',
 <p>The numbers above come from the same code as the calculator, so you can check them there. Watt-hours per day set the bank, worst-month sun sets the array, and depth of discharge decides how much nameplate you buy for the energy you will really use.</p>'''),
 ar=dict(h1='كيف تحجّم نظاماً شمسياً منفصلاً عن الشبكة (بنك البطاريات والألواح)',
  title='تحجيم نظام شمسي منفصل عن الشبكة: بنك البطاريات والألواح | EngiGrid',
- desc='من الاستهلاك اليومي وأيام الاستقلال وعمق التفريغ إلى بنك البطاريات بالكيلوواط ساعي والأمبير ساعة، ثم الألواح من ساعات الشمس الفعلية، مع مثالين محلولين وفحص شتاء.',
+ desc='من الاستهلاك اليومي وأيام الاستقلال وعمق التفريغ إلى بنك البطاريات بالكيلوواط ساعي والأمبير ساعة، ثم الألواح من ساعات الشمس الفعلية، مع مثالين وفحص شتاء.',
  card='بنك البطاريات بالكيلوواط ساعي والأمبير ساعة وحجم الألواح، مع أمثلة محلولة وفحص شتاء.',
  body='''<p>النظام المنفصل عن الشبكة يُحجَّم بالطاقة لا بالقدرة. رقمان يقرران كل شيء تقريباً: كم كيلوواط ساعي يستهلك البيت في اليوم، وكم يوم بلا شمس يجب أن يحمله البنك. إذا صحّ هذان الرقمان، تبعهما بنك البطاريات والألواح من ثلاث معادلات قصيرة — وهي نفسها التي تستعملها الحاسبة.</p>
 <h2>الخطوات</h2>
@@ -2513,7 +2513,7 @@ Reverse: Q = Kv x sqrt(dP / SG) = 0.865 x Cv x sqrt(dP / SG)""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Fix the flow, the drop the valve may spend and the liquid honestly, convert Kv and Cv with the 0.865 factor — never by renaming — and verify the catalogue valve with the reverse check before it is ordered.</p>'''),
 ar=dict(h1='معامل تدفق الصمام Cv وKv: التحجيم من التدفق وهبوط الضغط',
  title='حساب Cv وKv للصمام: تحجيم الصمام من التدفق وهبوط الضغط | EngiGrid',
- desc='احسب معامل الصمام Cv وKv خطوة بخطوة من التدفق والكثافة النوعية وهبوط الضغط، مع أمثلة محلولة وتحويل Cv–Kv والفحص العكسي للتدفق وفخاخ التحجيم الزائد والأخطاء الشائعة.',
+ desc='احسب معامل الصمام Cv وKv خطوة بخطوة من التدفق والكثافة النوعية وهبوط الضغط، مع أمثلة وتحويل Cv–Kv والفحص العكسي للتدفق وفخاخ التحجيم الزائد والأخطاء الشائعة.',
  card='تدفق 20 م³/سا ماء بهبوط 1 bar يحتاج Kv يساوي 20.0 — أي Cv يساوي 23.1 لا 20. اطلب الرقم الخاطئ فيمرر الصمام 17.3 م³/سا فقط. والجذر التربيعي يقرر الباقي: أربعة أضعاف هبوط الضغط تنصّف Kv المطلوب فقط.',
  body='''<p>معامل Cv أو Kv للصمام ليس مقاسه بالبوصة ولا علامة جودة. هو سعة تدفق مقاسة: كم سائلاً يمرر الصمام مقابل هبوط ضغط معين عليه. وKv هو الصورة المترية — تدفق الماء بالمتر المكعب/ساعة عبر الصمام بهبوط ضغط 1 bar. وCv الفكرة نفسها بالوحدات الأميركية — غالون أميركي في الدقيقة من الماء عند 60 °F بهبوط 1 psi. ولأن التعريفين يستعملان وحدات مختلفة، يختلف الرقمان بعامل ثابت: Cv = ‏Kv ÷ 0.865، أي نحو 1.156 × ‏Kv. والخلط بينهما هو خطأ الطلب الكلاسيكي، والأمثلة المحلولة التالية — كلها مشغّلة على نفس كود الحاسبة — تُظهر كلفته بالضبط.</p>
 <h2>الخطوات</h2>
@@ -2699,7 +2699,7 @@ Reverse: Flow at a given Re = Re x mu / (rho x D) x A""")+'''
 <p>The numbers above come from the same code as the calculator, so you can check them there. Use the true internal diameter, convert the flow before dividing, take viscosity at the operating temperature, and let the regime choose the friction method — that order keeps the Reynolds number honest.</p>'''),
 ar=dict(h1='عدد رينولدز في الأنبوب: السرعة ونظام التدفق وفخ القطر',
  title='عدد رينولدز في الأنبوب: السرعة ونظام التدفق | EngiGrid',
- desc='احسب سرعة الأنبوب وعدد رينولدز من التدفق والقطر الداخلي والكثافة واللزوجة، مع أمثلة محلولة للماء المضطرب وتدفقات الانتقال والماء الساخن وسائل لزج صفحي، والأخطاء الشائعة.',
+ desc='احسب سرعة الأنبوب وعدد رينولدز من التدفق والقطر الداخلي والكثافة واللزوجة، مع أمثلة للماء المضطرب وتدفقات الانتقال والماء الساخن وسائل لزج صفحي، والأخطاء.',
  card='ماء عند 10 لتر/ث في أنبوب 100 مم يجري بسرعة 1.27 م/ث وعدد رينولدز 127,324 — مضطرب. نصّف القطر فتتضاعف السرعة أربع مرات بينما يتضاعف Re مرتين فقط؛ ونفس الأنبوب يبقى صفحياً تحت 0.18 لتر/ث.',
  body='''<p>عدد رينولدز هو نسبة قوى القصور الذاتي إلى قوى اللزوجة في التدفق، وفي الأنبوب يجيب عن السؤال الأول في كل حساب هيدروليكي: هل التدفق صفحي أم انتقالي أم مضطرب؟ والجواب يقرر أي طريقة لمعامل الاحتكاك يجوز أن تستعمل، وكيف يتدرج هبوط الضغط مع التدفق، وكيف يختلط السائل وينقل الحرارة. وRe نفسه بلا وحدات — الوحدات تلغي بعضها — فالرقم نفسه يعني النظام نفسه في أنبوب 25 مم وفي خط رئيسي بقطر متر. والأمثلة المحلولة التالية، كلها مشغّلة على نفس كود الحاسبة، تُظهر الحساب وفخاخ التدرج والنقاط التي يتوقف عندها الرقم عن الكفاية.</p>
 <h2>الخطوات</h2>
@@ -2736,7 +2736,7 @@ Reverse: Flow at a given Re = Re x mu / (rho x D) x A""")+'''
 ARTICLES['axial-stress-factor-of-safety']=dict(tool='/stress-fos',
 en=dict(h1='Axial stress and factor of safety, with worked examples',
  title='Axial Stress and Factor of Safety Explained, with Examples | EngiGrid',
- desc='Stress from force and area, factor of safety against yield, the area needed for a target margin, and why net sections, buckling and bending need separate checks.',
+ desc='Stress from force and area, factor of safety against yield, the area needed for a target margin, and why net sections and buckling need separate checks.',
  card='Stress, factor of safety against yield, and the area a target margin needs.',
  body='''<p>A force on its own says nothing about whether a member is safe. 100 kN spread over a large section is a mild stress; the same 100 kN squeezed through a small section can take the steel past yield. The check is always force divided by area, compared with what the material can carry.</p>
 <h2>The formulas</h2>
@@ -2834,7 +2834,7 @@ en=dict(h1='Land area from latitude and longitude, with worked examples',
 <p>The numbers above come from the same code as the calculator, so you can check them there. Order the corners, let the ellipsoid handle the degrees, and keep phone accuracy in mind before you price the land.</p>'''),
 ar=dict(h1='مساحة الأرض من خطوط الطول والعرض، مع أمثلة محلولة',
  title='حساب مساحة الأرض من خطوط الطول والعرض (نقاط GPS) | EngiGrid',
- desc='كيف تحصل على مساحة قطعة أرض ومحيطها من نقاط زواياها بالـGPS: لماذا الدرجات ليست أمتاراً، وطريقة WGS84، وثلاثة أمثلة محلولة، ومقدار تأثير خطأ GPS الهاتف في النتيجة.',
+ desc='كيف تحصل على مساحة قطعة أرض ومحيطها من نقاط زواياها بالـGPS: لماذا الدرجات ليست أمتاراً، وطريقة WGS84، وثلاثة أمثلة، وتأثير خطأ GPS الهاتف في النتيجة.',
  card='مساحة القطعة ومحيطها من زوايا GPS، مع أمثلة محلولة وحدود خطأ الهاتف.',
  body='''<p>يعطيك الهاتف نقاط الزوايا بخطوط الطول والعرض، لكن السند أو السعر يحتاج أمتاراً مربعة. تحويل الدرجات إلى مساحة ليس تحويل وحدات كالسنتيمتر إلى المتر: درجة خط الطول طولها مختلف عند كل خط عرض، والأرض ليست مستوية. لكن إذا أُجري الحساب صح، تكفي أربع زوايا من الـGPS لمساحة جيدة.</p>
 <h2>لماذا لا يصح ضرب الدرجات مباشرة</h2>
@@ -2911,7 +2911,7 @@ ar=dict(h1='ميل الرامب: النسبة المئوية والنسبة وا
 ARTICLES['rt60-reverberation-time-sabine']=dict(tool='/rt60',
 en=dict(h1='RT60 reverberation time: the Sabine formula with worked examples',
  title='RT60 Calculator Guide: Sabine Reverberation Time | EngiGrid',
- desc='How to calculate RT60 with the Sabine formula: absorption in sabins, area-weighted coefficients, the absorption a target time needs, worked examples and common mistakes.',
+ desc='How to calculate RT60 with the Sabine formula: absorption in sabins, area-weighted coefficients, the absorption a target needs, examples and common mistakes.',
  card='RT60 by Sabine: absorption, weighted coefficients and target checks, with worked examples.',
  body='''<p>Clap once in an empty tiled room and the sound hangs in the air; clap in a carpeted, curtained room and it dies at once. RT60 measures that hang: the time, in seconds, for sound to decay by 60 decibels after the source stops. Too long and speech smears into the next syllable; too short and music feels flat and lifeless.</p>
 <h2>The Sabine formula</h2>
@@ -2981,7 +2981,7 @@ ar=dict(h1='زمن الرنين RT60: صيغة سابين مع أمثلة محل
 ARTICLES['far-floor-area-ratio-coverage']=dict(tool='/far',
 en=dict(h1='Floor area ratio (FAR) and ground coverage with worked examples',
  title='FAR Calculator Guide: Floor Area Ratio and Coverage | EngiGrid',
- desc='How to calculate floor area ratio (FAR), ground coverage and equivalent floors from plot, footprint and total floor area, with zoning-limit checks and worked examples.',
+ desc='How to calculate floor area ratio (FAR), ground coverage and equivalent floors from plot, footprint and total floor area, with zoning checks and examples.',
  card='FAR, coverage and equivalent floors, with zoning-limit checks and worked examples.',
  body='''<p>Two numbers decide how much building a plot may carry. The floor area ratio (FAR) caps the total floor area on the plot; ground coverage caps how much of the ground the building may cover. A design must pass both, and passing one says nothing about the other: a tall, thin building can pass coverage and fail FAR, while a low, wide one can pass FAR and fail coverage.</p>
 <h2>The four numbers</h2>
@@ -2997,7 +2997,7 @@ ar=dict(h1='معامل المساحة FAR والتغطية الأرضية مع �
 ARTICLES['ppm-to-mgm3-gas-concentration']=dict(tool='/ppm-mg',
 en=dict(h1='How to convert ppm to mg/m3 for a gas, with worked examples',
  title='ppm to mg/m3 Conversion Guide: Gas Concentration | EngiGrid',
- desc='Convert gas concentration between ppm and mg/m3 with molecular weight and temperature: molar volume, worked examples for SO2, CO, H2S and NO2, and common mistakes.',
+ desc='Convert gas concentration between ppm and mg/m3 with molecular weight and temperature: molar volume, examples for SO2, CO, H2S and NO2, and common mistakes.',
  card='ppm and mg/m3 with molecular weight and temperature, with worked examples.',
  body='''<p>ppm and mg/m3 describe the same air in two different languages. ppm counts volume: 1 ppm is one volume of gas in a million volumes of air. mg/m3 weighs it: milligrams of that gas in one cubic metre of air. To translate between them you need to know which gas it is, because a million volumes of a heavy gas weigh more than a million volumes of a light one. That is why there is no single conversion factor — the factor belongs to the gas, through its molecular weight, and to the air, through its temperature.</p>
 <h2>The conversion</h2>
@@ -3059,7 +3059,7 @@ ar=dict(h1='كيف تحوّل ppm إلى mg/m3 لغاز، مع أمثلة محل
 ARTICLES['bod-load-kg-per-day-removal']=dict(tool='/bod-load',
 en=dict(h1='How to calculate BOD load in kg per day, with worked examples',
  title='BOD Load Guide: kg per Day, Removal and Efficiency | EngiGrid',
- desc='Calculate BOD load in kg per day from flow and concentration: load in, load out, removed load, removal efficiency and population equivalent, with worked examples.',
+ desc='Calculate BOD load in kg per day from flow and concentration: load in, load out, removed load, removal efficiency and population equivalent, with examples.',
  card='BOD load, removal, efficiency and population equivalent, with worked examples.',
  body='''<p>A treatment plant is not sized on flow alone. Flow tells you how much water arrives; BOD concentration tells you how strong it is; the load — flow times concentration — tells you how much oxygen-demanding mass the plant must actually handle each day. Two plants can receive the same 1,000 m3/d and face loads that differ by a factor of two, and it is the load, not the flow, that sizes the aeration, the sludge handling and the blower.</p>
 <h2>The load calculation</h2>
@@ -3200,7 +3200,7 @@ en=dict(h1='Silo volume and capacity: cubic metres and tonnes from diameter and 
 <p>The numbers above come from the same code as the calculator, so you can check them there.</p>'''),
 ar=dict(h1='حجم الصومعة وسعتها: متر مكعب وطن من القطر والارتفاع',
  title='حساب حجم الصومعة وسعتها بالمتر المكعب والطن | EngiGrid',
- desc='كيف تحسب حجم الصومعة وسعتها: حجم الأسطوانة والمخروط من القطر والارتفاعات، والحجم القابل للاستعمال من معامل التعبئة، والأطنان من الكثافة الظاهرية، مع أمثلة محلولة.',
+ desc='كيف تحسب حجم الصومعة وسعتها: حجم الأسطوانة والمخروط من القطر والارتفاعات، والحجم القابل للاستعمال من معامل التعبئة، والأطنان من الكثافة الظاهرية، مع أمثلة.',
  card='حجم الصومعة بالمتر المكعب وسعتها بالطن من القطر والارتفاعات ومعامل التعبئة والكثافة الظاهرية، مع أمثلة محلولة.',
  body='''<p>تُشترى الصومعة وتُملأ بالطن، لكن مخططها يعطيك قطراً وارتفاعين. التحويل من الأول إلى الثاني يحتاج ثلاث خطوات: الحجم الهندسي، والحجم القابل للاستعمال بعد معامل التعبئة، والأطنان التي يحملها هذا الحجم عند الكثافة الظاهرية للمادة. تخطَّ أي خطوة ويخطئ رقم الأطنان بمقدار حصة تلك الخطوة كاملة.</p>
 <h2>الصيغة</h2>
