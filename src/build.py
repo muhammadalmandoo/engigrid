@@ -387,7 +387,7 @@ for L in ('en','ar'):
     {notes('fan_f',['fan_n1','fan_n2','fan_n3'],('fan_about','fan_ex'))}''','fan.js',True)
 
     page('/belt-drive','belt_title','belt_desc',f'''{el("h1","belt_h1")}{el("p","belt_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('kw','belt_kw','7.5',POS)}{field('sf','belt_sf','1.2',POS)}{field('n1','belt_s1','1450',POS)}{field('n2','belt_s2','580',POS)}{field('c','belt_c','600',POS)}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('kw','belt_kw','7.5',POS)}{field('sf','belt_sf','1.2','data-min="1"')}{field('n1','belt_s1','1450',POS)}{field('n2','belt_s2','580',POS)}{field('c','belt_c','600',POS)}</div>{btns()}</div>{out('out')}</div>
     {notes('belt_f',['belt_n1','belt_n2','belt_n3'],('belt_about','belt_ex'))}''','belt.js',True)
 
     page('/chain-drive','chain_title','chain_desc',f'''{el("h1","chain_h1")}{el("p","chain_intro")}
@@ -566,6 +566,9 @@ for _p in ['/transformer-sizing','/motor-current','/conduit-fill','/short-circui
 # Whole-count / day bounds 2026-12-26 (cooling persons whole, paint coats whole, steel pieces whole, takt whole shifts and <=1440 available minutes/day).
 for _p in ['/cooling-load','/paint','/steel-weight','/takt-time']:
     LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
+# Mechanical drive bounds 2026-12-27 (belt service factor >=1, chain driven sprocket >=3 teeth).
+for _p in ['/belt-drive','/chain-drive']:
+    LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
 # Remaining 28 meta descriptions (161-170 chars) trimmed to <=160 on 2026-12-25.
 for _p in ['/ar/articles/environmental-engineering-calculations', '/ar/articles/generator-sizing-kva', '/ar/articles/materials-engineering-calculations', '/ar/articles/off-grid-solar-system-sizing', '/ar/articles/plot-area-from-latitude-longitude', '/ar/articles/reynolds-number-pipe-flow', '/ar/articles/silo-volume-capacity-tonnes', '/ar/articles/valve-flow-coefficient-cv-kv', '/ar/coordinates', '/articles/axial-stress-factor-of-safety', '/articles/bod-load-kg-per-day-removal', '/articles/far-floor-area-ratio-coverage', '/articles/ppm-to-mgm3-gas-concentration', '/articles/pump-total-dynamic-head', '/articles/rt60-reverberation-time-sabine', '/articles/short-circuit-current', '/block', '/civil', '/concrete-mix', '/earthwork', '/electrical-power', '/leveling', '/plaster', '/rebar', '/slope', '/stairs', '/surveying', '/tile']:
     LASTMOD[_p]='2026-12-25'

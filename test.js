@@ -300,6 +300,12 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   var ch2=c.chainDrive(7.5,1450,580,19.05); eq('chain z2 round', ch2.z2, 48, 1e-9); eq('chain actual', ch2.actual, 48/19, 1e-9); eq('chain links2', ch2.links, 116, 1e-9); eq('chain center2', ch2.centerMm, 780.862, 1e-3);
   var ch3=c.chainDrive(11,1450,290,25.4); eq('chain z1 17', ch3.z1, 17, 1e-9); eq('chain links3', ch3.links, 134, 1e-9); eq('chain center3', ch3.centerMm, 1016.947, 1e-3);
   console.log('chain invalid null:', c.chainDrive(0,900,300,15.875) === null && c.chainDrive(5.5,900,0,15.875) === null);
+  // Drive bounds 2026-12-27: belt sf=1 accepted (design = motor power 7.5), sf=0.99/0.5 rejected (would size under power);
+  // chain z2=3 boundary: ratio 3/19 -> n2=1450*19/3=9183.3 accepted with z2=3, n2=14500 (z2=2) and n2=29000 (z2=1) rejected.
+  eq('belt sf=1 design', c.beltDrive(7.5,1,1450,580,600).design, 7.5, 1e-9);
+  console.log('belt sf<1 null:', c.beltDrive(7.5,0.99,1450,580,600) === null && c.beltDrive(7.5,0.5,1450,580,600) === null);
+  eq('chain z2=3 boundary', c.chainDrive(7.5,1450,1450*19/3,25.4).z2, 3, 1e-9);
+  console.log('chain z2<3 null:', c.chainDrive(7.5,1450,14500,25.4) === null && c.chainDrive(7.5,1450,29000,25.4) === null);
   var g=c.bearingL10(30,5,1500,20000);
   eq('brg ratio', g.ratio, 6, 1e-9); eq('brg rev', g.revM, 216, 1e-9); eq('brg hours', g.hours, 2400, 1e-9); eq('brg needC', g.needC, 60.822, 1e-3);
   var l1=c.lmtd(90,60,20,45,true), l2=c.lmtd(90,60,20,45,false);

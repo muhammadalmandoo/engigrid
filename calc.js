@@ -739,7 +739,7 @@
   var STD_PULLEYS = [63, 71, 80, 90, 100, 112, 125, 140, 160, 180, 200, 224, 250, 280, 315, 355, 400];
   function beltDrive(kw, sf, n1, n2, center) {
     if (bad([kw, sf, n1, n2, center])) return null;
-    if (kw <= 0 || sf <= 0 || n1 <= 0 || n2 <= 0 || center <= 0) return null;
+    if (kw <= 0 || sf < 1 || n1 <= 0 || n2 <= 0 || center <= 0) return null; // a service factor below 1 sizes the drive under the motor power (page note: 1.0 and up)
     var design = kw * sf, ratio = n1 / n2, i, d1 = null, d2 = null, v = 0;
     for (i = STD_PULLEYS.length - 1; i >= 0; i--) {
       var dd1 = STD_PULLEYS[i], want = dd1 * ratio, best = null, j;
@@ -759,6 +759,7 @@
     if (bad([kw, n1, n2, pitch])) return null;
     if (kw <= 0 || n1 <= 0 || n2 <= 0 || pitch <= 0) return null;
     var ratio = n1 / n2, z1 = ratio > 4 ? 17 : 19, z2 = Math.round(z1 * ratio);
+    if (z2 < 3) return null; // a 1- or 2-tooth driven sprocket is degenerate geometry, not a sprocket (extreme speed-up)
     var speed = pitch * z1 * n1 / 60000;
     var cp = 40;
     var links = 2 * cp + (z1 + z2) / 2 + Math.pow((z2 - z1) / (2 * Math.PI), 2) / cp;
