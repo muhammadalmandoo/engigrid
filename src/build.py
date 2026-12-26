@@ -101,7 +101,9 @@ def page(path, titlekey, desckey, body, extra_js='', nojs_tool=False, extra_head
     guide=''
     if path in TOOL_ART:
         _s=TOOL_ART[path]; guide=f'<p class="rep"><span data-i18n="guide_l">{ex(t("guide_l"))}</span> <a href="{LP("/articles/"+_s)}" data-i18n="art_{_s}_h">{ex(t("art_"+_s+"_h"))}</a></p>'
-    scripts=f'<script src="/i18n-{L}.js"></script><script src="/calc.js"></script><script src="/ui.js"></script>'+(f'<script src="/{extra_js}"></script>' if extra_js else '')
+    # defer: downloads run in parallel with HTML parsing; execution keeps document order
+    # (i18n -> calc -> ui -> page script) and still completes before DOMContentLoaded.
+    scripts=f'<script defer src="/i18n-{L}.js"></script><script defer src="/calc.js"></script><script defer src="/ui.js"></script>'+(f'<script defer src="/{extra_js}"></script>' if extra_js else '')
     if ANALYTICS_TOKEN:
         scripts+=f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={json.dumps({"token":ANALYTICS_TOKEN},ensure_ascii=False)}></script>'
     title=ex(t(titlekey)); desc=ex(t(desckey))
