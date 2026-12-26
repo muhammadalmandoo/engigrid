@@ -360,7 +360,7 @@ for L in ('en','ar'):
     {notes('mf_f',['mf_n1','mf_n2','mf_n3'],('str_about','mf_ex'))}''','motorflc.js',True)
 
     page('/conduit-fill','cf_title','cf_desc',f'''{el("h1","cf_h1")}{el("p","cf_intro")}
-    <div class="card"><div class="inputs"><div class="row">{sel('size','cf_size',[('20','cs_20'),('25','cs_25'),('32','cs_32'),('40','cs_40'),('50','cs_50'),('63','cs_63'),('75','cs_75')])}{field('od','cf_od','4.5',POS)}{field('n','cf_n','4',POS)}{field('lim','cf_lim','40','data-minx="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{sel('size','cf_size',[('20','cs_20'),('25','cs_25'),('32','cs_32'),('40','cs_40'),('50','cs_50'),('63','cs_63'),('75','cs_75')])}{field('od','cf_od','4.5',POS)}{field('n','cf_n','4',POS+' data-int="1"')}{field('lim','cf_lim','40','data-minx="0" data-max="100"')}</div>{btns()}</div>{out('out')}</div>
     {notes('cf_f',['cf_n1','cf_n2','cf_n3'],('str_about','cf_ex'))}''','conduit.js',True)
 
     page('/earthing-conductor','ec_title','ec_desc',f'''{el("h1","ec_h1")}{el("p","ec_intro")}
@@ -368,7 +368,7 @@ for L in ('en','ar'):
     {notes('ec_f',['ec_n1','ec_n2','ec_n3'],('str_about','ec_ex'))}''','earth.js',True)
 
     page('/short-circuit','sc_title','sc_desc',f'''{el("h1","sc_h1")}{el("p","sc_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('kva','sc_kva','1000',POS)}{field('z','sc_z','6',POS)}{field('v','sc_v','400',POS)}{field('zc','sc_zc','0','data-min="0"')}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('kva','sc_kva','1000',POS)}{field('z','sc_z','6',POS+' data-max="100"')}{field('v','sc_v','400',POS)}{field('zc','sc_zc','0','data-min="0"')}</div>{btns()}</div>{out('out')}</div>
     {notes('sc_f',['sc_n1','sc_n2','sc_n3'],('str_about','sc_ex'))}''','shortcircuit.js',True)
 
     page('/lighting-lux','lx_title','lx_desc',f'''{el("h1","lx_h1")}{el("p","lx_intro")}
@@ -557,6 +557,9 @@ for _p in ['/', '/ar/', '/ar/articles/bearing-rating-life-l10', '/ar/articles/be
     LASTMOD[_p]='2026-12-24'
 # Physical input bounds on the four energy calculators 2026-12-26 (PSH<=24, PR/DoD/eff<=100, Cp<=0.593, boiler feedwater enthalpy check).
 for _p in ['/pv-yield','/off-grid','/wind-power','/boiler-fuel']:
+    LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
+# Physical input bounds on electrical calculators 2026-12-26 (transformer demand<=100 + phase 1/3, motor FLC phase 1/3, conduit whole cables, short-circuit z<=100).
+for _p in ['/transformer-sizing','/motor-current','/conduit-fill','/short-circuit']:
     LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
 # Remaining 28 meta descriptions (161-170 chars) trimmed to <=160 on 2026-12-25.
 for _p in ['/ar/articles/environmental-engineering-calculations', '/ar/articles/generator-sizing-kva', '/ar/articles/materials-engineering-calculations', '/ar/articles/off-grid-solar-system-sizing', '/ar/articles/plot-area-from-latitude-longitude', '/ar/articles/reynolds-number-pipe-flow', '/ar/articles/silo-volume-capacity-tonnes', '/ar/articles/valve-flow-coefficient-cv-kv', '/ar/coordinates', '/articles/axial-stress-factor-of-safety', '/articles/bod-load-kg-per-day-removal', '/articles/far-floor-area-ratio-coverage', '/articles/ppm-to-mgm3-gas-concentration', '/articles/pump-total-dynamic-head', '/articles/rt60-reverberation-time-sabine', '/articles/short-circuit-current', '/block', '/civil', '/concrete-mix', '/earthwork', '/electrical-power', '/leveling', '/plaster', '/rebar', '/slope', '/stairs', '/surveying', '/tile']:

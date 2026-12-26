@@ -651,7 +651,7 @@
   var XFMR_SIZES = [15, 25, 37.5, 50, 75, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500];
   function transformer(kw, pf, demandPct, sparePct, vSec, vPri, ph) {
     if (bad([kw, pf, demandPct, sparePct, vSec, vPri, ph])) return null;
-    if (kw <= 0 || pf <= 0 || pf > 1 || demandPct <= 0 || sparePct < 0 || vSec <= 0 || vPri <= 0) return null;
+    if (kw <= 0 || pf <= 0 || pf > 1 || demandPct <= 0 || demandPct > 100 || sparePct < 0 || vSec <= 0 || vPri <= 0 || (ph !== 1 && ph !== 3)) return null; // demand factor cannot exceed the connected load (as in generatorSize); phase must be 1 or 3, not silently three-phase
     var loadKva = kw / pf * demandPct / 100;
     var need = loadKva * (1 + sparePct / 100);
     var size = null, i;
@@ -665,7 +665,7 @@
   // ---------- Electrical: motor full load current ----------
   function motorFlc(kw, v, pf, effPct, ph) {
     if (bad([kw, v, pf, effPct, ph])) return null;
-    if (kw <= 0 || v <= 0 || pf <= 0 || pf > 1 || effPct <= 0 || effPct > 100) return null;
+    if (kw <= 0 || v <= 0 || pf <= 0 || pf > 1 || effPct <= 0 || effPct > 100 || (ph !== 1 && ph !== 3)) return null; // phase must be 1 or 3, not silently three-phase
     var eff = effPct / 100, k = ph === 1 ? 1 : Math.sqrt(3);
     var inputKw = kw / eff, i = inputKw * 1000 / (k * v * pf);
     return { inputKw: inputKw, kva: inputKw / pf, current: i, losses: inputKw - kw, hp: kw / 0.745699872 };
@@ -677,7 +677,7 @@
   function conduitFill(size, condOd, count, limitPct) {
     if (bad([condOd, count, limitPct])) return null;
     var id = CONDUIT_ID[String(size)];
-    if (!id || condOd <= 0 || count <= 0 || limitPct <= 0 || limitPct > 100) return null;
+    if (!id || condOd <= 0 || count < 1 || Math.floor(count) !== count || limitPct <= 0 || limitPct > 100) return null; // cables come whole: a fractional count gave a fractional spare
     var ac = PI * id * id / 4, ak = PI * condOd * condOd / 4;
     var used = ak * count, fill = used / ac * 100;
     var maxN = Math.floor(limitPct / 100 * ac / ak + 1e-9);
@@ -699,7 +699,7 @@
   // ---------- Electrical: short circuit current ----------
   function shortCircuit(kva, zPct, vSec, cableMohm) {
     if (bad([kva, zPct, vSec, cableMohm])) return null;
-    if (kva <= 0 || zPct <= 0 || vSec <= 0 || cableMohm < 0) return null;
+    if (kva <= 0 || zPct <= 0 || zPct > 100 || vSec <= 0 || cableMohm < 0) return null; // above 100% impedance the short-circuit current falls below full-load current
     var zt = (vSec * vSec * zPct / 100) / (kva * 1000);
     var zc = cableMohm / 1000, ztot = zt + zc;
     var i1 = vSec / (Math.sqrt(3) * zt), i2 = vSec / (Math.sqrt(3) * ztot);

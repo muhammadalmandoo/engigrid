@@ -697,4 +697,21 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('far invalid null:', c.farCoverage(1000,1200,1600) === null && c.farCoverage(1000,400,300) === null && c.farCoverage(0,400,1600) === null && c.farCoverage(1000,0,1600) === null && c.farCoverage(1000,400,0) === null && c.farCoverage(NaN,400,1600) === null);
 })();
 
+
+// ---------- Electrical physical bounds (2026-12-26) ----------
+(function(){
+  // At-limit accepted, above rejected; independent checks from definitions.
+  eq('tx demand100 loadKva', c.transformer(100,0.9,100,20,400,11,3).loadKva, 100/0.9, 1e-9);
+  console.log('tx demand>100 null:', c.transformer(100,0.9,150,20,400,11,3) === null && c.transformer(100,0.9,100.1,20,400,11,3) === null);
+  console.log('tx phase invalid null:', c.transformer(100,0.9,80,20,400,11,2) === null && c.transformer(100,0.9,80,20,400,11,1) !== null);
+  console.log('mf phase invalid null:', c.motorFlc(11,400,0.85,90,2) === null && c.motorFlc(11,400,0.85,90,1) !== null);
+  // Single-phase FLC must exceed three-phase by exactly sqrt(3) for same kW/V/pf/eff.
+  eq('mf 1ph/3ph ratio', c.motorFlc(11,400,0.85,90,1).current / c.motorFlc(11,400,0.85,90,3).current, Math.sqrt(3), 1e-9);
+  console.log('conduit fractional null:', c.conduitFill(25,10,2.5,40) === null && c.conduitFill(25,10,0,40) === null && c.conduitFill(25,10,2,40) !== null);
+  eq('conduit spare whole', c.conduitFill(25,10,1,40).spare, 0, 1e-9);
+  // z=100%: Isc equals full-load current kVA*1000/(sqrt3*V); above rejected.
+  eq('sc z100 isc=ifl', c.shortCircuit(500,100,400,0).isc1, 500000/(Math.sqrt(3)*400), 1e-6);
+  console.log('sc z>100 null:', c.shortCircuit(500,150,400,0) === null && c.shortCircuit(500,100.1,400,0) === null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
