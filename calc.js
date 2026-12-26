@@ -791,7 +791,7 @@
   // area m2, u W/m2K, dT K, persons, lightW, equipW, vent L/s (sensible only)
   function coolingLoad(area, u, dT, persons, lightW, equipW, ventLps) {
     if (bad([area, u, dT, persons, lightW, equipW, ventLps])) return null;
-    if (area <= 0 || u <= 0 || dT < 0 || persons < 0 || lightW < 0 || equipW < 0 || ventLps < 0) return null;
+    if (area <= 0 || u <= 0 || dT < 0 || persons < 0 || Math.floor(persons) !== persons || lightW < 0 || equipW < 0 || ventLps < 0) return null; // occupants come whole: 2.5 persons gave fractional sensible/latent gains
     var fabric = area * u * dT;
     var pplS = persons * 75, pplL = persons * 55;
     var ventS = 1.2 * ventLps * dT;
@@ -879,7 +879,7 @@
   // available minutes per shift, shifts, demand units per day
   function taktTime(availMin, shifts, demand) {
     if (bad([availMin, shifts, demand])) return null;
-    if (availMin <= 0 || shifts <= 0 || demand <= 0) return null;
+    if (availMin <= 0 || shifts < 1 || Math.floor(shifts) !== shifts || availMin * shifts > 1440 || demand <= 0) return null; // shifts come whole and a day holds 1440 minutes: 480x4 claimed 32 available hours
     var totalMin = availMin * shifts, hours = totalMin / 60;
     return { minutes: totalMin, hours: hours, taktSeconds: totalMin * 60 / demand, ratePerHour: demand / hours };
   }
@@ -939,10 +939,10 @@
   // ---------- Materials: steel weight ----------
   // area cm2, length m, density kg/m3, pieces
   function steelWeight(areaCm2, lengthM, density, pieces) {
-    if (bad([areaCm2, lengthM, density])) return null;
-    if (areaCm2 <= 0 || lengthM <= 0 || density <= 0) return null;
+    if (bad([areaCm2, lengthM, density, pieces])) return null;
+    if (areaCm2 <= 0 || lengthM <= 0 || density <= 0 || pieces < 1 || Math.floor(pieces) !== pieces) return null; // pieces come whole; 0 or negative was silently treated as one piece
     var a = areaCm2 / 10000, w = a * lengthM * density;
-    var n = pieces > 0 ? pieces : 1;
+    var n = pieces;
     return { area: a, weight: w, total: w * n, tonnes: w * n / 1000 };
   }
 
@@ -1036,7 +1036,7 @@
   // area m2, coverage m2/L, coats, can size L
   function paintQuantity(area, coverage, coats, canSize) {
     if (bad([area, coverage, coats, canSize])) return null;
-    if (area <= 0 || coverage <= 0 || coats <= 0 || canSize <= 0) return null;
+    if (area <= 0 || coverage <= 0 || coats < 1 || Math.floor(coats) !== coats || canSize <= 0) return null; // coats come whole: 2.5 coats is not an application
     var l = area * coats / coverage, lw = l * 1.1;
     return { litres: l, litresWaste: lw, cans: Math.ceil(lw / canSize) };
   }

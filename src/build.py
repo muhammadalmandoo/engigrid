@@ -402,7 +402,7 @@ for L in ('en','ar'):
 
 
     page('/cooling-load','cool_title','cool_desc',f'''{el("h1","cool_h1")}{el("p","cool_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('area','cool_area','100',POS)}{field('u','cool_u','1.5',POS)}{field('dT','cool_dT','10','data-min="0"')}{field('persons','cool_persons','10','data-min="0"')}{field('light','cool_light','1000','data-min="0"')}{field('equip','cool_equip','2000','data-min="0"')}{field('vent','cool_vent','50','data-min="0"')}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('area','cool_area','100',POS)}{field('u','cool_u','1.5',POS)}{field('dT','cool_dT','10','data-min="0"')}{field('persons','cool_persons','10','data-min="0" data-int="1"')}{field('light','cool_light','1000','data-min="0"')}{field('equip','cool_equip','2000','data-min="0"')}{field('vent','cool_vent','50','data-min="0"')}</div>{btns()}</div>{out('out')}</div>
     {notes('cool_f',['cool_n1','cool_n2','cool_n3'],('cool_about','cool_ex'))}''','cool.js',True)
 
     page('/duct-size','duct_title','duct_desc',f'''{el("h1","duct_h1")}{el("p","duct_intro")}
@@ -440,7 +440,7 @@ for L in ('en','ar'):
     {notes('cvc_f',['cvc_n1','cvc_n2','cvc_n3'],('cvc_about','cvc_ex'))}''','cvc.js',True)
 
     page('/takt-time','tk_title','tk_desc',f'''{el("h1","tk_h1")}{el("p","tk_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('avail','tk_avail','450',POS)}{field('shifts','tk_shifts','2',POS)}{field('demand','tk_demand','1800',POS)}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('avail','tk_avail','450',POS+' data-max="1440"')}{field('shifts','tk_shifts','2','data-min="1" data-int="1"')}{field('demand','tk_demand','1800',POS)}</div>{btns()}</div>{out('out')}</div>
     {notes('tk_f',['tk_n1','tk_n2','tk_n3'],('tk_about','tk_ex'))}''','tk.js',True)
 
     page('/silo-volume','sv_title','sv_desc',f'''{el("h1","sv_h1")}{el("p","sv_intro")}
@@ -466,7 +466,7 @@ for L in ('en','ar'):
 
 
     page('/steel-weight','sw_title','sw_desc',f'''{el("h1","sw_h1")}{el("p","sw_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('area','sw_a','50',POS)}{field('len','sw_l','6',POS)}{field('rho','sw_rho','7850',POS)}{field('qty','sw_n','1',POS)}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('area','sw_a','50',POS)}{field('len','sw_l','6',POS)}{field('rho','sw_rho','7850',POS)}{field('qty','sw_n','1','data-min="1" data-int="1"')}</div>{btns()}</div>{out('out')}</div>
     {notes('sw_f',['sw_n1','sw_n2','sw_n3'],('sw_about','sw_ex'))}''','sw.js',True)
 
     page('/thermal-expansion','te_title','te_desc',f'''{el("h1","te_h1")}{el("p","te_intro")}
@@ -507,7 +507,7 @@ for L in ('en','ar'):
     {notes('rt_f',['rt_n1','rt_n2','rt_n3'],('rt_about','rt_ex'))}''','rt.js',True)
 
     page('/paint','pt_title','pt_desc',f'''{el("h1","pt_h1")}{el("p","pt_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('area','pt_a','120',POS)}{field('cov','pt_c','10',POS)}{field('coats','pt_n','2',POS)}{field('can','pt_s','20',POS)}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('area','pt_a','120',POS)}{field('cov','pt_c','10',POS)}{field('coats','pt_n','2','data-min="1" data-int="1"')}{field('can','pt_s','20',POS)}</div>{btns()}</div>{out('out')}</div>
     {notes('pt_f',['pt_n1','pt_n2','pt_n3'],('pt_about','pt_ex'))}''','pt.js',True)
 
     page('/units','u_title','u_desc',f'''{el("h1","u_h1")}{el("p","u_intro")}
@@ -560,6 +560,9 @@ for _p in ['/pv-yield','/off-grid','/wind-power','/boiler-fuel']:
     LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
 # Physical input bounds on electrical calculators 2026-12-26 (transformer demand<=100 + phase 1/3, motor FLC phase 1/3, conduit whole cables, short-circuit z<=100).
 for _p in ['/transformer-sizing','/motor-current','/conduit-fill','/short-circuit']:
+    LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
+# Whole-count / day bounds 2026-12-26 (cooling persons whole, paint coats whole, steel pieces whole, takt whole shifts and <=1440 available minutes/day).
+for _p in ['/cooling-load','/paint','/steel-weight','/takt-time']:
     LASTMOD[_p]='2026-12-26'; LASTMOD[arp(_p)]='2026-12-26'
 # Remaining 28 meta descriptions (161-170 chars) trimmed to <=160 on 2026-12-25.
 for _p in ['/ar/articles/environmental-engineering-calculations', '/ar/articles/generator-sizing-kva', '/ar/articles/materials-engineering-calculations', '/ar/articles/off-grid-solar-system-sizing', '/ar/articles/plot-area-from-latitude-longitude', '/ar/articles/reynolds-number-pipe-flow', '/ar/articles/silo-volume-capacity-tonnes', '/ar/articles/valve-flow-coefficient-cv-kv', '/ar/coordinates', '/articles/axial-stress-factor-of-safety', '/articles/bod-load-kg-per-day-removal', '/articles/far-floor-area-ratio-coverage', '/articles/ppm-to-mgm3-gas-concentration', '/articles/pump-total-dynamic-head', '/articles/rt60-reverberation-time-sabine', '/articles/short-circuit-current', '/block', '/civil', '/concrete-mix', '/earthwork', '/electrical-power', '/leveling', '/plaster', '/rebar', '/slope', '/stairs', '/surveying', '/tile']:

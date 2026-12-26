@@ -714,4 +714,23 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('sc z>100 null:', c.shortCircuit(500,150,400,0) === null && c.shortCircuit(500,100.1,400,0) === null);
 })();
 
+// ---------- Whole-count / day bounds (2026-12-26) ----------
+(function(){
+  // At-limit accepted, fractional/above rejected; independent checks from definitions.
+  // Zero occupants is a real empty room: total = fabric 1500 + light 1000 + equip 2000 + vent 1.2*50*10=600.
+  eq('cool persons0 total', c.coolingLoad(100,1.5,10,0,1000,2000,50).total, 5100, 1e-9);
+  console.log('cool fractional persons null:', c.coolingLoad(100,1.5,10,2.5,1000,2000,50) === null && c.coolingLoad(100,1.5,10,3,1000,2000,50) !== null);
+  // 480 min x 3 shifts = exactly the 1440 minutes in a day; a fourth shift claims 32 h.
+  eq('tk 480x3 minutes', c.taktTime(480,3,1800).minutes, 1440, 1e-9);
+  eq('tk 480x3 takt', c.taktTime(480,3,1800).taktSeconds, 48, 1e-9);
+  console.log('tk over-day null:', c.taktTime(480,4,1800) === null && c.taktTime(2000,1,1800) === null && c.taktTime(1440,1,1800) !== null);
+  console.log('tk fractional shifts null:', c.taktTime(450,1.5,1800) === null);
+  // One piece: 50 cm2 x 6 m x 7850 = 235.5 kg; fractional/zero/negative pieces rejected, not silently one.
+  eq('sw one piece total', c.steelWeight(50,6,7850,1).total, 235.5, 1e-9);
+  console.log('sw fractional/zero/neg pieces null:', c.steelWeight(50,6,7850,2.5) === null && c.steelWeight(50,6,7850,0) === null && c.steelWeight(50,6,7850,-3) === null);
+  // One coat: 120 m2 / 10 m2/L = 12 L; fractional coats rejected.
+  eq('pt one coat litres', c.paintQuantity(120,10,1,20).litres, 12, 1e-9);
+  console.log('pt fractional coats null:', c.paintQuantity(120,10,2.5,20) === null && c.paintQuantity(120,10,0,20) === null && c.paintQuantity(120,10,2,20) !== null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
