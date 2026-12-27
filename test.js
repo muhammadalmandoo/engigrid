@@ -745,4 +745,16 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('pt fractional coats null:', c.paintQuantity(120,10,2.5,20) === null && c.paintQuantity(120,10,0,20) === null && c.paintQuantity(120,10,2,20) !== null);
 })();
 
+// ---------- Fit bounds (2026-12-27) ----------
+(function(){
+  // Roughness just under the diameter is extreme but computable; at/above it the bore is blocked.
+  console.log('pipe eps>=D null:', c.pipeDrop(50,10,5,50,1000,1) === null && c.pipeDrop(50,10,5,100,1000,1) === null && c.pipeDrop(50,10,5,49.9,1000,1) !== null);
+  eq('pipe relRough', c.pipeDrop(50,10,5,0.05,1000,1).relRough, 0.001, 1e-12);
+  // Conduit 20 has inner diameter 16.1 mm: a 16.1 mm cable cannot enter; 16 mm can (fill = (16/16.1)^2).
+  console.log('conduit cond>=id null:', c.conduitFill(20,16.1,1,40) === null && c.conduitFill(20,20,1,40) === null && c.conduitFill(20,16,1,40) !== null);
+  eq('conduit 16/16.1 fill', c.conduitFill(20,16,1,100).fill, Math.pow(16/16.1,2)*100, 1e-9);
+  // Allowed drop 100% is the at-limit case (load voltage zero); above it a negative load voltage would pass.
+  console.log('minSection max>100 null:', c.minSection('1','cu',100,500,230,0.9,150) === null && c.minSection('1','cu',100,500,230,0.9,100.1) === null && c.minSection('1','cu',100,500,230,0.9,100) !== null);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');

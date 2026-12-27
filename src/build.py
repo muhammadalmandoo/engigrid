@@ -575,6 +575,9 @@ for _p in ['/ar/articles/environmental-engineering-calculations', '/ar/articles/
 # Civil geometry bounds 2026-12-27 (stairs riser target < total rise, stirrup spacing <= column height).
 for _p in ['/stairs','/stirrups']:
     LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
+# Fit bounds 2026-12-27 (pipe roughness < diameter, cable OD < conduit inner diameter, allowed voltage drop <=100%).
+for _p in ['/pipe-pressure-drop','/conduit-fill','/voltage-drop']:
+    LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):

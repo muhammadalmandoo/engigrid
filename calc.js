@@ -519,7 +519,7 @@
     return { dv: dv, pct: dv / V * 100, vLoad: V - dv };
   }
   function minSection(sys, mat, I, L, V, pf, maxPct) {
-    if (bad([maxPct]) || maxPct <= 0) return null;
+    if (bad([maxPct]) || maxPct <= 0 || maxPct > 100) return null; // an allowed drop above 100% would accept a section whose load voltage is negative (the field already caps at 20%)
     for (var i = 0; i < STD_SECTIONS.length; i++) {
       var r = voltageDrop(sys, mat, I, L, STD_SECTIONS[i], V, pf);
       if (!r) return null;
@@ -544,7 +544,7 @@
   var G = 9.80665;
   // D mm, L m, Q L/s, eps mm (roughness), rho kg/m3, mu mPa.s. Darcy-Weisbach, friction factor: 64/Re (laminar) or Swamee-Jain.
   function pipeDrop(Dmm, L, Qls, epsMm, rho, muMPas) {
-    if (bad([Dmm, L, Qls, epsMm, rho, muMPas]) || Dmm <= 0 || L <= 0 || Qls <= 0 || epsMm < 0 || rho <= 0 || muMPas <= 0) return null;
+    if (bad([Dmm, L, Qls, epsMm, rho, muMPas]) || Dmm <= 0 || L <= 0 || Qls <= 0 || epsMm < 0 || epsMm >= Dmm || rho <= 0 || muMPas <= 0) return null; // roughness cannot reach the pipe diameter: at eps=D the bore is blocked and Swamee-Jain is meaningless
     var D = Dmm / 1000, Q = Qls / 1000, A = PI * D * D / 4, v = Q / A, Re = rho * v * D / (muMPas / 1000), f, regime;
     if (Re < 2300) { f = 64 / Re; regime = 'lam'; }
     else { f = 0.25 / Math.pow(Math.log10(epsMm / 1000 / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2); regime = Re < 4000 ? 'trans' : 'turb'; }
@@ -677,7 +677,7 @@
   function conduitFill(size, condOd, count, limitPct) {
     if (bad([condOd, count, limitPct])) return null;
     var id = CONDUIT_ID[String(size)];
-    if (!id || condOd <= 0 || count < 1 || Math.floor(count) !== count || limitPct <= 0 || limitPct > 100) return null; // cables come whole: a fractional count gave a fractional spare
+    if (!id || condOd <= 0 || condOd >= id || count < 1 || Math.floor(count) !== count || limitPct <= 0 || limitPct > 100) return null; // cables come whole (a fractional count gave a fractional spare) and must fit the bore: a cable as thick as the inner diameter cannot be pulled in
     var ac = PI * id * id / 4, ak = PI * condOd * condOd / 4;
     var used = ak * count, fill = used / ac * 100;
     var maxN = Math.floor(limitPct / 100 * ac / ak + 1e-9);
