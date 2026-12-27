@@ -578,6 +578,9 @@ for _p in ['/stairs','/stirrups']:
 # Fit bounds 2026-12-27 (pipe roughness < diameter, cable OD < conduit inner diameter, allowed voltage drop <=100%).
 for _p in ['/pipe-pressure-drop','/conduit-fill','/voltage-drop']:
     LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
+# Impossible-output bounds 2026-12-27 (UTM singularity/longitude, thermal contraction, stirrup bar vs core).
+for _p in ['/coordinates','/thermal-expansion','/stirrups']:
+    LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):

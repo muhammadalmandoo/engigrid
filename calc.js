@@ -382,6 +382,7 @@
     else if (bad([zone]) || Math.floor(zone) !== zone || zone < 1 || zone > 60) return null;
     var lam0 = ((zone - 1) * 6 - 180 + 3) * PI / 180, phi = lat * PI / 180, lam = lon * PI / 180 - lam0;
     if (lam > PI) lam -= 2 * PI; if (lam < -PI) lam += 2 * PI;
+    if (Math.abs(lam) >= PI / 2) return null; // 90 deg from the central meridian is the transverse-Mercator singularity (easting Infinity at the equator); beyond it the projection folds back and returns plausible-looking but wrong coordinates
     var q = 2 * Math.sqrt(N3) / (1 + N3), s = Math.sin(phi);
     var t = Math.sinh(Math.atanh(s) - q * Math.atanh(q * s));
     var xi0 = Math.atan2(t, Math.cos(lam)), eta0 = Math.atanh(Math.sin(lam) / Math.sqrt(1 + t * t));
@@ -391,6 +392,7 @@
       eta += ALPHA[j - 1] * Math.cos(2 * j * xi0) * Math.sinh(2 * j * eta0);
     }
     var E = 500000 + K0 * AA * eta, Nn = K0 * AA * xi, south = lat < 0;
+    if (!isFinite(E) || !isFinite(Nn)) return null;
     if (south) Nn += 10000000;
     return { zone: zone, hemisphere: south ? 'S' : 'N', band: utmBand(lat), easting: E, northing: Nn };
   }
@@ -408,7 +410,7 @@
     for (var k = 1; k <= 6; k++) phi += DELTA[k - 1] * Math.sin(2 * k * chi);
     var lam = Math.atan2(Math.sinh(eta0), Math.cos(xi0)), lam0 = ((zone - 1) * 6 - 180 + 3) * PI / 180;
     var lat = phi * 180 / PI, lon = (lam + lam0) * 180 / PI;
-    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 85) return null;
+    if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 85 || Math.abs(lon) > 180) return null; // a longitude past 180 is not a place (zone 60, easting 1000000 gave lon 181.5)
     return { lat: lat, lon: lon };
   }
 
@@ -621,6 +623,7 @@
     if (bad([colH, spacing, b, h, cover, diaMm, cols, wastePct])) return null;
     if (colH <= 0 || spacing <= 0 || spacing > colH || b <= 0 || h <= 0 || cover < 0 || diaMm <= 0 || cols < 1 || Math.floor(cols) !== cols || wastePct < 0) return null;
     if (2 * cover >= Math.min(b, h)) return null;
+    if (diaMm / 1000 >= Math.min(b, h) - 2 * cover) return null; // the stirrup bar must fit inside the core: a bar as thick as the inner width leaves no loop
     var n = Math.floor(colH / spacing + 1e-9) + 1;
     var perim = 2 * ((b - 2 * cover) + (h - 2 * cover)), hooks = 2 * 10 * diaMm / 1000;
     var cut = perim + hooks, kgm = PI * diaMm * diaMm / 4 * 1e-6 * STEEL_DENSITY;
@@ -952,6 +955,7 @@
   function thermalExpansion(lengthM, dTemp, alpha) {
     if (bad([lengthM, dTemp, alpha])) return null;
     if (lengthM <= 0 || alpha <= 0) return null;
+    if (alpha * dTemp <= -1000000) return null; // contraction cannot reach the whole length: strain -100% would give a zero or negative new length
     var mm = alpha * lengthM * dTemp / 1000;
     return { changeMm: mm, newLength: lengthM + mm / 1000, strain: mm / lengthM };
   }

@@ -757,4 +757,23 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   console.log('minSection max>100 null:', c.minSection('1','cu',100,500,230,0.9,150) === null && c.minSection('1','cu',100,500,230,0.9,100.1) === null && c.minSection('1','cu',100,500,230,0.9,100) !== null);
 })();
 
+// ---------- Impossible-output bounds (2026-12-27) ----------
+(function(){
+  // Zone 36 central meridian is 33E: lon 123 is exactly 90 deg away (singularity, was Infinity/NaN),
+  // lon -60 is 93 deg away and folds back to a plausible-looking but wrong easting. Just inside 90 stays finite.
+  console.log('toUTM lam>=90 null:', c.toUTM(0,123,36) === null && c.toUTM(0,-57,36) === null && c.toUTM(36,-60,36) === null && isFinite(c.toUTM(36,122.9,36).easting));
+  // Damascus in its own zone 37 (central meridian 39E) still converts and round-trips.
+  var u = c.toUTM(33.5138, 36.2765), back = c.fromUTM(u.zone, u.hemisphere, u.easting, u.northing);
+  console.log('utm damascus roundtrip:', u.zone === 37 && Math.abs(back.lat - 33.5138) < 1e-8 && Math.abs(back.lon - 36.2765) < 1e-8);
+  // Zone 60 (central meridian 177E) at easting 1000000 on the equator gave lon 181.5; 500000 is the meridian itself.
+  console.log('fromUTM lon>180 null:', c.fromUTM(60,'N',1000000,0) === null && c.fromUTM(36,'N',500000,20000000) === null);
+  eq('fromUTM meridian lon', c.fromUTM(60,'N',500000,0).lon, 177, 1e-12);
+  // Contraction strain -100% (alpha 10 um/m/C x -100000 C) is zero length; just above it a hair remains.
+  console.log('thermal contract>=length null:', c.thermalExpansion(10,-100000,10) === null && c.thermalExpansion(10,-100001,10) === null && c.thermalExpansion(10,-99999,10) !== null);
+  eq('thermal near-zero length', c.thermalExpansion(10,-99999,10).newLength, 0.0001, 1e-12);
+  eq('thermal normal change', c.thermalExpansion(20,40,12).changeMm, 9.6, 1e-12);
+  // Column 0.30x0.50, cover 0.04: inner width 0.22 m, so a 220 mm bar leaves no loop; 219 mm fits.
+  console.log('stirrup dia>=core null:', c.stirrups(3,0.15,0.3,0.5,0.04,220,1,5) === null && c.stirrups(3,0.15,0.3,0.5,0.04,500,1,5) === null && c.stirrups(3,0.15,0.3,0.5,0.04,219,1,5) !== null && c.stirrups(3,0.15,0.3,0.5,0.04,8,1,5).count === 21);
+})();
+
 console.log(fail ? 'SOME FAILED' : 'ALL PASSED');
