@@ -607,7 +607,7 @@
   // ---------- Stair steps ----------
   function stairs(totalRise, riserTarget, tread, width, wastePct) {
     if (bad([totalRise, riserTarget, tread, width, wastePct])) return null;
-    if (totalRise <= 0 || riserTarget <= 0 || tread <= 0 || width <= 0 || wastePct < 0) return null;
+    if (totalRise <= 0 || riserTarget <= 0 || riserTarget >= totalRise || tread <= 0 || width <= 0 || wastePct < 0) return null;
     var risers = Math.max(1, Math.ceil(totalRise / riserTarget - 1e-9));
     var riser = totalRise / risers, treads = risers - 1, going = treads * tread;
     var pitch = Math.atan(riser / tread) * 180 / PI, stringer = Math.sqrt(going * going + totalRise * totalRise);
@@ -619,7 +619,7 @@
   // ---------- Column stirrups ----------
   function stirrups(colH, spacing, b, h, cover, diaMm, cols, wastePct) {
     if (bad([colH, spacing, b, h, cover, diaMm, cols, wastePct])) return null;
-    if (colH <= 0 || spacing <= 0 || b <= 0 || h <= 0 || cover < 0 || diaMm <= 0 || cols < 1 || Math.floor(cols) !== cols || wastePct < 0) return null;
+    if (colH <= 0 || spacing <= 0 || spacing > colH || b <= 0 || h <= 0 || cover < 0 || diaMm <= 0 || cols < 1 || Math.floor(cols) !== cols || wastePct < 0) return null;
     if (2 * cover >= Math.min(b, h)) return null;
     var n = Math.floor(colH / spacing + 1e-9) + 1;
     var perim = 2 * ((b - 2 * cover) + (h - 2 * cover)), hooks = 2 * 10 * diaMm / 1000;

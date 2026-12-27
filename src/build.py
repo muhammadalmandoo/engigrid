@@ -572,6 +572,9 @@ for _p in ['/belt-drive','/chain-drive']:
 # Remaining 28 meta descriptions (161-170 chars) trimmed to <=160 on 2026-12-25.
 for _p in ['/ar/articles/environmental-engineering-calculations', '/ar/articles/generator-sizing-kva', '/ar/articles/materials-engineering-calculations', '/ar/articles/off-grid-solar-system-sizing', '/ar/articles/plot-area-from-latitude-longitude', '/ar/articles/reynolds-number-pipe-flow', '/ar/articles/silo-volume-capacity-tonnes', '/ar/articles/valve-flow-coefficient-cv-kv', '/ar/coordinates', '/articles/axial-stress-factor-of-safety', '/articles/bod-load-kg-per-day-removal', '/articles/far-floor-area-ratio-coverage', '/articles/ppm-to-mgm3-gas-concentration', '/articles/pump-total-dynamic-head', '/articles/rt60-reverberation-time-sabine', '/articles/short-circuit-current', '/block', '/civil', '/concrete-mix', '/earthwork', '/electrical-power', '/leveling', '/plaster', '/rebar', '/slope', '/stairs', '/surveying', '/tile']:
     LASTMOD[_p]='2026-12-25'
+# Civil geometry bounds 2026-12-27 (stairs riser target < total rise, stirrup spacing <= column height).
+for _p in ['/stairs','/stirrups']:
+    LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):

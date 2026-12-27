@@ -231,7 +231,10 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('stairs stringer', x.stringer, Math.sqrt(4.76 * 4.76 + 2.9 * 2.9), 1e-12); eq('stairs comfort', x.comfort, 2 * 2.9 / 18 + 0.28, 1e-12);
   eq('stairs volume', x.volume, 17 * 0.5 * (2.9 / 18) * 0.28 * 1.2, 1e-12); eq('stairs volume waste', x.volumeWithWaste, x.volume * 1.05, 1e-12);
   const r = c.stairs(2.8, 0.2, 0.3, 1, 0); eq('stairs exact risers', r.risers, 14); eq('stairs exact riser', r.riser, 0.2, 1e-12); eq('stairs exact treads', r.treads, 13);
-  console.log('stairs invalid null:', c.stairs(0, 0.17, 0.28, 1.2, 0) === null && c.stairs(2.9, 0, 0.28, 1.2, 0) === null && c.stairs(2.9, 0.17, 0, 1.2, 0) === null); }
+  console.log('stairs invalid null:', c.stairs(0, 0.17, 0.28, 1.2, 0) === null && c.stairs(2.9, 0, 0.28, 1.2, 0) === null && c.stairs(2.9, 0.17, 0, 1.2, 0) === null);
+  // Boundary: riser target at/above total rise would give 1 riser, 0 treads; just below gives 2 risers, 1 tread
+  console.log('stairs riser>=rise null:', c.stairs(3, 3, 0.28, 1, 0) === null && c.stairs(3, 3.5, 0.28, 1, 0) === null);
+  const two = c.stairs(3, 2.99, 0.28, 1, 0); eq('stairs just-below risers', two.risers, 2); eq('stairs just-below treads', two.treads, 1); }
 // Stirrups: 3.00 m, spacing 0.15, 0.30x0.50, cover 0.04, 8 mm, 1 column, 5% waste (hand calc: 21, cut 1.44 m, 0.568 kg each, 11.93 kg)
 { const x = c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 1, 5);
   eq('stirrup count', x.count, 21); eq('stirrup perimeter', x.perimeter, 2 * (0.22 + 0.42), 1e-12); eq('stirrup hooks', x.hooks, 0.16, 1e-12);
@@ -239,7 +242,10 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('stirrup per kg', x.kgPerStirrup, 1.44 * Math.PI / 4 * 0.008 * 0.008 * 7850, 1e-12); eq('stirrup weight', x.weight, 21 * x.kgPerStirrup, 1e-12);
   eq('stirrup weight waste', x.weightWithWaste, x.weight * 1.05, 1e-12); eq('stirrup total length', x.totalLength, 21 * 1.44, 1e-12);
   const two = c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 2, 0); eq('stirrup two columns', two.weight, 2 * x.weight, 1e-12);
-  console.log('stirrups invalid null:', c.stirrups(3, 0, 0.3, 0.5, 0.04, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.3, 0.15, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 0.5, 0) === null); }
+  console.log('stirrups invalid null:', c.stirrups(3, 0, 0.3, 0.5, 0.04, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.3, 0.15, 8, 1, 0) === null && c.stirrups(3, 0.15, 0.3, 0.5, 0.04, 8, 0.5, 0) === null);
+  // Boundary: spacing above column height would give a single stirrup; spacing = height gives one at each end
+  console.log('stirrups spacing>height null:', c.stirrups(3, 3.5, 0.3, 0.5, 0.04, 8, 1, 0) === null);
+  eq('stirrups spacing=height count', c.stirrups(3, 3, 0.3, 0.5, 0.04, 8, 1, 0).count, 2); }
 
 // ---- batch 5: electrical part 1 ----
 { const x = c.pfCorrect(100, 0.8, 0.95, 400, 50, 3);
