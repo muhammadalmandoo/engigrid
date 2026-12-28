@@ -223,6 +223,9 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('block bags', x.bags, x.mortarDry / 5 * 1440 / 50, 1e-12); eq('block sand', x.sandM3, x.mortarDry * 4 / 5, 1e-12);
   eq('block courses', x.courses, 14);
   const o = c.blockWall(10, 3, 6, 0.4, 0.2, 0.2, 0.01, 1, 4, 0); eq('block with openings area', o.area, 24); eq('block openings count', o.blocks, Math.ceil(24 / (0.41 * 0.21) - 1e-9));
+  // Boundary: course module above wall height gave 0 courses; joint as wide as the block rejected; exact fits accepted
+  eq('block course=wall courses', c.blockWall(5,0.21,0,0.4,0.2,0.15,0.01,1,4,0).courses, 1);
+  console.log('block module null:', c.blockWall(5,0.20,0,0.4,0.2,0.15,0.01,1,4,0)===null && c.blockWall(5,3,0,0.4,0.2,0.15,0.2,1,4,0)===null && c.blockWall(5,3,0,0.4,0.2,0.15,0.19,1,4,0)!==null);
   console.log('block invalid null:', c.blockWall(10, 0, 0, 0.4, 0.2, 0.2, 0.01, 1, 4, 0) === null && c.blockWall(10, 3, 31, 0.4, 0.2, 0.2, 0.01, 1, 4, 0) === null && c.blockWall(10, 3, 0, 0, 0.2, 0.2, 0.01, 1, 4, 0) === null); }
 // Stairs: 2.90 m, wanted riser 0.17, tread 0.28, width 1.20, 5% waste (hand calc: 18 risers, real riser 0.16111, going 4.76, pitch 29.916 deg, stringer 5.5738)
 { const x = c.stairs(2.9, 0.17, 0.28, 1.2, 5);
@@ -589,6 +592,8 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('pm below abszero null', c.ppmToMgm3(100,64,-300), null, 0);
   eq('pm zero ppm null', c.ppmToMgm3(0,64,25), null, 0);
   eq('pm zero mw null', c.ppmToMgm3(100,0,25), null, 0);
+  eq('pm 1e6 accepted', c.ppmToMgm3(1000000,28,25).mgm3 > 0 ? 1 : 0, 1);
+  eq('pm above 1e6 null', c.ppmToMgm3(1000001,28,25), null, 0);
   var f=c.farCoverage(1000,400,1600);
   eq('fa far', f.far, 1.6, 1e-9); eq('fa cov', f.coverage, 40, 1e-9); eq('fa open', f.open, 60, 1e-9); eq('fa fl', f.floors, 4, 1e-9);
   var rs=c.rampSlope(500,6000);
@@ -610,6 +615,7 @@ console.log('odd poles null:', c.syncSpeed(50,3,1450) === null);
   eq('tl adhesive kg', t.adhesiveKg, 80, 1e-9); eq('tl adhesive bags', t.adhesiveBags, 4, 0); eq('tl grout kg', t.groutKg, 3.1764, 1e-3);
   var t0=c.tileQuantity(5,4,60,60,0,10,0,4);
   eq('tl no-gap per m2', t0.perM2, 1/0.36, 1e-9); eq('tl no-gap grout 0', t0.groutKg, 0, 1e-9);
+  console.log('tile gap null:', c.tileQuantity(5,4,60,60,600,10,10,4)===null && c.tileQuantity(5,4,60,30,300,10,10,4)===null && c.tileQuantity(5,4,60,30,299,10,10,4)!==null);
   console.log('tile invalid null:', c.tileQuantity(0,4,60,60,3,10,10,4)===null && c.tileQuantity(5,4,60,60,-1,10,10,4)===null && c.tileQuantity(5,4,60,60,3,10,10,0)===null && c.tileQuantity(5,4,60,60,3,10,10,2.5)===null);
   // Plaster worked example: 50 m2, 12 mm, 1:4, no waste -> wet 0.600, dry 0.798,
   // cement 0.798/5x1440 = 229.824 kg = 4.596 bags, sand 0.6384 m3.

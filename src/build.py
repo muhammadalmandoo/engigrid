@@ -493,7 +493,7 @@ for L in ('en','ar'):
     {notes('ro_f',['ro_n1','ro_n2','ro_n3'],('ro_about','ro_ex'))}''','ro.js',True)
 
     page('/ppm-mg','pm_title','pm_desc',f'''{el("h1","pm_h1")}{el("p","pm_intro")}
-    <div class="card"><div class="inputs"><div class="row">{field('ppm','pm_p','100',POS)}{field('mw','pm_m','64',POS)}{field('temp','pm_t','0')}</div>{btns()}</div>{out('out')}</div>
+    <div class="card"><div class="inputs"><div class="row">{field('ppm','pm_p','100',POS+' data-max="1000000"')}{field('mw','pm_m','64',POS)}{field('temp','pm_t','0')}</div>{btns()}</div>{out('out')}</div>
     {notes('pm_f',['pm_n1','pm_n2','pm_n3'],('pm_about','pm_ex'))}''','pm.js',True)
 
     page('/far','fa_title','fa_desc',f'''{el("h1","fa_h1")}{el("p","fa_intro")}
@@ -581,6 +581,9 @@ for _p in ['/pipe-pressure-drop','/conduit-fill','/voltage-drop']:
 # Impossible-output bounds 2026-12-27 (UTM singularity/longitude, thermal contraction, stirrup bar vs core).
 for _p in ['/coordinates','/thermal-expansion','/stirrups']:
     LASTMOD[_p]='2026-12-27'; LASTMOD[arp(_p)]='2026-12-27'
+# Unit/joint bounds 2026-12-28 (block course vs wall height, mortar/grout joint vs unit, ppm <= 1,000,000).
+for _p in ['/block','/tile','/ppm-mg']:
+    LASTMOD[_p]='2026-12-28'; LASTMOD[arp(_p)]='2026-12-28'
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
 for p in paths:
     for u in (p, arp(p)):

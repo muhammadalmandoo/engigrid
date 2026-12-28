@@ -593,6 +593,7 @@
   function blockWall(len, hgt, openM2, bl, bh, bt, joint, pc, ps, wastePct) {
     if (bad([len, hgt, openM2, bl, bh, bt, joint, pc, ps, wastePct])) return null;
     if (len <= 0 || hgt <= 0 || openM2 < 0 || bl <= 0 || bh <= 0 || bt <= 0 || joint < 0 || pc <= 0 || ps < 0 || wastePct < 0) return null;
+    if (bh + joint > hgt + 1e-9 || joint >= Math.min(bl, bh)) return null; // a course taller than the wall gives 0 courses; a mortar joint as wide as the block itself is not a joint
     var gross = len * hgt, net = gross - openM2;
     if (net <= 0) return null;
     var modW = bl + joint, modH = bh + joint, perM2 = 1 / (modW * modH);
@@ -1001,7 +1002,7 @@
   // ppm, molecular weight g/mol, temperature C
   function ppmToMgm3(ppm, mw, tempC) {
     if (bad([ppm, mw])) return null;
-    if (ppm <= 0 || mw <= 0) return null;
+    if (ppm <= 0 || ppm > 1000000 || mw <= 0) return null; // ppm is parts per million: above 1,000,000 is more than the whole mixture
     var t = (tempC === null || tempC === undefined || isNaN(tempC)) ? 0 : tempC;
     if (t <= -273.15) return null; // at/below absolute zero the molar volume is zero or negative
     var vm = 22.414 * (273.15 + t) / 273.15;
@@ -1053,6 +1054,7 @@
   function tileQuantity(len, wid, tileLcm, tileWcm, gapMm, thickMm, wastePct, perBox) {
     if (bad([len, wid, tileLcm, tileWcm, gapMm, thickMm, wastePct, perBox])) return null;
     if (len <= 0 || wid <= 0 || tileLcm <= 0 || tileWcm <= 0 || gapMm < 0 || thickMm <= 0 || wastePct < 0) return null;
+    if (gapMm >= Math.min(tileLcm, tileWcm) * 10) return null; // a grout joint as wide as the tile itself is not a joint (grout would dominate the floor)
     if (perBox < 1 || Math.floor(perBox) !== perBox) return null;
     var area = len * wid;
     var module = (tileLcm + gapMm / 10) / 100 * ((tileWcm + gapMm / 10) / 100);
